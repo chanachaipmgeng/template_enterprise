@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { StepperModel } from '@syncfusion/ej2-navigations';
 import { SfStepperComponent, SfStepperStep } from '../../../shared/sf/sf-stepper/sf-stepper';
 import { CatalogDemoContext } from '../catalog-demo.context';
 
@@ -18,6 +19,7 @@ const STEPS: SfStepperStep[] = [
       [activeStep]="step()"
       [linear]="ctx.on('linear')"
       motion="none"
+      [options]="options()"
       (activeStepChange)="step.set($event)"
     />
   `,
@@ -26,4 +28,5 @@ export class StepperCatalogDemo {
   protected readonly ctx = inject(CatalogDemoContext);
   protected readonly steps = STEPS;
   protected readonly step = signal(0);
+  protected readonly options = computed(() => this.ctx.options() as Partial<StepperModel>);
 }
