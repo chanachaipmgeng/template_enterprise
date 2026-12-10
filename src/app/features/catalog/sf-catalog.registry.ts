@@ -1186,19 +1186,21 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     id: 'autocomplete',
     group: 'dropdowns',
     label: 'AutoComplete',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-autocomplete/sf-autocomplete.ts',
     features: ['Data and fields', 'Remote DataManager', 'Filter type', 'Highlight', 'Min length', 'Grouping', 'Templates'],
-    usage: planned('app-sf-autocomplete', PKG.dropdowns),
+    usage: `<app-sf-autocomplete [data]="items" [value]="text()" placeholder="ค้นหา" (valueChange)="text.set($event)" />`,
   }),
   define({
     id: 'combobox',
     group: 'dropdowns',
     label: 'ComboBox',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-combobox/sf-combobox.ts',
     features: ['Allow custom', 'Filtering', 'Grouping', 'Templates', 'Autofill', 'Value'],
-    usage: planned('app-sf-combobox', PKG.dropdowns),
+    usage: `<app-sf-combobox [data]="items" [value]="id()" placeholder="เลือกหรือพิมพ์" [allowCustom]="true" (valueChange)="id.set($event)" />`,
   }),
   define({
     id: 'dropdown-list',
@@ -1215,10 +1217,11 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     id: 'dropdown-tree',
     group: 'dropdowns',
     label: 'Dropdown Tree',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-dropdown-tree/sf-dropdown-tree.ts',
     features: ['Hierarchical fields', 'Checkbox', 'Filtering', 'Tree settings'],
-    usage: planned('app-sf-dropdown-tree', PKG.dropdowns),
+    usage: `<app-sf-dropdown-tree [data]="nodes" [value]="picked()" [fields]="{ text: 'text', value: 'id', child: 'children' }" (valueChange)="picked.set($event)" />`,
   }),
   define({
     id: 'multiselect',
@@ -1240,28 +1243,31 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     id: 'mention',
     group: 'dropdowns',
     label: 'Mention',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-mention/sf-mention.ts',
     features: ['Target', 'Mention character', 'Data and fields', 'Suggestion template', 'Select'],
-    usage: planned('app-sf-mention', PKG.dropdowns),
+    usage: `<app-sf-mention [data]="people" mentionChar="@">\n  <textarea></textarea>\n</app-sf-mention>`,
   }),
   define({
     id: 'list-box',
     group: 'dropdowns',
     label: 'List Box',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-list-box/sf-list-box.ts',
     features: ['Selection', 'Checkbox', 'Drag between lists', 'Dual-list toolbar', 'Value'],
-    usage: planned('app-sf-list-box', PKG.dropdowns),
+    usage: `<app-sf-list-box [data]="items" [value]="picked()" [showCheckbox]="true" (valueChange)="picked.set($event)" />`,
   }),
   define({
     id: 'multicolumn-combobox',
     group: 'dropdowns',
     label: 'MultiColumn ComboBox',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.multicolumn,
+    wrapper: 'src/app/shared/sf/sf-multicolumn-combobox/sf-multicolumn-combobox.ts',
     features: ['Columns', 'Grid settings', 'Filtering', 'Virtualization', 'Value'],
-    usage: planned('app-sf-multicolumn-combobox', PKG.multicolumn),
+    usage: `<app-sf-multicolumn-combobox [data]="rows" [columns]="columns" [value]="id()" (valueChange)="id.set($event)" />`,
   }),
 
   define({
@@ -1499,7 +1505,7 @@ function assertCatalog(entries: readonly SfCatalogEntry[]): void {
       throw new Error(`Group ${group.id} has no items`);
     }
   }
-  if (wrapped !== 18 || partial !== 8 || missing !== 74 || preview !== 3) {
+  if (wrapped !== 24 || partial !== 8 || missing !== 68 || preview !== 3) {
     throw new Error(`Catalog status drift: wrapped ${wrapped}, partial ${partial}, missing ${missing}, preview ${preview}`);
   }
 }
