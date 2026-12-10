@@ -215,9 +215,24 @@ const listBoxDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-list-box/sf-list-box.demo').then((m) => m.SfListBoxCatalogDemo);
 const multiColumnComboBoxDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-multicolumn-combobox/sf-multicolumn-combobox.demo').then((m) => m.SfMultiColumnComboBoxCatalogDemo);
-const dialogDemo: CatalogDemoLoader = () => import('./demos/dialog.demo').then((m) => m.DialogCatalogDemo);
-const tooltipDemo: CatalogDemoLoader = () => import('./demos/tooltip.demo').then((m) => m.TooltipCatalogDemo);
-const splitterDemo: CatalogDemoLoader = () => import('./demos/splitter.demo').then((m) => m.SplitterCatalogDemo);
+const avatarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-avatar/sf-avatar.demo').then((m) => m.AvatarCatalogDemo);
+const cardDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-card/sf-card.demo').then((m) => m.CardCatalogDemo);
+const dialogDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-dialog/sf-dialog.demo').then((m) => m.DialogCatalogDemo);
+const predefinedDialogsDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-dialog/sf-predefined-dialogs.demo').then((m) => m.PredefinedDialogsCatalogDemo);
+const listViewDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-listview/sf-listview.demo').then((m) => m.ListViewCatalogDemo);
+const tooltipDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-tooltip/sf-tooltip.demo').then((m) => m.TooltipCatalogDemo);
+const splitterDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-splitter/sf-splitter.demo').then((m) => m.SplitterCatalogDemo);
+const dashboardLayoutDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-dashboard-layout/sf-dashboard-layout.demo').then((m) => m.DashboardLayoutCatalogDemo);
+const timelineDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-timeline/sf-timeline.demo').then((m) => m.TimelineCatalogDemo);
 const tabsDemo: CatalogDemoLoader = () => import('./demos/tabs.demo').then((m) => m.TabsCatalogDemo);
 const stepperDemo: CatalogDemoLoader = () => import('./demos/stepper.demo').then((m) => m.StepperCatalogDemo);
 const messageDemo: CatalogDemoLoader = () =>
@@ -770,7 +785,21 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkg: PKG.layouts,
     wrapper: 'src/app/shared/sf/sf-avatar/sf-avatar.ts',
     features: ['Size', 'Circle and square', 'Image', 'Initials', 'Icon', 'Badge overlay'],
+    toggles: [
+      choose('size', 'Size', [
+        { label: 'XSmall', value: 'xsmall' },
+        { label: 'Small', value: 'small' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'Large', value: 'large' },
+        { label: 'XLarge', value: 'xlarge' },
+      ], 'medium'),
+      choose('shape', 'Circle and square', [
+        { label: 'Square', value: 'square' },
+        { label: 'Circle', value: 'circle' },
+      ], 'square'),
+    ],
     usage: `// app-person-avatar ไม่ได้เรียกตัวห่อนี้\n<app-sf-avatar size="medium" shape="circle" initials="มศ" [badge]="{ dot: true, tone: 'success' }" />`,
+    demo: avatarDemo,
   }),
   define({
     id: 'card',
@@ -780,7 +809,9 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkg: PKG.layouts,
     wrapper: 'src/app/shared/sf/sf-card/sf-card.ts',
     features: ['Header', 'Title and subtitle', 'Image', 'Actions', 'Horizontal layout'],
+    toggles: [flag('horizontal', 'Horizontal layout')],
     usage: `<app-sf-card title="หัวข้อ" subtitle="คำบรรยาย" [horizontal]="false">\n  เนื้อหา\n</app-sf-card>\n// section-card, profile-card และ kpi-stat ยังใช้มาร์กอัปของตัวเอง`,
+    demo: cardDemo,
   }),
   define({
     id: 'dialog',
@@ -803,6 +834,16 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       'Position',
       'Footer template',
       'Fullscreen',
+      'Close icon',
+    ],
+    toggles: [
+      flag('modal', 'Modal', { defaultOn: true }),
+      flag('closeOnEscape', 'Close on escape', { defaultOn: true }),
+      flag('showCloseIcon', 'Close icon', { defaultOn: true }),
+      flag('draggable', 'Draggable'),
+      flag('resizable', 'Resizable'),
+      flag('fullscreen', 'Fullscreen'),
+      flag('fullscreenOnMobile', 'Fullscreen'),
     ],
     usage: `<app-sf-dialog\n  header="หัวข้อ"\n  width="420px"\n  [visible]="open()"\n  [modal]="true"\n  [closeOnEscape]="true"\n  [draggable]="false"\n  [resizable]="false"\n  [fullscreenOnMobile]="false"\n  [buttons]="buttons"\n  (closed)="open.set(false)"\n>\n  เนื้อหา\n</app-sf-dialog>`,
     demo: dialogDemo,
@@ -816,6 +857,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-dialog/sf-dialog.service.ts',
     features: ['Alert', 'Confirm', 'Prompt', 'Promise result', 'Thai labels'],
     usage: `// inject(SfDialogService)\nconst ok = await dialogs.confirm('ลบรายการนี้?');\nconst name = await dialogs.prompt('ชื่อรายการ');\nawait dialogs.alert('บันทึกแล้ว');`,
+    demo: predefinedDialogsDemo,
   }),
   define({
     id: 'listview',
@@ -825,7 +867,17 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkg: PKG.lists,
     wrapper: 'src/app/shared/sf/sf-listview/sf-listview.ts',
     features: ['Grouping', 'Checkbox', 'Nested navigation', 'Virtualization', 'Templates', 'Header', 'Sort order'],
+    toggles: [
+      flag('group', 'Grouping', { defaultOn: true }),
+      choose('sortOrder', 'Sort order', [
+        { label: 'None', value: 'None' },
+        { label: 'Ascending', value: 'Ascending' },
+        { label: 'Descending', value: 'Descending' },
+      ], 'None'),
+      flag('virtualization', 'Virtualization'),
+    ],
     usage: `<app-sf-listview\n  [items]="items"\n  [showHeader]="true"\n  headerTitle="รายการ"\n  [showCheckBox]="false"\n  [group]="false"\n  sortOrder="None"\n/>\n// virtualization ต้องลงทะเบียน SF_LISTVIEW_VIRTUAL_PROVIDERS และกำหนด height`,
+    demo: listViewDemo,
   }),
   define({
     id: 'tooltip',
@@ -853,6 +905,15 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
         { label: 'Left', value: 'LeftCenter' },
         { label: 'Right', value: 'RightCenter' },
       ], 'BottomCenter'),
+      choose('opensOn', 'Opens on', [
+        { label: 'Auto', value: 'Auto' },
+        { label: 'Hover', value: 'Hover' },
+        { label: 'Click', value: 'Click' },
+        { label: 'Focus', value: 'Focus' },
+        { label: 'Custom', value: 'Custom' },
+      ], 'Hover'),
+      flag('sticky', 'Sticky'),
+      flag('followCursor', 'Follow cursor'),
     ],
     usage: `<app-sf-tooltip\n  content="คำอธิบาย"\n  position="BottomCenter"\n  opensOn="Hover"\n  [sticky]="false"\n  [followCursor]="false"\n  [openDelay]="180"\n  [closeDelay]="0"\n>\n  <button type="button">ชี้ที่นี่</button>\n</app-sf-tooltip>`,
     demo: tooltipDemo,
@@ -883,6 +944,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-dashboard-layout/sf-dashboard-layout.ts',
     features: ['Panels', 'Columns', 'Cell spacing', 'Drag', 'Resize', 'Floating', 'Serialized layout'],
     usage: `<app-sf-dashboard-layout\n  [panels]="panels"\n  [columns]="6"\n  [cellSpacing]="[8, 8]"\n  [allowDragging]="true"\n  [allowResizing]="true"\n  [allowFloating]="true"\n  (layoutChange)="onLayout($event)"\n/>`,
+    demo: dashboardLayoutDemo,
   }),
   define({
     id: 'timeline',
@@ -892,7 +954,21 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkg: PKG.layouts,
     wrapper: 'src/app/shared/sf/sf-timeline/sf-timeline.ts',
     features: ['Items', 'Orientation', 'Align', 'Reverse', 'Dot template', 'Content template'],
+    toggles: [
+      choose('orientation', 'Orientation', [
+        { label: 'Vertical', value: 'Vertical' },
+        { label: 'Horizontal', value: 'Horizontal' },
+      ], 'Vertical'),
+      choose('align', 'Align', [
+        { label: 'Before', value: 'Before' },
+        { label: 'After', value: 'After' },
+        { label: 'Alternate', value: 'Alternate' },
+        { label: 'Alternate reverse', value: 'AlternateReverse' },
+      ], 'After'),
+      flag('reverse', 'Reverse'),
+    ],
     usage: `<app-sf-timeline [items]="items" orientation="Vertical" align="After" [reverse]="false" />`,
+    demo: timelineDemo,
   }),
 
   define({
