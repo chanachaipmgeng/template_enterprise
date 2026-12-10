@@ -3,26 +3,43 @@ import {
   ChangeDetectionStrategy,
   Component,
   TemplateRef,
-  ViewChild,
   computed,
+  effect,
   inject,
   input,
   output,
+  viewChild,
 } from '@angular/core';
 import {
+  AggregateService,
   ColumnChooserService,
+  ContextMenuService,
+  DetailRowService,
+  EditService,
   ExcelExportService,
   FilterService,
   FreezeService,
   GridComponent,
   GridModule,
+  GroupService,
+  InfiniteScrollService,
   PageService,
   PageSettingsModel,
+  PdfExportService,
   ResizeService,
+  RowDDService,
   RowSelectEventArgs,
   SearchService,
+  SelectionService,
   SortService,
   ToolbarService,
+  VirtualScrollService,
+  type AggregateRowModel,
+  type ContextMenuItem,
+  type EditSettingsModel,
+  type GridModel,
+  type GroupSettingsModel,
+  type SelectionSettingsModel,
 } from '@syncfusion/ej2-angular-grids';
 import { ViewportService } from '../../../core/viewport.service';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
@@ -64,7 +81,11 @@ export interface SfGridColumn {
   trueLabel?: string;
   falseLabel?: string;
   templateKey?: string;
+  allowEditing?: boolean;
 }
+
+/** Inline (`Normal`), dialog, or batch. `None` leaves editing off. */
+export type SfGridEditMode = 'None' | 'Normal' | 'Dialog' | 'Batch';
 
 export interface SfGridOptions {
   id?: string;
@@ -83,7 +104,81 @@ export interface SfGridOptions {
   density?: 'compact' | 'default' | 'comfortable';
   motion?: MotionInput;
   loading?: boolean;
+  /** Requires `SF_GRID_EDIT_PROVIDERS`. */
+  editMode?: SfGridEditMode;
+  /** Requires `SF_GRID_GROUP_PROVIDERS`. */
+  grouping?: boolean;
+  /** Shows the `aggregates` input. Requires `SF_GRID_AGGREGATE_PROVIDERS`. */
+  aggregates?: boolean;
+  /** Shows the `detailTemplate` input. Requires `SF_GRID_DETAIL_PROVIDERS`. */
+  detailTemplate?: boolean;
+  /** Shows the `rowTemplate` input. The template must render the `<tr>`. */
+  rowTemplate?: boolean;
+  /** Requires `SF_GRID_VIRTUAL_SCROLL_PROVIDERS`. Turns paging off. */
+  virtualScroll?: boolean;
+  /** Requires `SF_GRID_INFINITE_SCROLL_PROVIDERS`. Turns paging off. Ignored while virtual scroll is on. */
+  infiniteScroll?: boolean;
+  /** Requires `SF_GRID_PDF_EXPORT_PROVIDERS`. */
+  pdfExport?: boolean;
+  /** Selects cells so Ctrl+C copies them. Built in; no provider. Checkbox selection keeps row selection instead. */
+  clipboard?: boolean;
+  /** Requires `SF_GRID_ROW_DRAG_PROVIDERS`. Reorders rows inside this grid. */
+  rowDragDrop?: boolean;
+  /** Requires `SF_GRID_CONTEXT_MENU_PROVIDERS`. */
+  contextMenu?: boolean;
+  /** Requires `SF_GRID_SELECTION_PROVIDERS`. Adds a leading checkbox column. */
+  checkboxSelection?: boolean;
+  /**
+   * Any GridModel field. Wins over the flags above when both set the same behavior.
+   * `columns` stays on the `columns` input so cell types keep working.
+   */
+  model?: Partial<GridModel>;
 }
+
+/**
+ * Opt-in services. Register them on the screen that turns the feature on.
+ * Clipboard copy is built into the grid; turn it on with `options.clipboard`.
+ */
+export const SF_GRID_EDIT_PROVIDERS = [EditService];
+export const SF_GRID_GROUP_PROVIDERS = [GroupService];
+export const SF_GRID_AGGREGATE_PROVIDERS = [AggregateService];
+export const SF_GRID_DETAIL_PROVIDERS = [DetailRowService];
+export const SF_GRID_VIRTUAL_SCROLL_PROVIDERS = [VirtualScrollService];
+export const SF_GRID_INFINITE_SCROLL_PROVIDERS = [InfiniteScrollService];
+export const SF_GRID_PDF_EXPORT_PROVIDERS = [PdfExportService];
+export const SF_GRID_ROW_DRAG_PROVIDERS = [RowDDService];
+export const SF_GRID_CONTEXT_MENU_PROVIDERS = [ContextMenuService];
+export const SF_GRID_SELECTION_PROVIDERS = [SelectionService];
+
+const GRID_BOUND_KEYS = new Set<keyof GridModel>([
+  'dataSource',
+  'allowPaging',
+  'pageSettings',
+  'allowSorting',
+  'allowResizing',
+  'allowGrouping',
+  'groupSettings',
+  'showColumnChooser',
+  'allowExcelExport',
+  'allowPdfExport',
+  'frozenColumns',
+  'toolbar',
+  'height',
+  'enableVirtualization',
+  'enableInfiniteScrolling',
+  'allowRowDragAndDrop',
+  'rowDropSettings',
+  'editSettings',
+  'selectionSettings',
+  'allowSelection',
+  'contextMenuItems',
+  'aggregates',
+  'gridLines',
+  'rowHeight',
+  'columns',
+  'detailTemplate',
+  'rowTemplate',
+]);
 
 export const LIST_PAGE_SIZES = [12, 25, 50, 100] as const;
 
@@ -139,38 +234,66 @@ let nextGridId = 1;
       [loading]="options().loading ?? false"
     >
       <div class="sf-grid-host" [attr.data-density]="density()">
-        <ejs-grid
-          #gridRef
-          [id]="gridId()"
-          [dataSource]="data()"
-          [allowPaging]="paging()"
-          [pageSettings]="pageSettings()"
-          [allowSorting]="sorting()"
-          [allowResizing]="resizable()"
-          [showColumnChooser]="columnChooser()"
-          [allowExcelExport]="excelExport() || csvExport()"
-          [frozenColumns]="frozen()"
-          [toolbar]="toolbar()"
-          [height]="height()"
-          gridLines="Horizontal"
-          (toolbarClick)="onToolbarClick($event)"
-          (rowSelected)="rowSelected.emit($event)"
-        >
-          <e-columns>
-            @for (col of columns(); track col.field || col.headerText) {
-              <e-column
-                [field]="col.field ?? ''"
-                [headerText]="col.headerText"
-                [width]="col.width ?? 'auto'"
-                [minWidth]="col.minWidth ?? 60"
-                [textAlign]="col.textAlign ?? 'Left'"
-                [format]="col.format!"
-                [type]="col.type!"
-                [visible]="col.visible ?? true"
-                [allowFiltering]="col.allowFiltering ?? true"
-                [allowSorting]="col.allowSorting ?? true"
-                [isPrimaryKey]="col.isPrimaryKey ?? false"
-              >
+        @for (stamp of [structureKey()]; track stamp) {
+          <ejs-grid
+            #gridRef
+            [id]="gridId()"
+            [dataSource]="dataSource()"
+            [allowPaging]="paging()"
+            [pageSettings]="pageSettings()"
+            [allowSorting]="sorting()"
+            [allowResizing]="resizable()"
+            [allowGrouping]="grouping()"
+            [groupSettings]="groupSettings()"
+            [showColumnChooser]="columnChooser()"
+            [allowExcelExport]="excelExport() || csvExport()"
+            [allowPdfExport]="pdfExport()"
+            [frozenColumns]="frozen()"
+            [toolbar]="toolbar()"
+            [height]="height()"
+            [enableVirtualization]="virtual()"
+            [enableInfiniteScrolling]="infinite()"
+            [allowRowDragAndDrop]="rowDrag()"
+            [rowDropSettings]="rowDropSettings()"
+            [editSettings]="editSettings()"
+            [selectionSettings]="selectionSettings()"
+            [allowSelection]="allowSelection()"
+            [contextMenuItems]="contextMenuItems()"
+            [aggregates]="aggregateRows()"
+            [rowHeight]="rowHeight()"
+            [gridLines]="gridLines()"
+            (toolbarClick)="onToolbarClick($event)"
+            (rowSelected)="rowSelected.emit($event)"
+          >
+            @if (projectDetail(); as tpl) {
+              <ng-template #detailTemplate let-row>
+                <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row }" />
+              </ng-template>
+            }
+            @if (projectRow(); as tpl) {
+              <ng-template #rowTemplate let-row>
+                <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row }" />
+              </ng-template>
+            }
+            <e-columns>
+              @if (checkbox()) {
+                <e-column type="checkbox" [width]="48"></e-column>
+              }
+              @for (col of columns(); track col.field || col.headerText) {
+                <e-column
+                  [field]="col.field ?? ''"
+                  [headerText]="col.headerText"
+                  [width]="col.width ?? 'auto'"
+                  [minWidth]="col.minWidth ?? 60"
+                  [textAlign]="col.textAlign ?? 'Left'"
+                  [format]="col.format!"
+                  [type]="col.type!"
+                  [visible]="col.visible ?? true"
+                  [allowFiltering]="col.allowFiltering ?? true"
+                  [allowSorting]="col.allowSorting ?? true"
+                  [allowEditing]="col.allowEditing ?? true"
+                  [isPrimaryKey]="col.isPrimaryKey ?? false"
+                >
                 @if (col.cellType || templateFor(col)) {
                   <ng-template #template let-row>
                     @if (templateFor(col); as tpl) {
@@ -255,8 +378,9 @@ let nextGridId = 1;
                 }
               </e-column>
             }
-          </e-columns>
-        </ejs-grid>
+            </e-columns>
+          </ejs-grid>
+        }
       </div>
     </app-motion-wrapper>
   `,
@@ -323,15 +447,30 @@ let nextGridId = 1;
 export class SfGridComponent {
   private readonly viewport = inject(ViewportService);
   private readonly autoId = `sf-grid-${nextGridId++}`;
-
-  @ViewChild('gridRef') private gridRef?: GridComponent;
+  private readonly grid = viewChild<GridComponent>('gridRef');
 
   readonly data = input<object[]>([]);
   readonly columns = input<readonly SfGridColumn[]>([]);
   readonly cellTemplates = input<Readonly<Record<string, TemplateRef<{ $implicit: object }>>>>({});
+  readonly detailTemplate = input<TemplateRef<{ $implicit: object }> | null>(null);
+  readonly rowTemplate = input<TemplateRef<{ $implicit: object }> | null>(null);
+  readonly aggregates = input<readonly AggregateRowModel[]>([]);
   readonly options = input<SfGridOptions>({});
   readonly rowSelected = output<RowSelectEventArgs>();
   readonly cellAction = output<{ column: SfGridColumn; row: object }>();
+
+  constructor() {
+    effect(() => {
+      const grid = this.grid();
+      const extra = this.extraModel();
+      if (!grid || !extra) return;
+      queueMicrotask(() => {
+        if (grid.isDestroyed) return;
+        Object.assign(grid, extra);
+        grid.dataBind();
+      });
+    });
+  }
 
   protected readonly motionRefreshKey = computed(() => {
     const rows = this.data();
@@ -343,16 +482,53 @@ export class SfGridComponent {
   });
 
   protected readonly gridId = computed(() => this.options().id || this.autoId);
-  protected readonly paging = computed(() => this.options().paging ?? true);
-  protected readonly sorting = computed(() => this.options().sorting ?? true);
-  protected readonly resizable = computed(() => this.options().resizable ?? true);
-  protected readonly columnChooser = computed(() => this.options().columnChooser ?? false);
-  protected readonly excelExport = computed(() => this.options().excelExport ?? false);
+  protected readonly sorting = computed(() => this.options().model?.allowSorting ?? this.options().sorting ?? true);
+  protected readonly resizable = computed(() => this.options().model?.allowResizing ?? this.options().resizable ?? true);
+  protected readonly columnChooser = computed(() => this.options().model?.showColumnChooser ?? this.options().columnChooser ?? false);
+  protected readonly excelExport = computed(() => this.options().model?.allowExcelExport ?? this.options().excelExport ?? false);
   protected readonly csvExport = computed(() => this.options().csvExport ?? false);
-  protected readonly height = computed(() => this.options().height ?? 'auto');
+  protected readonly pdfExport = computed(() => this.options().model?.allowPdfExport ?? this.options().pdfExport ?? false);
   protected readonly density = computed(() => this.options().density ?? 'default');
+  protected readonly grouping = computed(() => this.options().model?.allowGrouping ?? this.options().grouping ?? false);
+  protected readonly virtual = computed(() => this.options().model?.enableVirtualization ?? this.options().virtualScroll ?? false);
+  protected readonly infinite = computed(() => {
+    if (this.virtual()) return false;
+    return this.options().model?.enableInfiniteScrolling ?? this.options().infiniteScroll ?? false;
+  });
+  protected readonly paging = computed(() => {
+    const fromModel = this.options().model?.allowPaging;
+    if (fromModel !== undefined) return fromModel;
+    if (this.virtual() || this.infinite()) return false;
+    return this.options().paging ?? true;
+  });
+  protected readonly rowDrag = computed(() => this.options().model?.allowRowDragAndDrop ?? this.options().rowDragDrop ?? false);
+  protected readonly checkbox = computed(() => {
+    if (this.options().model?.selectionSettings?.checkboxOnly) return true;
+    return this.options().checkboxSelection ?? false;
+  });
+  protected readonly allowSelection = computed(() => this.options().model?.allowSelection ?? true);
+  protected readonly gridLines = computed(() => this.options().model?.gridLines ?? 'Horizontal');
+
+  protected readonly height = computed(() => {
+    const fromModel = this.options().model?.height;
+    if (fromModel !== undefined) return fromModel;
+    const requested = this.options().height ?? 'auto';
+    if ((this.virtual() || this.infinite()) && (requested === 'auto' || requested === '100%')) return 420;
+    return requested;
+  });
+
+  protected readonly rowHeight = computed<number | null>(() => {
+    const fromModel = this.options().model?.rowHeight;
+    if (fromModel != null) return fromModel;
+    if (this.virtual() || this.infinite()) return 40;
+    return null;
+  });
+
+  protected readonly dataSource = computed(() => this.options().model?.dataSource ?? this.data());
 
   protected readonly pageSettings = computed<PageSettingsModel>(() => {
+    const fromModel = this.options().model?.pageSettings;
+    if (fromModel) return fromModel;
     const pageSize = this.options().pageSize ?? 8;
     const rawSizes = this.options().pageSizes ?? [8, 12, 25];
     if (rawSizes === false) return { pageSize };
@@ -361,6 +537,9 @@ export class SfGridComponent {
   });
 
   protected readonly frozen = computed(() => {
+    const fromModel = this.options().model?.frozenColumns;
+    if (fromModel !== undefined) return fromModel;
+    if (this.virtual() || this.infinite()) return 0;
     const marked = this.columns().filter((col) => col.isFrozen).length;
     const requested = this.options().autoFreezeDesktop ?? marked;
     if (!requested) return 0;
@@ -369,12 +548,100 @@ export class SfGridComponent {
     return requested;
   });
 
+  protected readonly groupSettings = computed<GroupSettingsModel>(() => this.options().model?.groupSettings ?? { showDropArea: true, showGroupedColumn: true });
+
+  protected readonly editSettings = computed<EditSettingsModel>(() => {
+    const fromModel = this.options().model?.editSettings;
+    if (fromModel) return fromModel;
+    const mode = this.options().editMode ?? 'None';
+    if (mode === 'None') return { allowAdding: false, allowEditing: false, allowDeleting: false, mode: 'Normal' };
+    return { allowAdding: true, allowEditing: true, allowDeleting: true, mode, allowEditOnDblClick: true };
+  });
+
+  protected readonly selectionSettings = computed<SelectionSettingsModel>(() => {
+    const fromModel = this.options().model?.selectionSettings;
+    if (fromModel) return fromModel;
+    if (this.options().checkboxSelection) return { type: 'Multiple', checkboxOnly: true, persistSelection: true };
+    if (this.options().clipboard) return { type: 'Multiple', mode: 'Cell' };
+    return { type: 'Single', mode: 'Row' };
+  });
+
+  protected readonly contextMenuItems = computed<ContextMenuItem[] | undefined>(() => {
+    const fromModel = this.options().model?.contextMenuItems;
+    if (fromModel) return fromModel as ContextMenuItem[];
+    if (!this.options().contextMenu) return undefined;
+    const items: ContextMenuItem[] = ['AutoFit', 'AutoFitAll', 'SortAscending', 'SortDescending', 'Copy'];
+    if (this.grouping()) items.push('Group', 'Ungroup');
+    if (this.editSettings().allowEditing) items.push('Edit', 'Delete', 'Save', 'Cancel');
+    if (this.pdfExport()) items.push('PdfExport');
+    if (this.excelExport()) items.push('ExcelExport');
+    if (this.csvExport()) items.push('CsvExport');
+    return items;
+  });
+
+  protected readonly aggregateRows = computed<AggregateRowModel[]>(() => {
+    const fromModel = this.options().model?.aggregates;
+    if (fromModel) return fromModel;
+    if (this.options().aggregates === false) return [];
+    return [...this.aggregates()];
+  });
+
+  protected readonly projectDetail = computed(() => {
+    if (this.options().model?.detailTemplate) return null;
+    if (this.options().detailTemplate === false) return null;
+    return this.detailTemplate();
+  });
+
+  protected readonly projectRow = computed(() => {
+    if (this.options().model?.rowTemplate) return null;
+    if (this.options().rowTemplate === false) return null;
+    return this.rowTemplate();
+  });
+
+  protected readonly rowDropSettings = computed(() => {
+    const fromModel = this.options().model?.rowDropSettings;
+    if (fromModel) return fromModel;
+    if (!this.rowDrag()) return undefined;
+    return { targetID: this.gridId() };
+  });
+
+  protected readonly structureKey = computed(() =>
+    [
+      this.projectDetail() ? 1 : 0,
+      this.projectRow() ? 1 : 0,
+      this.checkbox() ? 1 : 0,
+      this.virtual() ? 1 : 0,
+      this.infinite() ? 1 : 0,
+      this.editSettings().allowEditing ? (this.editSettings().mode ?? 'edit') : 'off',
+      this.grouping() ? 1 : 0,
+    ].join(':'),
+  );
+
+  private readonly extraModel = computed(() => {
+    const model = this.options().model;
+    if (!model) return null;
+    const extra: Record<string, unknown> = {};
+    for (const key of Object.keys(model)) {
+      if (GRID_BOUND_KEYS.has(key as keyof GridModel)) continue;
+      const value = model[key as keyof GridModel];
+      if (value === undefined) continue;
+      extra[key] = value;
+    }
+    return Object.keys(extra).length ? extra : null;
+  });
+
   protected readonly toolbar = computed(() => {
+    const fromModel = this.options().model?.toolbar;
+    if (fromModel !== undefined) return fromModel;
     const items: string[] = [];
     if (this.options().search) items.push('Search');
     if (this.columnChooser()) items.push('ColumnChooser');
     if (this.excelExport()) items.push('ExcelExport');
     if (this.csvExport()) items.push('CsvExport');
+    if (this.pdfExport()) items.push('PdfExport');
+    if (this.editSettings().allowAdding || this.editSettings().allowEditing || this.editSettings().allowDeleting) {
+      items.push('Add', 'Edit', 'Delete', 'Update', 'Cancel');
+    }
     return items.length ? items : undefined;
   });
 
@@ -460,12 +727,18 @@ export class SfGridComponent {
   protected onToolbarClick(args: { item?: { id?: string } }): void {
     const itemId = args.item?.id ?? '';
     const fileName = this.options().exportFileName || this.gridId();
+    const grid = this.grid();
+    if (!grid) return;
     if (itemId.endsWith('_excelexport')) {
-      this.gridRef?.excelExport({ fileName: `${fileName}.xlsx` });
+      grid.excelExport({ fileName: `${fileName}.xlsx` });
       return;
     }
     if (itemId.endsWith('_csvexport')) {
-      this.gridRef?.csvExport({ fileName: `${fileName}.csv` });
+      grid.csvExport({ fileName: `${fileName}.csv` });
+      return;
+    }
+    if (itemId.endsWith('_pdfexport')) {
+      grid.pdfExport({ fileName: `${fileName}.pdf` });
     }
   }
 }
