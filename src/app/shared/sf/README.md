@@ -46,6 +46,7 @@ Catalog demos use in-file mock data or `features/catalog/mock`. Upload, file man
 
 - `SfAiMockService` (`sf-ai-mock/sf-ai-mock.ts`) returns canned Smart Paste lines, Smart TextArea `OK:[...]` suggestions, and a streamed AssistView reply. Pass `smartPasteHandler` and `smartSuggestHandler` straight to those components. For AI AssistView, subscribe to `stream(prompt)` and call `addPromptResponse(chunk.text, chunk.final)`.
 - File upload and file manager demos use an HTTP interceptor or an in-memory provider. Do not call a real backend.
+- Colocated form demos live next to the component (`sf-<name>.demo.ts`). The catalog loader should import those classes. They read `CatalogDemoContext` when the host provides it. Form Builder and Form Renderer demos render the preview gap.
 
 ## Packages and themes
 
