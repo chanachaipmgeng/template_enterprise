@@ -1,40 +1,85 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { CheckBoxSelectionService, MultiSelectModule } from '@syncfusion/ej2-angular-dropdowns';
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, viewChild } from '@angular/core';
+import {
+  CheckBoxSelectionService,
+  MultiSelectComponent,
+  MultiSelectModule,
+  type FieldSettingsModel,
+  type FilterType,
+  type FilteringEventArgs,
+  type MultiSelectModel,
+} from '@syncfusion/ej2-angular-dropdowns';
+import type { Query } from '@syncfusion/ej2-data';
+import { SfListData, applySfModel, sfFields, sfModelExtra, sfPick, sfStringList } from '../sf-pass';
 
-export interface SfMultiSelectOptions {
-  placeholder?: string;
-  mode?: 'Default' | 'Box' | 'Delimiter' | 'CheckBox';
-  allowFiltering?: boolean;
-  showSelectAll?: boolean;
-  showDropDownIcon?: boolean;
-  filterBarPlaceholder?: string;
-  /** false ส่งค่าทุกครั้งที่ติ๊ก · true ส่งเมื่อปิดรายการ */
-  changeOnBlur?: boolean;
-  width?: string;
-  cssClass?: string;
-}
+/**
+ * Checkbox mode needs this token. It stays on the wrapper because CheckBox is already
+ * part of the public mode list and existing screens do not add the provider themselves.
+ * Virtual scroll stays opt-in via `SF_DROPDOWN_VIRTUAL_PROVIDERS`.
+ */
+export const SF_MULTISELECT_CHECKBOX_PROVIDERS = [CheckBoxSelectionService];
+
+export type SfMultiSelectMode = 'Default' | 'Box' | 'Delimiter' | 'CheckBox';
+
+export type SfMultiSelectOptions = Partial<MultiSelectModel> & {
+  /** Folded into `fields.groupBy` when `options.fields` is omitted. */
+  groupBy?: string;
+};
+
+const BOUND = [
+  'dataSource',
+  'fields',
+  'value',
+  'enabled',
+  'placeholder',
+  'mode',
+  'allowFiltering',
+  'filterBarPlaceholder',
+  'changeOnBlur',
+  'showSelectAll',
+  'showDropDownIcon',
+  'width',
+  'cssClass',
+  'allowCustomValue',
+  'enableVirtualization',
+  'enableGroupCheckBox',
+  'itemTemplate',
+  'groupTemplate',
+  'showClearButton',
+  'filterType',
+  'query',
+  'groupBy',
+] as const;
 
 @Component({
   selector: 'app-sf-multiselect',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MultiSelectModule],
-  providers: [CheckBoxSelectionService],
+  providers: SF_MULTISELECT_CHECKBOX_PROVIDERS,
   template: `
     <ejs-multiselect
-      [dataSource]="items()"
-      [fields]="fields()"
-      [value]="value()"
-      [enabled]="!disabled()"
-      [placeholder]="options().placeholder ?? placeholder()"
-      [mode]="options().mode ?? 'Box'"
-      [allowFiltering]="options().allowFiltering ?? true"
-      [filterBarPlaceholder]="options().filterBarPlaceholder ?? 'ค้นหา...'"
-      [changeOnBlur]="options().changeOnBlur ?? true"
-      [showSelectAll]="options().showSelectAll ?? false"
-      [showDropDownIcon]="options().showDropDownIcon ?? true"
-      [width]="options().width ?? width()"
-      [cssClass]="options().cssClass ?? cssClass()"
+      [dataSource]="view().dataSource"
+      [fields]="view().fields"
+      [value]="view().value"
+      [enabled]="view().enabled"
+      [placeholder]="view().placeholder"
+      [mode]="view().mode"
+      [allowFiltering]="view().allowFiltering"
+      [filterBarPlaceholder]="view().filterBarPlaceholder"
+      [changeOnBlur]="view().changeOnBlur"
+      [showSelectAll]="view().showSelectAll"
+      [showDropDownIcon]="view().showDropDownIcon"
+      [width]="view().width"
+      [cssClass]="view().cssClass"
+      [allowCustomValue]="view().allowCustomValue"
+      [enableVirtualization]="view().enableVirtualization"
+      [enableGroupCheckBox]="view().enableGroupCheckBox"
+      [itemTemplate]="view().itemTemplate"
+      [groupTemplate]="view().groupTemplate"
+      [showClearButton]="view().showClearButton"
+      [filterType]="view().filterType"
+      [query]="view().query"
       (change)="onChange($event)"
+      (filtering)="filtering.emit($event)"
     />
   `,
   styles: `
@@ -42,19 +87,71 @@ export interface SfMultiSelectOptions {
   `,
 })
 export class SfMultiSelectComponent {
-  readonly items = input<object[] | string[]>([]);
-  readonly fields = input<{ text: string; value: string }>({ text: 'text', value: 'value' });
+  private readonly control = viewChild(MultiSelectComponent);
+
+  readonly items = input<SfListData>([]);
+  readonly fields = input<FieldSettingsModel>({ text: 'text', value: 'value' });
   readonly value = input<string[]>([]);
   readonly placeholder = input('เลือกได้หลายรายการ...');
   readonly disabled = input(false);
-  readonly width = input('100%');
+  readonly width = input<string | number>('100%');
   readonly cssClass = input('');
+  readonly mode = input<SfMultiSelectMode>('Box');
+  readonly allowFiltering = input(true);
+  /** false emits on each tick. true emits when the popup closes. */
+  readonly changeOnBlur = input(true);
+  readonly showSelectAll = input(false);
+  readonly showDropDownIcon = input(true);
+  readonly filterBarPlaceholder = input('ค้นหา...');
+  readonly allowCustomValue = input(false);
+  /** Needs `SF_DROPDOWN_VIRTUAL_PROVIDERS` on the same injector. */
+  readonly enableVirtualization = input(false);
+  readonly enableGroupCheckBox = input(false);
+  readonly showClearButton = input(false);
+  readonly filterType = input<FilterType>('StartsWith');
+  readonly groupBy = input<string | undefined>(undefined);
+  readonly itemTemplate = input<string | undefined>(undefined);
+  readonly groupTemplate = input<string | undefined>(undefined);
+  readonly query = input<Query | undefined>(undefined);
   readonly options = input<SfMultiSelectOptions>({});
   readonly valueChange = output<string[]>();
+  readonly filtering = output<FilteringEventArgs>();
+
+  protected readonly view = computed(() => {
+    const options = this.options();
+    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    return {
+      dataSource: pick('dataSource', this.items()),
+      fields: sfFields(this.fields(), options, this.groupBy()),
+      value: pick('value', this.value()),
+      enabled: pick('enabled', !this.disabled()),
+      placeholder: pick('placeholder', this.placeholder()),
+      mode: pick('mode', this.mode()),
+      allowFiltering: pick('allowFiltering', this.allowFiltering()),
+      filterBarPlaceholder: pick('filterBarPlaceholder', this.filterBarPlaceholder()),
+      changeOnBlur: pick('changeOnBlur', this.changeOnBlur()),
+      showSelectAll: pick('showSelectAll', this.showSelectAll()),
+      showDropDownIcon: pick('showDropDownIcon', this.showDropDownIcon()),
+      width: pick('width', this.width()),
+      cssClass: pick('cssClass', this.cssClass()),
+      allowCustomValue: pick('allowCustomValue', this.allowCustomValue()),
+      enableVirtualization: pick('enableVirtualization', this.enableVirtualization()),
+      enableGroupCheckBox: pick('enableGroupCheckBox', this.enableGroupCheckBox()),
+      itemTemplate: pick('itemTemplate', this.itemTemplate() ?? null),
+      groupTemplate: pick('groupTemplate', this.groupTemplate() ?? null),
+      showClearButton: pick('showClearButton', this.showClearButton()),
+      filterType: pick('filterType', this.filterType()),
+      query: pick('query', this.query()),
+    };
+  });
+
+  constructor() {
+    effect(() => {
+      applySfModel(this.control(), sfModelExtra(this.options(), BOUND));
+    });
+  }
 
   protected onChange(event: { value?: unknown }): void {
-    const raw = event.value;
-    const next = Array.isArray(raw) ? raw.map((item) => String(item)) : [];
-    this.valueChange.emit(next);
+    this.valueChange.emit(sfStringList(event.value));
   }
 }

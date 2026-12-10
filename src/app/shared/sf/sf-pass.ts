@@ -1,11 +1,16 @@
 import { effect, type Signal } from '@angular/core';
+import type { FieldSettingsModel } from '@syncfusion/ej2-angular-dropdowns';
+import type { DataManager } from '@syncfusion/ej2-data';
+
+/** Local rows or a DataManager. Pair a DataManager with `query` for remote lists. */
+export type SfListData = readonly object[] | readonly string[] | DataManager;
 
 /** Syncfusion component that can take a property bag after it is created. */
 export interface SfOptionHost {
   setProperties(props: object, muteOnChange?: boolean): void;
 }
 
-/** `options` wins when the key is present and not `undefined`. */
+/** `options` wins when the key is present and not `undefined`. Explicit null is kept. */
 export function sfPick<T>(source: object, key: string, fallback: T): T {
   if (!Object.prototype.hasOwnProperty.call(source, key)) return fallback;
   const value = (source as Record<string, unknown>)[key];
@@ -43,4 +48,84 @@ export function watchSfOptions<T extends object>(
     if (Object.keys(rest).length === 0) return;
     component.setProperties(rest, true);
   });
+}
+
+const SF_MODEL_EVENTS = new Set([
+  'actionBegin',
+  'actionComplete',
+  'actionFailure',
+  'beforeDrop',
+  'beforeItemRender',
+  'beforeOpen',
+  'beforeSelectAll',
+  'blur',
+  'change',
+  'chipSelection',
+  'close',
+  'closed',
+  'created',
+  'customValueSelection',
+  'customValueSpecifier',
+  'dataBound',
+  'destroyed',
+  'drag',
+  'dragStart',
+  'drop',
+  'filtering',
+  'focus',
+  'keyPress',
+  'open',
+  'opened',
+  'removed',
+  'removing',
+  'resizeStart',
+  'resizeStop',
+  'resizing',
+  'select',
+  'selectedAll',
+  'tagging',
+]);
+
+/**
+ * Model keys that the template does not bind. Event callbacks are dropped;
+ * wrappers expose those as outputs.
+ */
+export function sfModelExtra(options: object, bound: readonly string[]): Record<string, unknown> {
+  const skip = new Set<string>(bound);
+  const extra: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(options)) {
+    if (value === undefined || skip.has(key) || SF_MODEL_EVENTS.has(key)) continue;
+    extra[key] = value;
+  }
+  return extra;
+}
+
+export function applySfModel(
+  control: { setProperties?: (prop: object, muteOnChange?: boolean) => void } | undefined,
+  extra: object,
+): void {
+  if (!control?.setProperties || Object.keys(extra).length === 0) return;
+  control.setProperties(extra);
+}
+
+export function sfStringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.map((item) => String(item)) : [];
+}
+
+/** `options.fields` replaces the map. Otherwise groupBy and disabledField fold into it. */
+export function sfFields(
+  base: FieldSettingsModel,
+  options: { fields?: FieldSettingsModel; groupBy?: string; disabledField?: string },
+  groupBy?: string,
+  disabledField?: string,
+): FieldSettingsModel {
+  if (options.fields) return options.fields;
+  const group = options.groupBy ?? groupBy;
+  const disabled = options.disabledField ?? disabledField;
+  if (!group && !disabled) return base;
+  return {
+    ...base,
+    ...(group ? { groupBy: group } : {}),
+    ...(disabled ? { disabled } : {}),
+  };
 }
