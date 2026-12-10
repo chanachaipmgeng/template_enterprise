@@ -1,16 +1,5 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  ViewChild,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
-import { SparklineComponent, SparklineModule, SparklineTooltipService } from '@syncfusion/ej2-angular-charts';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { SfSparklineComponent } from '../../sf/sf-sparkline/sf-sparkline';
 import { BadgeTone, badgeToneClass } from '../badge';
 import { BentoSpotlightDirective } from '../../motion/bento-spotlight.directive';
 import { CountUpDirective } from '../../motion/count-up';
@@ -34,13 +23,10 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
   coral: '#f97316',
 };
 
-let nextSparkId = 1;
-
 @Component({
   selector: 'app-kpi-stat',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SparklineModule, CountUpDirective, BentoSpotlightDirective, MotionWrapperComponent],
-  providers: [SparklineTooltipService],
+  imports: [SfSparklineComponent, CountUpDirective, BentoSpotlightDirective, MotionWrapperComponent],
   template: `
     <app-motion-wrapper
       [config]="motion()"
@@ -80,19 +66,15 @@ let nextSparkId = 1;
           </span>
         }
         @if (hasSparkline()) {
-          <div #sparkHost class="kpi__spark">
-            <ejs-sparkline
-              [id]="sparkId"
-              [dataSource]="sparkPoints()"
+          <div class="kpi__spark">
+            <app-sf-sparkline
+              [data]="sparklineData() ?? []"
               [type]="sparklineType()"
-              [valueType]="sparkValueType()"
-              xName="x"
-              yName="y"
               height="44px"
-              [width]="sparkWidth()"
               [fill]="sparkFill()"
               [lineWidth]="2"
-              [tooltipSettings]="sparkTooltip"
+              [tooltip]="true"
+              motion="none"
             />
           </div>
         }
@@ -140,15 +122,7 @@ let nextSparkId = 1;
     .kpi__spark { min-height: 44px; min-width: 0; }
   `,
 })
-export class KpiStatCardComponent implements AfterViewInit {
-  private readonly destroyRef = inject(DestroyRef);
-  protected readonly sparkId = `kpi-spark-${nextSparkId++}`;
-  protected readonly sparkWidth = signal('100%');
-  protected readonly sparkTooltip = { visible: true, format: '${x} : ${y}' };
-
-  @ViewChild(SparklineComponent) private sparkline?: SparklineComponent;
-  @ViewChild('sparkHost') private sparkHost?: ElementRef<HTMLElement>;
-
+export class KpiStatCardComponent {
   readonly title = input('');
   readonly value = input<string | number>('');
   readonly hint = input('');
@@ -183,30 +157,9 @@ export class KpiStatCardComponent implements AfterViewInit {
     }
   });
 
-  protected readonly sparkPoints = computed<KpiSparklinePoint[]>(() => {
-    const raw = this.sparklineData();
-    if (!raw || raw.length === 0) return [];
-    if (typeof raw[0] === 'number') {
-      return (raw as number[]).map((y, index) => ({ x: index + 1, y }));
-    }
-    return [...(raw as readonly KpiSparklinePoint[])];
-  });
-
-  ngAfterViewInit(): void {
-    const host = this.sparkHost?.nativeElement;
-    if (!host || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(() => this.refreshSpark());
-    observer.observe(host);
-    this.destroyRef.onDestroy(() => observer.disconnect());
-    this.refreshSpark();
-  }
-
   protected hasSparkline(): boolean {
-    return this.sparkPoints().length > 0;
-  }
-
-  protected sparkValueType(): 'Numeric' | 'Category' {
-    return this.sparkPoints().some((point) => typeof point.x === 'string') ? 'Category' : 'Numeric';
+    const raw = this.sparklineData();
+    return !!raw && raw.length > 0;
   }
 
   protected sparkFill(): string {
@@ -222,17 +175,5 @@ export class KpiStatCardComponent implements AfterViewInit {
   protected trendClass(): string {
     const tone = this.trendDirection() === 'up' ? 'success' : this.trendDirection() === 'down' ? 'danger' : 'secondary';
     return badgeToneClass(tone);
-  }
-
-  private refreshSpark(): void {
-    const host = this.sparkHost?.nativeElement;
-    const spark = this.sparkline;
-    if (!host || !spark || spark.isDestroyed || !this.hasSparkline()) return;
-    const width = Math.max(80, Math.floor(host.clientWidth));
-    const next = `${width}px`;
-    this.sparkWidth.set(next);
-    spark.width = next;
-    spark.height = '44px';
-    spark.refresh();
   }
 }

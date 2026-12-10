@@ -1290,11 +1290,23 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     id: 'sparkline',
     group: 'data-visualization',
     label: 'Sparkline Charts',
-    status: 'partial',
+    status: 'wrapped',
     pkg: PKG.charts,
-    adHoc: 'src/app/shared/ui/kpi-stat (SparklineModule โดยตรง)',
-    features: ['Line', 'Area', 'Column', 'Win loss', 'Markers', 'Range band', 'Tooltip'],
-    usage: planned('app-sf-sparkline', PKG.charts, 'วันนี้ kpi-stat เรียก SparklineModule เอง'),
+    wrapper: 'src/app/shared/sf/sf-sparkline/sf-sparkline.ts',
+    features: ['Line', 'Area', 'Column', 'Win loss', 'Markers', 'Range band', 'Tooltip', 'Series type'],
+    toggles: [
+      choose('seriesType', 'Series type', [
+        { label: 'Line', value: 'Line' },
+        { label: 'Area', value: 'Area' },
+        { label: 'Column', value: 'Column' },
+        { label: 'WinLoss', value: 'WinLoss' },
+        { label: 'Pie', value: 'Pie' },
+      ], 'Area'),
+      flag('markers', 'Markers', { defaultOn: true }),
+      flag('rangeBand', 'Range band', { defaultOn: true }),
+      flag('tooltip', 'Tooltip', { defaultOn: true }),
+    ],
+    usage: `<app-sf-sparkline [data]="points" type="Area" height="44px" fill="#4c68e5" [markers]="true" [tooltip]="true" />\n// kpi-stat renders app-sf-sparkline for its trend`,
     demo: sparklineDemo,
   }),
   define({
@@ -2239,6 +2251,9 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
   }),
 ];
 
+/** Items that stay missing on Syncfusion 32.2.x. Do not install a newer major to close them. */
+const DOCUMENTED_GAPS = new Set(['sankey', 'form-builder', 'form-renderer']);
+
 function assertCatalog(entries: readonly SfCatalogEntry[]): void {
   if (entries.length !== 100) {
     throw new Error(`Syncfusion catalog expected 100 items, found ${entries.length}`);
@@ -2265,10 +2280,14 @@ function assertCatalog(entries: readonly SfCatalogEntry[]): void {
     if (!entry.features.length) throw new Error(`Missing features for ${entry.id}`);
     if (!entry.pkg.startsWith('@syncfusion/')) throw new Error(`Package for ${entry.id} is not a Syncfusion package`);
     if (!entry.usage.trim()) throw new Error(`Missing usage snippet for ${entry.id}`);
+    if (!entry.demo) throw new Error(`Missing demo loader for ${entry.id}`);
     if (entry.status === 'wrapped') {
       wrapped += 1;
       if (!entry.wrapper?.startsWith('src/app/shared/sf/')) {
         throw new Error(`Wrapped item ${entry.id} needs a shared/sf wrapper path`);
+      }
+      if (entry.demo === placeholderDemo) {
+        throw new Error(`Wrapped item ${entry.id} still uses the placeholder demo`);
       }
     } else if (entry.wrapper) {
       throw new Error(`${entry.id} claims a wrapper but is ${entry.status}`);
@@ -2277,7 +2296,13 @@ function assertCatalog(entries: readonly SfCatalogEntry[]): void {
       partial += 1;
       if (!entry.adHoc) throw new Error(`Partial item ${entry.id} has no ad hoc path`);
     }
-    if (entry.status === 'missing') missing += 1;
+    if (entry.status === 'missing') {
+      missing += 1;
+      if (!DOCUMENTED_GAPS.has(entry.id)) {
+        throw new Error(`${entry.id} is missing without a documented 32.2.x gap`);
+      }
+      if (!entry.pkgNote) throw new Error(`Documented gap ${entry.id} needs a package note`);
+    }
     if (entry.preview) preview += 1;
     for (const toggle of entry.toggles) {
       if (!entry.features.includes(toggle.feature)) {
@@ -2291,7 +2316,10 @@ function assertCatalog(entries: readonly SfCatalogEntry[]): void {
       throw new Error(`Group ${group.id} has no items`);
     }
   }
-  if (wrapped !== 96 || partial !== 1 || missing !== 3 || preview !== 3) {
+  for (const id of DOCUMENTED_GAPS) {
+    if (!ids.has(id)) throw new Error(`Documented gap ${id} is not in the catalog`);
+  }
+  if (wrapped !== 97 || partial !== 0 || missing !== 3 || preview !== 3) {
     throw new Error(`Catalog status drift: wrapped ${wrapped}, partial ${partial}, missing ${missing}, preview ${preview}`);
   }
 }

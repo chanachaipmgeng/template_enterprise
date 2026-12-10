@@ -34,7 +34,10 @@ export interface SfSparklineRangeBand {
   opacity?: number;
 }
 
+let nextSparklineId = 1;
+
 const BOUND = [
+  'id',
   'width',
   'height',
   'theme',
@@ -60,6 +63,7 @@ const BOUND = [
       <div #host class="sf-sparkline">
         <ejs-sparkline
           #spark
+          [id]="sparkDomId"
           [width]="widthPx()"
           [height]="height()"
           [theme]="theme.sfTheme()"
@@ -83,6 +87,7 @@ const BOUND = [
 })
 export class SfSparklineComponent implements AfterViewInit, OnDestroy {
   protected readonly theme = inject(ThemeService);
+  protected readonly sparkDomId = `sf-sparkline-${nextSparklineId++}`;
   private readonly sparkRef = viewChild<SparklineComponent>('spark');
 
   @ViewChild('host') private host?: ElementRef<HTMLElement>;
