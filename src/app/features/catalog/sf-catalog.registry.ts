@@ -196,9 +196,34 @@ const timePickerDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-time-picker/sf-time-picker.demo').then((m) => m.SfTimePickerDemo);
 const ganttDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-gantt/sf-gantt.demo').then((m) => m.SfGanttDemo);
-const textboxDemo: CatalogDemoLoader = () => import('./demos/textbox.demo').then((m) => m.TextboxCatalogDemo);
-const numberDemo: CatalogDemoLoader = () => import('./demos/number.demo').then((m) => m.NumberCatalogDemo);
-const checkboxDemo: CatalogDemoLoader = () => import('./demos/checkbox.demo').then((m) => m.CheckboxCatalogDemo);
+const textboxDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-textbox/sf-textbox.demo').then((m) => m.SfTextboxDemo);
+const textAreaDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-textarea/sf-textarea.demo').then((m) => m.SfTextAreaDemo);
+const inputMaskDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-input-mask/sf-input-mask.demo').then((m) => m.SfInputMaskDemo);
+const numberDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-number/sf-number.demo').then((m) => m.SfNumberDemo);
+const radioDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-radio/sf-radio.demo').then((m) => m.SfRadioDemo);
+const checkboxDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-checkbox/sf-checkbox.demo').then((m) => m.SfCheckboxDemo);
+const colorPickerDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-color-picker/sf-color-picker.demo').then((m) => m.SfColorPickerDemo);
+const fileUploadDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-file-upload/sf-file-upload.demo').then((m) => m.SfFileUploadDemo);
+const sliderDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-slider/sf-slider.demo').then((m) => m.SfSliderDemo);
+const switchDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-switch/sf-switch.demo').then((m) => m.SfSwitchDemo);
+const signatureDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-signature/sf-signature.demo').then((m) => m.SfSignatureDemo);
+const ratingDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-rating/sf-rating.demo').then((m) => m.SfRatingDemo);
+const otpInputDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-otp-input/sf-otp-input.demo').then((m) => m.SfOtpInputDemo);
+const speechToTextDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-speech-to-text/sf-speech-to-text.demo').then((m) => m.SfSpeechToTextDemo);
 const autoCompleteDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-autocomplete/sf-autocomplete.demo').then((m) => m.SfAutoCompleteCatalogDemo);
 const comboBoxDemo: CatalogDemoLoader = () =>
@@ -470,6 +495,18 @@ const PRESET_CHOICES: readonly CatalogToggleChoice[] = [
   { label: 'เปอร์เซ็นต์', value: 'percent' },
   { label: 'ทศนิยม 0.25', value: 'md' },
   { label: 'ปี พ.ศ.', value: 'yearBe' },
+  { label: 'บาท', value: 'thb' },
+];
+
+const FLOAT_LABEL_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Never', value: 'Never' },
+  { label: 'Auto', value: 'Auto' },
+  { label: 'Always', value: 'Always' },
+];
+
+const LABEL_POSITION_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'After', value: 'After' },
+  { label: 'Before', value: 'Before' },
 ];
 
 export const SF_CATALOG: readonly SfCatalogEntry[] = [
@@ -1470,26 +1507,59 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkg: PKG.inputs,
     wrapper: 'src/app/shared/sf/sf-textbox/sf-textbox.ts',
     features: ['Value', 'Placeholder', 'Float label', 'Clear button', 'Icons', 'Input type', 'Disabled and readonly', 'Max length', 'Focus and blur'],
-    usage: `<app-sf-textbox [value]="name()" placeholder="พิมพ์ชื่อ" (valueChange)="name.set($event)" />`,
+    toggles: [
+      choose('floatLabelType', 'Float label', FLOAT_LABEL_CHOICES, 'Never', 'floatLabelType'),
+      flag('showClearButton', 'Clear button', { option: 'showClearButton' }),
+      flag('icons', 'Icons', { defaultOn: true }),
+      choose('type', 'Input type', [
+        { label: 'Text', value: 'text' },
+        { label: 'Password', value: 'password' },
+        { label: 'Email', value: 'email' },
+      ], 'text', 'type'),
+      flag('readonly', 'Disabled and readonly', { option: 'readonly' }),
+      flag('disabled', 'Disabled and readonly', { option: 'enabled', onValue: false, offValue: true }),
+    ],
+    usage: `<app-sf-textbox\n  [value]="name()"\n  placeholder="พิมพ์ชื่อ"\n  [options]="{ floatLabelType: 'Never', showClearButton: false, type: 'text' }"\n  (valueChange)="name.set($event)"\n/>`,
     demo: textboxDemo,
   }),
   define({
     id: 'textarea',
     group: 'inputs',
     label: 'TextArea',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-textarea/sf-textarea.ts',
     features: ['Rows and cols', 'Resize mode', 'Max length counter', 'Float label', 'Value'],
-    usage: planned('app-sf-textarea', PKG.inputs),
+    toggles: [
+      choose('resizeMode', 'Resize mode', [
+        { label: 'Vertical', value: 'Vertical' },
+        { label: 'Horizontal', value: 'Horizontal' },
+        { label: 'Both', value: 'Both' },
+        { label: 'None', value: 'None' },
+      ], 'Vertical', 'resizeMode'),
+      choose('floatLabelType', 'Float label', FLOAT_LABEL_CHOICES, 'Never', 'floatLabelType'),
+    ],
+    usage: `<app-sf-textarea\n  [value]="note()"\n  [rows]="4"\n  [maxLength]="160"\n  placeholder="บันทึกย่อ"\n  [options]="{ resizeMode: 'Vertical', floatLabelType: 'Never' }"\n  (valueChange)="note.set($event)"\n/>`,
+    demo: textAreaDemo,
   }),
   define({
     id: 'input-mask',
     group: 'inputs',
     label: 'Input Mask',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-input-mask/sf-input-mask.ts',
     features: ['Mask', 'Prompt character', 'Custom characters', 'Float label', 'Raw and formatted value', 'Thai phone and ID presets'],
-    usage: planned('app-sf-input-mask', PKG.inputs),
+    toggles: [
+      choose('preset', 'Thai phone and ID presets', [
+        { label: 'กำหนดเอง', value: 'custom' },
+        { label: 'โทรศัพท์', value: 'thaiPhone' },
+        { label: 'บัตรประชาชน', value: 'thaiId' },
+      ], 'thaiPhone', 'preset'),
+      choose('floatLabelType', 'Float label', FLOAT_LABEL_CHOICES, 'Never', 'floatLabelType'),
+    ],
+    usage: `<app-sf-input-mask\n  preset="thaiPhone"\n  [value]="phone()"\n  placeholder="กรอกตามรูปแบบ"\n  (valueChange)="phone.set($event)"\n  (maskedChange)="masked.set($event)"\n/>`,
+    demo: inputMaskDemo,
   }),
   define({
     id: 'numeric',
@@ -1502,18 +1572,28 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     toggles: [
       choose('preset', 'Preset', PRESET_CHOICES, 'default', 'preset'),
       flag('showSpinButton', 'Spin buttons', { option: 'showSpinButton', defaultOn: true }),
+      flag('strictMode', 'Strict mode', { option: 'strictMode', defaultOn: true }),
     ],
-    usage: `<app-sf-number [value]="amount()" [options]="{ preset: 'int', showSpinButton: true }" (valueChange)="amount.set($event)" />`,
+    usage: `<app-sf-number\n  [value]="amount()"\n  [options]="{ preset: 'thb', showSpinButton: true, strictMode: true }"\n  (valueChange)="amount.set($event)"\n/>`,
     demo: numberDemo,
   }),
   define({
     id: 'radio-button',
     group: 'inputs',
     label: 'Radio Button',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.buttons,
+    wrapper: 'src/app/shared/sf/sf-radio/sf-radio.ts',
     features: ['Items', 'Name', 'Orientation', 'Label position', 'Value'],
-    usage: planned('app-sf-radio-group', PKG.buttons),
+    toggles: [
+      choose('orientation', 'Orientation', [
+        { label: 'Vertical', value: 'vertical' },
+        { label: 'Horizontal', value: 'horizontal' },
+      ], 'vertical', 'orientation'),
+      choose('labelPosition', 'Label position', LABEL_POSITION_CHOICES, 'After', 'labelPosition'),
+    ],
+    usage: `<app-sf-radio-group\n  [items]="items"\n  [value]="status()"\n  name="status"\n  [options]="{ orientation: 'vertical', labelPosition: 'After' }"\n  (valueChange)="status.set($event)"\n/>`,
+    demo: radioDemo,
   }),
   define({
     id: 'checkbox',
@@ -1525,85 +1605,184 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     features: ['Checked', 'Disabled', 'Label', 'Indeterminate', 'Label position', 'Checkbox group'],
     toggles: [
       flag('indeterminate', 'Indeterminate', { option: 'indeterminate' }),
-      choose('labelPosition', 'Label position', [
-        { label: 'After', value: 'After' },
-        { label: 'Before', value: 'Before' },
-      ], 'After', 'labelPosition'),
+      choose('labelPosition', 'Label position', LABEL_POSITION_CHOICES, 'After', 'labelPosition'),
+      choose('orientation', 'Checkbox group', [
+        { label: 'Vertical', value: 'vertical' },
+        { label: 'Horizontal', value: 'horizontal' },
+      ], 'vertical'),
     ],
-    usage: `<app-sf-checkbox label="รับทราบ" [checked]="on()" [options]="{ labelPosition: 'After' }" (checkedChange)="on.set($event)" />`,
+    usage: `<app-sf-checkbox\n  label="รับทราบ"\n  [checked]="on()"\n  [options]="{ labelPosition: 'After' }"\n  (checkedChange)="on.set($event)"\n/>\n<app-sf-checkbox-group [items]="items" [value]="selected()" orientation="vertical" name="notify" />`,
     demo: checkboxDemo,
   }),
   define({
     id: 'color-picker',
     group: 'inputs',
     label: 'Color Picker',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-color-picker/sf-color-picker.ts',
     features: ['Picker and palette', 'Inline', 'Preset colors', 'Opacity', 'No color', 'Value'],
-    usage: planned('app-sf-color-picker', PKG.inputs),
+    toggles: [
+      choose('mode', 'Picker and palette', [
+        { label: 'Picker', value: 'Picker' },
+        { label: 'Palette', value: 'Palette' },
+      ], 'Picker', 'mode'),
+      flag('inline', 'Inline', { option: 'inline' }),
+      flag('enableOpacity', 'Opacity', { option: 'enableOpacity', defaultOn: true }),
+      flag('noColor', 'No color', { option: 'noColor' }),
+    ],
+    usage: `<app-sf-color-picker\n  [value]="color()"\n  [presetColors]="presets"\n  [options]="{ mode: 'Picker', inline: false, enableOpacity: true, noColor: false }"\n  (valueChange)="color.set($event)"\n/>`,
+    demo: colorPickerDemo,
   }),
   define({
     id: 'file-upload',
     group: 'inputs',
     label: 'File Upload',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-file-upload/sf-file-upload.ts',
     features: ['Allowed extensions', 'Max file size', 'Multiple', 'Drop area', 'Chunk upload', 'Auto upload', 'Mock save and remove'],
-    usage: planned('app-sf-file-upload', PKG.inputs, 'save/remove ต้องเป็น URL จำลอง ไม่ยิงแบ็กเอนด์จริง'),
+    toggles: [
+      flag('multiple', 'Multiple', { option: 'multiple', defaultOn: true }),
+      flag('autoUpload', 'Auto upload', { option: 'autoUpload', defaultOn: true }),
+      flag('chunkUpload', 'Chunk upload', { option: 'chunkUpload' }),
+    ],
+    usage: `<app-sf-file-upload\n  allowedExtensions=".png,.jpg,.pdf"\n  [maxFileSize]="2097152"\n  [multiple]="true"\n  [autoUpload]="true"\n  [mock]="true"\n  dropArea="#sf-upload-drop"\n/>\n// save/remove ต้องเป็น URL จำลอง ไม่ยิงแบ็กเอนด์จริง`,
+    demo: fileUploadDemo,
   }),
   define({
     id: 'slider',
     group: 'inputs',
     label: 'Slider',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-slider/sf-slider.ts',
     features: ['Default min-range range', 'Ticks', 'Tooltip', 'Step', 'Limits', 'Orientation', 'Value'],
-    usage: planned('app-sf-slider', PKG.inputs),
+    toggles: [
+      choose('type', 'Default min-range range', [
+        { label: 'Default', value: 'Default' },
+        { label: 'Min range', value: 'MinRange' },
+        { label: 'Range', value: 'Range' },
+      ], 'Default', 'type'),
+      choose('orientation', 'Orientation', [
+        { label: 'Horizontal', value: 'Horizontal' },
+        { label: 'Vertical', value: 'Vertical' },
+      ], 'Horizontal', 'orientation'),
+    ],
+    usage: `<app-sf-slider\n  [value]="level()"\n  [min]="0"\n  [max]="100"\n  [step]="5"\n  [ticks]="true"\n  [tooltip]="true"\n  [options]="{ type: 'Default', orientation: 'Horizontal' }"\n  (valueChange)="level.set($event)"\n/>`,
+    demo: sliderDemo,
   }),
   define({
     id: 'toggle-switch',
     group: 'inputs',
     label: 'Toggle Switch Button',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.buttons,
+    wrapper: 'src/app/shared/sf/sf-switch/sf-switch.ts',
     features: ['Checked', 'On and off labels', 'Disabled', 'Size'],
-    usage: planned('app-sf-switch', PKG.buttons),
+    toggles: [
+      choose('size', 'Size', [
+        { label: 'Small', value: 'small' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'Large', value: 'large' },
+      ], 'medium', 'size'),
+      flag('disabled', 'Disabled', { option: 'disabled' }),
+    ],
+    usage: `<app-sf-switch\n  [checked]="on()"\n  onLabel="เปิด"\n  offLabel="ปิด"\n  [options]="{ size: 'medium', disabled: false }"\n  (checkedChange)="on.set($event)"\n/>`,
+    demo: switchDemo,
   }),
   define({
     id: 'signature',
     group: 'inputs',
     label: 'Signature',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-signature/sf-signature.ts',
     features: ['Stroke width and color', 'Background', 'Undo redo clear', 'Export PNG JPEG SVG'],
-    usage: planned('app-sf-signature', PKG.inputs),
+    toggles: [
+      choose('strokeColor', 'Stroke width and color', [
+        { label: 'หมึก', value: '#202124' },
+        { label: 'น้ำเงิน', value: '#1b6ef3' },
+        { label: 'แดง', value: '#d93025' },
+      ], '#202124', 'strokeColor'),
+      choose('backgroundColor', 'Background', [
+        { label: 'ขาว', value: '#ffffff' },
+        { label: 'ครีม', value: '#fff8e7' },
+        { label: 'เทา', value: '#f1f3f4' },
+      ], '#ffffff', 'backgroundColor'),
+      flag('saveWithBackground', 'Export PNG JPEG SVG', { option: 'saveWithBackground', defaultOn: true }),
+    ],
+    usage: `<app-sf-signature\n  [options]="{ strokeColor: '#202124', backgroundColor: '#ffffff', saveWithBackground: true }"\n  (exported)="image.set($event)"\n/>`,
+    demo: signatureDemo,
   }),
   define({
     id: 'rating',
     group: 'inputs',
     label: 'Rating',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-rating/sf-rating.ts',
     features: ['Items count', 'Precision', 'Readonly', 'Reset', 'Label template', 'Tooltip'],
-    usage: planned('app-sf-rating', PKG.inputs),
+    toggles: [
+      choose('precision', 'Precision', [
+        { label: 'Full', value: 'Full' },
+        { label: 'Half', value: 'Half' },
+        { label: 'Quarter', value: 'Quarter' },
+        { label: 'Exact', value: 'Exact' },
+      ], 'Half', 'precision'),
+      flag('readOnly', 'Readonly', { option: 'readOnly' }),
+      flag('allowReset', 'Reset', { option: 'allowReset', defaultOn: true }),
+      flag('showLabel', 'Label template', { option: 'showLabel', defaultOn: true }),
+      flag('showTooltip', 'Tooltip', { option: 'showTooltip', defaultOn: true }),
+    ],
+    usage: `<app-sf-rating\n  [value]="score()"\n  [itemsCount]="5"\n  [options]="{ precision: 'Half', allowReset: true, showTooltip: true, showLabel: true }"\n  (valueChange)="score.set($event)"\n/>`,
+    demo: ratingDemo,
   }),
   define({
     id: 'otp-input',
     group: 'inputs',
     label: 'OTP Input',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-otp-input/sf-otp-input.ts',
     features: ['Length', 'Type', 'Separator', 'Styling mode', 'Completed'],
-    usage: planned('app-sf-otp-input', PKG.inputs),
+    toggles: [
+      choose('type', 'Type', [
+        { label: 'Number', value: 'number' },
+        { label: 'Text', value: 'text' },
+        { label: 'Password', value: 'password' },
+      ], 'number', 'type'),
+      choose('separator', 'Separator', [
+        { label: 'ไม่มี', value: '' },
+        { label: 'ขีด', value: '-' },
+        { label: 'ช่องว่าง', value: ' ' },
+      ], '-', 'separator'),
+      choose('stylingMode', 'Styling mode', [
+        { label: 'Outlined', value: 'outlined' },
+        { label: 'Underlined', value: 'underlined' },
+        { label: 'Filled', value: 'filled' },
+      ], 'outlined', 'stylingMode'),
+    ],
+    usage: `<app-sf-otp-input\n  [length]="6"\n  [options]="{ type: 'number', separator: '-', stylingMode: 'outlined' }"\n  (valueChange)="code.set($event)"\n  (completed)="done.set($event)"\n/>`,
+    demo: otpInputDemo,
   }),
   define({
     id: 'speech-to-text',
     group: 'inputs',
     label: 'Speech To Text',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-speech-to-text/sf-speech-to-text.ts',
     features: ['Language th-TH', 'Interim results', 'Listening state', 'Transcript', 'Unsupported browser fallback'],
-    usage: planned('app-sf-speech-to-text', PKG.inputs),
+    toggles: [
+      choose('lang', 'Language th-TH', [
+        { label: 'ไทย', value: 'th-TH' },
+        { label: 'English', value: 'en-US' },
+      ], 'th-TH', 'lang'),
+      flag('allowInterimResults', 'Interim results', { option: 'allowInterimResults', defaultOn: true }),
+    ],
+    usage: `<app-sf-speech-to-text\n  lang="th-TH"\n  [interim]="true"\n  (listeningChange)="listening.set($event)"\n  (transcriptChange)="onTranscript($event)"\n>\n  เบราว์เซอร์นี้ไม่รองรับการแปลงเสียงเป็นข้อความ\n</app-sf-speech-to-text>`,
+    demo: speechToTextDemo,
   }),
 
   define({
@@ -2010,7 +2189,7 @@ function assertCatalog(entries: readonly SfCatalogEntry[]): void {
       throw new Error(`Group ${group.id} has no items`);
     }
   }
-  if (wrapped !== 79 || partial !== 1 || missing !== 20 || preview !== 3) {
+  if (wrapped !== 90 || partial !== 1 || missing !== 9 || preview !== 3) {
     throw new Error(`Catalog status drift: wrapped ${wrapped}, partial ${partial}, missing ${missing}, preview ${preview}`);
   }
 }
