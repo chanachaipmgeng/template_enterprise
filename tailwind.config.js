@@ -1,0 +1,27 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./src/**/*.{html,ts}'],
+  darkMode: ['selector', '.e-dark-mode'],
+  corePlugins: {
+    preflight: false,
+  },
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          DEFAULT: '#2e4fc8',
+          600: '#2443b0',
+          700: '#1c3690',
+        },
+        royal: '#2e4fc8',
+        teal: '#0d9488',
+        violet: '#7c3aed',
+        coral: '#ea580c',
+        ink: '#edf3ff',
+        muted: '#a4b2c8',
+        good: '#10b981',
+        bad: '#f43f5e',
+      },
+    },
+  },
+};

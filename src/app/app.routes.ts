@@ -1,0 +1,22 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './core/auth.guard';
+
+export const routes: Routes = [
+  {
+    path: 'login',
+    loadChildren: () => import('./features/auth/routes').then((m) => m.AUTH_ROUTES),
+  },
+  {
+    path: '',
+    canMatch: [authGuard],
+    loadComponent: () => import('./layout/app-shell').then((m) => m.AppShell),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'home' },
+      { path: 'home', loadChildren: () => import('./features/home/routes').then((m) => m.HOME_ROUTES) },
+      { path: 'records', loadChildren: () => import('./features/records/routes').then((m) => m.RECORDS_ROUTES) },
+      { path: 'showcase', loadChildren: () => import('./features/showcase/routes').then((m) => m.SHOWCASE_ROUTES) },
+      { path: 'settings', loadChildren: () => import('./features/settings/routes').then((m) => m.SETTINGS_ROUTES) },
+    ],
+  },
+  { path: '**', redirectTo: 'home' },
+];

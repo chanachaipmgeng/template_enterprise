@@ -1,0 +1,322 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  model,
+  output,
+  computed,
+  signal,
+} from '@angular/core';
+import { TabScrollerDirective } from '../../motion/tab-scroller.directive';
+import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
+
+export type AsideBadgeTone = 'primary' | 'info' | 'success' | 'warning' | 'danger' | 'secondary';
+
+export interface AsideNavItem {
+  id: string;
+  /** Preferred label. `text` remains for older callers. */
+  label?: string;
+  text?: string;
+  description?: string;
+  icon?: string;
+  badge?: string | number | null;
+  badgeTone?: AsideBadgeTone;
+}
+
+export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
+
+@Component({
+  selector: 'app-workspace-asidebar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SfTooltipComponent, TabScrollerDirective],
+  template: `
+    <div
+      class="ws-aside"
+      [class.ws-aside--left-nav]="resolvedMode() === 'left-nav'"
+      [class.ws-aside--right]="resolvedMode() === 'right'"
+      [class.ws-aside--none]="resolvedMode() === 'none'"
+      [class.is-locked]="lockViewport()"
+      [class.is-collapsed]="resolvedMode() === 'right' && asideCollapsed()"
+      [style.--ws-aside-w]="asideWidthCss()"
+      [style.--ws-chrome-offset]="chromeOffset()"
+    >
+      @if (resolvedMode() === 'left-nav') {
+        <aside class="ws-subnav" [attr.aria-label]="asideTitle() || 'หมวดย่อย'">
+          @if (asideTitle()) {
+            <div class="ws-subnav__head">
+              <span class="ws-subnav__title">{{ asideTitle() }}</span>
+              @if (asideSubtitle()) {
+                <span class="ws-subnav__sub">{{ asideSubtitle() }}</span>
+              }
+            </div>
+          }
+          <nav class="ws-subnav__list" appTabScroller role="tablist">
+            @for (item of navItems(); track item.id) {
+              <button
+                type="button"
+                role="tab"
+                class="ws-subnav__item"
+                [class.is-active]="activeNavId() === item.id"
+                [attr.aria-selected]="activeNavId() === item.id"
+                (click)="selectNav(item.id)"
+              >
+                @if (item.icon) {
+                  <span [class]="item.icon + ' ws-subnav__icon'" aria-hidden="true"></span>
+                }
+                <span class="ws-subnav__body">
+                  <span class="ws-subnav__label">{{ itemLabel(item) }}</span>
+                  @if (item.description) {
+                    <span class="ws-subnav__desc">{{ item.description }}</span>
+                  }
+                </span>
+                @if (item.badge !== undefined && item.badge !== null && item.badge !== '') {
+                  <span class="ws-subnav__badge" [attr.data-tone]="item.badgeTone || 'secondary'">{{ item.badge }}</span>
+                }
+              </button>
+            }
+          </nav>
+          <div class="ws-subnav__extra">
+            <ng-content select="[asideFooter]" />
+          </div>
+        </aside>
+      }
+
+      <div class="ws-aside__main">
+        <ng-content select="[main]" />
+        <ng-content />
+      </div>
+
+      @if (resolvedMode() === 'right') {
+        @if (collapsible() && asideCollapsed()) {
+          <button type="button" class="ws-aside__expand-tab" (click)="toggleAside()" [attr.aria-label]="'เปิดแผงด้านข้าง ' + (asideTitle() || '')">
+            <span class="e-icons e-chevron-left" aria-hidden="true"></span>
+            <span>{{ asideTitle() || 'แผงข้าง' }}</span>
+          </button>
+        }
+        <aside class="ws-aside__panel" [class.is-collapsed]="asideCollapsed()" [class.is-mobile-expanded]="mobileExpanded()" [attr.aria-label]="asideTitle() || 'แผงข้อมูลเสริม'">
+          <button type="button" class="ws-aside__mobile-bar" [attr.aria-expanded]="mobileExpanded()" (click)="mobileExpanded.update((open) => !open)">
+            <span class="ws-aside__mobile-titles">
+              <strong>{{ asideTitle() || 'ข้อมูลเสริม' }}</strong>
+              @if (asideSubtitle()) {
+                <span>{{ asideSubtitle() }}</span>
+              }
+            </span>
+            <span class="ws-aside__mobile-pill">{{ mobileExpanded() ? 'ซ่อน' : 'ดูเพิ่ม' }}</span>
+          </button>
+          @if (asideTitle() || collapsible()) {
+            <header class="ws-aside__panel-head">
+              <div class="ws-aside__panel-titles">
+                @if (asideTitle()) {
+                  <h3 class="ws-aside__panel-title">{{ asideTitle() }}</h3>
+                }
+                @if (asideSubtitle()) {
+                  <p class="ws-aside__panel-sub">{{ asideSubtitle() }}</p>
+                }
+              </div>
+              <div class="ws-aside__panel-actions">
+                <ng-content select="[asideActions]" />
+                @if (collapsible()) {
+                  <app-sf-tooltip content="พับแผง" position="BottomCenter">
+                    <button type="button" class="ws-aside__toggle" (click)="toggleAside()" aria-label="พับแผงด้านข้าง">
+                      <span class="e-icons e-chevron-right" aria-hidden="true"></span>
+                    </button>
+                  </app-sf-tooltip>
+                }
+              </div>
+            </header>
+          }
+          <div class="ws-aside__panel-body">
+            <ng-content select="[aside]" />
+          </div>
+        </aside>
+      }
+    </div>
+  `,
+  styles: `
+    :host { display: block; min-width: 0; }
+    .ws-aside {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+      align-items: start;
+    }
+    .ws-aside--right { grid-template-columns: minmax(0, 1fr) var(--ws-aside-w, 280px); }
+    .ws-aside--right.is-collapsed { grid-template-columns: minmax(0, 1fr) 0px; gap: 0; }
+    .ws-aside--left-nav { grid-template-columns: var(--ws-aside-w, 224px) minmax(0, 1fr); }
+    .ws-aside--none { grid-template-columns: minmax(0, 1fr); }
+    .ws-aside__main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .ws-aside__panel,
+    .ws-subnav {
+      min-width: 0;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-glass);
+      background: var(--surface-glass);
+      box-shadow: var(--shadow-card);
+    }
+    .ws-aside__panel { display: flex; flex-direction: column; overflow: hidden; }
+    .ws-aside__panel.is-collapsed { opacity: 0; pointer-events: none; border-width: 0; box-shadow: none; }
+    .ws-aside__panel-head, .ws-subnav__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ws-subnav { display: flex; flex-direction: column; gap: 10px; padding: 14px 10px; overflow: auto; }
+    .ws-subnav__head { padding: 2px 10px 8px; flex-direction: column; align-items: flex-start; }
+    .ws-subnav__title, .ws-aside__panel-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .ws-subnav__sub, .ws-aside__panel-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .ws-aside__panel-actions { display: inline-flex; align-items: center; gap: 6px; }
+    .ws-aside__toggle {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line);
+      background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .ws-aside__panel-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+    .ws-aside__expand-tab {
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+      background: var(--surface-glass-strong); color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .ws-subnav__list { display: flex; flex-direction: column; gap: 4px; }
+    .ws-subnav__item {
+      position: relative; width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 9px 11px; border-radius: 12px; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font: inherit; text-align: left; cursor: pointer;
+    }
+    .ws-subnav__item.is-active {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 34%, transparent);
+      color: var(--ink);
+    }
+    .ws-subnav__item.is-active::before {
+      content: ''; position: absolute; left: 3px; top: 22%; bottom: 22%; width: 3px; border-radius: 999px; background: var(--primary);
+    }
+    .ws-subnav__icon { width: 16px; font-size: 14px; text-align: center; flex: none; }
+    .ws-subnav__body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+    .ws-subnav__label { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ws-subnav__desc { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ws-subnav__badge {
+      flex: none; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+      background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--ink);
+    }
+    .ws-subnav__badge[data-tone='primary'] { color: var(--primary-bright); }
+    .ws-subnav__badge[data-tone='success'] { color: var(--good); }
+    .ws-subnav__badge[data-tone='warning'] { color: var(--amber); }
+    .ws-subnav__badge[data-tone='danger'] { color: var(--bad); }
+    .ws-aside__mobile-bar { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+    .ws-aside__mobile-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ws-aside__mobile-pill { font-size: 12px; font-weight: 600; color: var(--primary-bright); }
+    @media (min-width: 1100px) {
+      .ws-aside--right:not(.is-locked) .ws-aside__panel:not(.is-collapsed),
+      .ws-aside--left-nav:not(.is-locked) .ws-subnav {
+        position: sticky;
+        top: 112px;
+        max-height: calc(100vh - 128px);
+      }
+      .ws-aside.is-locked {
+        height: calc(100vh - var(--ws-chrome-offset, 148px));
+        max-height: calc(100vh - var(--ws-chrome-offset, 148px));
+        overflow: hidden;
+      }
+    }
+    @media (max-width: 1099px) {
+      .ws-aside--right, .ws-aside--left-nav { grid-template-columns: minmax(0, 1fr) !important; }
+      .ws-aside--right .ws-aside__expand-tab, .ws-aside--right .ws-aside__panel-head { display: none; }
+      .ws-aside--right .ws-aside__mobile-bar { display: flex; }
+      .ws-aside--right .ws-aside__panel.is-collapsed { opacity: 1; pointer-events: auto; border-width: 1px; }
+      .ws-aside--right .ws-aside__panel:not(.is-mobile-expanded) .ws-aside__panel-body { display: none; }
+      .ws-subnav__list { flex-direction: row; overflow-x: auto; }
+      .ws-subnav__item { width: auto; flex: none; }
+      .ws-subnav__desc { display: none; }
+    }
+  `,
+})
+export class WorkspaceAsidebarComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly mode = input<WorkspaceAsideMode>('split');
+  readonly asideTitle = input('');
+  readonly asideSubtitle = input('');
+  readonly asideWidth = input<number | string>(280);
+  readonly chromeOffset = input('148px');
+  readonly lockViewport = input(false);
+  readonly collapsible = input(true);
+  readonly defaultCollapsed = input(false);
+  readonly persistKey = input('');
+  readonly navItems = input<readonly AsideNavItem[]>([]);
+  readonly activeNavId = input('');
+  readonly asideCollapsed = model(false);
+  readonly activeNavChange = output<string>();
+
+  protected readonly mobileExpanded = signal(false);
+  protected readonly resolvedMode = computed(() => (this.mode() === 'split' ? 'right' : this.mode()));
+  protected readonly asideWidthCss = computed(() => {
+    const width = this.asideWidth();
+    return typeof width === 'number' ? `${width}px` : width;
+  });
+
+  private initializedKey = '__unset__';
+  private readonly lastSavedByKey = new Map<string, boolean>();
+
+  constructor() {
+    effect(() => {
+      const key = this.persistKey();
+      const signature = `${key}|${this.defaultCollapsed()}`;
+      if (this.initializedKey === signature) return;
+      this.initializedKey = signature;
+      if (key && typeof localStorage !== 'undefined') {
+        const saved = localStorage.getItem(`md-aside:${key}`);
+        if (saved === '1' || saved === '0') {
+          const collapsed = saved === '1';
+          this.lastSavedByKey.set(key, collapsed);
+          this.asideCollapsed.set(collapsed);
+          return;
+        }
+      }
+      if (this.defaultCollapsed()) {
+        this.asideCollapsed.set(true);
+      }
+    });
+
+    effect(() => {
+      const key = this.persistKey();
+      const collapsed = this.asideCollapsed();
+      if (!key || this.resolvedMode() !== 'right' || typeof localStorage === 'undefined') return;
+      if (this.initializedKey !== `${key}|${this.defaultCollapsed()}`) return;
+      if (this.lastSavedByKey.get(key) === collapsed) return;
+      this.lastSavedByKey.set(key, collapsed);
+      localStorage.setItem(`md-aside:${key}`, collapsed ? '1' : '0');
+    });
+
+    if (typeof window !== 'undefined') {
+      const onKey = (event: KeyboardEvent) => {
+        if (this.resolvedMode() !== 'right' || !this.collapsible()) return;
+        if (!(event.ctrlKey || event.metaKey) || event.key !== '.') return;
+        const tag = (event.target as HTMLElement | null)?.tagName?.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || (event.target as HTMLElement | null)?.isContentEditable) return;
+        event.preventDefault();
+        this.toggleAside();
+      };
+      window.addEventListener('keydown', onKey);
+      this.destroyRef.onDestroy(() => window.removeEventListener('keydown', onKey));
+    }
+  }
+
+  protected itemLabel(item: AsideNavItem): string {
+    return item.label || item.text || item.id;
+  }
+
+  protected selectNav(id: string): void {
+    this.activeNavChange.emit(id);
+  }
+
+  protected toggleAside(): void {
+    this.asideCollapsed.update((collapsed) => !collapsed);
+  }
+}

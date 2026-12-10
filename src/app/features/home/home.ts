@@ -1,0 +1,84 @@
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { BentoSpotlightDirective } from '../../shared/motion/bento-spotlight.directive';
+import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
+import { StaggerDirective } from '../../shared/motion/stagger.directive';
+import { LivePulseComponent } from '../../shared/motion/live-pulse';
+import { KpiStatCardComponent } from '../../shared/ui/kpi-stat/kpi-stat';
+import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
+import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
+import { SectionCardComponent } from '../../shared/ui/section-card/section-card';
+import { SfChartComponent, SfChartSeriesConfig } from '../../shared/sf/sf-chart/sf-chart';
+import { HomeStore } from './data';
+
+@Component({
+  selector: 'app-home-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    PageWorkspaceComponent,
+    PageHeadComponent,
+    KpiStatCardComponent,
+    SectionCardComponent,
+    SfChartComponent,
+    BentoSpotlightDirective,
+    MotionWrapperComponent,
+    StaggerDirective,
+    LivePulseComponent,
+  ],
+  template: `
+    <app-page-workspace asideMode="split" asideTitle="สรุปวันนี้" persistKey="home" asideSubtitle="รายการล่าสุดของทีม">
+      <div head>
+        <app-page-head title="หน้าแรก" description="ภาพรวมงานของทีมในพื้นที่เดียวกัน" breadcrumb="พื้นที่ทำงาน" badge="เดโม">
+          <app-live-pulse label="พร้อมใช้งาน" />
+        </app-page-head>
+      </div>
+      <div kpi class="pw-kpi-grid-4" appStagger>
+        <app-kpi-stat title="กำลังทำ" [value]="store.openCount()" hint="รายการเปิดอยู่" accent="info" layout="icon-end" iconCss="e-icons e-edit" trendValue="+3" trendDirection="up" trendLabel="เทียบสัปดาห์ก่อน" [progress]="48" [sparklineData]="openSpark" [delay]="0" />
+        <app-kpi-stat title="เสร็จแล้ว" [value]="store.doneCount()" hint="ปิดในรอบนี้" accent="success" layout="icon-end" iconCss="e-icons e-check" badge="เป้า" badgeTone="success" trendValue="+6" trendDirection="up" [progress]="76" [sparklineData]="doneSpark" [delay]="45" />
+        <app-kpi-stat title="รอตรวจ" [value]="store.reviewCount()" hint="รอผู้ดูแล" accent="warning" layout="icon-start" iconCss="e-icons e-clock" trendValue="-1" trendDirection="down" [progress]="22" [sparklineData]="reviewSpark" sparklineType="Line" [delay]="90" />
+        <app-kpi-stat title="สมาชิก" [value]="store.teamCount()" hint="ในทีมตัวอย่าง" accent="violet" layout="stack" iconCss="e-icons e-people" trendValue="คงที่" trendDirection="flat" [sparklineData]="teamSpark" sparklineType="Column" [delay]="135" />
+      </div>
+      <div main class="home-grid">
+        <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
+          <article class="e-card bento-obsidian-panel home-card" appBentoSpotlight>
+            <h2>ปริมาณรายการรายวัน</h2>
+            <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
+          </article>
+        </app-motion-wrapper>
+        <app-section-card title="กิจกรรมล่าสุด" subtitle="ตัวอย่างข้อมูลในเครื่อง" badge="สด" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
+          <ul class="activity" appStagger>
+            @for (item of store.activities(); track item.id) {
+              <li>
+                <strong>{{ item.title }}</strong>
+                <span class="fine">{{ item.when }}</span>
+              </li>
+            }
+          </ul>
+        </app-section-card>
+      </div>
+      <div aside>
+        <p class="fine">แผงนี้ใช้วางตัวกรองหรือสรุปสั้น ๆ ของหน้า โดยไม่บังคับทุกหน้าต้องมี</p>
+      </div>
+    </app-page-workspace>
+  `,
+  styles: `
+    .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+    .home-card { padding: 16px; }
+    .home-card h2 { margin: 0 0 8px; font-size: 16px; }
+    .activity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .activity li { display: flex; flex-direction: column; gap: 2px; }
+    @media (max-width: 900px) {
+      .home-grid { grid-template-columns: 1fr; }
+    }
+  `,
+})
+export class HomePage {
+  protected readonly store = inject(HomeStore);
+  protected readonly openSpark = [6, 8, 7, 11, 9, 14, 18];
+  protected readonly doneSpark = [20, 24, 22, 30, 28, 36, 42];
+  protected readonly reviewSpark = [9, 8, 11, 7, 8, 6, 6];
+  protected readonly teamSpark = [8, 8, 9, 9, 9, 9, 9];
+  protected readonly chartSeries = computed<SfChartSeriesConfig[]>(() => [
+    { type: 'Column', dataSource: this.store.chart(), xName: 'x', yName: 'opened', name: 'เปิดใหม่', fill: '#3154cc' },
+    { type: 'Spline', dataSource: this.store.chart(), xName: 'x', yName: 'closed', name: 'ปิดแล้ว', fill: '#14b8a6' },
+  ]);
+}
