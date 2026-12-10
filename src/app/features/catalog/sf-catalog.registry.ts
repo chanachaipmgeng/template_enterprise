@@ -141,12 +141,56 @@ const placeholderDemo: CatalogDemoLoader = () =>
   import('./demos/catalog-placeholder.demo').then((m) => m.CatalogPlaceholderDemo);
 
 const gridDemo: CatalogDemoLoader = () => import('./demos/grid.demo').then((m) => m.GridCatalogDemo);
-const chartDemo: CatalogDemoLoader = () => import('./demos/chart.demo').then((m) => m.ChartCatalogDemo);
-const kanbanDemo: CatalogDemoLoader = () => import('./demos/kanban.demo').then((m) => m.KanbanCatalogDemo);
-const scheduleDemo: CatalogDemoLoader = () => import('./demos/schedule.demo').then((m) => m.ScheduleCatalogDemo);
-const calendarDemo: CatalogDemoLoader = () => import('./demos/calendar.demo').then((m) => m.CalendarCatalogDemo);
-const datepickerDemo: CatalogDemoLoader = () => import('./demos/datepicker.demo').then((m) => m.DatepickerCatalogDemo);
-const ganttDemo: CatalogDemoLoader = () => import('./demos/gantt.demo').then((m) => m.GanttCatalogDemo);
+const chartDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-chart/sf-chart.demo').then((m) => m.SfChartCatalogDemo);
+const chart3dDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-chart-3d/sf-chart-3d.demo').then((m) => m.SfChart3DCatalogDemo);
+const circularChart3dDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-circular-chart-3d/sf-circular-chart-3d.demo').then((m) => m.SfCircularChart3DCatalogDemo);
+const stockChartDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-stock-chart/sf-stock-chart.demo').then((m) => m.SfStockChartCatalogDemo);
+const arcGaugeDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-arc-gauge/sf-arc-gauge.demo').then((m) => m.SfArcGaugeCatalogDemo);
+const circularGaugeDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-circular-gauge/sf-circular-gauge.demo').then((m) => m.SfCircularGaugeCatalogDemo);
+const diagramDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-diagram/sf-diagram.demo').then((m) => m.SfDiagramCatalogDemo);
+const heatmapDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-heatmap/sf-heatmap.demo').then((m) => m.SfHeatMapCatalogDemo);
+const linearGaugeDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-linear-gauge/sf-linear-gauge.demo').then((m) => m.SfLinearGaugeCatalogDemo);
+const mapsDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-maps/sf-maps.demo').then((m) => m.SfMapsCatalogDemo);
+const rangeSelectorDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-range-selector/sf-range-selector.demo').then((m) => m.SfRangeSelectorCatalogDemo);
+const smithChartDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-smith-chart/sf-smith-chart.demo').then((m) => m.SfSmithChartCatalogDemo);
+const barcodeDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-barcode/sf-barcode.demo').then((m) => m.SfBarcodeCatalogDemo);
+const sparklineDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-sparkline/sf-sparkline.demo').then((m) => m.SfSparklineCatalogDemo);
+const treemapDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-treemap/sf-treemap.demo').then((m) => m.SfTreeMapCatalogDemo);
+const bulletChartDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-bullet-chart/sf-bullet-chart.demo').then((m) => m.SfBulletChartCatalogDemo);
+const kanbanDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-kanban/sf-kanban.demo').then((m) => m.SfKanbanCatalogDemo);
+const sankeyDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-sankey/sf-sankey.demo').then((m) => m.SfSankeyCatalogDemo);
+const scheduleDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-schedule/sf-schedule.demo').then((m) => m.SfScheduleDemo);
+const calendarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-calendar/sf-calendar.demo').then((m) => m.SfCalendarDemo);
+const datepickerDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-datepicker/sf-datepicker.demo').then((m) => m.SfDatepickerDemo);
+const dateRangePickerDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-date-range-picker/sf-date-range-picker.demo').then((m) => m.SfDateRangePickerDemo);
+const dateTimePickerDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-date-time-picker/sf-date-time-picker.demo').then((m) => m.SfDateTimePickerDemo);
+const timePickerDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-time-picker/sf-time-picker.demo').then((m) => m.SfTimePickerDemo);
+const ganttDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-gantt/sf-gantt.demo').then((m) => m.SfGanttDemo);
 const textboxDemo: CatalogDemoLoader = () => import('./demos/textbox.demo').then((m) => m.TextboxCatalogDemo);
 const numberDemo: CatalogDemoLoader = () => import('./demos/number.demo').then((m) => m.NumberCatalogDemo);
 const checkboxDemo: CatalogDemoLoader = () => import('./demos/checkbox.demo').then((m) => m.CheckboxCatalogDemo);
@@ -171,7 +215,46 @@ const tooltipDemo: CatalogDemoLoader = () => import('./demos/tooltip.demo').then
 const splitterDemo: CatalogDemoLoader = () => import('./demos/splitter.demo').then((m) => m.SplitterCatalogDemo);
 const tabsDemo: CatalogDemoLoader = () => import('./demos/tabs.demo').then((m) => m.TabsCatalogDemo);
 const stepperDemo: CatalogDemoLoader = () => import('./demos/stepper.demo').then((m) => m.StepperCatalogDemo);
-const messageDemo: CatalogDemoLoader = () => import('./demos/message.demo').then((m) => m.MessageCatalogDemo);
+const messageDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-message/sf-message.demo').then((m) => m.MessageCatalogDemo);
+const badgeDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-badge/sf-badge.demo').then((m) => m.BadgeCatalogDemo);
+const toastDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-toast/sf-toast.demo').then((m) => m.ToastCatalogDemo);
+const progressBarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-progress-bar/sf-progress-bar.demo').then((m) => m.ProgressBarCatalogDemo);
+const skeletonDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-skeleton/sf-skeleton.demo').then((m) => m.SkeletonCatalogDemo);
+const formValidatorDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-form-validator/sf-form-validator.demo').then((m) => m.SfFormValidatorDemo);
+const queryBuilderDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-query-builder/sf-query-builder.demo').then((m) => m.SfQueryBuilderDemo);
+const formBuilderDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-form-builder/sf-form-builder.demo').then((m) => m.SfFormBuilderDemo);
+const formRendererDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-form-renderer/sf-form-renderer.demo').then((m) => m.SfFormRendererDemo);
+const accordionDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-accordion/sf-accordion.demo').then((m) => m.SfAccordionCatalogDemo);
+const appBarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-app-bar/sf-app-bar.demo').then((m) => m.SfAppBarCatalogDemo);
+const breadcrumbDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-breadcrumb/sf-breadcrumb.demo').then((m) => m.SfBreadcrumbCatalogDemo);
+const carouselDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-carousel/sf-carousel.demo').then((m) => m.SfCarouselCatalogDemo);
+const contextMenuDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-context-menu/sf-context-menu.demo').then((m) => m.SfContextMenuCatalogDemo);
+const menuBarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-menu-bar/sf-menu-bar.demo').then((m) => m.SfMenuBarCatalogDemo);
+const sidebarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-sidebar/sf-sidebar.demo').then((m) => m.SfSidebarCatalogDemo);
+const toolbarDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-toolbar/sf-toolbar.demo').then((m) => m.SfToolbarCatalogDemo);
+const ribbonDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-ribbon/sf-ribbon.demo').then((m) => m.SfRibbonCatalogDemo);
+const treeViewDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-tree-view/sf-tree-view.demo').then((m) => m.SfTreeViewCatalogDemo);
+const fileManagerDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-file-manager/sf-file-manager.demo').then((m) => m.SfFileManagerCatalogDemo);
 const buttonDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-button/sf-button.demo').then((m) => m.ButtonCatalogDemo);
 const buttonGroupDemo: CatalogDemoLoader = () =>
@@ -747,6 +830,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-chart-3d/sf-chart-3d.ts',
     features: ['Column bar stacked', 'Rotation', 'Tilt', 'Depth', 'Legend', 'Tooltip', 'Data labels', 'Export'],
     usage: `<app-sf-chart-3d\n  [series]="[{ type: 'Column', dataSource: rows, xName: 'x', yName: 'y', name: 'จำนวน' }]"\n  [rotation]="7"\n  [tilt]="10"\n  [depth]="100"\n/>`,
+    demo: chart3dDemo,
   }),
   define({
     id: 'circular-chart-3d',
@@ -757,6 +841,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-circular-chart-3d/sf-circular-chart-3d.ts',
     features: ['Pie and donut', 'Explode', 'Tilt and rotation', 'Data labels', 'Legend'],
     usage: `<app-sf-circular-chart-3d [data]="points" [innerRadius]="'40%'" [explode]="false" [tilt]="0" />`,
+    demo: circularChart3dDemo,
   }),
   define({
     id: 'stock-chart',
@@ -767,6 +852,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-stock-chart/sf-stock-chart.ts',
     features: ['Candle OHLC line', 'Period selector', 'Range navigator', 'Indicators', 'Trendlines', 'Crosshair'],
     usage: `<app-sf-stock-chart [series]="series" [periodSelector]="true" [rangeNavigator]="true" [crosshair]="true" />`,
+    demo: stockChartDemo,
   }),
   define({
     id: 'arc-gauge',
@@ -777,6 +863,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-arc-gauge/sf-arc-gauge.ts',
     features: ['Value', 'Range bands', 'Start and end angle', 'Center label', 'Animation'],
     usage: `<app-sf-arc-gauge [value]="72" [ranges]="ranges" [startAngle]="200" [endAngle]="160" centerLabel="72" />`,
+    demo: arcGaugeDemo,
   }),
   define({
     id: 'circular-gauge',
@@ -787,6 +874,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-circular-gauge/sf-circular-gauge.ts',
     features: ['Axes', 'Ranges', 'Needle marker range bar', 'Annotations', 'Drag pointer', 'Legend'],
     usage: `<app-sf-circular-gauge [value]="72" pointerType="Needle" [ranges]="ranges" [dragPointer]="false" />`,
+    demo: circularGaugeDemo,
   }),
   define({
     id: 'diagram',
@@ -797,6 +885,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-diagram/sf-diagram.ts',
     features: ['Nodes and connectors', 'Symbol palette', 'Layouts', 'Snapping', 'Undo and redo', 'Overview', 'JSON save and load'],
     usage: `<app-sf-diagram [nodes]="nodes" [connectors]="connectors" layout="OrganizationalChart" [snapping]="true" />`,
+    demo: diagramDemo,
   }),
   define({
     id: 'heatmap',
@@ -807,6 +896,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-heatmap/sf-heatmap.ts',
     features: ['Axes', 'Palette', 'Cell labels', 'Legend', 'Tooltip', 'Bubble cell', 'Selection'],
     usage: `<app-sf-heatmap [data]="cells" [xLabels]="xLabels" [yLabels]="yLabels" cellType="Rect" [tooltip]="true" />`,
+    demo: heatmapDemo,
   }),
   define({
     id: 'linear-gauge',
@@ -817,6 +907,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-linear-gauge/sf-linear-gauge.ts',
     features: ['Orientation', 'Axes', 'Ranges', 'Bar and marker pointers', 'Annotations', 'Drag pointer'],
     usage: `<app-sf-linear-gauge [value]="40" orientation="Horizontal" pointerType="Bar" [ranges]="ranges" />`,
+    demo: linearGaugeDemo,
   }),
   define({
     id: 'maps',
@@ -827,6 +918,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-maps/sf-maps.ts',
     features: ['Shape layers', 'Markers', 'Bubbles', 'Color mapping', 'Zoom and pan', 'Legend', 'Tooltip'],
     usage: `// เดโมใช้ GeoJSON จังหวัดไทยแบบจำลอง\n<app-sf-maps [shapeData]="geo" shapePropertyPath="name" [markers]="markers" [zoom]="true" />`,
+    demo: mapsDemo,
   }),
   define({
     id: 'range-selector',
@@ -837,6 +929,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-range-selector/sf-range-selector.ts',
     features: ['Value range', 'Date and numeric axes', 'Period selector', 'Series', 'Change event'],
     usage: `<app-sf-range-selector [data]="rows" xName="x" yName="y" valueType="Double" seriesType="Area" />`,
+    demo: rangeSelectorDemo,
   }),
   define({
     id: 'smith-chart',
@@ -847,6 +940,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-smith-chart/sf-smith-chart.ts',
     features: ['Render type', 'Series', 'Markers', 'Data labels', 'Legend'],
     usage: `<app-sf-smith-chart [points]="points" renderType="Impedance" [markers]="true" />`,
+    demo: smithChartDemo,
   }),
   define({
     id: 'barcode',
@@ -857,6 +951,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-barcode/sf-barcode.ts',
     features: ['Code128 Code39 EAN UPC', 'QR Code', 'DataMatrix', 'Display text', 'Colors', 'Image export'],
     usage: `<app-sf-barcode kind="barcode" value="SYNC-128" type="Code128" [showText]="true" />`,
+    demo: barcodeDemo,
   }),
   define({
     id: 'sparkline',
@@ -867,6 +962,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     adHoc: 'src/app/shared/ui/kpi-stat (SparklineModule โดยตรง)',
     features: ['Line', 'Area', 'Column', 'Win loss', 'Markers', 'Range band', 'Tooltip'],
     usage: planned('app-sf-sparkline', PKG.charts, 'วันนี้ kpi-stat เรียก SparklineModule เอง'),
+    demo: sparklineDemo,
   }),
   define({
     id: 'treemap',
@@ -877,6 +973,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-treemap/sf-treemap.ts',
     features: ['Levels', 'Squarified and slice', 'Color mapping', 'Drill down', 'Labels', 'Legend', 'Selection'],
     usage: `<app-sf-treemap [data]="nodes" weightValuePath="value" labelPath="name" layout="Squarified" />`,
+    demo: treemapDemo,
   }),
   define({
     id: 'bullet-chart',
@@ -887,6 +984,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-bullet-chart/sf-bullet-chart.ts',
     features: ['Value and target', 'Qualitative ranges', 'Orientation', 'Labels', 'Tooltip', 'Legend'],
     usage: `<app-sf-bullet-chart [data]="rows" valueField="value" targetField="target" [ranges]="ranges" />`,
+    demo: bulletChartDemo,
   }),
   define({
     id: 'kanban',
@@ -920,6 +1018,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkgNote: 'ไม่มี Sankey ใน @syncfusion/ej2-angular-charts 32.2.9',
     features: ['Nodes and links', 'Node width and padding', 'Link color', 'Labels', 'Tooltip', 'Legend'],
     usage: planned('app-sf-sankey', PKG.charts, 'ไม่มี export ใน charts 32.2.9'),
+    demo: sankeyDemo,
   }),
 
   define({
@@ -1120,6 +1219,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-date-range-picker/sf-date-range-picker.ts',
     features: ['Start and end', 'Presets', 'Min and max days', 'Format', 'Float label'],
     usage: `<app-sf-date-range-picker\n  [start]="start()"\n  [end]="end()"\n  format="dd/MM/yyyy"\n  (startChange)="start.set($event)"\n  (endChange)="end.set($event)"\n/>`,
+    demo: dateRangePickerDemo,
   }),
   define({
     id: 'datetimepicker',
@@ -1130,6 +1230,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-date-time-picker/sf-date-time-picker.ts',
     features: ['Value', 'Step', 'Min and max', 'Format', 'Strict mode', 'Masked input'],
     usage: `<app-sf-date-time-picker [value]="when()" format="dd/MM/yyyy HH:mm" [step]="30" (valueChange)="when.set($event)" />`,
+    demo: dateTimePickerDemo,
   }),
   define({
     id: 'timepicker',
@@ -1140,6 +1241,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-time-picker/sf-time-picker.ts',
     features: ['Value', 'Step', 'Min and max', '24 hour format', 'Scroll to'],
     usage: `<app-sf-time-picker [value]="time()" format="HH:mm" [step]="30" (valueChange)="time.set($event)" />`,
+    demo: timePickerDemo,
   }),
   define({
     id: 'gantt',
@@ -1319,6 +1421,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-form-validator/sf-form-validator.ts',
     features: ['Rules map', 'Custom validators', 'Error placement', 'Reactive forms adapter'],
     usage: `<app-sf-form-validator [rules]="rules" [formGroup]="form" [placeInFormField]="true">\n  <!-- ช่องที่มี name ตรงกับ rules -->\n</app-sf-form-validator>`,
+    demo: formValidatorDemo,
   }),
   define({
     id: 'query-builder',
@@ -1329,6 +1432,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-query-builder/sf-query-builder.ts',
     features: ['Columns', 'Rule groups', 'Operators', 'SQL export', 'Mongo export', 'Templates'],
     usage: `<app-sf-query-builder [columns]="columns" [rule]="rule()" (ruleChange)="rule.set($event)" />`,
+    demo: queryBuilderDemo,
   }),
   define({
     id: 'form-builder',
@@ -1341,6 +1445,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkgNote: 'ไม่มีรุ่น 32.2.x (แพ็กเกจเริ่มที่ 35.1.37) จึงยังไม่ติดตั้ง placeholder อยู่ที่ src/app/shared/sf/sf-form-builder/sf-form-builder.ts หลัง SF_PREVIEW_ENABLED',
     features: ['Field palette', 'Drag-drop layout', 'Schema JSON'],
     usage: `// placeholder: src/app/shared/sf/sf-form-builder/sf-form-builder.ts\n// แพ็กเกจเริ่มที่ 35.1.37 — ไม่มีในสาย 32.2.x\n// <app-sf-form-builder /> แสดงช่องว่าง Preview เมื่อ SF_PREVIEW_ENABLED`,
+    demo: formBuilderDemo,
   }),
   define({
     id: 'form-renderer',
@@ -1353,6 +1458,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     pkgNote: 'ไม่มีรุ่น 32.2.x (แพ็กเกจเริ่มที่ 34.2.2) จึงยังไม่ติดตั้ง placeholder อยู่ที่ src/app/shared/sf/sf-form-renderer/sf-form-renderer.ts หลัง SF_PREVIEW_ENABLED',
     features: ['Schema JSON', 'Validation', 'Submit'],
     usage: `// placeholder: src/app/shared/sf/sf-form-renderer/sf-form-renderer.ts\n// แพ็กเกจเริ่มที่ 34.2.2 — ไม่มีในสาย 32.2.x\n// <app-sf-form-renderer [schema]="schema" /> แสดงช่องว่าง Preview เมื่อ SF_PREVIEW_ENABLED`,
+    demo: formRendererDemo,
   }),
 
   define({
@@ -1458,6 +1564,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-accordion/sf-accordion.ts',
     features: ['Items', 'Header and content templates', 'Expand mode', 'Expanded indices', 'Animation'],
     usage: `<app-sf-accordion [items]="items" expandMode="Single" [expandedIndices]="open()" (expandedIndicesChange)="open.set($event)" />`,
+    demo: accordionDemo,
   }),
   define({
     id: 'appbar',
@@ -1468,6 +1575,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-app-bar/sf-app-bar.ts',
     features: ['Mode', 'Position', 'Sticky', 'Color mode', 'Content slots'],
     usage: `<app-sf-app-bar mode="Regular" position="Top" colorMode="Inherit" [isSticky]="false">\n  <span leading>ชื่อระบบ</span>\n  <span trailing>การทำงาน</span>\n</app-sf-app-bar>`,
+    demo: appBarDemo,
   }),
   define({
     id: 'breadcrumb',
@@ -1478,6 +1586,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-breadcrumb/sf-breadcrumb.ts',
     features: ['Router-aware items', 'Overflow mode', 'Max items', 'Separator template', 'Click'],
     usage: `<app-sf-breadcrumb [items]="crumbs" overflowMode="Menu" [maxItems]="4" />`,
+    demo: breadcrumbDemo,
   }),
   define({
     id: 'carousel',
@@ -1488,6 +1597,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-carousel/sf-carousel.ts',
     features: ['Items and templates', 'Auto play', 'Interval', 'Loop', 'Indicators', 'Buttons', 'Swipe'],
     usage: `<app-sf-carousel [items]="slides" [autoPlay]="false" [loop]="true" [swipe]="true" />`,
+    demo: carouselDemo,
   }),
   define({
     id: 'context-menu',
@@ -1498,6 +1608,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-context-menu/sf-context-menu.ts',
     features: ['Target selector', 'Nested items', 'Icons', 'Separators', 'Before open', 'Select'],
     usage: `<app-sf-context-menu target="#surface" [items]="items" />`,
+    demo: contextMenuDemo,
   }),
   define({
     id: 'menu-bar',
@@ -1508,6 +1619,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-menu-bar/sf-menu-bar.ts',
     features: ['Items', 'Orientation', 'Hamburger', 'Templates', 'Show item on click', 'Select'],
     usage: `<app-sf-menu-bar [items]="items" orientation="Horizontal" [hamburgerMode]="false" />`,
+    demo: menuBarDemo,
   }),
   define({
     id: 'sidebar',
@@ -1518,6 +1630,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-sidebar/sf-sidebar.ts',
     features: ['Type', 'Position', 'Dock size', 'Media query', 'Backdrop', 'isOpen'],
     usage: `<app-sf-sidebar type="Over" position="Left" [isOpen]="open()" [showBackdrop]="true" (isOpenChange)="open.set($event)" />`,
+    demo: sidebarDemo,
   }),
   define({
     id: 'tabs',
@@ -1539,6 +1652,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-toolbar/sf-toolbar.ts',
     features: ['Button separator template', 'Overflow mode', 'Alignment', 'Click'],
     usage: `<app-sf-toolbar [items]="items" overflowMode="Scrollable" align="Left" />`,
+    demo: toolbarDemo,
   }),
   define({
     id: 'ribbon',
@@ -1549,6 +1663,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-ribbon/sf-ribbon.ts',
     features: ['Tabs groups items', 'Simplified and classic', 'Backstage', 'Contextual tabs', 'Gallery'],
     usage: `<app-sf-ribbon [tabs]="tabs" layout="Classic" [selectedTab]="tab()" (selectedTabChange)="tab.set($event)" />`,
+    demo: ribbonDemo,
   }),
   define({
     id: 'treeview',
@@ -1559,6 +1674,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-tree-view/sf-tree-view.ts',
     features: ['Hierarchical fields', 'Checkbox', 'Drag and drop', 'Node editing', 'Load on demand', 'Full row select', 'Expanded and checked'],
     usage: `<app-sf-tree-view [nodes]="nodes" [showCheckBox]="true" [loadOnDemand]="true" />`,
+    demo: treeViewDemo,
   }),
   define({
     id: 'file-manager',
@@ -1569,6 +1685,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-file-manager/sf-file-manager.ts',
     features: ['Large icons and details', 'Navigation pane', 'Toolbar', 'Upload', 'Context menu', 'Mock file provider'],
     usage: `// ผู้ให้ไฟล์เป็นตัวจำลองในหน่วยความจำ\n<app-sf-file-manager [files]="files" view="Details" [navigationPane]="true" />`,
+    demo: fileManagerDemo,
   }),
   define({
     id: 'stepper',
@@ -1610,6 +1727,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-badge/sf-badge.ts',
     features: ['Tone', 'Pill', 'Dot', 'Notification overlay', 'Position'],
     usage: `<app-sf-badge text="3" tone="info" [pill]="true" [overlay]="false" />`,
+    demo: badgeDemo,
   }),
   define({
     id: 'toast',
@@ -1620,6 +1738,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-toast/sf-toast.ts',
     features: ['Position', 'Timeout', 'Progress bar', 'Action buttons', 'Newest on top', 'Thai titles'],
     usage: `// inject(SfToastService) — โฮสต์ <app-sf-toast /> ถ้าต้องการกำหนดตำแหน่งเอง\ntoasts.show({ title: 'บันทึกแล้ว', content: 'แบบร่างถูกเก็บ', severity: 'success' });`,
+    demo: toastDemo,
   }),
   define({
     id: 'progress-bar',
@@ -1630,6 +1749,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-progress-bar/sf-progress-bar.ts',
     features: ['Linear', 'Circular', 'Semi circular', 'Indeterminate', 'Buffer', 'Segments', 'Labels', 'Tone'],
     usage: `<app-sf-progress-bar kind="Linear" [value]="40" [showLabel]="true" />`,
+    demo: progressBarDemo,
   }),
   define({
     id: 'skeleton',
@@ -1640,6 +1760,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-skeleton/sf-skeleton.ts',
     features: ['Text', 'Circle', 'Square', 'Rectangle', 'Shimmer'],
     usage: `<app-sf-skeleton shape="Text" width="100%" shimmerEffect="Wave" />`,
+    demo: skeletonDemo,
   }),
 ];
 
