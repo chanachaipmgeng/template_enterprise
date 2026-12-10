@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, TemplateRef, input, output } from '@angular/core';
 import { MessageModule } from '@syncfusion/ej2-angular-notifications';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 
@@ -18,18 +19,26 @@ export interface SfMessageOptions {
 @Component({
   selector: 'app-sf-message',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MessageModule, MotionWrapperComponent],
+  imports: [MessageModule, MotionWrapperComponent, NgTemplateOutlet],
   template: `
-    <app-motion-wrapper [config]="options().motion" variant="slide-in" [refreshKey]="content()">
+    <app-motion-wrapper [config]="options().motion" variant="slide-in" [refreshKey]="refreshKey()">
       <ejs-message
-        [content]="content()"
         [severity]="resolvedSeverity()"
         [variant]="resolvedVariant()"
         [showIcon]="options().showIcon ?? showIcon()"
         [showCloseIcon]="options().dismissible ?? dismissible()"
         [cssClass]="computedCssClass()"
         (closed)="closed.emit()"
-      />
+      >
+        <ng-template #content>
+          @if (contentTemplate(); as custom) {
+            <ng-container [ngTemplateOutlet]="custom" />
+          } @else if (bodyText()) {
+            <span class="sf-msg__text" [innerHTML]="bodyText()"></span>
+          }
+          <ng-content />
+        </ng-template>
+      </ejs-message>
     </app-motion-wrapper>
   `,
   styles: `
@@ -42,6 +51,8 @@ export interface SfMessageOptions {
 })
 export class SfMessageComponent {
   readonly content = input('');
+  /** Rich body. When set, it replaces the `content` string. Projected nodes still render. */
+  readonly contentTemplate = input<TemplateRef<unknown> | null>(null);
   readonly severity = input<SfMessageSeverity>('Info');
   readonly variant = input<SfMessageVariant>('Filled');
   readonly showIcon = input(true);
@@ -50,6 +61,15 @@ export class SfMessageComponent {
   readonly cssClass = input('');
   readonly options = input<SfMessageOptions>({});
   readonly closed = output<void>();
+
+  protected refreshKey(): string {
+    return `${this.content()}:${this.contentTemplate() ? 1 : 0}`;
+  }
+
+  /** Named apart from the `#content` template ref, which shadows this input in the template. */
+  protected bodyText(): string {
+    return this.content();
+  }
 
   protected resolvedSeverity(): SfMessageSeverity {
     return this.options().severity ?? this.severity();
