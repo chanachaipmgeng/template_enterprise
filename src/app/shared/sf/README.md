@@ -49,6 +49,7 @@ Catalog demos use in-file mock data or `features/catalog/mock`. Upload, file man
 - Inline AI Assist is not a component in `@syncfusion/ej2-angular-interactive-chat` 32.2.9. That package exports AIAssistView and ChatUI only. `SfInlineAiAssistComponent` is a local placeholder: it anchors a prompt popup to a target and streams through `SfAiMockService`. `SF_INLINE_AI_ASSIST_GAP` states that limit. Do not treat the placeholder as a Syncfusion control, and do not put it behind `SF_PREVIEW_ENABLED` (that token is only for Modern Rich Text Editor, Form Builder, and Form Renderer).
 - Colocated demos for these five wrappers live next to the component (`sf-<name>.demo.ts`). The catalog loader should import those classes. They read `CatalogDemoContext` when the host provides it, except the inline placeholder demo, which always shows the gap.
 - File upload and file manager demos use an HTTP interceptor or an in-memory provider. Do not call a real backend.
+- Colocated form demos live next to the component (`sf-<name>.demo.ts`). The catalog loader should import those classes. They read `CatalogDemoContext` when the host provides it. Form Builder and Form Renderer demos render the preview gap.
 
 ## Packages and themes
 
