@@ -11,6 +11,8 @@ import {
 import type { Query } from '@syncfusion/ej2-data';
 import { SfListData, applySfModel, sfFields, sfModelExtra, sfPick, sfStringList } from '../sf-pass';
 
+export { SF_DROPDOWN_VIRTUAL_PROVIDERS } from '../sf-dropdown/sf-dropdown';
+
 /**
  * Checkbox mode needs this token. It stays on the wrapper because CheckBox is already
  * part of the public mode list and existing screens do not add the provider themselves.

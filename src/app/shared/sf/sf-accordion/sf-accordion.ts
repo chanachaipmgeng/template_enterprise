@@ -147,6 +147,8 @@ export class SfAccordionComponent {
 
   protected onExpanded(value: number[] | { value?: number[] } | null): void {
     const next = Array.isArray(value) ? value : (value?.value ?? []);
+    const current = this.expandedIndices();
+    if (current.length === next.length && current.every((index, position) => index === next[position])) return;
     this.indicesTouched.set(true);
     this.expandedIndices.set([...next]);
   }

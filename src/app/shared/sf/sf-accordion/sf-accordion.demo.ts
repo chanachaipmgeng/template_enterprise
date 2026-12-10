@@ -30,6 +30,6 @@ const ITEMS: SfAccordionItem[] = [
 export class SfAccordionCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);
   protected readonly items = ITEMS;
-  protected readonly open = signal<number[]>([0]);
+  protected readonly open = signal<readonly number[]>([0]);
   protected readonly options = computed(() => this.ctx.options() as Partial<AccordionModel>);
 }

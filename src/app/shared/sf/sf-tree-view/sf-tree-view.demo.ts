@@ -49,8 +49,8 @@ const NODES: SfTreeNode[] = [
 export class SfTreeViewCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);
   protected readonly nodes = NODES;
-  protected readonly checked = signal<string[]>([]);
-  protected readonly expanded = signal<string[]>(['hq']);
+  protected readonly checked = signal<readonly string[]>([]);
+  protected readonly expanded = signal<readonly string[]>(['hq']);
   protected readonly selected = signal('');
   protected readonly options = computed(() => this.ctx.options() as Partial<TreeViewModel>);
 }

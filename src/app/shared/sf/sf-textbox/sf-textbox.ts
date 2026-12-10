@@ -93,8 +93,9 @@ export class SfTextboxComponent {
     effect(() => {
       const control = this.box();
       const options = this.options();
+      if (!control?.element) return;
       sfPassThrough(control, options, BOUND);
-      control?.setProperties(
+      control.setProperties(
         {
           prependTemplate: sfIconTemplate(options.prependIcon ?? this.prependIcon(), options.prependTemplate) ?? null,
           appendTemplate: sfIconTemplate(options.appendIcon ?? this.appendIcon(), options.appendTemplate) ?? null,

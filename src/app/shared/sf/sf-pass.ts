@@ -101,10 +101,10 @@ export function sfModelExtra(options: object, bound: readonly string[]): Record<
 }
 
 export function applySfModel(
-  control: { setProperties?: (prop: object, muteOnChange?: boolean) => void } | undefined,
+  control: { element?: unknown; setProperties?: (prop: object, muteOnChange?: boolean) => void } | undefined,
   extra: object,
 ): void {
-  if (!control?.setProperties || Object.keys(extra).length === 0) return;
+  if (!control?.element || !control.setProperties || Object.keys(extra).length === 0) return;
   control.setProperties(extra);
 }
 

@@ -10,6 +10,8 @@ import {
 import type { Query } from '@syncfusion/ej2-data';
 import { SfListData, applySfModel, sfFields, sfModelExtra, sfPick } from '../sf-pass';
 
+export { SF_DROPDOWN_VIRTUAL_PROVIDERS } from '../sf-dropdown/sf-dropdown';
+
 export type SfAutoCompleteOptions = Partial<AutoCompleteModel> & {
   /** Folded into `fields.groupBy` when `options.fields` is omitted. */
   groupBy?: string;

@@ -96,7 +96,7 @@ export {
   type SfSmartSuggestHandler,
   type SfSmartSuggestMode,
   type SfSmartTextAreaOptions,
-  type SfTextAreaResize,
+  type SfTextAreaResize as SfSmartTextAreaResize,
 } from './sf-smart-textarea/sf-smart-textarea';
 export { SfAiAssistViewComponent, type SfAiAssistStream, type SfAiAssistViewOptions } from './sf-ai-assistview/sf-ai-assistview';
 export { SfChatUiComponent, SF_CHAT_MESSAGE_TOOLBAR, type SfChatUiOptions } from './sf-chat-ui/sf-chat-ui';
@@ -417,7 +417,7 @@ export { SfAccordionComponent, type SfAccordionItem } from './sf-accordion/sf-ac
 export { SfAppBarComponent } from './sf-app-bar/sf-app-bar';
 export { SfBreadcrumbComponent, type SfBreadcrumbItem } from './sf-breadcrumb/sf-breadcrumb';
 export { SfCarouselComponent, type SfCarouselSlide } from './sf-carousel/sf-carousel';
-export { SfContextMenuComponent, type SfMenuItem } from './sf-context-menu/sf-context-menu';
+export { SfContextMenuComponent, type SfMenuItem as SfContextMenuItem } from './sf-context-menu/sf-context-menu';
 export { SfMenuBarComponent } from './sf-menu-bar/sf-menu-bar';
 export { SfSidebarComponent } from './sf-sidebar/sf-sidebar';
 export { SfToolbarComponent, type SfToolbarItem } from './sf-toolbar/sf-toolbar';
