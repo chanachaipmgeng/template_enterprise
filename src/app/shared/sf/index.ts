@@ -56,7 +56,12 @@ export {
 export { SfDropdownComponent, SF_DROPDOWN_VIRTUAL_PROVIDERS, type SfDropdownOptions } from './sf-dropdown/sf-dropdown';
 export { SfTextboxComponent, type SfTextboxOptions } from './sf-textbox/sf-textbox';
 export { SfDatepickerComponent, SF_DATEPICKER_ISLAMIC_PROVIDERS, SF_DATEPICKER_MASK_PROVIDERS } from './sf-datepicker/sf-datepicker';
-export { SfTabsComponent } from './sf-tabs/sf-tabs';
+export {
+  SfTabsComponent,
+  type SfTabHeaderPlacement,
+  type SfTabItem,
+  type SfTabOverflowMode,
+} from './sf-tabs/sf-tabs';
 export {
   SfTooltipComponent,
   type SfTooltipPosition,
@@ -408,3 +413,37 @@ export { SfDropdownTreeComponent, type SfDropdownTreeOptions } from './sf-dropdo
 export { SfMentionComponent, type SfMentionOptions } from './sf-mention/sf-mention';
 export { SfListBoxComponent, type SfListBoxOptions } from './sf-list-box/sf-list-box';
 export { SfMultiColumnComboBoxComponent, type SfMultiColumn, type SfMultiColumnComboBoxOptions } from './sf-multicolumn-combobox/sf-multicolumn-combobox';
+export { SfAccordionComponent, type SfAccordionItem } from './sf-accordion/sf-accordion';
+export { SfAppBarComponent } from './sf-app-bar/sf-app-bar';
+export { SfBreadcrumbComponent, type SfBreadcrumbItem } from './sf-breadcrumb/sf-breadcrumb';
+export { SfCarouselComponent, type SfCarouselSlide } from './sf-carousel/sf-carousel';
+export { SfContextMenuComponent, type SfMenuItem } from './sf-context-menu/sf-context-menu';
+export { SfMenuBarComponent } from './sf-menu-bar/sf-menu-bar';
+export { SfSidebarComponent } from './sf-sidebar/sf-sidebar';
+export { SfToolbarComponent, type SfToolbarItem } from './sf-toolbar/sf-toolbar';
+export {
+  SfRibbonComponent,
+  SF_RIBBON_BACKSTAGE_PROVIDERS,
+  SF_RIBBON_COLOR_PICKER_PROVIDERS,
+  SF_RIBBON_CONTEXTUAL_TAB_PROVIDERS,
+  SF_RIBBON_FILE_MENU_PROVIDERS,
+  SF_RIBBON_GALLERY_PROVIDERS,
+  SF_RIBBON_ITEM_PROVIDERS,
+  SF_RIBBON_KEYTIP_PROVIDERS,
+  type SfRibbonLayout,
+} from './sf-ribbon/sf-ribbon';
+export { SfTreeViewComponent, type SfTreeNode } from './sf-tree-view/sf-tree-view';
+export {
+  SfFileManagerComponent,
+  SF_FILE_MANAGER_PROVIDERS,
+  SF_FILE_MANAGER_VIRTUAL_PROVIDERS,
+  sfMemoryFileSystem,
+  type SfFileEntry,
+} from './sf-file-manager/sf-file-manager';
+export {
+  SfStepperComponent,
+  type SfStepperLabelPosition,
+  type SfStepperOrientation,
+  type SfStepperStep,
+  type SfStepperStepType,
+} from './sf-stepper/sf-stepper';
