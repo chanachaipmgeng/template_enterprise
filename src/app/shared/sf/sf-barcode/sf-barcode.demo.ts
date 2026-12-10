@@ -1,0 +1,49 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
+import { type BarcodeType } from '@syncfusion/ej2-angular-barcode-generator';
+import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
+import { SfBarcodeComponent, type SfBarcodeKind } from './sf-barcode';
+
+const KINDS = ['barcode', 'qrcode', 'datamatrix'] as const satisfies readonly SfBarcodeKind[];
+const TYPES = ['Code128', 'Code39', 'Ean8', 'Ean13', 'UpcA', 'Codabar'] as const satisfies readonly BarcodeType[];
+
+@Component({
+  selector: 'app-sf-barcode-catalog-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SfBarcodeComponent],
+  template: `
+    <app-sf-barcode
+      [kind]="kind()"
+      [value]="value()"
+      [type]="type()"
+      [showText]="showText()"
+      width="240px"
+      height="120px"
+      motion="none"
+    />
+    <div class="row">
+      <button type="button" class="e-btn e-small e-outline" (click)="exportCode()">ส่งออก base64</button>
+    </div>
+    <p class="fine">{{ note() }}</p>
+  `,
+  styles: `
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  `,
+})
+export class SfBarcodeCatalogDemo {
+  private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;
+  private readonly code = viewChild(SfBarcodeComponent);
+  protected readonly note = signal('ยังไม่ได้ส่งออก');
+  protected readonly kind = computed(() => catalogOneOf(this.ctx, 'kind', KINDS, 'barcode'));
+  protected readonly type = computed(() => catalogOneOf(this.ctx, 'type', TYPES, 'Code128'));
+  protected readonly showText = computed(() => catalogOn(this.ctx, 'showText', true));
+  protected readonly value = computed(() =>
+    this.kind() === 'barcode' ? '123456789012' : 'https://example.test/catalog',
+  );
+
+  protected async exportCode(): Promise<void> {
+    const data = await this.code()?.exportBase64();
+    this.note.set(data ? `${data.length} อักขระ` : 'ว่าง');
+  }
+}

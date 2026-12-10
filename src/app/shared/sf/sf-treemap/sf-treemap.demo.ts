@@ -1,0 +1,68 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { type IDrillStartEventArgs, type IItemSelectedEventArgs, type LevelSettingsModel } from '@syncfusion/ej2-angular-treemap';
+import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
+import {
+  SF_TREEMAP_EXPORT_PROVIDERS,
+  SF_TREEMAP_SELECTION_PROVIDERS,
+  SfTreeMapComponent,
+  type SfTreeMapLayout,
+} from './sf-treemap';
+
+const LAYOUTS = ['Squarified', 'SliceAndDiceHorizontal', 'SliceAndDiceVertical', 'SliceAndDiceAuto'] as const satisfies readonly SfTreeMapLayout[];
+
+const ROWS = [
+  { category: 'เอกสาร', name: 'ร่าง', value: 18 },
+  { category: 'เอกสาร', name: 'ตรวจ', value: 12 },
+  { category: 'เอกสาร', name: 'ปิดงาน', value: 7 },
+  { category: 'รายงาน', name: 'สัปดาห์', value: 15 },
+  { category: 'รายงาน', name: 'ไตรมาส', value: 9 },
+  { category: 'รายงาน', name: 'ซ้ำ', value: 6 },
+];
+
+const LEVELS: LevelSettingsModel[] = [{ groupPath: 'category', groupGap: 4 }];
+
+@Component({
+  selector: 'app-sf-treemap-catalog-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SfTreeMapComponent],
+  providers: [...SF_TREEMAP_SELECTION_PROVIDERS, ...SF_TREEMAP_EXPORT_PROVIDERS],
+  template: `
+    <app-sf-treemap
+      [data]="rows"
+      weightValuePath="value"
+      colorValuePath="value"
+      labelPath="name"
+      [levels]="levels"
+      [layout]="layout()"
+      [drillDown]="drill()"
+      [selection]="selection()"
+      height="360px"
+      motion="none"
+      (itemSelected)="onItem($event)"
+      (drillStart)="onDrill($event)"
+    />
+    <p class="fine">{{ note() }}</p>
+  `,
+  styles: `.fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }`,
+})
+export class SfTreeMapCatalogDemo {
+  private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;
+  protected readonly rows = ROWS;
+  protected readonly levels = LEVELS;
+  protected readonly note = signal('เลือกหรือเจาะกลุ่มเพื่อดูรายการ');
+  protected readonly layout = computed(() => catalogOneOf(this.ctx, 'layout', LAYOUTS, 'Squarified'));
+  protected readonly drill = computed(() => catalogOn(this.ctx, 'drillDown', true));
+  protected readonly selection = computed(() => catalogOn(this.ctx, 'selection', true));
+
+  protected onItem(event: IItemSelectedEventArgs): void {
+    const row = event.items[0] as { name?: string } | undefined;
+    this.note.set(row?.name ?? 'เลือกแล้ว');
+  }
+
+  protected onDrill(event: IDrillStartEventArgs): void {
+    const row = event.item as { name?: string; category?: string };
+    const name = row?.name || row?.category;
+    this.note.set(name ? `เจาะ ${name}` : 'เจาะกลุ่ม');
+  }
+}
