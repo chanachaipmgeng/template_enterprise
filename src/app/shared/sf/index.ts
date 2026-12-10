@@ -14,6 +14,28 @@ export { SfDatepickerComponent } from './sf-datepicker/sf-datepicker';
 export { SfTabsComponent } from './sf-tabs/sf-tabs';
 export { SfTooltipComponent, type SfTooltipPosition } from './sf-tooltip/sf-tooltip';
 export { SfMessageComponent, type SfMessageOptions, type SfMessageSeverity, type SfMessageVariant } from './sf-message/sf-message';
+export { SfBadgeComponent, type SfBadgeOptions, type SfBadgePosition, type SfBadgeTone } from './sf-badge/sf-badge';
+export {
+  SfToastComponent,
+  SfToastService,
+  sfToastCssClass,
+  sfToastTitle,
+  type SfToastButton,
+  type SfToastRequest,
+  type SfToastSeverity,
+} from './sf-toast/sf-toast';
+export {
+  SfProgressBarComponent,
+  SF_PROGRESS_ANNOTATION_PROVIDERS,
+  SF_PROGRESS_TOOLTIP_PROVIDERS,
+  type SfProgressKind,
+  type SfProgressTone,
+} from './sf-progress-bar/sf-progress-bar';
+export {
+  SfSkeletonComponent,
+  type SfSkeletonShape,
+  type SfSkeletonShimmer,
+} from './sf-skeleton/sf-skeleton';
 export { SfCheckboxComponent, type SfCheckboxOptions } from './sf-checkbox/sf-checkbox';
 export { SfNumberComponent, type SfNumberOptions, type SfNumberPreset } from './sf-number/sf-number';
 export { SfMultiSelectComponent, type SfMultiSelectOptions } from './sf-multiselect/sf-multiselect';
