@@ -140,7 +140,12 @@ const PKG = {
 const placeholderDemo: CatalogDemoLoader = () =>
   import('./demos/catalog-placeholder.demo').then((m) => m.CatalogPlaceholderDemo);
 
-const gridDemo: CatalogDemoLoader = () => import('./demos/grid.demo').then((m) => m.GridCatalogDemo);
+const gridDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-grid/sf-grid.demo').then((m) => m.SfGridCatalogDemo);
+const pivotTableDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-pivot-table/sf-pivot-table.demo').then((m) => m.SfPivotTableCatalogDemo);
+const treeGridDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-tree-grid/sf-tree-grid.demo').then((m) => m.SfTreeGridCatalogDemo);
 const chartDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-chart/sf-chart.demo').then((m) => m.SfChartCatalogDemo);
 const chart3dDemo: CatalogDemoLoader = () =>
@@ -270,7 +275,16 @@ const chipsDemo: CatalogDemoLoader = () =>
 const fabDemo: CatalogDemoLoader = () => import('../../shared/sf/sf-fab/sf-fab.demo').then((m) => m.FabCatalogDemo);
 const speedDialDemo: CatalogDemoLoader = () =>
   import('../../shared/sf/sf-speed-dial/sf-speed-dial.demo').then((m) => m.SpeedDialCatalogDemo);
-const aiMockDemo: CatalogDemoLoader = () => import('./demos/ai-mock.demo').then((m) => m.AiMockCatalogDemo);
+const smartPasteDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-smart-paste/sf-smart-paste.demo').then((m) => m.SfSmartPasteDemo);
+const smartTextAreaDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-smart-textarea/sf-smart-textarea.demo').then((m) => m.SfSmartTextAreaDemo);
+const aiAssistViewDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-ai-assistview/sf-ai-assistview.demo').then((m) => m.SfAiAssistViewDemo);
+const chatUiDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-chat-ui/sf-chat-ui.demo').then((m) => m.SfChatUiDemo);
+const inlineAiAssistDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-inline-ai-assist/sf-inline-ai-assist.demo').then((m) => m.SfInlineAiAssistDemo);
 
 function planned(selector: string, pkg: string, extra?: string): string {
   const lines = ['// ยังไม่มี wrapper ใน shared/sf', `// package: ${pkg}`];
@@ -448,21 +462,43 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     id: 'smart-paste',
     group: 'smart-components',
     label: 'Smart Paste',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.buttons,
+    wrapper: 'src/app/shared/sf/sf-smart-paste/sf-smart-paste.ts',
     features: ['AI handler', 'Field descriptions', 'Paste-to-form mapping', 'Button styling'],
-    usage: `// SfAiMockService.smartPasteHandler → SmartPasteButton.aiAssistHandler\n// ผลลัพธ์เป็นบรรทัด FIELD name^^^value`,
-    demo: aiMockDemo,
+    toggles: [
+      flag('isPrimary', 'Button styling', { option: 'isPrimary', defaultOn: true }),
+      choose('iconPosition', 'Button styling', [
+        { label: 'Left', value: 'Left' },
+        { label: 'Right', value: 'Right' },
+      ], 'Left', 'iconPosition'),
+      flag('disabled', 'Button styling', { option: 'disabled' }),
+    ],
+    usage: `<app-sf-smart-paste\n  [fields]="fields"\n  [aiAssistHandler]="ai.smartPasteHandler"\n  content="วางอัจฉริยะ"\n  [options]="{ isPrimary: true, iconPosition: 'Left' }"\n/>\n// fields[].description ถูกเขียนลง data-smartpaste-description\n// ผลลัพธ์เป็นบรรทัด FIELD name^^^value`,
+    demo: smartPasteDemo,
   }),
   define({
     id: 'smart-textarea',
     group: 'smart-components',
     label: 'Smart TextArea',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-smart-textarea/sf-smart-textarea.ts',
     features: ['userRole', 'userPhrases', 'AI suggestion handler', 'Suggestion popup', 'Float label'],
-    usage: `// SfAiMockService.smartSuggestHandler → SmartTextArea.aiSuggestionHandler\n// ผลลัพธ์ขึ้นต้นด้วย OK:[`,
-    demo: aiMockDemo,
+    toggles: [
+      choose('showSuggestionOnPopup', 'Suggestion popup', [
+        { label: 'None', value: 'None' },
+        { label: 'Enable', value: 'Enable' },
+        { label: 'Disable', value: 'Disable' },
+      ], 'None', 'showSuggestionOnPopup'),
+      choose('floatLabelType', 'Float label', [
+        { label: 'Auto', value: 'Auto' },
+        { label: 'Always', value: 'Always' },
+        { label: 'Never', value: 'Never' },
+      ], 'Auto', 'floatLabelType'),
+    ],
+    usage: `<app-sf-smart-textarea\n  [userRole]="role"\n  [userPhrases]="phrases"\n  [aiSuggestionHandler]="ai.smartSuggestHandler"\n  placeholder="บันทึก"\n  [options]="{ showSuggestionOnPopup: 'None', floatLabelType: 'Auto' }"\n/>\n// ผลลัพธ์ของ handler ต้องขึ้นต้นด้วย OK:[`,
+    demo: smartTextAreaDemo,
   }),
 
   define({
@@ -488,7 +524,9 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       'Grouping',
       'Aggregates',
       'Detail templates',
+      'Row templates',
       'Virtual scroll',
+      'Infinite scroll',
       'PDF export',
       'Clipboard',
       'Row drag-drop',
@@ -503,16 +541,34 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       flag('columnChooser', 'Column chooser', { option: 'columnChooser' }),
       flag('excelExport', 'Excel export', { option: 'excelExport' }),
       flag('csvExport', 'CSV export', { option: 'csvExport' }),
+      choose('editMode', 'Editing', [
+        { label: 'Off', value: 'None' },
+        { label: 'Inline', value: 'Normal' },
+        { label: 'Dialog', value: 'Dialog' },
+        { label: 'Batch', value: 'Batch' },
+      ], 'None', 'editMode'),
+      flag('grouping', 'Grouping', { option: 'grouping' }),
+      flag('aggregates', 'Aggregates', { option: 'aggregates' }),
+      flag('detailTemplate', 'Detail templates', { option: 'detailTemplate' }),
+      flag('rowTemplate', 'Row templates', { option: 'rowTemplate' }),
+      flag('virtualScroll', 'Virtual scroll', { option: 'virtualScroll' }),
+      flag('infiniteScroll', 'Infinite scroll', { option: 'infiniteScroll' }),
+      flag('pdfExport', 'PDF export', { option: 'pdfExport' }),
+      flag('clipboard', 'Clipboard', { option: 'clipboard' }),
+      flag('rowDragDrop', 'Row drag-drop', { option: 'rowDragDrop' }),
+      flag('contextMenu', 'Context menu', { option: 'contextMenu' }),
+      flag('checkboxSelection', 'Checkbox selection', { option: 'checkboxSelection' }),
     ],
-    usage: `<app-sf-grid\n  [data]="rows"\n  [columns]="columns"\n  [options]="{ paging: true, sorting: true, search: true, resizable: true }"\n/>`,
+    usage: `<app-sf-grid\n  [data]="rows"\n  [columns]="columns"\n  [rowTemplate]="rowTpl"\n  [options]="{ paging: true, sorting: true, search: true, resizable: true }"\n/>\n// options เพิ่ม: editMode, grouping, aggregates, detailTemplate, rowTemplate,\n// virtualScroll, infiniteScroll, pdfExport, clipboard, rowDragDrop, contextMenu, checkboxSelection\n// แต่ละอย่างต้องลงทะเบียน provider ของฟีเจอร์นั้น ยกเว้น clipboard`,
     demo: gridDemo,
   }),
   define({
     id: 'pivot-table',
     group: 'grids',
     label: 'Pivot Table',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.pivotview,
+    wrapper: 'src/app/shared/sf/sf-pivot-table/sf-pivot-table.ts',
     features: [
       'Data source settings',
       'Field list',
@@ -524,14 +580,31 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       'Chart view',
       'Excel and PDF export',
     ],
-    usage: planned('app-sf-pivot-table', PKG.pivotview),
+    toggles: [
+      flag('showFieldList', 'Field list', { option: 'showFieldList' }),
+      flag('showGroupingBar', 'Grouping bar', { option: 'showGroupingBar' }),
+      flag('allowCalculatedField', 'Calculated fields', { option: 'allowCalculatedField' }),
+      flag('allowConditionalFormatting', 'Conditional formatting', { option: 'allowConditionalFormatting' }),
+      flag('allowDrillThrough', 'Drill down', { option: 'allowDrillThrough' }),
+      flag('virtualScroll', 'Virtual scroll', { option: 'virtualScroll' }),
+      choose('view', 'Chart view', [
+        { label: 'Table', value: 'Table' },
+        { label: 'Chart', value: 'Chart' },
+        { label: 'Both', value: 'Both' },
+      ], 'Table', 'view'),
+      flag('excelExport', 'Excel and PDF export', { option: 'excelExport' }),
+      flag('pdfExport', 'Excel and PDF export', { option: 'pdfExport' }),
+    ],
+    usage: `<app-sf-pivot-table\n  [dataSourceSettings]="settings"\n  [options]="{ showFieldList: true, showGroupingBar: true, view: 'Table' }"\n/>\n// chart view ต้องลงทะเบียน SF_PIVOT_CHART_PROVIDERS\n// excelExport / pdfExport ต้องมี SF_PIVOT_TOOLBAR_PROVIDERS ด้วย`,
+    demo: pivotTableDemo,
   }),
   define({
     id: 'tree-grid',
     group: 'grids',
     label: 'Tree Grid',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.treegrid,
+    wrapper: 'src/app/shared/sf/sf-tree-grid/sf-tree-grid.ts',
     features: [
       'Child mapping',
       'Self-referential data',
@@ -546,39 +619,80 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       'Virtualization',
       'Export',
     ],
-    usage: planned('app-sf-tree-grid', PKG.treegrid),
+    toggles: [
+      choose('dataMode', 'Self-referential data', [
+        { label: 'Child', value: 'child' },
+        { label: 'Self', value: 'self' },
+      ], 'child', 'dataMode'),
+      flag('collapsed', 'Expand and collapse', { option: 'collapsed' }),
+      flag('sorting', 'Sort', { option: 'sorting', defaultOn: true }),
+      flag('filtering', 'Filter', { option: 'filtering' }),
+      flag('paging', 'Paging', { option: 'paging', defaultOn: true }),
+      choose('editMode', 'Editing', [
+        { label: 'Off', value: 'None' },
+        { label: 'Cell', value: 'Cell' },
+        { label: 'Row', value: 'Row' },
+        { label: 'Dialog', value: 'Dialog' },
+        { label: 'Batch', value: 'Batch' },
+      ], 'None', 'editMode'),
+      flag('rowDragDrop', 'Row drag-drop', { option: 'rowDragDrop' }),
+      flag('aggregates', 'Aggregates', { option: 'aggregates' }),
+      flag('frozenColumns', 'Frozen columns', { option: 'frozenColumns', onValue: 1, offValue: 0 }),
+      flag('virtualScroll', 'Virtualization', { option: 'virtualScroll' }),
+      flag('excelExport', 'Export', { option: 'excelExport' }),
+      flag('pdfExport', 'Export', { option: 'pdfExport' }),
+    ],
+    usage: `<app-sf-tree-grid\n  [data]="rows"\n  [columns]="columns"\n  [options]="{ dataMode: 'child', childMapping: 'children', sorting: true, paging: true }"\n/>\n// dataMode: 'self' ใช้ idMapping และ parentIdMapping\n// edit, row drag, aggregates, freeze, virtual scroll และ export ต้องลงทะเบียน provider ของฟีเจอร์นั้น`,
+    demo: treeGridDemo,
   }),
 
   define({
     id: 'ai-assistview',
     group: 'interactive-chat',
     label: 'AI AssistView',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.interactiveChat,
+    wrapper: 'src/app/shared/sf/sf-ai-assistview/sf-ai-assistview.ts',
     features: ['Prompts', 'Prompt suggestions', 'Streaming response', 'Toolbar', 'Custom views', 'Attachments', 'Templates'],
-    usage: `// ai.stream(prompt).subscribe((chunk) => view.addPromptResponse(chunk.text, chunk.final));`,
-    demo: aiMockDemo,
+    toggles: [
+      flag('toolbar', 'Toolbar'),
+      flag('views', 'Custom views'),
+      flag('attachments', 'Attachments', { option: 'enableAttachments' }),
+      flag('templates', 'Templates'),
+    ],
+    usage: `<app-sf-ai-assistview\n  [promptSuggestions]="suggestions"\n  [assist]="(prompt) => ai.stream(prompt)"\n  [enableAttachments]="false"\n/>\n// แต่ละ chunk ถูกส่งด้วย addPromptResponse(chunk.text, chunk.final)`,
+    demo: aiAssistViewDemo,
   }),
   define({
     id: 'chat-ui',
     group: 'interactive-chat',
     label: 'Chat UI',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.interactiveChat,
+    wrapper: 'src/app/shared/sf/sf-chat-ui/sf-chat-ui.ts',
     features: ['User', 'Messages', 'Typing indicator', 'Timestamps', 'Message toolbar', 'Load on demand', 'Mention', 'Attachments'],
-    usage: planned('app-sf-chat-ui', PKG.interactiveChat),
+    toggles: [
+      flag('typing', 'Typing indicator'),
+      flag('showTimeStamp', 'Timestamps', { option: 'showTimeStamp', defaultOn: true }),
+      flag('loadOnDemand', 'Load on demand', { option: 'loadOnDemand' }),
+      flag('mention', 'Mention', { defaultOn: true }),
+      flag('enableAttachments', 'Attachments', { option: 'enableAttachments' }),
+    ],
+    usage: `<app-sf-chat-ui\n  [user]="me"\n  [messages]="messages"\n  headerText="แชททีม"\n  [showTimeStamp]="true"\n  [typingUsers]="typing"\n  [mentionUsers]="people"\n  [loadOnDemand]="false"\n  [enableAttachments]="false"\n  (messageSend)="onSend($event)"\n/>`,
+    demo: chatUiDemo,
   }),
   define({
     id: 'inline-ai-assist',
     group: 'interactive-chat',
     label: 'Inline AI Assist',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.interactiveChat,
     pkgVerified: false,
-    pkgNote: 'interactive-chat 32.2.9 มี AIAssistView และ ChatUI แต่ยังไม่มีคอมโพเนนต์ Inline AI Assist',
+    pkgNote: 'ไม่มี Inline AI Assist ใน interactive-chat 32.2.9 — SfInlineAiAssistComponent เป็นตัวแทนในเครื่อง ไม่ใช่คอมโพเนนต์ของ Syncfusion',
+    wrapper: 'src/app/shared/sf/sf-inline-ai-assist/sf-inline-ai-assist.ts',
     features: ['Target anchoring', 'Prompt popup', 'Command items', 'Response items', 'Streaming'],
-    usage: `// ยังไม่มีคอมโพเนนต์ Inline AI Assist ใน 32.2.9\n// สตรีมใช้ SfAiMockService.stream แบบเดียวกับ AI AssistView`,
-    demo: aiMockDemo,
+    usage: `// ตัวแทนในเครื่อง: interactive-chat 32.2.9 ไม่มี Inline AI Assist\n<app-sf-inline-ai-assist target="#note" [commands]="commands" />\n// สตรีมใช้ SfAiMockService.stream แบบเดียวกับ AI AssistView`,
+    demo: inlineAiAssistDemo,
   }),
 
   define({
@@ -652,20 +766,21 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     id: 'avatar',
     group: 'layout',
     label: 'Avatar',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.layouts,
+    wrapper: 'src/app/shared/sf/sf-avatar/sf-avatar.ts',
     features: ['Size', 'Circle and square', 'Image', 'Initials', 'Icon', 'Badge overlay'],
-    usage: planned('app-sf-avatar', PKG.layouts, 'CSS e-avatar — วันนี้มี person-avatar ที่ไม่ใช่ Syncfusion'),
+    usage: `// app-person-avatar ไม่ได้เรียกตัวห่อนี้\n<app-sf-avatar size="medium" shape="circle" initials="มศ" [badge]="{ dot: true, tone: 'success' }" />`,
   }),
   define({
     id: 'card',
     group: 'layout',
     label: 'Card',
-    status: 'partial',
+    status: 'wrapped',
     pkg: PKG.layouts,
-    adHoc: 'src/app/shared/ui/section-card, profile-card, kpi-stat (e-card CSS)',
+    wrapper: 'src/app/shared/sf/sf-card/sf-card.ts',
     features: ['Header', 'Title and subtitle', 'Image', 'Actions', 'Horizontal layout'],
-    usage: planned('app-sf-card', PKG.layouts, 'วันนี้ใช้คลาส e-card ใน section-card, profile-card และ kpi-stat'),
+    usage: `<app-sf-card title="หัวข้อ" subtitle="คำบรรยาย" [horizontal]="false">\n  เนื้อหา\n</app-sf-card>\n// section-card, profile-card และ kpi-stat ยังใช้มาร์กอัปของตัวเอง`,
   }),
   define({
     id: 'dialog',
@@ -689,27 +804,28 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       'Footer template',
       'Fullscreen',
     ],
-    usage: `<app-sf-dialog header="หัวข้อ" width="420px" [visible]="open()" (closed)="open.set(false)">\n  เนื้อหา\n</app-sf-dialog>`,
+    usage: `<app-sf-dialog\n  header="หัวข้อ"\n  width="420px"\n  [visible]="open()"\n  [modal]="true"\n  [closeOnEscape]="true"\n  [draggable]="false"\n  [resizable]="false"\n  [fullscreenOnMobile]="false"\n  [buttons]="buttons"\n  (closed)="open.set(false)"\n>\n  เนื้อหา\n</app-sf-dialog>`,
     demo: dialogDemo,
   }),
   define({
     id: 'predefined-dialogs',
     group: 'layout',
     label: 'Predefined Dialogs',
-    status: 'partial',
+    status: 'wrapped',
     pkg: PKG.popups,
-    adHoc: 'src/app/shared/ui/confirm-dialog (ประกอบ SfDialog ไม่ใช่ DialogUtility)',
+    wrapper: 'src/app/shared/sf/sf-dialog/sf-dialog.service.ts',
     features: ['Alert', 'Confirm', 'Prompt', 'Promise result', 'Thai labels'],
-    usage: `// ยังไม่มี SfDialogService\n// package: ${PKG.popups}\n// const ok = await dialogs.confirm('ลบรายการนี้?');`,
+    usage: `// inject(SfDialogService)\nconst ok = await dialogs.confirm('ลบรายการนี้?');\nconst name = await dialogs.prompt('ชื่อรายการ');\nawait dialogs.alert('บันทึกแล้ว');`,
   }),
   define({
     id: 'listview',
     group: 'layout',
     label: 'ListView',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.lists,
+    wrapper: 'src/app/shared/sf/sf-listview/sf-listview.ts',
     features: ['Grouping', 'Checkbox', 'Nested navigation', 'Virtualization', 'Templates', 'Header', 'Sort order'],
-    usage: planned('app-sf-list-view', PKG.lists, 'CSS ของ lists ถูกบันเดิลแล้ว แต่ยังไม่มีแพ็กเกจ Angular'),
+    usage: `<app-sf-listview\n  [items]="items"\n  [showHeader]="true"\n  headerTitle="รายการ"\n  [showCheckBox]="false"\n  [group]="false"\n  sortOrder="None"\n/>\n// virtualization ต้องลงทะเบียน SF_LISTVIEW_VIRTUAL_PROVIDERS และกำหนด height`,
   }),
   define({
     id: 'tooltip',
@@ -738,7 +854,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
         { label: 'Right', value: 'RightCenter' },
       ], 'BottomCenter'),
     ],
-    usage: `<app-sf-tooltip content="คำอธิบาย" position="BottomCenter">\n  <button type="button">ชี้ที่นี่</button>\n</app-sf-tooltip>`,
+    usage: `<app-sf-tooltip\n  content="คำอธิบาย"\n  position="BottomCenter"\n  opensOn="Hover"\n  [sticky]="false"\n  [followCursor]="false"\n  [openDelay]="180"\n  [closeDelay]="0"\n>\n  <button type="button">ชี้ที่นี่</button>\n</app-sf-tooltip>`,
     demo: tooltipDemo,
   }),
   define({
@@ -755,26 +871,28 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
         { label: 'Vertical', value: 'Vertical' },
       ], 'Horizontal'),
     ],
-    usage: `<app-sf-splitter height="280px" orientation="Horizontal">\n  <div master>รายการ</div>\n  <div detail>รายละเอียด</div>\n</app-sf-splitter>`,
+    usage: `<app-sf-splitter height="280px" orientation="Horizontal">\n  <div master>รายการ</div>\n  <div detail>รายละเอียด</div>\n</app-sf-splitter>\n// N panes: ส่ง [panes] หรือ options.paneSettings รวมแผงที่พับได้\n// ซ้อน app-sf-splitter ในแม่แบบแผงหรือช่อง master/detail`,
     demo: splitterDemo,
   }),
   define({
     id: 'dashboard-layout',
     group: 'layout',
     label: 'Dashboard Layout',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.layouts,
+    wrapper: 'src/app/shared/sf/sf-dashboard-layout/sf-dashboard-layout.ts',
     features: ['Panels', 'Columns', 'Cell spacing', 'Drag', 'Resize', 'Floating', 'Serialized layout'],
-    usage: planned('app-sf-dashboard-layout', PKG.layouts),
+    usage: `<app-sf-dashboard-layout\n  [panels]="panels"\n  [columns]="6"\n  [cellSpacing]="[8, 8]"\n  [allowDragging]="true"\n  [allowResizing]="true"\n  [allowFloating]="true"\n  (layoutChange)="onLayout($event)"\n/>`,
   }),
   define({
     id: 'timeline',
     group: 'layout',
     label: 'Timeline',
-    status: 'missing',
+    status: 'wrapped',
     pkg: PKG.layouts,
+    wrapper: 'src/app/shared/sf/sf-timeline/sf-timeline.ts',
     features: ['Items', 'Orientation', 'Align', 'Reverse', 'Dot template', 'Content template'],
-    usage: planned('app-sf-timeline', PKG.layouts),
+    usage: `<app-sf-timeline [items]="items" orientation="Vertical" align="After" [reverse]="false" />`,
   }),
 
   define({
@@ -1816,7 +1934,7 @@ function assertCatalog(entries: readonly SfCatalogEntry[]): void {
       throw new Error(`Group ${group.id} has no items`);
     }
   }
-  if (wrapped !== 66 || partial !== 3 || missing !== 31 || preview !== 3) {
+  if (wrapped !== 79 || partial !== 1 || missing !== 20 || preview !== 3) {
     throw new Error(`Catalog status drift: wrapped ${wrapped}, partial ${partial}, missing ${missing}, preview ${preview}`);
   }
 }
