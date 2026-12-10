@@ -150,8 +150,22 @@ const ganttDemo: CatalogDemoLoader = () => import('./demos/gantt.demo').then((m)
 const textboxDemo: CatalogDemoLoader = () => import('./demos/textbox.demo').then((m) => m.TextboxCatalogDemo);
 const numberDemo: CatalogDemoLoader = () => import('./demos/number.demo').then((m) => m.NumberCatalogDemo);
 const checkboxDemo: CatalogDemoLoader = () => import('./demos/checkbox.demo').then((m) => m.CheckboxCatalogDemo);
-const dropdownDemo: CatalogDemoLoader = () => import('./demos/dropdown.demo').then((m) => m.DropdownCatalogDemo);
-const multiselectDemo: CatalogDemoLoader = () => import('./demos/multiselect.demo').then((m) => m.MultiselectCatalogDemo);
+const autoCompleteDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-autocomplete/sf-autocomplete.demo').then((m) => m.SfAutoCompleteCatalogDemo);
+const comboBoxDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-combobox/sf-combobox.demo').then((m) => m.SfComboBoxCatalogDemo);
+const dropdownDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-dropdown/sf-dropdown.demo').then((m) => m.SfDropdownCatalogDemo);
+const dropdownTreeDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-dropdown-tree/sf-dropdown-tree.demo').then((m) => m.SfDropdownTreeCatalogDemo);
+const multiselectDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-multiselect/sf-multiselect.demo').then((m) => m.SfMultiSelectCatalogDemo);
+const mentionDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-mention/sf-mention.demo').then((m) => m.SfMentionCatalogDemo);
+const listBoxDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-list-box/sf-list-box.demo').then((m) => m.SfListBoxCatalogDemo);
+const multiColumnComboBoxDemo: CatalogDemoLoader = () =>
+  import('../../shared/sf/sf-multicolumn-combobox/sf-multicolumn-combobox.demo').then((m) => m.SfMultiColumnComboBoxCatalogDemo);
 const dialogDemo: CatalogDemoLoader = () => import('./demos/dialog.demo').then((m) => m.DialogCatalogDemo);
 const tooltipDemo: CatalogDemoLoader = () => import('./demos/tooltip.demo').then((m) => m.TooltipCatalogDemo);
 const splitterDemo: CatalogDemoLoader = () => import('./demos/splitter.demo').then((m) => m.SplitterCatalogDemo);
@@ -1191,6 +1205,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-autocomplete/sf-autocomplete.ts',
     features: ['Data and fields', 'Remote DataManager', 'Filter type', 'Highlight', 'Min length', 'Grouping', 'Templates'],
     usage: `<app-sf-autocomplete [data]="items" [value]="text()" placeholder="ค้นหา" (valueChange)="text.set($event)" />`,
+    demo: autoCompleteDemo,
   }),
   define({
     id: 'combobox',
@@ -1201,6 +1216,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-combobox/sf-combobox.ts',
     features: ['Allow custom', 'Filtering', 'Grouping', 'Templates', 'Autofill', 'Value'],
     usage: `<app-sf-combobox [data]="items" [value]="id()" placeholder="เลือกหรือพิมพ์" [allowCustom]="true" (valueChange)="id.set($event)" />`,
+    demo: comboBoxDemo,
   }),
   define({
     id: 'dropdown-list',
@@ -1222,6 +1238,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-dropdown-tree/sf-dropdown-tree.ts',
     features: ['Hierarchical fields', 'Checkbox', 'Filtering', 'Tree settings'],
     usage: `<app-sf-dropdown-tree [data]="nodes" [value]="picked()" [fields]="{ text: 'text', value: 'id', child: 'children' }" (valueChange)="picked.set($event)" />`,
+    demo: dropdownTreeDemo,
   }),
   define({
     id: 'multiselect',
@@ -1248,6 +1265,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-mention/sf-mention.ts',
     features: ['Target', 'Mention character', 'Data and fields', 'Suggestion template', 'Select'],
     usage: `<app-sf-mention [data]="people" mentionChar="@">\n  <textarea></textarea>\n</app-sf-mention>`,
+    demo: mentionDemo,
   }),
   define({
     id: 'list-box',
@@ -1258,6 +1276,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-list-box/sf-list-box.ts',
     features: ['Selection', 'Checkbox', 'Drag between lists', 'Dual-list toolbar', 'Value'],
     usage: `<app-sf-list-box [data]="items" [value]="picked()" [showCheckbox]="true" (valueChange)="picked.set($event)" />`,
+    demo: listBoxDemo,
   }),
   define({
     id: 'multicolumn-combobox',
@@ -1268,6 +1287,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     wrapper: 'src/app/shared/sf/sf-multicolumn-combobox/sf-multicolumn-combobox.ts',
     features: ['Columns', 'Grid settings', 'Filtering', 'Virtualization', 'Value'],
     usage: `<app-sf-multicolumn-combobox [data]="rows" [columns]="columns" [value]="id()" (valueChange)="id.set($event)" />`,
+    demo: multiColumnComboBoxDemo,
   }),
 
   define({
