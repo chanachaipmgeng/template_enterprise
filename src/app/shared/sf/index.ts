@@ -19,3 +19,31 @@ export { SfNumberComponent, type SfNumberOptions, type SfNumberPreset } from './
 export { SfMultiSelectComponent, type SfMultiSelectOptions } from './sf-multiselect/sf-multiselect';
 export { SF_PREVIEW_ENABLED } from './sf-preview';
 export { SfAiMockService, type SfAiChatSettings, type SfAiStreamChunk } from './sf-ai-mock/sf-ai-mock';
+export {
+  SfSmartPasteComponent,
+  type SfSmartPasteField,
+  type SfSmartPasteHandler,
+  type SfSmartPasteOptions,
+} from './sf-smart-paste/sf-smart-paste';
+export {
+  SfSmartTextAreaComponent,
+  type SfFloatLabelType,
+  type SfSmartSuggestHandler,
+  type SfSmartSuggestMode,
+  type SfSmartTextAreaOptions,
+  type SfTextAreaResize,
+} from './sf-smart-textarea/sf-smart-textarea';
+export {
+  SfAiAssistViewComponent,
+  type SfAiAssistStream,
+  type SfAiAssistViewOptions,
+} from './sf-ai-assistview/sf-ai-assistview';
+export { SfChatUiComponent, SF_CHAT_MESSAGE_TOOLBAR, type SfChatUiOptions } from './sf-chat-ui/sf-chat-ui';
+export {
+  SF_INLINE_AI_ASSIST_GAP,
+  SfInlineAiAssistComponent,
+  type SfInlineAiAssistOptions,
+  type SfInlineAiCommand,
+  type SfInlineAiResponseItem,
+  type SfInlineAiStream,
+} from './sf-inline-ai-assist/sf-inline-ai-assist';
