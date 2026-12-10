@@ -34,6 +34,29 @@ export function catalogPick(
   return typeof value === 'string' && value.length > 0 ? value : fallback;
 }
 
+/** Select toggle limited to `allowed`. Unknown values use `fallback`. */
+export function catalogOneOf<T extends string>(
+  ctx: SfCatalogToggleSource | null,
+  id: string,
+  allowed: readonly T[],
+  fallback: T,
+): T {
+  const value = catalogPick(ctx, id, fallback);
+  return (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+/** Numeric select. Uses `fallback` until the registry declares `id`. */
+export function catalogNumber(
+  ctx: SfCatalogToggleSource | null,
+  id: string,
+  fallback: number,
+): number {
+  if (!catalogHasToggle(ctx, id)) return fallback;
+  const value = ctx?.pick(id);
+  const parsed = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
 /**
  * Value written by a toggle that sets `option`.
  * Uses `fallback` when that key is not on the options object yet.
