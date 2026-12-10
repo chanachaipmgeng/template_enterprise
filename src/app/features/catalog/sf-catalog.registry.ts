@@ -1,0 +1,1540 @@
+import { type Type } from '@angular/core';
+
+/**
+ * Source of truth for the Syncfusion "All Components" menu.
+ * The /catalog route, grouped menu, and demo shell read only this list.
+ * Item order inside each group matches the Syncfusion menu.
+ */
+
+export const SF_CATALOG_GROUPS = [
+  { id: 'smart-components', label: 'Smart Components' },
+  { id: 'grids', label: 'Grids' },
+  { id: 'interactive-chat', label: 'Interactive Chat' },
+  { id: 'file-viewers', label: 'File Viewers & Editors' },
+  { id: 'layout', label: 'Layout' },
+  { id: 'data-visualization', label: 'Data Visualization' },
+  { id: 'buttons', label: 'Buttons' },
+  { id: 'calendars', label: 'Calendars' },
+  { id: 'inputs', label: 'Inputs' },
+  { id: 'forms', label: 'Forms' },
+  { id: 'dropdowns', label: 'Dropdowns' },
+  { id: 'navigation', label: 'Navigation' },
+  { id: 'notifications', label: 'Notifications' },
+] as const;
+
+export type CatalogGroupId = (typeof SF_CATALOG_GROUPS)[number]['id'];
+export type CatalogStatus = 'wrapped' | 'partial' | 'missing';
+export type CatalogStatusFilter = 'all' | CatalogStatus;
+
+export interface CatalogToggleChoice {
+  label: string;
+  value: string;
+}
+
+interface CatalogToggleBase {
+  id: string;
+  /** Must also appear in the entry's `features` list. */
+  feature: string;
+  /**
+   * When set, the demo shell writes this key on the object bound to the
+   * wrapper's `options` input. Omit it when the demo binds a first-class input.
+   */
+  option?: string;
+}
+
+export interface CatalogBooleanToggle extends CatalogToggleBase {
+  kind: 'boolean';
+  defaultOn?: boolean;
+  onValue?: unknown;
+  offValue?: unknown;
+}
+
+export interface CatalogSelectToggle extends CatalogToggleBase {
+  kind: 'select';
+  choices: readonly CatalogToggleChoice[];
+  defaultValue: string;
+}
+
+export type CatalogToggle = CatalogBooleanToggle | CatalogSelectToggle;
+export type CatalogDemoLoader = () => Promise<Type<unknown>>;
+
+export interface SfCatalogEntry {
+  id: string;
+  group: CatalogGroupId;
+  label: string;
+  preview: boolean;
+  status: CatalogStatus;
+  /** npm package name. Unverified preview packages stay flagged with `pkgVerified`. */
+  pkg: string;
+  pkgVerified: boolean;
+  pkgNote?: string;
+  /** Repo path of the thin wrapper, present only when `status` is `wrapped`. */
+  wrapper?: string;
+  /** Where Syncfusion is used today when there is no reusable wrapper. */
+  adHoc?: string;
+  features: readonly string[];
+  toggles: readonly CatalogToggle[];
+  usage: string;
+  demo: CatalogDemoLoader;
+}
+
+export interface CatalogGroupSummary {
+  id: CatalogGroupId;
+  label: string;
+  total: number;
+  wrapped: number;
+  partial: number;
+  missing: number;
+  preview: number;
+  firstId: string;
+}
+
+export interface CatalogCounts {
+  total: number;
+  wrapped: number;
+  partial: number;
+  missing: number;
+  preview: number;
+  groups: number;
+}
+
+const PKG = {
+  buttons: '@syncfusion/ej2-angular-buttons',
+  calendars: '@syncfusion/ej2-angular-calendars',
+  charts: '@syncfusion/ej2-angular-charts',
+  dropdowns: '@syncfusion/ej2-angular-dropdowns',
+  gantt: '@syncfusion/ej2-angular-gantt',
+  grids: '@syncfusion/ej2-angular-grids',
+  inputs: '@syncfusion/ej2-angular-inputs',
+  kanban: '@syncfusion/ej2-angular-kanban',
+  layouts: '@syncfusion/ej2-angular-layouts',
+  navigations: '@syncfusion/ej2-angular-navigations',
+  notifications: '@syncfusion/ej2-angular-notifications',
+  popups: '@syncfusion/ej2-angular-popups',
+  progressbar: '@syncfusion/ej2-angular-progressbar',
+  schedule: '@syncfusion/ej2-angular-schedule',
+  pivotview: '@syncfusion/ej2-angular-pivotview',
+  treegrid: '@syncfusion/ej2-angular-treegrid',
+  interactiveChat: '@syncfusion/ej2-angular-interactive-chat',
+  inplaceEditor: '@syncfusion/ej2-angular-inplace-editor',
+  richtexteditor: '@syncfusion/ej2-angular-richtexteditor',
+  imageEditor: '@syncfusion/ej2-angular-image-editor',
+  blockeditor: '@syncfusion/ej2-angular-blockeditor',
+  lists: '@syncfusion/ej2-angular-lists',
+  splitbuttons: '@syncfusion/ej2-angular-splitbuttons',
+  circulargauge: '@syncfusion/ej2-angular-circulargauge',
+  lineargauge: '@syncfusion/ej2-angular-lineargauge',
+  diagrams: '@syncfusion/ej2-angular-diagrams',
+  heatmap: '@syncfusion/ej2-angular-heatmap',
+  maps: '@syncfusion/ej2-angular-maps',
+  treemap: '@syncfusion/ej2-angular-treemap',
+  barcode: '@syncfusion/ej2-angular-barcode-generator',
+  querybuilder: '@syncfusion/ej2-angular-querybuilder',
+  multicolumn: '@syncfusion/ej2-angular-multicolumn-combobox',
+  ribbon: '@syncfusion/ej2-angular-ribbon',
+  filemanager: '@syncfusion/ej2-angular-filemanager',
+  formbuilder: '@syncfusion/ej2-angular-formbuilder',
+} as const;
+
+const placeholderDemo: CatalogDemoLoader = () =>
+  import('./demos/catalog-placeholder.demo').then((m) => m.CatalogPlaceholderDemo);
+
+const gridDemo: CatalogDemoLoader = () => import('./demos/grid.demo').then((m) => m.GridCatalogDemo);
+const chartDemo: CatalogDemoLoader = () => import('./demos/chart.demo').then((m) => m.ChartCatalogDemo);
+const kanbanDemo: CatalogDemoLoader = () => import('./demos/kanban.demo').then((m) => m.KanbanCatalogDemo);
+const scheduleDemo: CatalogDemoLoader = () => import('./demos/schedule.demo').then((m) => m.ScheduleCatalogDemo);
+const calendarDemo: CatalogDemoLoader = () => import('./demos/calendar.demo').then((m) => m.CalendarCatalogDemo);
+const datepickerDemo: CatalogDemoLoader = () => import('./demos/datepicker.demo').then((m) => m.DatepickerCatalogDemo);
+const ganttDemo: CatalogDemoLoader = () => import('./demos/gantt.demo').then((m) => m.GanttCatalogDemo);
+const textboxDemo: CatalogDemoLoader = () => import('./demos/textbox.demo').then((m) => m.TextboxCatalogDemo);
+const numberDemo: CatalogDemoLoader = () => import('./demos/number.demo').then((m) => m.NumberCatalogDemo);
+const checkboxDemo: CatalogDemoLoader = () => import('./demos/checkbox.demo').then((m) => m.CheckboxCatalogDemo);
+const dropdownDemo: CatalogDemoLoader = () => import('./demos/dropdown.demo').then((m) => m.DropdownCatalogDemo);
+const multiselectDemo: CatalogDemoLoader = () => import('./demos/multiselect.demo').then((m) => m.MultiselectCatalogDemo);
+const dialogDemo: CatalogDemoLoader = () => import('./demos/dialog.demo').then((m) => m.DialogCatalogDemo);
+const tooltipDemo: CatalogDemoLoader = () => import('./demos/tooltip.demo').then((m) => m.TooltipCatalogDemo);
+const splitterDemo: CatalogDemoLoader = () => import('./demos/splitter.demo').then((m) => m.SplitterCatalogDemo);
+const tabsDemo: CatalogDemoLoader = () => import('./demos/tabs.demo').then((m) => m.TabsCatalogDemo);
+const stepperDemo: CatalogDemoLoader = () => import('./demos/stepper.demo').then((m) => m.StepperCatalogDemo);
+const messageDemo: CatalogDemoLoader = () => import('./demos/message.demo').then((m) => m.MessageCatalogDemo);
+
+function planned(selector: string, pkg: string, extra?: string): string {
+  const lines = ['// ยังไม่มี wrapper ใน shared/sf', `// package: ${pkg}`];
+  if (extra) lines.push(`// ${extra}`);
+  lines.push(`// <${selector}></${selector}>`);
+  return lines.join('\n');
+}
+
+function flag(
+  id: string,
+  feature: string,
+  extra?: { option?: string; defaultOn?: boolean; onValue?: unknown; offValue?: unknown },
+): CatalogBooleanToggle {
+  return {
+    kind: 'boolean',
+    id,
+    feature,
+    option: extra?.option,
+    defaultOn: extra?.defaultOn ?? false,
+    onValue: extra?.onValue,
+    offValue: extra?.offValue,
+  };
+}
+
+function choose(
+  id: string,
+  feature: string,
+  choices: readonly CatalogToggleChoice[],
+  defaultValue: string,
+  option?: string,
+): CatalogSelectToggle {
+  return { kind: 'select', id, feature, choices, defaultValue, option };
+}
+
+interface CatalogEntryInit {
+  id: string;
+  group: CatalogGroupId;
+  label: string;
+  status: CatalogStatus;
+  pkg: string;
+  features: readonly string[];
+  usage: string;
+  preview?: boolean;
+  pkgVerified?: boolean;
+  pkgNote?: string;
+  wrapper?: string;
+  adHoc?: string;
+  toggles?: readonly CatalogToggle[];
+  demo?: CatalogDemoLoader;
+}
+
+function define(init: CatalogEntryInit): SfCatalogEntry {
+  return {
+    id: init.id,
+    group: init.group,
+    label: init.label,
+    preview: init.preview ?? false,
+    status: init.status,
+    pkg: init.pkg,
+    pkgVerified: init.pkgVerified ?? true,
+    pkgNote: init.pkgNote,
+    wrapper: init.wrapper,
+    adHoc: init.adHoc,
+    features: init.features,
+    toggles: init.toggles ?? [],
+    usage: init.usage,
+    demo: init.demo ?? placeholderDemo,
+  };
+}
+
+const SERIES_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Column', value: 'Column' },
+  { label: 'Line', value: 'Line' },
+  { label: 'Spline', value: 'Spline' },
+  { label: 'Area', value: 'Area' },
+  { label: 'Spline area', value: 'SplineArea' },
+];
+
+const VIEW_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Day', value: 'Day' },
+  { label: 'Week', value: 'Week' },
+  { label: 'Month', value: 'Month' },
+  { label: 'Agenda', value: 'Agenda' },
+];
+
+const SEVERITY_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Normal', value: 'Normal' },
+  { label: 'Info', value: 'Info' },
+  { label: 'Success', value: 'Success' },
+  { label: 'Warning', value: 'Warning' },
+  { label: 'Error', value: 'Error' },
+];
+
+const VARIANT_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Text', value: 'Text' },
+  { label: 'Outlined', value: 'Outlined' },
+  { label: 'Filled', value: 'Filled' },
+];
+
+const MODE_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Default', value: 'Default' },
+  { label: 'Box', value: 'Box' },
+  { label: 'Delimiter', value: 'Delimiter' },
+  { label: 'CheckBox', value: 'CheckBox' },
+];
+
+const PRESET_CHOICES: readonly CatalogToggleChoice[] = [
+  { label: 'Default', value: 'default' },
+  { label: 'จำนวนเต็ม', value: 'int' },
+  { label: 'เปอร์เซ็นต์', value: 'percent' },
+  { label: 'ทศนิยม 0.25', value: 'md' },
+  { label: 'ปี พ.ศ.', value: 'yearBe' },
+];
+
+export const SF_CATALOG: readonly SfCatalogEntry[] = [
+  define({
+    id: 'smart-paste',
+    group: 'smart-components',
+    label: 'Smart Paste',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['AI handler', 'Field descriptions', 'Paste-to-form mapping', 'Button styling'],
+    usage: planned('app-sf-smart-paste', PKG.buttons, 'เดโมต้องใช้ตัวจำลอง AI แบบออฟไลน์'),
+  }),
+  define({
+    id: 'smart-textarea',
+    group: 'smart-components',
+    label: 'Smart TextArea',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['userRole', 'userPhrases', 'AI suggestion handler', 'Suggestion popup', 'Float label'],
+    usage: planned('app-sf-smart-textarea', PKG.inputs),
+  }),
+
+  define({
+    id: 'datagrid',
+    group: 'grids',
+    label: 'DataGrid',
+    status: 'wrapped',
+    pkg: PKG.grids,
+    wrapper: 'src/app/shared/sf/sf-grid/sf-grid.ts',
+    features: [
+      'Paging',
+      'Sorting',
+      'Search',
+      'Resize',
+      'Column chooser',
+      'Excel export',
+      'CSV export',
+      'Freeze',
+      'Toolbar',
+      'Cell types',
+      'Templates',
+      'Editing',
+      'Grouping',
+      'Aggregates',
+      'Detail templates',
+      'Virtual scroll',
+      'PDF export',
+      'Clipboard',
+      'Row drag-drop',
+      'Context menu',
+      'Checkbox selection',
+    ],
+    toggles: [
+      flag('paging', 'Paging', { option: 'paging', defaultOn: true }),
+      flag('sorting', 'Sorting', { option: 'sorting', defaultOn: true }),
+      flag('search', 'Search', { option: 'search', defaultOn: true }),
+      flag('resizable', 'Resize', { option: 'resizable', defaultOn: true }),
+      flag('columnChooser', 'Column chooser', { option: 'columnChooser' }),
+      flag('excelExport', 'Excel export', { option: 'excelExport' }),
+      flag('csvExport', 'CSV export', { option: 'csvExport' }),
+    ],
+    usage: `<app-sf-grid\n  [data]="rows"\n  [columns]="columns"\n  [options]="{ paging: true, sorting: true, search: true, resizable: true }"\n/>`,
+    demo: gridDemo,
+  }),
+  define({
+    id: 'pivot-table',
+    group: 'grids',
+    label: 'Pivot Table',
+    status: 'missing',
+    pkg: PKG.pivotview,
+    features: [
+      'Data source settings',
+      'Field list',
+      'Grouping bar',
+      'Calculated fields',
+      'Conditional formatting',
+      'Drill down',
+      'Virtual scroll',
+      'Chart view',
+      'Excel and PDF export',
+    ],
+    usage: planned('app-sf-pivot-table', PKG.pivotview),
+  }),
+  define({
+    id: 'tree-grid',
+    group: 'grids',
+    label: 'Tree Grid',
+    status: 'missing',
+    pkg: PKG.treegrid,
+    features: [
+      'Child mapping',
+      'Self-referential data',
+      'Expand and collapse',
+      'Sort',
+      'Filter',
+      'Paging',
+      'Editing',
+      'Row drag-drop',
+      'Aggregates',
+      'Frozen columns',
+      'Virtualization',
+      'Export',
+    ],
+    usage: planned('app-sf-tree-grid', PKG.treegrid, 'CSS ของ treegrid ถูกบันเดิลไว้แล้ว แต่ยังไม่มีแพ็กเกจ Angular'),
+  }),
+
+  define({
+    id: 'ai-assistview',
+    group: 'interactive-chat',
+    label: 'AI AssistView',
+    status: 'missing',
+    pkg: PKG.interactiveChat,
+    features: ['Prompts', 'Prompt suggestions', 'Streaming response', 'Toolbar', 'Custom views', 'Attachments', 'Templates'],
+    usage: planned('app-sf-ai-assist-view', PKG.interactiveChat),
+  }),
+  define({
+    id: 'chat-ui',
+    group: 'interactive-chat',
+    label: 'Chat UI',
+    status: 'missing',
+    pkg: PKG.interactiveChat,
+    features: ['User', 'Messages', 'Typing indicator', 'Timestamps', 'Message toolbar', 'Load on demand', 'Mention', 'Attachments'],
+    usage: planned('app-sf-chat-ui', PKG.interactiveChat),
+  }),
+  define({
+    id: 'inline-ai-assist',
+    group: 'interactive-chat',
+    label: 'Inline AI Assist',
+    status: 'missing',
+    pkg: PKG.interactiveChat,
+    pkgVerified: false,
+    pkgNote: 'ตรวจว่า Inline AI Assist มีใน interactive-chat 32.2.x ก่อนสร้างตัวห่อ',
+    features: ['Target anchoring', 'Prompt popup', 'Command items', 'Response items', 'Streaming'],
+    usage: planned('app-sf-inline-ai-assist', PKG.interactiveChat, 'ชื่อคอมโพเนนต์ใน 32.2.x ยังต้องตรวจ'),
+  }),
+
+  define({
+    id: 'in-place-editor',
+    group: 'file-viewers',
+    label: 'In-place Editor',
+    status: 'missing',
+    pkg: PKG.inplaceEditor,
+    features: ['Inline and popup mode', 'editableOn', 'Editor type', 'Validation rules', 'actionOnBlur', 'Save and cancel'],
+    usage: planned('app-sf-in-place-editor', PKG.inplaceEditor),
+  }),
+  define({
+    id: 'rich-text-editor',
+    group: 'file-viewers',
+    label: 'Rich Text Editor',
+    status: 'missing',
+    pkg: PKG.richtexteditor,
+    features: [
+      'Toolbar presets',
+      'Image table link media',
+      'Paste cleanup',
+      'Source view',
+      'Character count',
+      'Quick toolbar',
+      'Mentions',
+      'HTML sanitization',
+    ],
+    usage: planned('app-sf-rich-text-editor', PKG.richtexteditor),
+  }),
+  define({
+    id: 'modern-rich-text-editor',
+    group: 'file-viewers',
+    label: 'Modern Rich Text Editor',
+    status: 'missing',
+    preview: true,
+    pkg: PKG.richtexteditor,
+    pkgVerified: false,
+    pkgNote: 'Preview. ตรวจว่าเป็นแพ็กเกจแยกหรือโหมดของ richtexteditor ก่อนสร้างตัวห่อ และกันไว้หลัง SF_PREVIEW_ENABLED',
+    features: ['Value', 'Toolbar items', 'Placeholder'],
+    usage: planned('app-sf-modern-rich-text-editor', PKG.richtexteditor, 'Preview — เปิดเฉพาะเมื่อ SF_PREVIEW_ENABLED'),
+  }),
+  define({
+    id: 'markdown-editor',
+    group: 'file-viewers',
+    label: 'Markdown Editor',
+    status: 'missing',
+    pkg: PKG.richtexteditor,
+    features: ['Markdown toolbar', 'Split preview', 'Formatter', 'Table and image insert'],
+    usage: planned('app-sf-markdown-editor', PKG.richtexteditor, "editorMode: 'Markdown'"),
+  }),
+  define({
+    id: 'image-editor',
+    group: 'file-viewers',
+    label: 'Image Editor',
+    status: 'missing',
+    pkg: PKG.imageEditor,
+    features: ['Crop', 'Rotate and flip', 'Filters', 'Fine tune', 'Annotations', 'Undo and redo', 'Zoom', 'Export'],
+    usage: planned('app-sf-image-editor', PKG.imageEditor),
+  }),
+  define({
+    id: 'block-editor',
+    group: 'file-viewers',
+    label: 'Block Editor',
+    status: 'missing',
+    pkg: PKG.blockeditor,
+    pkgVerified: false,
+    pkgNote: 'ตรวจว่า @syncfusion/ej2-angular-blockeditor มีในสาย 32.2.x',
+    features: ['Block types', 'Slash commands', 'Drag reorder', 'JSON content'],
+    usage: planned('app-sf-block-editor', PKG.blockeditor, 'ชื่อแพ็กเกจยังต้องตรวจ'),
+  }),
+
+  define({
+    id: 'avatar',
+    group: 'layout',
+    label: 'Avatar',
+    status: 'missing',
+    pkg: PKG.layouts,
+    features: ['Size', 'Circle and square', 'Image', 'Initials', 'Icon', 'Badge overlay'],
+    usage: planned('app-sf-avatar', PKG.layouts, 'CSS e-avatar — วันนี้มี person-avatar ที่ไม่ใช่ Syncfusion'),
+  }),
+  define({
+    id: 'card',
+    group: 'layout',
+    label: 'Card',
+    status: 'partial',
+    pkg: PKG.layouts,
+    adHoc: 'src/app/shared/ui/section-card, profile-card, kpi-stat (e-card CSS)',
+    features: ['Header', 'Title and subtitle', 'Image', 'Actions', 'Horizontal layout'],
+    usage: planned('app-sf-card', PKG.layouts, 'วันนี้ใช้คลาส e-card ใน section-card, profile-card และ kpi-stat'),
+  }),
+  define({
+    id: 'dialog',
+    group: 'layout',
+    label: 'Dialog',
+    status: 'wrapped',
+    pkg: PKG.popups,
+    wrapper: 'src/app/shared/sf/sf-dialog/sf-dialog.ts',
+    features: [
+      'Header',
+      'Width',
+      'Visible',
+      'Closed',
+      'Modal',
+      'Close on escape',
+      'Buttons model',
+      'Modal toggle',
+      'Draggable',
+      'Resizable',
+      'Position',
+      'Footer template',
+      'Fullscreen',
+    ],
+    usage: `<app-sf-dialog header="หัวข้อ" width="420px" [visible]="open()" (closed)="open.set(false)">\n  เนื้อหา\n</app-sf-dialog>`,
+    demo: dialogDemo,
+  }),
+  define({
+    id: 'predefined-dialogs',
+    group: 'layout',
+    label: 'Predefined Dialogs',
+    status: 'partial',
+    pkg: PKG.popups,
+    adHoc: 'src/app/shared/ui/confirm-dialog (ประกอบ SfDialog ไม่ใช่ DialogUtility)',
+    features: ['Alert', 'Confirm', 'Prompt', 'Promise result', 'Thai labels'],
+    usage: `// ยังไม่มี SfDialogService\n// package: ${PKG.popups}\n// const ok = await dialogs.confirm('ลบรายการนี้?');`,
+  }),
+  define({
+    id: 'listview',
+    group: 'layout',
+    label: 'ListView',
+    status: 'missing',
+    pkg: PKG.lists,
+    features: ['Grouping', 'Checkbox', 'Nested navigation', 'Virtualization', 'Templates', 'Header', 'Sort order'],
+    usage: planned('app-sf-list-view', PKG.lists, 'CSS ของ lists ถูกบันเดิลแล้ว แต่ยังไม่มีแพ็กเกจ Angular'),
+  }),
+  define({
+    id: 'tooltip',
+    group: 'layout',
+    label: 'Tooltip',
+    status: 'wrapped',
+    pkg: PKG.popups,
+    wrapper: 'src/app/shared/sf/sf-tooltip/sf-tooltip.ts',
+    features: [
+      'Content',
+      'Position',
+      'Stretch and fill',
+      'Opens on',
+      'Template content',
+      'Sticky',
+      'Follow cursor',
+      'Delays',
+      'Size',
+      'Target selector',
+    ],
+    toggles: [
+      choose('position', 'Position', [
+        { label: 'Top', value: 'TopCenter' },
+        { label: 'Bottom', value: 'BottomCenter' },
+        { label: 'Left', value: 'LeftCenter' },
+        { label: 'Right', value: 'RightCenter' },
+      ], 'BottomCenter'),
+    ],
+    usage: `<app-sf-tooltip content="คำอธิบาย" position="BottomCenter">\n  <button type="button">ชี้ที่นี่</button>\n</app-sf-tooltip>`,
+    demo: tooltipDemo,
+  }),
+  define({
+    id: 'splitter',
+    group: 'layout',
+    label: 'Splitter',
+    status: 'wrapped',
+    pkg: PKG.layouts,
+    wrapper: 'src/app/shared/sf/sf-splitter/sf-splitter.ts',
+    features: ['Orientation', 'Two panes', 'Min sizes', 'N panes', 'Collapsible panes', 'Nested splitters', 'Resize events'],
+    toggles: [
+      choose('orientation', 'Orientation', [
+        { label: 'Horizontal', value: 'Horizontal' },
+        { label: 'Vertical', value: 'Vertical' },
+      ], 'Horizontal'),
+    ],
+    usage: `<app-sf-splitter height="280px" orientation="Horizontal">\n  <div master>รายการ</div>\n  <div detail>รายละเอียด</div>\n</app-sf-splitter>`,
+    demo: splitterDemo,
+  }),
+  define({
+    id: 'dashboard-layout',
+    group: 'layout',
+    label: 'Dashboard Layout',
+    status: 'missing',
+    pkg: PKG.layouts,
+    features: ['Panels', 'Columns', 'Cell spacing', 'Drag', 'Resize', 'Floating', 'Serialized layout'],
+    usage: planned('app-sf-dashboard-layout', PKG.layouts),
+  }),
+  define({
+    id: 'timeline',
+    group: 'layout',
+    label: 'Timeline',
+    status: 'missing',
+    pkg: PKG.layouts,
+    features: ['Items', 'Orientation', 'Align', 'Reverse', 'Dot template', 'Content template'],
+    usage: planned('app-sf-timeline', PKG.layouts),
+  }),
+
+  define({
+    id: 'charts',
+    group: 'data-visualization',
+    label: 'Charts',
+    status: 'wrapped',
+    pkg: PKG.charts,
+    wrapper: 'src/app/shared/sf/sf-chart/sf-chart.ts',
+    features: [
+      'Series type',
+      'Legend',
+      'Tooltip',
+      'Category axis',
+      'Theme aware',
+      'Bar',
+      'Stacked',
+      'Range',
+      'Scatter',
+      'Bubble',
+      'Candle',
+      'Pie and donut',
+      'Zoom and pan',
+      'Crosshair',
+      'Data labels',
+      'Annotations',
+      'Export',
+    ],
+    toggles: [
+      choose('seriesType', 'Series type', SERIES_CHOICES, 'Column'),
+      flag('legend', 'Legend', {
+        option: 'legend',
+        defaultOn: true,
+        onValue: { visible: true, position: 'Top' },
+        offValue: { visible: false },
+      }),
+      flag('tooltip', 'Tooltip', {
+        option: 'tooltip',
+        defaultOn: true,
+        onValue: { enable: true, shared: true },
+        offValue: { enable: false },
+      }),
+    ],
+    usage: `<app-sf-chart\n  [series]="[{ type: 'Column', dataSource: rows, xName: 'x', yName: 'y', name: 'จำนวน' }]"\n  [options]="{ legend: { visible: true }, tooltip: { enable: true } }"\n/>`,
+    demo: chartDemo,
+  }),
+  define({
+    id: 'chart-3d',
+    group: 'data-visualization',
+    label: '3D Chart',
+    status: 'missing',
+    pkg: PKG.charts,
+    features: ['Column bar stacked', 'Rotation', 'Tilt', 'Depth', 'Legend', 'Tooltip', 'Data labels', 'Export'],
+    usage: planned('app-sf-chart-3d', PKG.charts, 'Chart3D ในแพ็กเกจ charts'),
+  }),
+  define({
+    id: 'circular-chart-3d',
+    group: 'data-visualization',
+    label: '3D Circular Chart',
+    status: 'missing',
+    pkg: PKG.charts,
+    features: ['Pie and donut', 'Explode', 'Tilt and rotation', 'Data labels', 'Legend'],
+    usage: planned('app-sf-circular-chart-3d', PKG.charts, 'CircularChart3D ในแพ็กเกจ charts'),
+  }),
+  define({
+    id: 'stock-chart',
+    group: 'data-visualization',
+    label: 'Stock Chart',
+    status: 'missing',
+    pkg: PKG.charts,
+    features: ['Candle OHLC line', 'Period selector', 'Range navigator', 'Indicators', 'Trendlines', 'Crosshair'],
+    usage: planned('app-sf-stock-chart', PKG.charts),
+  }),
+  define({
+    id: 'arc-gauge',
+    group: 'data-visualization',
+    label: 'Arc Gauge',
+    status: 'missing',
+    pkg: PKG.circulargauge,
+    features: ['Value', 'Range bands', 'Start and end angle', 'Center label', 'Animation'],
+    usage: planned('app-sf-arc-gauge', PKG.circulargauge, 'พรีเซ็ตของ CircularGauge'),
+  }),
+  define({
+    id: 'circular-gauge',
+    group: 'data-visualization',
+    label: 'Circular Gauge',
+    status: 'missing',
+    pkg: PKG.circulargauge,
+    features: ['Axes', 'Ranges', 'Needle marker range bar', 'Annotations', 'Drag pointer', 'Legend'],
+    usage: planned('app-sf-circular-gauge', PKG.circulargauge),
+  }),
+  define({
+    id: 'diagram',
+    group: 'data-visualization',
+    label: 'Diagram',
+    status: 'missing',
+    pkg: PKG.diagrams,
+    features: ['Nodes and connectors', 'Symbol palette', 'Layouts', 'Snapping', 'Undo and redo', 'Overview', 'JSON save and load'],
+    usage: planned('app-sf-diagram', PKG.diagrams),
+  }),
+  define({
+    id: 'heatmap',
+    group: 'data-visualization',
+    label: 'HeatMap Chart',
+    status: 'missing',
+    pkg: PKG.heatmap,
+    features: ['Axes', 'Palette', 'Cell labels', 'Legend', 'Tooltip', 'Bubble cell', 'Selection'],
+    usage: planned('app-sf-heatmap', PKG.heatmap),
+  }),
+  define({
+    id: 'linear-gauge',
+    group: 'data-visualization',
+    label: 'Linear Gauge',
+    status: 'missing',
+    pkg: PKG.lineargauge,
+    features: ['Orientation', 'Axes', 'Ranges', 'Bar and marker pointers', 'Annotations', 'Drag pointer'],
+    usage: planned('app-sf-linear-gauge', PKG.lineargauge),
+  }),
+  define({
+    id: 'maps',
+    group: 'data-visualization',
+    label: 'Maps',
+    status: 'missing',
+    pkg: PKG.maps,
+    features: ['Shape layers', 'Markers', 'Bubbles', 'Color mapping', 'Zoom and pan', 'Legend', 'Tooltip'],
+    usage: planned('app-sf-maps', PKG.maps, 'เดโมใช้ GeoJSON จังหวัดไทยแบบจำลอง'),
+  }),
+  define({
+    id: 'range-selector',
+    group: 'data-visualization',
+    label: 'Range Selector',
+    status: 'missing',
+    pkg: PKG.charts,
+    features: ['Value range', 'Date and numeric axes', 'Period selector', 'Series', 'Change event'],
+    usage: planned('app-sf-range-selector', PKG.charts, 'RangeNavigator ในแพ็กเกจ charts'),
+  }),
+  define({
+    id: 'smith-chart',
+    group: 'data-visualization',
+    label: 'Smith Chart',
+    status: 'missing',
+    pkg: PKG.charts,
+    features: ['Render type', 'Series', 'Markers', 'Data labels', 'Legend'],
+    usage: planned('app-sf-smith-chart', PKG.charts),
+  }),
+  define({
+    id: 'barcode',
+    group: 'data-visualization',
+    label: 'Barcode Generator',
+    status: 'missing',
+    pkg: PKG.barcode,
+    features: ['Code128 Code39 EAN UPC', 'QR Code', 'DataMatrix', 'Display text', 'Colors', 'Image export'],
+    usage: planned('app-sf-barcode', PKG.barcode),
+  }),
+  define({
+    id: 'sparkline',
+    group: 'data-visualization',
+    label: 'Sparkline Charts',
+    status: 'partial',
+    pkg: PKG.charts,
+    adHoc: 'src/app/shared/ui/kpi-stat (SparklineModule โดยตรง)',
+    features: ['Line', 'Area', 'Column', 'Win loss', 'Markers', 'Range band', 'Tooltip'],
+    usage: planned('app-sf-sparkline', PKG.charts, 'วันนี้ kpi-stat เรียก SparklineModule เอง'),
+  }),
+  define({
+    id: 'treemap',
+    group: 'data-visualization',
+    label: 'TreeMap',
+    status: 'missing',
+    pkg: PKG.treemap,
+    features: ['Levels', 'Squarified and slice', 'Color mapping', 'Drill down', 'Labels', 'Legend', 'Selection'],
+    usage: planned('app-sf-treemap', PKG.treemap),
+  }),
+  define({
+    id: 'bullet-chart',
+    group: 'data-visualization',
+    label: 'Bullet Chart',
+    status: 'missing',
+    pkg: PKG.charts,
+    features: ['Value and target', 'Qualitative ranges', 'Orientation', 'Labels', 'Tooltip', 'Legend'],
+    usage: planned('app-sf-bullet-chart', PKG.charts),
+  }),
+  define({
+    id: 'kanban',
+    group: 'data-visualization',
+    label: 'Kanban',
+    status: 'wrapped',
+    pkg: PKG.kanban,
+    wrapper: 'src/app/shared/sf/sf-kanban/sf-kanban.ts',
+    features: [
+      'Drag and drop',
+      'Columns',
+      'Cards',
+      'Swimlanes',
+      'WIP limits',
+      'Card templates',
+      'Dialog editing',
+      'Column toggle',
+      'Drag events',
+    ],
+    toggles: [flag('allowDragAndDrop', 'Drag and drop', { defaultOn: true })],
+    usage: `<app-sf-kanban [columns]="columns" [cards]="cards" [allowDragAndDrop]="true" />`,
+    demo: kanbanDemo,
+  }),
+  define({
+    id: 'sankey',
+    group: 'data-visualization',
+    label: 'Sankey',
+    status: 'missing',
+    pkg: PKG.charts,
+    pkgVerified: false,
+    pkgNote: 'น่าจะอยู่ใน charts ของ 32.2.x — ตรวจชื่อ export ก่อนสร้างตัวห่อ',
+    features: ['Nodes and links', 'Node width and padding', 'Link color', 'Labels', 'Tooltip', 'Legend'],
+    usage: planned('app-sf-sankey', PKG.charts, 'ตำแหน่งแพ็กเกจใน 32.2.x ยังต้องตรวจ'),
+  }),
+
+  define({
+    id: 'button',
+    group: 'buttons',
+    label: 'Button',
+    status: 'partial',
+    pkg: PKG.buttons,
+    adHoc: 'src/app/layout/app-shell.ts, detail-drawer, showcase (e-btn / ButtonModule)',
+    features: ['Variant', 'Size', 'Icon position', 'Toggle', 'Loading', 'Disabled'],
+    usage: planned('app-sf-button', PKG.buttons, 'วันนี้ใช้คลาส e-btn และ ButtonModule โดยตรง'),
+  }),
+  define({
+    id: 'button-group',
+    group: 'buttons',
+    label: 'Button Group',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['Single and multiple selection', 'Orientation', 'Icon only', 'Value'],
+    usage: planned('app-sf-button-group', PKG.buttons),
+  }),
+  define({
+    id: 'dropdown-menu',
+    group: 'buttons',
+    label: 'Dropdown Menu',
+    status: 'missing',
+    pkg: PKG.splitbuttons,
+    features: ['Items', 'Icons', 'Separators', 'Popup template', 'Select'],
+    usage: planned('app-sf-dropdown-menu', PKG.splitbuttons, 'DropDownButton — CSS splitbuttons ถูกบันเดิลแล้ว'),
+  }),
+  define({
+    id: 'progress-button',
+    group: 'buttons',
+    label: 'Progress Button',
+    status: 'missing',
+    pkg: PKG.splitbuttons,
+    features: ['Spinner position', 'Duration', 'enableProgress', 'Animation', 'Begin progress end'],
+    usage: planned('app-sf-progress-button', PKG.splitbuttons),
+  }),
+  define({
+    id: 'split-button',
+    group: 'buttons',
+    label: 'Split Button',
+    status: 'missing',
+    pkg: PKG.splitbuttons,
+    features: ['Primary action', 'Items', 'Icons', 'Click and select'],
+    usage: planned('app-sf-split-button', PKG.splitbuttons),
+  }),
+  define({
+    id: 'chips',
+    group: 'buttons',
+    label: 'Chips',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['Single and multiple selection', 'Deletable', 'Avatar and icon', 'Value'],
+    usage: planned('app-sf-chips', PKG.buttons, 'วันนี้มี filter-chips ที่ไม่ใช่ ChipList'),
+  }),
+  define({
+    id: 'fab',
+    group: 'buttons',
+    label: 'FAB',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['Position', 'Target', 'Icon and text', 'Visibility'],
+    usage: planned('app-sf-fab', PKG.buttons),
+  }),
+  define({
+    id: 'speed-dial',
+    group: 'buttons',
+    label: 'Speed Dial',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['Items', 'Linear and radial', 'Direction', 'Open on hover', 'Modal', 'Templates'],
+    usage: planned('app-sf-speed-dial', PKG.buttons),
+  }),
+
+  define({
+    id: 'scheduler',
+    group: 'calendars',
+    label: 'Scheduler',
+    status: 'wrapped',
+    pkg: PKG.schedule,
+    wrapper: 'src/app/shared/sf/sf-schedule/sf-schedule.ts',
+    features: [
+      'View',
+      'Readonly',
+      'Events',
+      'Timeline views',
+      'Resources',
+      'Recurrence',
+      'Drag and resize editing',
+      'Quick info templates',
+      'Work hours',
+      'ICS and Excel export',
+    ],
+    toggles: [
+      choose('currentView', 'View', VIEW_CHOICES, 'Week'),
+      flag('readonly', 'Readonly', { defaultOn: true }),
+    ],
+    usage: `<app-sf-schedule [events]="events" [selectedDate]="date" currentView="Week" [readonly]="true" />`,
+    demo: scheduleDemo,
+  }),
+  define({
+    id: 'calendar',
+    group: 'calendars',
+    label: 'Calendar',
+    status: 'wrapped',
+    pkg: PKG.calendars,
+    wrapper: 'src/app/shared/sf/sf-calendar/sf-calendar.ts',
+    features: ['Value', 'First day Monday', 'Min and max', 'Multi selection', 'Start and depth', 'Week numbers', 'Islamic calendar', 'Day cell disable'],
+    usage: `<app-sf-calendar [value]="date()" (valueChange)="date.set($event)" />`,
+    demo: calendarDemo,
+  }),
+  define({
+    id: 'datepicker',
+    group: 'calendars',
+    label: 'DatePicker',
+    status: 'wrapped',
+    pkg: PKG.calendars,
+    wrapper: 'src/app/shared/sf/sf-datepicker/sf-datepicker.ts',
+    features: ['Value', 'Placeholder', 'Format', 'Min and max', 'Strict mode', 'Clear and today', 'Float label', 'Masked input'],
+    usage: `<app-sf-datepicker [value]="date()" placeholder="เลือกวันที่" (valueChange)="date.set($event)" />`,
+    demo: datepickerDemo,
+  }),
+  define({
+    id: 'daterangepicker',
+    group: 'calendars',
+    label: 'DateRangePicker',
+    status: 'missing',
+    pkg: PKG.calendars,
+    features: ['Start and end', 'Presets', 'Min and max days', 'Format', 'Float label'],
+    usage: planned('app-sf-date-range-picker', PKG.calendars),
+  }),
+  define({
+    id: 'datetimepicker',
+    group: 'calendars',
+    label: 'DateTime Picker',
+    status: 'missing',
+    pkg: PKG.calendars,
+    features: ['Value', 'Step', 'Min and max', 'Format', 'Strict mode', 'Masked input'],
+    usage: planned('app-sf-date-time-picker', PKG.calendars),
+  }),
+  define({
+    id: 'timepicker',
+    group: 'calendars',
+    label: 'TimePicker',
+    status: 'missing',
+    pkg: PKG.calendars,
+    features: ['Value', 'Step', 'Min and max', '24 hour format', 'Scroll to'],
+    usage: planned('app-sf-time-picker', PKG.calendars),
+  }),
+  define({
+    id: 'gantt',
+    group: 'calendars',
+    label: 'Gantt Chart',
+    status: 'wrapped',
+    pkg: PKG.gantt,
+    wrapper: 'src/app/shared/sf/sf-gantt/sf-gantt.ts',
+    features: [
+      'Tasks',
+      'Selection',
+      'Day markers',
+      'Project range',
+      'Predecessor field',
+      'Editing',
+      'Resources',
+      'Baselines',
+      'Critical path',
+      'Timeline zoom',
+      'Toolbar',
+      'Excel and PDF export',
+    ],
+    usage: `<app-sf-gantt [tasks]="tasks" [projectStart]="start" [projectEnd]="end" />`,
+    demo: ganttDemo,
+  }),
+
+  define({
+    id: 'textbox',
+    group: 'inputs',
+    label: 'TextBox',
+    status: 'wrapped',
+    pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-textbox/sf-textbox.ts',
+    features: ['Value', 'Placeholder', 'Float label', 'Clear button', 'Icons', 'Input type', 'Disabled and readonly', 'Max length', 'Focus and blur'],
+    usage: `<app-sf-textbox [value]="name()" placeholder="พิมพ์ชื่อ" (valueChange)="name.set($event)" />`,
+    demo: textboxDemo,
+  }),
+  define({
+    id: 'textarea',
+    group: 'inputs',
+    label: 'TextArea',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Rows and cols', 'Resize mode', 'Max length counter', 'Float label', 'Value'],
+    usage: planned('app-sf-textarea', PKG.inputs),
+  }),
+  define({
+    id: 'input-mask',
+    group: 'inputs',
+    label: 'Input Mask',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Mask', 'Prompt character', 'Custom characters', 'Float label', 'Raw and formatted value', 'Thai phone and ID presets'],
+    usage: planned('app-sf-input-mask', PKG.inputs),
+  }),
+  define({
+    id: 'numeric',
+    group: 'inputs',
+    label: 'Numeric TextBox',
+    status: 'wrapped',
+    pkg: PKG.inputs,
+    wrapper: 'src/app/shared/sf/sf-number/sf-number.ts',
+    features: ['Preset', 'Spin buttons', 'Min max step', 'Format', 'Decimals', 'THB currency', 'Strict mode'],
+    toggles: [
+      choose('preset', 'Preset', PRESET_CHOICES, 'default', 'preset'),
+      flag('showSpinButton', 'Spin buttons', { option: 'showSpinButton', defaultOn: true }),
+    ],
+    usage: `<app-sf-number [value]="amount()" [options]="{ preset: 'int', showSpinButton: true }" (valueChange)="amount.set($event)" />`,
+    demo: numberDemo,
+  }),
+  define({
+    id: 'radio-button',
+    group: 'inputs',
+    label: 'Radio Button',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['Items', 'Name', 'Orientation', 'Label position', 'Value'],
+    usage: planned('app-sf-radio-group', PKG.buttons),
+  }),
+  define({
+    id: 'checkbox',
+    group: 'inputs',
+    label: 'Checkbox',
+    status: 'wrapped',
+    pkg: PKG.buttons,
+    wrapper: 'src/app/shared/sf/sf-checkbox/sf-checkbox.ts',
+    features: ['Checked', 'Disabled', 'Label', 'Indeterminate', 'Label position', 'Checkbox group'],
+    toggles: [
+      flag('indeterminate', 'Indeterminate', { option: 'indeterminate' }),
+      choose('labelPosition', 'Label position', [
+        { label: 'After', value: 'After' },
+        { label: 'Before', value: 'Before' },
+      ], 'After', 'labelPosition'),
+    ],
+    usage: `<app-sf-checkbox label="รับทราบ" [checked]="on()" [options]="{ labelPosition: 'After' }" (checkedChange)="on.set($event)" />`,
+    demo: checkboxDemo,
+  }),
+  define({
+    id: 'color-picker',
+    group: 'inputs',
+    label: 'Color Picker',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Picker and palette', 'Inline', 'Preset colors', 'Opacity', 'No color', 'Value'],
+    usage: planned('app-sf-color-picker', PKG.inputs),
+  }),
+  define({
+    id: 'file-upload',
+    group: 'inputs',
+    label: 'File Upload',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Allowed extensions', 'Max file size', 'Multiple', 'Drop area', 'Chunk upload', 'Auto upload', 'Mock save and remove'],
+    usage: planned('app-sf-file-upload', PKG.inputs, 'save/remove ต้องเป็น URL จำลอง ไม่ยิงแบ็กเอนด์จริง'),
+  }),
+  define({
+    id: 'slider',
+    group: 'inputs',
+    label: 'Slider',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Default min-range range', 'Ticks', 'Tooltip', 'Step', 'Limits', 'Orientation', 'Value'],
+    usage: planned('app-sf-slider', PKG.inputs),
+  }),
+  define({
+    id: 'toggle-switch',
+    group: 'inputs',
+    label: 'Toggle Switch Button',
+    status: 'missing',
+    pkg: PKG.buttons,
+    features: ['Checked', 'On and off labels', 'Disabled', 'Size'],
+    usage: planned('app-sf-switch', PKG.buttons),
+  }),
+  define({
+    id: 'signature',
+    group: 'inputs',
+    label: 'Signature',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Stroke width and color', 'Background', 'Undo redo clear', 'Export PNG JPEG SVG'],
+    usage: planned('app-sf-signature', PKG.inputs),
+  }),
+  define({
+    id: 'rating',
+    group: 'inputs',
+    label: 'Rating',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Items count', 'Precision', 'Readonly', 'Reset', 'Label template', 'Tooltip'],
+    usage: planned('app-sf-rating', PKG.inputs),
+  }),
+  define({
+    id: 'otp-input',
+    group: 'inputs',
+    label: 'OTP Input',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Length', 'Type', 'Separator', 'Styling mode', 'Completed'],
+    usage: planned('app-sf-otp-input', PKG.inputs),
+  }),
+  define({
+    id: 'speech-to-text',
+    group: 'inputs',
+    label: 'Speech To Text',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Language th-TH', 'Interim results', 'Listening state', 'Transcript', 'Unsupported browser fallback'],
+    usage: planned('app-sf-speech-to-text', PKG.inputs),
+  }),
+
+  define({
+    id: 'form-validation',
+    group: 'forms',
+    label: 'Form Validation',
+    status: 'missing',
+    pkg: PKG.inputs,
+    features: ['Rules map', 'Custom validators', 'Error placement', 'Reactive forms adapter'],
+    usage: `// ยังไม่มีตัวเชื่อม FormValidator\n// package: ${PKG.inputs}\n// ข้อผิดพลาดควรไปที่ช่อง hint/error ของ form-field`,
+  }),
+  define({
+    id: 'query-builder',
+    group: 'forms',
+    label: 'Query Builder',
+    status: 'missing',
+    pkg: PKG.querybuilder,
+    features: ['Columns', 'Rule groups', 'Operators', 'SQL export', 'Mongo export', 'Templates'],
+    usage: planned('app-sf-query-builder', PKG.querybuilder),
+  }),
+  define({
+    id: 'form-builder',
+    group: 'forms',
+    label: 'Form Builder',
+    status: 'missing',
+    preview: true,
+    pkg: PKG.formbuilder,
+    pkgVerified: false,
+    pkgNote: 'Preview. ตรวจชื่อแพ็กเกจและ API ใน 32.2.x ก่อนสร้างตัวห่อ แล้วกันไว้หลัง SF_PREVIEW_ENABLED',
+    features: ['Field palette', 'Drag-drop layout', 'Schema JSON'],
+    usage: planned('app-sf-form-builder', PKG.formbuilder, 'Preview — ชื่อแพ็กเกจยังไม่ยืนยัน'),
+  }),
+  define({
+    id: 'form-renderer',
+    group: 'forms',
+    label: 'Form Renderer',
+    status: 'missing',
+    preview: true,
+    pkg: PKG.formbuilder,
+    pkgVerified: false,
+    pkgNote: 'Preview. เรนเดอร์อาจอยู่ในแพ็กเกจเดียวกับ Form Builder — ตรวจก่อนติดตั้ง',
+    features: ['Schema JSON', 'Validation', 'Submit'],
+    usage: planned('app-sf-form-renderer', PKG.formbuilder, 'Preview — ชื่อแพ็กเกจยังไม่ยืนยัน'),
+  }),
+
+  define({
+    id: 'autocomplete',
+    group: 'dropdowns',
+    label: 'AutoComplete',
+    status: 'missing',
+    pkg: PKG.dropdowns,
+    features: ['Data and fields', 'Remote DataManager', 'Filter type', 'Highlight', 'Min length', 'Grouping', 'Templates'],
+    usage: planned('app-sf-autocomplete', PKG.dropdowns),
+  }),
+  define({
+    id: 'combobox',
+    group: 'dropdowns',
+    label: 'ComboBox',
+    status: 'missing',
+    pkg: PKG.dropdowns,
+    features: ['Allow custom', 'Filtering', 'Grouping', 'Templates', 'Autofill', 'Value'],
+    usage: planned('app-sf-combobox', PKG.dropdowns),
+  }),
+  define({
+    id: 'dropdown-list',
+    group: 'dropdowns',
+    label: 'Dropdown List',
+    status: 'wrapped',
+    pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-dropdown/sf-dropdown.ts',
+    features: ['Data id and text', 'Value', 'Placeholder', 'Fields mapping', 'Filtering', 'Grouping', 'Templates', 'Virtualization', 'Clear button', 'Disabled items'],
+    usage: `<app-sf-dropdown [data]="items" [value]="id()" placeholder="เลือก" (valueChange)="id.set($event)" />`,
+    demo: dropdownDemo,
+  }),
+  define({
+    id: 'dropdown-tree',
+    group: 'dropdowns',
+    label: 'Dropdown Tree',
+    status: 'missing',
+    pkg: PKG.dropdowns,
+    features: ['Hierarchical fields', 'Checkbox', 'Filtering', 'Tree settings'],
+    usage: planned('app-sf-dropdown-tree', PKG.dropdowns),
+  }),
+  define({
+    id: 'multiselect',
+    group: 'dropdowns',
+    label: 'MultiSelect Dropdown',
+    status: 'wrapped',
+    pkg: PKG.dropdowns,
+    wrapper: 'src/app/shared/sf/sf-multiselect/sf-multiselect.ts',
+    features: ['Mode', 'Filtering', 'Select all', 'Checkbox selection', 'Value', 'Grouping', 'Virtualization', 'Custom values'],
+    toggles: [
+      choose('mode', 'Mode', MODE_CHOICES, 'Box', 'mode'),
+      flag('allowFiltering', 'Filtering', { option: 'allowFiltering', defaultOn: true }),
+      flag('showSelectAll', 'Select all', { option: 'showSelectAll' }),
+    ],
+    usage: `<app-sf-multiselect\n  [items]="items"\n  [value]="picked()"\n  [options]="{ mode: 'Box', allowFiltering: true }"\n  (valueChange)="picked.set($event)"\n/>`,
+    demo: multiselectDemo,
+  }),
+  define({
+    id: 'mention',
+    group: 'dropdowns',
+    label: 'Mention',
+    status: 'missing',
+    pkg: PKG.dropdowns,
+    features: ['Target', 'Mention character', 'Data and fields', 'Suggestion template', 'Select'],
+    usage: planned('app-sf-mention', PKG.dropdowns),
+  }),
+  define({
+    id: 'list-box',
+    group: 'dropdowns',
+    label: 'List Box',
+    status: 'missing',
+    pkg: PKG.dropdowns,
+    features: ['Selection', 'Checkbox', 'Drag between lists', 'Dual-list toolbar', 'Value'],
+    usage: planned('app-sf-list-box', PKG.dropdowns),
+  }),
+  define({
+    id: 'multicolumn-combobox',
+    group: 'dropdowns',
+    label: 'MultiColumn ComboBox',
+    status: 'missing',
+    pkg: PKG.multicolumn,
+    features: ['Columns', 'Grid settings', 'Filtering', 'Virtualization', 'Value'],
+    usage: planned('app-sf-multicolumn-combobox', PKG.multicolumn),
+  }),
+
+  define({
+    id: 'accordion',
+    group: 'navigation',
+    label: 'Accordion',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Items', 'Header and content templates', 'Expand mode', 'Expanded indices', 'Animation'],
+    usage: planned('app-sf-accordion', PKG.navigations),
+  }),
+  define({
+    id: 'appbar',
+    group: 'navigation',
+    label: 'AppBar',
+    status: 'partial',
+    pkg: PKG.navigations,
+    adHoc: 'src/app/layout/app-shell.ts (AppBarModule)',
+    features: ['Mode', 'Position', 'Sticky', 'Color mode', 'Content slots'],
+    usage: planned('app-sf-app-bar', PKG.navigations, 'วันนี้ app-shell ใช้ AppBarModule โดยตรง'),
+  }),
+  define({
+    id: 'breadcrumb',
+    group: 'navigation',
+    label: 'Breadcrumb',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Router-aware items', 'Overflow mode', 'Max items', 'Separator template', 'Click'],
+    usage: planned('app-sf-breadcrumb', PKG.navigations),
+  }),
+  define({
+    id: 'carousel',
+    group: 'navigation',
+    label: 'Carousel',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Items and templates', 'Auto play', 'Interval', 'Loop', 'Indicators', 'Buttons', 'Swipe'],
+    usage: planned('app-sf-carousel', PKG.navigations),
+  }),
+  define({
+    id: 'context-menu',
+    group: 'navigation',
+    label: 'Context Menu',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Target selector', 'Nested items', 'Icons', 'Separators', 'Before open', 'Select'],
+    usage: planned('app-sf-context-menu', PKG.navigations),
+  }),
+  define({
+    id: 'menu-bar',
+    group: 'navigation',
+    label: 'Menu Bar',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Items', 'Orientation', 'Hamburger', 'Templates', 'Show item on click', 'Select'],
+    usage: planned('app-sf-menu-bar', PKG.navigations),
+  }),
+  define({
+    id: 'sidebar',
+    group: 'navigation',
+    label: 'Sidebar',
+    status: 'partial',
+    pkg: PKG.navigations,
+    adHoc: 'src/app/layout/app-shell.ts (SidebarModule)',
+    features: ['Type', 'Position', 'Dock size', 'Media query', 'Backdrop', 'isOpen'],
+    usage: planned('app-sf-sidebar', PKG.navigations, 'วันนี้ app-shell ใช้ SidebarModule โดยตรง'),
+  }),
+  define({
+    id: 'tabs',
+    group: 'navigation',
+    label: 'Tabs',
+    status: 'wrapped',
+    pkg: PKG.navigations,
+    wrapper: 'src/app/shared/sf/sf-tabs/sf-tabs.ts',
+    features: ['String headers', 'Selected index', 'Header icons', 'Content templates', 'Overflow mode', 'Closable tabs', 'Reorder', 'Vertical'],
+    usage: `<app-sf-tabs [tabs]="['ร่าง', 'ตรวจ', 'เสร็จ']" [selected]="index()" (selectedChange)="index.set($event)" />`,
+    demo: tabsDemo,
+  }),
+  define({
+    id: 'toolbar',
+    group: 'navigation',
+    label: 'Toolbar',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Button separator template', 'Overflow mode', 'Alignment', 'Click'],
+    usage: planned('app-sf-toolbar', PKG.navigations),
+  }),
+  define({
+    id: 'ribbon',
+    group: 'navigation',
+    label: 'Ribbon',
+    status: 'missing',
+    pkg: PKG.ribbon,
+    features: ['Tabs groups items', 'Simplified and classic', 'Backstage', 'Contextual tabs', 'Gallery'],
+    usage: planned('app-sf-ribbon', PKG.ribbon),
+  }),
+  define({
+    id: 'treeview',
+    group: 'navigation',
+    label: 'TreeView',
+    status: 'missing',
+    pkg: PKG.navigations,
+    features: ['Hierarchical fields', 'Checkbox', 'Drag and drop', 'Node editing', 'Load on demand', 'Full row select', 'Expanded and checked'],
+    usage: planned('app-sf-tree-view', PKG.navigations),
+  }),
+  define({
+    id: 'file-manager',
+    group: 'navigation',
+    label: 'File Manager',
+    status: 'missing',
+    pkg: PKG.filemanager,
+    features: ['Large icons and details', 'Navigation pane', 'Toolbar', 'Upload', 'Context menu', 'Mock file provider'],
+    usage: planned('app-sf-file-manager', PKG.filemanager, 'ผู้ให้ไฟล์ต้องเป็นตัวจำลองในหน่วยความจำ'),
+  }),
+  define({
+    id: 'stepper',
+    group: 'navigation',
+    label: 'Stepper',
+    status: 'wrapped',
+    pkg: PKG.navigations,
+    wrapper: 'src/app/shared/sf/sf-stepper/sf-stepper.ts',
+    features: ['Steps', 'Active step', 'Linear', 'Bottom labels', 'Orientation', 'Label position', 'Step type', 'Per-step validation', 'Readonly'],
+    toggles: [flag('linear', 'Linear')],
+    usage: `<app-sf-stepper [steps]="steps" [activeStep]="step()" [linear]="false" (activeStepChange)="step.set($event)" />`,
+    demo: stepperDemo,
+  }),
+
+  define({
+    id: 'message',
+    group: 'notifications',
+    label: 'Message',
+    status: 'wrapped',
+    pkg: PKG.notifications,
+    wrapper: 'src/app/shared/sf/sf-message/sf-message.ts',
+    features: ['Content', 'Severity', 'Variant', 'Icon', 'Dismissible', 'Compact'],
+    toggles: [
+      choose('severity', 'Severity', SEVERITY_CHOICES, 'Info', 'severity'),
+      choose('variant', 'Variant', VARIANT_CHOICES, 'Filled', 'variant'),
+      flag('showIcon', 'Icon', { option: 'showIcon', defaultOn: true }),
+      flag('dismissible', 'Dismissible', { option: 'dismissible' }),
+      flag('compact', 'Compact', { option: 'compact' }),
+    ],
+    usage: `<app-sf-message content="บันทึกแบบร่างแล้ว" [options]="{ severity: 'Success', variant: 'Filled', showIcon: true }" />`,
+    demo: messageDemo,
+  }),
+  define({
+    id: 'badge',
+    group: 'notifications',
+    label: 'Badge',
+    status: 'partial',
+    pkg: PKG.notifications,
+    adHoc: 'src/app/shared/ui/badge.ts (คลาส e-badge)',
+    features: ['Tone', 'Pill', 'Dot', 'Notification overlay', 'Position'],
+    usage: planned('app-sf-badge', PKG.notifications, 'วันนี้ badge.ts ใช้คลาส e-badge'),
+  }),
+  define({
+    id: 'toast',
+    group: 'notifications',
+    label: 'Toast',
+    status: 'partial',
+    pkg: PKG.notifications,
+    adHoc: 'src/app/layout/app-shell.ts (ToastModule), src/app/core/shell-notice.ts (e-toast)',
+    features: ['Position', 'Timeout', 'Progress bar', 'Action buttons', 'Newest on top', 'Thai titles'],
+    usage: `// ยังไม่มี SfToastService\n// package: ${PKG.notifications}\n// toasts.show({ title: 'บันทึกแล้ว', content: 'แบบร่างถูกเก็บ' });`,
+  }),
+  define({
+    id: 'progress-bar',
+    group: 'notifications',
+    label: 'Progress Bar',
+    status: 'missing',
+    pkg: PKG.progressbar,
+    features: ['Linear', 'Circular', 'Semi circular', 'Indeterminate', 'Buffer', 'Segments', 'Labels', 'Tone'],
+    usage: planned('app-sf-progress-bar', PKG.progressbar, 'แพ็กเกจติดตั้งแล้ว แต่ยังไม่ถูกใช้'),
+  }),
+  define({
+    id: 'skeleton',
+    group: 'notifications',
+    label: 'Skeleton',
+    status: 'missing',
+    pkg: PKG.notifications,
+    features: ['Text', 'Circle', 'Square', 'Rectangle', 'Shimmer'],
+    usage: planned('app-sf-skeleton', PKG.notifications, 'วันนี้มี loading-skeleton ที่ไม่ใช่ Syncfusion'),
+  }),
+];
+
+function assertCatalog(entries: readonly SfCatalogEntry[]): void {
+  if (entries.length !== 100) {
+    throw new Error(`Syncfusion catalog expected 100 items, found ${entries.length}`);
+  }
+  const ids = new Set<string>();
+  const groupOrder = SF_CATALOG_GROUPS.map((group) => group.id);
+  let wrapped = 0;
+  let partial = 0;
+  let missing = 0;
+  let preview = 0;
+  let lastGroupIndex = -1;
+  let lastGroup: CatalogGroupId | null = null;
+
+  for (const entry of entries) {
+    if (ids.has(entry.id)) throw new Error(`Duplicate catalog id: ${entry.id}`);
+    ids.add(entry.id);
+    const groupIndex = groupOrder.indexOf(entry.group);
+    if (groupIndex < 0) throw new Error(`Unknown group for ${entry.id}`);
+    if (entry.group !== lastGroup) {
+      if (groupIndex < lastGroupIndex) throw new Error(`Group ${entry.group} is out of menu order`);
+      lastGroup = entry.group;
+      lastGroupIndex = groupIndex;
+    }
+    if (!entry.features.length) throw new Error(`Missing features for ${entry.id}`);
+    if (!entry.pkg.startsWith('@syncfusion/')) throw new Error(`Package for ${entry.id} is not a Syncfusion package`);
+    if (!entry.usage.trim()) throw new Error(`Missing usage snippet for ${entry.id}`);
+    if (entry.status === 'wrapped') {
+      wrapped += 1;
+      if (!entry.wrapper?.startsWith('src/app/shared/sf/')) {
+        throw new Error(`Wrapped item ${entry.id} needs a shared/sf wrapper path`);
+      }
+    } else if (entry.wrapper) {
+      throw new Error(`${entry.id} claims a wrapper but is ${entry.status}`);
+    }
+    if (entry.status === 'partial') {
+      partial += 1;
+      if (!entry.adHoc) throw new Error(`Partial item ${entry.id} has no ad hoc path`);
+    }
+    if (entry.status === 'missing') missing += 1;
+    if (entry.preview) preview += 1;
+    for (const toggle of entry.toggles) {
+      if (!entry.features.includes(toggle.feature)) {
+        throw new Error(`Toggle "${toggle.feature}" on ${entry.id} is not listed in features`);
+      }
+    }
+  }
+
+  for (const group of SF_CATALOG_GROUPS) {
+    if (!entries.some((entry) => entry.group === group.id)) {
+      throw new Error(`Group ${group.id} has no items`);
+    }
+  }
+  if (wrapped !== 18 || partial !== 8 || missing !== 74 || preview !== 3) {
+    throw new Error(`Catalog status drift: wrapped ${wrapped}, partial ${partial}, missing ${missing}, preview ${preview}`);
+  }
+}
+
+assertCatalog(SF_CATALOG);
+
+const SF_CATALOG_BY_ID = new Map(SF_CATALOG.map((entry) => [entry.id, entry]));
+
+export function catalogEntryById(id: string): SfCatalogEntry | undefined {
+  return SF_CATALOG_BY_ID.get(id);
+}
+
+export function catalogGroupLabel(id: CatalogGroupId): string {
+  return SF_CATALOG_GROUPS.find((group) => group.id === id)?.label ?? id;
+}
+
+export function catalogCounts(): CatalogCounts {
+  return {
+    total: SF_CATALOG.length,
+    wrapped: SF_CATALOG.filter((entry) => entry.status === 'wrapped').length,
+    partial: SF_CATALOG.filter((entry) => entry.status === 'partial').length,
+    missing: SF_CATALOG.filter((entry) => entry.status === 'missing').length,
+    preview: SF_CATALOG.filter((entry) => entry.preview).length,
+    groups: SF_CATALOG_GROUPS.length,
+  };
+}
+
+export function catalogGroupSummaries(): CatalogGroupSummary[] {
+  return SF_CATALOG_GROUPS.map((group) => {
+    const items = SF_CATALOG.filter((entry) => entry.group === group.id);
+    return {
+      id: group.id,
+      label: group.label,
+      total: items.length,
+      wrapped: items.filter((entry) => entry.status === 'wrapped').length,
+      partial: items.filter((entry) => entry.status === 'partial').length,
+      missing: items.filter((entry) => entry.status === 'missing').length,
+      preview: items.filter((entry) => entry.preview).length,
+      firstId: items[0]?.id ?? '',
+    };
+  });
+}

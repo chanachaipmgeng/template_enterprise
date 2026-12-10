@@ -15,6 +15,7 @@ export const routes: Routes = [
       { path: 'home', loadChildren: () => import('./features/home/routes').then((m) => m.HOME_ROUTES) },
       { path: 'records', loadChildren: () => import('./features/records/routes').then((m) => m.RECORDS_ROUTES) },
       { path: 'showcase', loadChildren: () => import('./features/showcase/routes').then((m) => m.SHOWCASE_ROUTES) },
+      { path: 'catalog', loadChildren: () => import('./features/catalog/routes').then((m) => m.CATALOG_ROUTES) },
       { path: 'settings', loadChildren: () => import('./features/settings/routes').then((m) => m.SETTINGS_ROUTES) },
     ],
   },

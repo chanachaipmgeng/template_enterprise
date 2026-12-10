@@ -50,6 +50,12 @@ export const NAV_SECTIONS: readonly SidebarSection[] = [
         route: '/showcase',
       },
       {
+        id: 'hub-catalog',
+        text: 'แคตตาล็อก',
+        iconCss: 'e-icons e-description',
+        route: '/catalog',
+      },
+      {
         id: 'hub-settings',
         text: 'ตั้งค่า',
         iconCss: 'e-icons e-settings',

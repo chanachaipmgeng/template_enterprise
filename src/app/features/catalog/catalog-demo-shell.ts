@@ -1,0 +1,221 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ThemeService } from '../../core/theme.service';
+import { CatalogDemoContext } from './catalog-demo.context';
+import {
+  type CatalogSelectToggle,
+  type CatalogStatus,
+  catalogGroupLabel,
+} from './sf-catalog.registry';
+
+const STATUS_LABEL: Record<CatalogStatus, string> = {
+  wrapped: 'Wrapped',
+  partial: 'Partial',
+  missing: 'Missing',
+};
+
+@Component({
+  selector: 'app-catalog-demo-shell',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (entry(); as item) {
+      <article class="cat-frame">
+        <header class="cat-frame__head">
+          <div>
+            <p class="cat-frame__group">{{ groupLabel() }}</p>
+            <h1>{{ item.label }}</h1>
+            <p class="cat-frame__meta">
+              <span class="cat-status" [attr.data-status]="item.status">{{ statusLabel[item.status] }}</span>
+              @if (item.preview) {
+                <span class="cat-preview">Preview</span>
+              }
+              <code>{{ item.pkg }}</code>
+            </p>
+          </div>
+          <div class="cat-theme" role="group" aria-label="พรีวิวธีม">
+            <button type="button" [class.is-active]="theme.theme() === 'light'" (click)="theme.applyTheme('light')">สว่าง</button>
+            <button type="button" [class.is-active]="theme.theme() === 'dark'" (click)="theme.applyTheme('dark')">มืด</button>
+          </div>
+        </header>
+
+        @if (!item.pkgVerified && item.pkgNote) {
+          <p class="cat-note">{{ item.pkgNote }}</p>
+        }
+        @if (item.wrapper) {
+          <p class="cat-path">ตัวห่อ <code>{{ item.wrapper }}</code></p>
+        } @else if (item.adHoc) {
+          <p class="cat-path">ใช้แบบกระจัดกระจาย <code>{{ item.adHoc }}</code></p>
+        }
+
+        <section class="cat-stage" [attr.data-theme]="theme.theme()" aria-label="ตัวอย่างสด">
+          <ng-content />
+        </section>
+
+        @if (item.toggles.length) {
+          <section class="cat-panel" aria-label="ตัวเลือกฟีเจอร์">
+            <h2>ฟีเจอร์ที่เปิดได้</h2>
+            <p class="fine">
+              @if (hasOptionToggles()) {
+                สวิตช์ที่ระบุคีย์ options ถูกเขียนลงออบเจ็กต์ที่เดโมส่งให้ input <code>options</code> สวิตช์ที่ไม่มีคีย์ผูกกับ input ของตัวห่อโดยตรง
+              } @else {
+                สวิตช์นี้ผูกกับ input ที่ตัวห่อมีอยู่แล้ว
+              }
+            </p>
+            <div class="cat-toggles">
+              @for (toggle of item.toggles; track toggle.id) {
+                @if (toggle.kind === 'select') {
+                  <label class="cat-field">
+                    <span>{{ toggle.feature }}</span>
+                    <select [value]="ctx.pick(toggle.id)" (change)="onSelect(toggle, $event)">
+                      @for (choice of toggle.choices; track choice.value) {
+                        <option [value]="choice.value">{{ choice.label }}</option>
+                      }
+                    </select>
+                  </label>
+                } @else {
+                  <label class="cat-check">
+                    <input type="checkbox" [checked]="ctx.on(toggle.id)" (change)="onCheck(toggle.id, $event)" />
+                    <span>{{ toggle.feature }}</span>
+                  </label>
+                }
+              }
+            </div>
+          </section>
+        }
+
+        @if (planned().length) {
+          <section class="cat-panel">
+            <h2>{{ item.toggles.length ? 'ฟีเจอร์ที่ยังไม่ผูกกับตัวห่อ' : 'ฟีเจอร์ในรีจิสทรี' }}</h2>
+            <ul class="cat-chips">
+              @for (feature of planned(); track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        <section class="cat-panel">
+          <div class="cat-snippet__bar">
+            <h2>วิธีใช้</h2>
+            <button type="button" class="e-btn e-small e-outline" (click)="copyUsage()">
+              {{ copied() ? 'คัดลอกแล้ว' : 'คัดลอก' }}
+            </button>
+          </div>
+          @if (copyFailed()) {
+            <p class="fine">คัดลอกไม่สำเร็จ — เลือกข้อความด้านล่างแล้วคัดลอกเอง</p>
+          }
+          <pre class="cat-snippet"><code>{{ snippet() }}</code></pre>
+        </section>
+      </article>
+    }
+  `,
+  styles: `
+    :host { display: block; min-width: 0; }
+    .cat-frame { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .cat-frame__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .cat-frame__group { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 0; font-size: 28px; line-height: 1.15; }
+    h2 { margin: 0; font-size: 14px; }
+    .cat-frame__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
+    .cat-frame__meta code, .cat-path code, .cat-note code { font-size: 12px; }
+    .cat-status, .cat-preview {
+      display: inline-flex; align-items: center; border-radius: 999px;
+      padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .cat-status[data-status='wrapped'] { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
+    .cat-status[data-status='partial'] { color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); }
+    .cat-status[data-status='missing'] { color: var(--muted); background: var(--surface-track); }
+    .cat-preview { color: #1a1400; background: #ffe14a; }
+    .cat-theme { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border-glass); background: var(--surface-track); }
+    .cat-theme button {
+      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .cat-theme button.is-active { background: var(--primary); color: #fff; }
+    .cat-note, .cat-path { margin: 0; font-size: 13px; color: var(--muted); }
+    .cat-stage {
+      min-height: 160px; padding: 16px; border-radius: var(--radius-card);
+      border: 1px solid var(--border-glass); background: color-mix(in srgb, var(--surface) 88%, transparent);
+      box-shadow: var(--shadow-card); overflow: auto;
+    }
+    .cat-stage[data-theme='light'] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 35%, transparent); }
+    .cat-panel {
+      display: flex; flex-direction: column; gap: 10px; padding: 14px;
+      border-radius: var(--radius-card); border: 1px solid var(--border-glass); background: var(--surface-glass);
+    }
+    .cat-toggles { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+    .cat-check, .cat-field { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+    .cat-field { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cat-field select, .cat-check input { accent-color: var(--primary); }
+    .cat-field select {
+      min-width: 140px; font: inherit; color: var(--ink); background: var(--surface);
+      border: 1px solid var(--border-glass); border-radius: 10px; padding: 6px 8px;
+    }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .cat-chips li {
+      padding: 4px 8px; border-radius: 999px; font-size: 12px; color: var(--muted);
+      border: 1px solid var(--border-glass); background: var(--surface-track);
+    }
+    .cat-snippet__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cat-snippet {
+      margin: 0; padding: 12px; overflow: auto; border-radius: 12px;
+      background: var(--paper); color: var(--ink); font-size: 12.5px; line-height: 1.5;
+    }
+    @media (max-width: 720px) {
+      .cat-frame__head { flex-direction: column; }
+      h1 { font-size: 22px; }
+    }
+  `,
+})
+export class CatalogDemoShell {
+  protected readonly ctx = inject(CatalogDemoContext);
+  protected readonly theme = inject(ThemeService);
+  protected readonly statusLabel = STATUS_LABEL;
+  protected readonly copied = signal(false);
+  protected readonly copyFailed = signal(false);
+
+  protected readonly entry = this.ctx.entry;
+  protected readonly groupLabel = computed(() => {
+    const group = this.entry()?.group;
+    return group ? catalogGroupLabel(group) : '';
+  });
+  protected readonly planned = computed(() => {
+    const item = this.entry();
+    if (!item) return [];
+    const bound = new Set(item.toggles.map((toggle) => toggle.feature));
+    return item.features.filter((feature) => !bound.has(feature));
+  });
+  protected readonly hasOptionToggles = computed(() => this.entry()?.toggles.some((toggle) => Boolean(toggle.option)) ?? false);
+  protected readonly snippet = computed(() => {
+    const item = this.entry();
+    if (!item) return '';
+    const options = this.ctx.options();
+    const keys = Object.keys(options);
+    if (!keys.length) return item.usage;
+    return `${item.usage}\n\n// options ตอนนี้\n${JSON.stringify(options, null, 2)}`;
+  });
+
+  private copyTimer = 0;
+
+  protected onCheck(id: string, event: Event): void {
+    this.ctx.set(id, (event.target as HTMLInputElement).checked);
+  }
+
+  protected onSelect(toggle: CatalogSelectToggle, event: Event): void {
+    const raw = (event.target as HTMLSelectElement).value;
+    const match = toggle.choices.find((choice) => choice.value === raw);
+    this.ctx.set(toggle.id, match ? match.value : raw);
+  }
+
+  protected async copyUsage(): Promise<void> {
+    this.copyFailed.set(false);
+    try {
+      await navigator.clipboard.writeText(this.snippet());
+      this.copied.set(true);
+      window.clearTimeout(this.copyTimer);
+      this.copyTimer = window.setTimeout(() => this.copied.set(false), 1600);
+    } catch {
+      this.copied.set(false);
+      this.copyFailed.set(true);
+    }
+  }
+}
