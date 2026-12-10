@@ -17,3 +17,5 @@ export { SfMessageComponent, type SfMessageOptions, type SfMessageSeverity, type
 export { SfCheckboxComponent, type SfCheckboxOptions } from './sf-checkbox/sf-checkbox';
 export { SfNumberComponent, type SfNumberOptions, type SfNumberPreset } from './sf-number/sf-number';
 export { SfMultiSelectComponent, type SfMultiSelectOptions } from './sf-multiselect/sf-multiselect';
+export { SF_PREVIEW_ENABLED } from './sf-preview';
+export { SfAiMockService, type SfAiChatSettings, type SfAiStreamChunk } from './sf-ai-mock/sf-ai-mock';

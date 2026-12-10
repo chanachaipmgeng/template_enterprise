@@ -30,8 +30,8 @@ npm run build
 - `src/app/layout` — แถบข้าง 244/64, AppBar, แท็บตามหน้า
 - `src/app/shared/ui` — คอมโพเนนต์กลาง
 - `src/app/shared/motion` — spotlight, reveal, stagger, count-up
-- `src/app/shared/sf` — ห่อ Syncfusion
-- `src/app/features` — หน้า lazy: login, home, records, showcase, settings
+- `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`
+- `src/app/features` — หน้า lazy: login, home, records, showcase, catalog, settings
 
 ## กติกาภาพ
 

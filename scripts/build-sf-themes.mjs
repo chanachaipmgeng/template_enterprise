@@ -27,7 +27,28 @@ const USED_COMPONENT_STYLES = [
   'ej2-notifications/styles/tailwind3-lite.css',
   'ej2-layouts/styles/tailwind3-lite.css',
   'ej2-grids/styles/tailwind3-lite.css',
+  'ej2-kanban/styles/tailwind3-lite.css',
+  'ej2-schedule/styles/tailwind3-lite.css',
+  'ej2-treegrid/styles/tailwind3-lite.css',
+  'ej2-gantt/styles/tailwind3-lite.css',
+  'ej2-pivotview/styles/tailwind3-lite.css',
+  'ej2-interactive-chat/styles/tailwind3-lite.css',
+  'ej2-inplace-editor/styles/tailwind3-lite.css',
+  'ej2-richtexteditor/styles/tailwind3-lite.css',
+  'ej2-image-editor/styles/tailwind3-lite.css',
+  'ej2-blockeditor/styles/tailwind3-lite.css',
+  'ej2-diagrams/styles/tailwind3-lite.css',
+  'ej2-barcode-generator/styles/tailwind3-lite.css',
+  'ej2-querybuilder/styles/tailwind3-lite.css',
+  'ej2-multicolumn-combobox/styles/tailwind3-lite.css',
+  'ej2-ribbon/styles/tailwind3-lite.css',
+  'ej2-filemanager/styles/tailwind3-lite.css',
 ];
+
+// These 32.2.x packages ship no styles/tailwind3-lite.css. They are canvas or SVG
+// and take color from the token header: charts (including stock, bullet, smith,
+// sparkline, and range navigator), circulargauge, lineargauge, heatmap, maps,
+// treemap, and progressbar.
 
 function stripCommentsAndExternalImports(css) {
   return css
@@ -60,8 +81,8 @@ const chunks = [];
 for (const rel of USED_COMPONENT_STYLES) {
   const fullPath = join(nm, rel);
   if (!existsSync(fullPath)) {
-    console.warn(`[build-sf-themes] Missing ${rel}, skipping`);
-    continue;
+    console.error(`[build-sf-themes] Missing ${rel}`);
+    process.exit(1);
   }
   chunks.push(compactWhitespace(stripCommentsAndExternalImports(readFileSync(fullPath, 'utf8'))));
 }

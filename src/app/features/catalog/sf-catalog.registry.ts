@@ -133,7 +133,8 @@ const PKG = {
   multicolumn: '@syncfusion/ej2-angular-multicolumn-combobox',
   ribbon: '@syncfusion/ej2-angular-ribbon',
   filemanager: '@syncfusion/ej2-angular-filemanager',
-  formbuilder: '@syncfusion/ej2-angular-formbuilder',
+  formbuilder: '@syncfusion/ej2-angular-form-builder',
+  formrenderer: '@syncfusion/ej2-angular-form-renderer',
 } as const;
 
 const placeholderDemo: CatalogDemoLoader = () =>
@@ -157,6 +158,7 @@ const splitterDemo: CatalogDemoLoader = () => import('./demos/splitter.demo').th
 const tabsDemo: CatalogDemoLoader = () => import('./demos/tabs.demo').then((m) => m.TabsCatalogDemo);
 const stepperDemo: CatalogDemoLoader = () => import('./demos/stepper.demo').then((m) => m.StepperCatalogDemo);
 const messageDemo: CatalogDemoLoader = () => import('./demos/message.demo').then((m) => m.MessageCatalogDemo);
+const aiMockDemo: CatalogDemoLoader = () => import('./demos/ai-mock.demo').then((m) => m.AiMockCatalogDemo);
 
 function planned(selector: string, pkg: string, extra?: string): string {
   const lines = ['// ยังไม่มี wrapper ใน shared/sf', `// package: ${pkg}`];
@@ -279,7 +281,8 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     status: 'missing',
     pkg: PKG.buttons,
     features: ['AI handler', 'Field descriptions', 'Paste-to-form mapping', 'Button styling'],
-    usage: planned('app-sf-smart-paste', PKG.buttons, 'เดโมต้องใช้ตัวจำลอง AI แบบออฟไลน์'),
+    usage: `// SfAiMockService.smartPasteHandler → SmartPasteButton.aiAssistHandler\n// ผลลัพธ์เป็นบรรทัด FIELD name^^^value`,
+    demo: aiMockDemo,
   }),
   define({
     id: 'smart-textarea',
@@ -288,7 +291,8 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     status: 'missing',
     pkg: PKG.inputs,
     features: ['userRole', 'userPhrases', 'AI suggestion handler', 'Suggestion popup', 'Float label'],
-    usage: planned('app-sf-smart-textarea', PKG.inputs),
+    usage: `// SfAiMockService.smartSuggestHandler → SmartTextArea.aiSuggestionHandler\n// ผลลัพธ์ขึ้นต้นด้วย OK:[`,
+    demo: aiMockDemo,
   }),
 
   define({
@@ -372,7 +376,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
       'Virtualization',
       'Export',
     ],
-    usage: planned('app-sf-tree-grid', PKG.treegrid, 'CSS ของ treegrid ถูกบันเดิลไว้แล้ว แต่ยังไม่มีแพ็กเกจ Angular'),
+    usage: planned('app-sf-tree-grid', PKG.treegrid),
   }),
 
   define({
@@ -382,7 +386,8 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     status: 'missing',
     pkg: PKG.interactiveChat,
     features: ['Prompts', 'Prompt suggestions', 'Streaming response', 'Toolbar', 'Custom views', 'Attachments', 'Templates'],
-    usage: planned('app-sf-ai-assist-view', PKG.interactiveChat),
+    usage: `// ai.stream(prompt).subscribe((chunk) => view.addPromptResponse(chunk.text, chunk.final));`,
+    demo: aiMockDemo,
   }),
   define({
     id: 'chat-ui',
@@ -400,9 +405,10 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     status: 'missing',
     pkg: PKG.interactiveChat,
     pkgVerified: false,
-    pkgNote: 'ตรวจว่า Inline AI Assist มีใน interactive-chat 32.2.x ก่อนสร้างตัวห่อ',
+    pkgNote: 'interactive-chat 32.2.9 มี AIAssistView และ ChatUI แต่ยังไม่มีคอมโพเนนต์ Inline AI Assist',
     features: ['Target anchoring', 'Prompt popup', 'Command items', 'Response items', 'Streaming'],
-    usage: planned('app-sf-inline-ai-assist', PKG.interactiveChat, 'ชื่อคอมโพเนนต์ใน 32.2.x ยังต้องตรวจ'),
+    usage: `// ยังไม่มีคอมโพเนนต์ Inline AI Assist ใน 32.2.9\n// สตรีมใช้ SfAiMockService.stream แบบเดียวกับ AI AssistView`,
+    demo: aiMockDemo,
   }),
 
   define({
@@ -440,7 +446,7 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     preview: true,
     pkg: PKG.richtexteditor,
     pkgVerified: false,
-    pkgNote: 'Preview. ตรวจว่าเป็นแพ็กเกจแยกหรือโหมดของ richtexteditor ก่อนสร้างตัวห่อ และกันไว้หลัง SF_PREVIEW_ENABLED',
+    pkgNote: 'richtexteditor 32.2.9 มี RichTextEditor แต่ยังไม่มี Modern Rich Text Editor แยก ตัวห่อต้องอยู่หลัง SF_PREVIEW_ENABLED',
     features: ['Value', 'Toolbar items', 'Placeholder'],
     usage: planned('app-sf-modern-rich-text-editor', PKG.richtexteditor, 'Preview — เปิดเฉพาะเมื่อ SF_PREVIEW_ENABLED'),
   }),
@@ -468,10 +474,8 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     label: 'Block Editor',
     status: 'missing',
     pkg: PKG.blockeditor,
-    pkgVerified: false,
-    pkgNote: 'ตรวจว่า @syncfusion/ej2-angular-blockeditor มีในสาย 32.2.x',
     features: ['Block types', 'Slash commands', 'Drag reorder', 'JSON content'],
-    usage: planned('app-sf-block-editor', PKG.blockeditor, 'ชื่อแพ็กเกจยังต้องตรวจ'),
+    usage: planned('app-sf-block-editor', PKG.blockeditor),
   }),
 
   define({
@@ -812,9 +816,9 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     status: 'missing',
     pkg: PKG.charts,
     pkgVerified: false,
-    pkgNote: 'น่าจะอยู่ใน charts ของ 32.2.x — ตรวจชื่อ export ก่อนสร้างตัวห่อ',
+    pkgNote: 'ไม่มี Sankey ใน @syncfusion/ej2-angular-charts 32.2.9',
     features: ['Nodes and links', 'Node width and padding', 'Link color', 'Labels', 'Tooltip', 'Legend'],
-    usage: planned('app-sf-sankey', PKG.charts, 'ตำแหน่งแพ็กเกจใน 32.2.x ยังต้องตรวจ'),
+    usage: planned('app-sf-sankey', PKG.charts, 'ไม่มี export ใน charts 32.2.9'),
   }),
 
   define({
@@ -1161,9 +1165,9 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     preview: true,
     pkg: PKG.formbuilder,
     pkgVerified: false,
-    pkgNote: 'Preview. ตรวจชื่อแพ็กเกจและ API ใน 32.2.x ก่อนสร้างตัวห่อ แล้วกันไว้หลัง SF_PREVIEW_ENABLED',
+    pkgNote: 'ไม่มีรุ่น 32.2.x (แพ็กเกจเริ่มที่ 35.1.37) จึงยังไม่ติดตั้ง ตัวห่อต้องอยู่หลัง SF_PREVIEW_ENABLED',
     features: ['Field palette', 'Drag-drop layout', 'Schema JSON'],
-    usage: planned('app-sf-form-builder', PKG.formbuilder, 'Preview — ชื่อแพ็กเกจยังไม่ยืนยัน'),
+    usage: planned('app-sf-form-builder', PKG.formbuilder, 'Preview — ยังไม่มีในสาย 32.2'),
   }),
   define({
     id: 'form-renderer',
@@ -1171,11 +1175,11 @@ export const SF_CATALOG: readonly SfCatalogEntry[] = [
     label: 'Form Renderer',
     status: 'missing',
     preview: true,
-    pkg: PKG.formbuilder,
+    pkg: PKG.formrenderer,
     pkgVerified: false,
-    pkgNote: 'Preview. เรนเดอร์อาจอยู่ในแพ็กเกจเดียวกับ Form Builder — ตรวจก่อนติดตั้ง',
+    pkgNote: 'ไม่มีรุ่น 32.2.x (แพ็กเกจเริ่มที่ 34.2.2) จึงยังไม่ติดตั้ง ตัวห่อต้องอยู่หลัง SF_PREVIEW_ENABLED',
     features: ['Schema JSON', 'Validation', 'Submit'],
-    usage: planned('app-sf-form-renderer', PKG.formbuilder, 'Preview — ชื่อแพ็กเกจยังไม่ยืนยัน'),
+    usage: planned('app-sf-form-renderer', PKG.formrenderer, 'Preview — ยังไม่มีในสาย 32.2'),
   }),
 
   define({
