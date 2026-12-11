@@ -9,17 +9,24 @@ export interface ShowcaseDemo {
 }
 
 /**
- * Composed screens that are not a 1:1 Syncfusion catalog item.
- * Component-level demos live only under /catalog/:id.
+ * Composed real-usage screens. Component galleries live only under /catalog/:id.
+ * Ids must never collide with SF_CATALOG entry ids (assert below).
  */
 export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
-  { id: 'forms', label: 'ฟอร์ม', description: 'ช่องกรอก', icon: 'e-icons e-edit' },
-  { id: 'grid', label: 'ตาราง', description: 'กริดรายการ', icon: 'e-icons e-table' },
-  { id: 'drawer', label: 'ลิ้นชัก', description: 'รายละเอียดด้านข้าง', icon: 'e-icons e-description' },
-  { id: 'kpi', label: 'ตัวชี้วัด', description: 'การ์ดตัวเลข', icon: 'e-icons e-chart' },
-  { id: 'workspace', label: 'พื้นที่ทำงาน', description: 'เมนูย่อยซ้าย', icon: 'e-icons e-grid-view' },
-  { id: 'profile', label: 'โปรไฟล์', description: 'รายการ การ์ด แผง', icon: 'e-icons e-people' },
-  { id: 'schedule', label: 'ปฏิทิน', description: 'ปฏิทินและกำหนดการ', icon: 'e-icons e-clock' },
+  { id: 'forms', label: 'ฟอร์ม', description: 'แบบคำขอหนึ่งใบ', icon: 'e-icons e-edit' },
+  { id: 'intake', label: 'ตัวช่วยกรอก', description: 'รายการซ้ายและขั้นตอนยืนยัน', icon: 'e-icons e-circle-check' },
+  { id: 'grid', label: 'ตาราง', description: 'หน้ารายการคำขอ', icon: 'e-icons e-table' },
+  { id: 'drawer', label: 'ลิ้นชัก', description: 'รายละเอียดรายการและหน้าต่างสรุป', icon: 'e-icons e-description' },
+  { id: 'board', label: 'กระดานงาน', description: 'ลากการ์ดตามสถานะ', icon: 'e-icons e-copy' },
+  { id: 'schedule', label: 'ปฏิทิน', description: 'ปฏิทินและนัดหมาย', icon: 'e-icons e-clock' },
+  { id: 'plan', label: 'แผนงาน', description: 'แกนต์ ต้นไม้งาน และผังส่งต่อ', icon: 'e-icons e-day' },
+  { id: 'kpi', label: 'ตัวชี้วัด', description: 'แดชบอร์ดตัวเลขปฏิบัติการ', icon: 'e-icons e-chart' },
+  { id: 'insights', label: 'วิเคราะห์', description: 'รายงานเจาะภาระงาน', icon: 'e-icons e-chart' },
+  { id: 'workspace', label: 'พื้นที่ทำงาน', description: 'มินิแอปในคอลัมน์หลัก', icon: 'e-icons e-grid-view' },
+  { id: 'files', label: 'แฟ้ม', description: 'แฟ้มและรูปของคำขอ', icon: 'e-icons e-folder-open' },
+  { id: 'editors', label: 'บันทึก', description: 'บันทึกประชุมและคำสั่งเอกสาร', icon: 'e-icons e-file' },
+  { id: 'assist', label: 'ผู้ช่วย', description: 'แชททีมและผู้ช่วย', icon: 'e-icons e-comment-show' },
+  { id: 'profile', label: 'โปรไฟล์', description: 'คนในทีม', icon: 'e-icons e-people' },
   { id: 'surface', label: 'ป้ายและข้อความ', description: 'สถานะ ชิป ข้อความ', icon: 'e-icons e-home' },
 ];
 
