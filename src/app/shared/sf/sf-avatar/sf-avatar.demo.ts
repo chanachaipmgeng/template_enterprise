@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import {
   SfAvatarComponent,
   type SfAvatarBadge,
@@ -22,33 +23,38 @@ const COUNT_BADGE: SfAvatarBadge = { text: '2', tone: 'primary' };
 @Component({
   selector: 'app-catalog-avatar-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfAvatarComponent],
+  imports: [SfAvatarComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="row">
-      <app-sf-avatar
-        initials="กข"
-        alt="ตัวอักษรย่อ"
-        [size]="size()"
-        [shape]="shape()"
-        [badge]="countBadge"
-        [options]="options()"
-        motion="none"
-      />
-      <app-sf-avatar icon="e-icons e-user" shape="circle" size="large" alt="ไอคอน" motion="none" />
-      <app-sf-avatar
-        [image]="portrait"
-        initials="มด"
-        shape="circle"
-        size="xlarge"
-        alt="รูป"
-        [badge]="onlineBadge"
-        motion="none"
-      />
-      <app-sf-avatar initials="สม" shape="square" size="large" alt="สี่เหลี่ยม" [badge]="countBadge" motion="none" />
-    </div>
-  `,
-  styles: `
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    <app-catalog-variants layout="row">
+      <app-catalog-variant label="ตัวอักษร">
+        <app-sf-avatar
+          initials="กข"
+          alt="ตัวอักษรย่อ"
+          [size]="size()"
+          [shape]="shape()"
+          [badge]="countBadge"
+          [options]="options()"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ไอคอน">
+        <app-sf-avatar icon="e-icons e-user" shape="circle" size="large" alt="ไอคอน" motion="none" />
+      </app-catalog-variant>
+      <app-catalog-variant label="รูป">
+        <app-sf-avatar
+          [image]="portrait"
+          initials="มด"
+          shape="circle"
+          size="xlarge"
+          alt="รูป"
+          [badge]="onlineBadge"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="สี่เหลี่ยม">
+        <app-sf-avatar initials="สม" shape="square" size="large" alt="สี่เหลี่ยม" [badge]="countBadge" motion="none" />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class AvatarCatalogDemo {

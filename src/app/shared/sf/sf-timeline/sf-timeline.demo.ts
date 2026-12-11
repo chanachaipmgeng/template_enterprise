@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfTimelineComponent, type SfTimelineOptions } from './sf-timeline';
 
 const ORIENTATIONS = ['Vertical', 'Horizontal'] as const;
@@ -15,19 +16,45 @@ const ITEMS = [
 @Component({
   selector: 'app-catalog-timeline-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfTimelineComponent],
+  imports: [SfTimelineComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-timeline
-      [items]="items"
-      [orientation]="orientation()"
-      [align]="align()"
-      [reverse]="reverse()"
-      [contentTemplate]="contentTpl"
-      [oppositeTemplate]="oppositeTpl"
-      [dotTemplate]="dotTpl"
-      [options]="options()"
-      motion="none"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="แนวตั้ง">
+        <app-sf-timeline
+          [items]="items"
+          [orientation]="orientation()"
+          [align]="align()"
+          [reverse]="reverse()"
+          [contentTemplate]="contentTpl"
+          [oppositeTemplate]="oppositeTpl"
+          [dotTemplate]="dotTpl"
+          [options]="options()"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="แนวนอน">
+        <app-sf-timeline
+          [items]="items"
+          orientation="Horizontal"
+          align="After"
+          [contentTemplate]="contentTpl"
+          [oppositeTemplate]="oppositeTpl"
+          [dotTemplate]="dotTpl"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="สลับข้าง">
+        <app-sf-timeline
+          [items]="items"
+          orientation="Vertical"
+          align="Alternate"
+          [contentTemplate]="contentTpl"
+          [oppositeTemplate]="oppositeTpl"
+          [dotTemplate]="dotTpl"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
     <ng-template #contentTpl let-item>
       <strong>{{ item.content }}</strong>
     </ng-template>

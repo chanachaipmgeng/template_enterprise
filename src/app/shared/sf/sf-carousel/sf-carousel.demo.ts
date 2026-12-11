@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CarouselModel } from '@syncfusion/ej2-navigations';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfCarouselComponent, SfCarouselSlide } from './sf-carousel';
 
 const SLIDES: SfCarouselSlide[] = [
@@ -12,19 +13,36 @@ const SLIDES: SfCarouselSlide[] = [
 @Component({
   selector: 'app-sf-carousel-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfCarouselComponent],
+  imports: [SfCarouselComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-carousel
-      [items]="slides"
-      [selectedIndex]="index()"
-      [loop]="true"
-      [swipe]="true"
-      height="180px"
-      motion="none"
-      [options]="options()"
-      (selectedIndexChange)="index.set($event)"
-    />
-    <p class="fine">สไลด์: {{ index() + 1 }} / {{ slides.length }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="วนลูป">
+        <app-sf-carousel
+          [items]="slides"
+          [selectedIndex]="index()"
+          [loop]="true"
+          [swipe]="true"
+          height="180px"
+          motion="none"
+          [options]="options()"
+          (selectedIndexChange)="index.set($event)"
+        />
+        <p class="fine">สไลด์: {{ index() + 1 }} / {{ slides.length }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เลขสไลด์">
+        <app-sf-carousel [items]="slides" indicatorsType="Fraction" [loop]="false" height="180px" motion="none" />
+      </app-catalog-variant>
+      <app-catalog-variant label="ซ่อนปุ่ม">
+        <app-sf-carousel
+          [items]="slides"
+          buttonsVisibility="Hidden"
+          indicatorsType="Dynamic"
+          [showIndicators]="true"
+          height="180px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .fine { margin: 8px 0 0; }

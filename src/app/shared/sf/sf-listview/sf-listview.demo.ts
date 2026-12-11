@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type SelectEventArgs } from '@syncfusion/ej2-lists';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import {
   SF_LISTVIEW_VIRTUAL_PROVIDERS,
   SfListViewComponent,
@@ -39,23 +40,33 @@ const VIRTUAL_ITEMS: SfListItem[] = Array.from({ length: 48 }, (_, index) => ({
 @Component({
   selector: 'app-catalog-listview-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfListViewComponent],
+  imports: [SfListViewComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_LISTVIEW_VIRTUAL_PROVIDERS],
   template: `
-    <app-sf-listview
-      [items]="rows()"
-      headerTitle="รายการงาน"
-      height="320px"
-      [group]="grouped()"
-      [showCheckBox]="true"
-      [sortOrder]="sortOrder()"
-      [virtualization]="virtual()"
-      [itemTemplate]="itemTpl"
-      [options]="options()"
-      motion="none"
-      (select)="onSelect($event)"
-    />
-    <p class="fine">{{ note() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="จัดกลุ่ม">
+        <app-sf-listview
+          [items]="rows()"
+          headerTitle="รายการงาน"
+          height="320px"
+          [group]="grouped()"
+          [showCheckBox]="true"
+          [sortOrder]="sortOrder()"
+          [virtualization]="virtual()"
+          [itemTemplate]="itemTpl"
+          [options]="options()"
+          motion="none"
+          (select)="onSelect($event)"
+        />
+        <p class="fine">{{ note() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="รายการธรรมดา">
+        <app-sf-listview [items]="plain" headerTitle="รายการงาน" height="220px" [showHeader]="true" [group]="false" motion="none" />
+      </app-catalog-variant>
+      <app-catalog-variant label="เรียงชื่อ">
+        <app-sf-listview [items]="sorted" height="220px" [group]="false" sortOrder="Ascending" [showIcon]="true" motion="none" />
+      </app-catalog-variant>
+    </app-catalog-variants>
     <ng-template #itemTpl let-row>
       <div class="item">
         <span>{{ row.text }}</span>
@@ -74,6 +85,8 @@ const VIRTUAL_ITEMS: SfListItem[] = Array.from({ length: 48 }, (_, index) => ({
 export class ListViewCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);
   protected readonly note = signal('เลือกแถว หรือเปิดรายการย่อย');
+  protected readonly plain = prefixList(ITEMS, 'plain');
+  protected readonly sorted = prefixList(ITEMS, 'sort');
   protected readonly options = computed(() => this.ctx.options() as SfListViewOptions);
   protected readonly grouped = computed(() => toggleOr(this.ctx, 'group', true));
   protected readonly sortOrder = computed(() => oneOf(this.ctx.pick('sortOrder'), SORTS, 'None'));
@@ -88,6 +101,14 @@ export class ListViewCatalogDemo {
     const text = args.text ?? '';
     this.note.set(text ? `เลือก ${text}` : 'เลือกแถวแล้ว');
   }
+}
+
+function prefixList(items: readonly SfListItem[], prefix: string): SfListItem[] {
+  return items.map((item) => ({
+    ...item,
+    id: item.id ? `${prefix}-${item.id}` : undefined,
+    child: item.child ? prefixList(item.child, prefix) : undefined,
+  }));
 }
 
 function toggleOr(ctx: CatalogDemoContext, id: string, fallback: boolean): boolean {

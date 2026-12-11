@@ -1,20 +1,27 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { SfDialogService, type SfPredefinedDialogOptions, type SfPromptOptions } from './sf-dialog.service';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { SfDialogService, type SfPredefinedDialogOptions } from './sf-dialog.service';
 
 @Component({
   selector: 'app-catalog-predefined-dialogs-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CatalogVariants, CatalogVariant],
   template: `
-    <div class="row">
-      <button type="button" class="e-btn e-primary" (click)="alert()">แจ้งเตือน</button>
-      <button type="button" class="e-btn" (click)="confirm()">ยืนยัน</button>
-      <button type="button" class="e-btn" (click)="prompt()">ระบุค่า</button>
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="แจ้งเตือน">
+        <button type="button" class="e-btn e-primary" (click)="alert()">เปิดการแจ้งเตือน</button>
+      </app-catalog-variant>
+      <app-catalog-variant label="ยืนยัน">
+        <button type="button" class="e-btn" (click)="confirm()">เปิดการยืนยัน</button>
+      </app-catalog-variant>
+      <app-catalog-variant label="ระบุค่า">
+        <button type="button" class="e-btn" (click)="prompt()">เปิดช่องระบุค่า</button>
+      </app-catalog-variant>
+    </app-catalog-variants>
     <p class="fine">{{ result() }}</p>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
     .fine { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
@@ -23,14 +30,6 @@ export class PredefinedDialogsCatalogDemo {
   private readonly dialogs = inject(SfDialogService);
   protected readonly result = signal('ยังไม่เรียกไดอะล็อก');
   private readonly dialogOptions = computed(() => dialogOptionsOf(this.ctx.options()));
-  private readonly promptOptions = computed((): SfPromptOptions => {
-    const raw = this.ctx.options();
-    return {
-      ...dialogOptionsOf(raw),
-      value: typeof raw['value'] === 'string' ? raw['value'] : 'รายการใหม่',
-      placeholder: typeof raw['placeholder'] === 'string' ? raw['placeholder'] : 'พิมพ์ชื่อ',
-    };
-  });
 
   protected async alert(): Promise<void> {
     await this.dialogs.alert('บันทึกแบบร่างแล้ว', this.dialogOptions());
@@ -38,12 +37,12 @@ export class PredefinedDialogsCatalogDemo {
   }
 
   protected async confirm(): Promise<void> {
-    const ok = await this.dialogs.confirm('ลบรายการนี้?', this.dialogOptions());
+    const ok = await this.dialogs.confirm('ลบรายการนี้?');
     this.result.set(ok ? 'ยืนยันแล้ว' : 'ยกเลิก');
   }
 
   protected async prompt(): Promise<void> {
-    const value = await this.dialogs.prompt('ชื่อรายการ', this.promptOptions());
+    const value = await this.dialogs.prompt('ชื่อรายการ', { value: 'รายการใหม่', placeholder: 'พิมพ์ชื่อ' });
     this.result.set(value == null ? 'ยกเลิก' : `ค่า: ${value}`);
   }
 }

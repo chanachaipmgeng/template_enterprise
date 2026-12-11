@@ -1,18 +1,44 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { AppBarModel } from '@syncfusion/ej2-navigations';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfAppBarComponent } from './sf-app-bar';
 
 @Component({
   selector: 'app-sf-app-bar-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfAppBarComponent],
+  imports: [SfAppBarComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-app-bar colorMode="Inherit" [isSticky]="false" motion="none" [options]="options()">
-      <span leading class="mark">ES</span>
-      <strong>แคตตาล็อก</strong>
-      <button trailing type="button" class="e-btn e-flat e-small">ธีม</button>
-    </app-sf-app-bar>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามพื้น">
+        <app-sf-app-bar colorMode="Inherit" [isSticky]="false" motion="none" [options]="options()">
+          <span leading class="mark">ES</span>
+          <strong>แคตตาล็อก</strong>
+          <button trailing type="button" class="e-btn e-flat e-small">ธีม</button>
+        </app-sf-app-bar>
+      </app-catalog-variant>
+      <app-catalog-variant label="สีหลัก">
+        <app-sf-app-bar colorMode="Primary" mode="Regular" [isSticky]="false" motion="none">
+          <span leading class="mark">ES</span>
+          <strong>แคตตาล็อก</strong>
+          <button trailing type="button" class="e-btn e-flat e-small">ธีม</button>
+        </app-sf-app-bar>
+      </app-catalog-variant>
+      <app-catalog-variant label="แถบหนา">
+        <app-sf-app-bar colorMode="Dark" mode="Prominent" [isSticky]="false" motion="none">
+          <span leading class="mark">ES</span>
+          <strong>แคตตาล็อก</strong>
+          <button trailing type="button" class="e-btn e-flat e-small">ธีม</button>
+        </app-sf-app-bar>
+      </app-catalog-variant>
+      <app-catalog-variant label="แถบแน่น">
+        <app-sf-app-bar colorMode="Inherit" mode="Dense" [isSticky]="false" motion="none">
+          <span leading class="mark">ES</span>
+          <strong>แคตตาล็อก</strong>
+          <button trailing type="button" class="e-btn e-flat e-small">ธีม</button>
+        </app-sf-app-bar>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .mark {

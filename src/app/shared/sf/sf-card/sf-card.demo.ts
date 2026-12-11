@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfCardComponent, type SfCardOptions } from './sf-card';
 
 const COVER =
@@ -11,31 +12,31 @@ const COVER =
 @Component({
   selector: 'app-catalog-card-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfCardComponent],
+  imports: [SfCardComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="grid">
-      <app-sf-card
-        title="รายงานสัปดาห์"
-        subtitle="สามแผนก"
-        [horizontal]="horizontal()"
-        [options]="options()"
-        motion="none"
-      >
-        <p>สรุปตัวเลขที่รอตรวจ ส่งต่อได้เมื่อหัวหน้าแผนกยืนยัน</p>
-        <button actions type="button" class="e-btn e-primary">เปิดรายงาน</button>
-      </app-sf-card>
-      <app-sf-card title="ทีมออกแบบ" subtitle="4 คน" [horizontal]="true" [image]="cover" imageAlt="ภาพปก" motion="none">
-        <p>ภาพและคำอธิบายอยู่ข้างกัน</p>
-        <button actions type="button" class="e-btn">ดูทีม</button>
-      </app-sf-card>
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="รายงาน">
+        <app-sf-card
+          title="รายงานสัปดาห์"
+          subtitle="สามแผนก"
+          [horizontal]="horizontal()"
+          [options]="options()"
+          motion="none"
+        >
+          <p>สรุปตัวเลขที่รอตรวจ ส่งต่อได้เมื่อหัวหน้าแผนกยืนยัน</p>
+          <button actions type="button" class="e-btn e-primary">เปิดรายงาน</button>
+        </app-sf-card>
+      </app-catalog-variant>
+      <app-catalog-variant label="ทีมออกแบบ">
+        <app-sf-card title="ทีมออกแบบ" subtitle="4 คน" [horizontal]="true" [image]="cover" imageAlt="ภาพปก" motion="none">
+          <p>ภาพและคำอธิบายอยู่ข้างกัน</p>
+          <button actions type="button" class="e-btn">ดูทีม</button>
+        </app-sf-card>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
-    .grid { display: grid; gap: 16px; }
     p { margin: 0; }
-    @media (min-width: 720px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-    }
   `,
 })
 export class CardCatalogDemo {
