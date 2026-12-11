@@ -64,9 +64,6 @@ const BOUND = [
       [readonly]="view().readonly"
       [cssClass]="view().cssClass"
       [width]="view().width"
-      [itemTemplate]="view().itemTemplate"
-      [valueTemplate]="view().valueTemplate"
-      [groupTemplate]="view().groupTemplate"
       [query]="view().query"
       (change)="onChange($event)"
       (filtering)="filtering.emit($event)"
@@ -118,16 +115,27 @@ export class SfDropdownComponent {
       readonly: pick('readonly', this.readOnly()),
       cssClass: pick('cssClass', this.cssClass()),
       width: pick('width', this.width()),
-      itemTemplate: pick('itemTemplate', this.itemTemplate() ?? null),
-      valueTemplate: pick('valueTemplate', this.valueTemplate() ?? null),
-      groupTemplate: pick('groupTemplate', this.groupTemplate() ?? null),
+      itemTemplate: pick('itemTemplate', this.itemTemplate()),
+      valueTemplate: pick('valueTemplate', this.valueTemplate()),
+      groupTemplate: pick('groupTemplate', this.groupTemplate()),
       query: pick('query', this.query()),
     };
   });
 
   constructor() {
     effect(() => {
-      applySfModel(this.control(), sfModelExtra(this.options(), BOUND));
+      const control = this.control();
+      applySfModel(control, sfModelExtra(this.options(), BOUND));
+      // Do not bind null templates in the template — Syncfusion reads .elementRef on null.
+      if (!control?.element) return;
+      const view = this.view();
+      const templates: Record<string, unknown> = {};
+      if (view.itemTemplate) templates['itemTemplate'] = view.itemTemplate;
+      if (view.valueTemplate) templates['valueTemplate'] = view.valueTemplate;
+      if (view.groupTemplate) templates['groupTemplate'] = view.groupTemplate;
+      if (Object.keys(templates).length) {
+        control.setProperties(templates, true);
+      }
     });
   }
 

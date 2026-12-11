@@ -76,50 +76,52 @@ import { ViewportService } from '../core/viewport.service';
       </aside>
 
       <div class="shell-body">
-        <app-sf-app-bar class="shell-appbar-host" cssClass="shell-appbar" colorMode="Inherit" motion="none">
-          <app-sf-button
-            leading
-            variant="flat"
-            cssClass="e-round e-small e-icon-btn"
-            iconCss="e-icons e-menu"
-            [attr.aria-label]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
-            [attr.title]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
-            [stateMotion]="true"
-            (clicked)="toggleNav()"
-          />
-          <app-sf-button
-            trailing
-            variant="flat"
-            cssClass="e-round e-small e-icon-btn"
-            iconCss="e-icons e-highlight"
-            [attr.aria-label]="'ชุดสี: ' + theme.template()"
-            [attr.title]="'ชุดสี: ' + theme.template() + ' (คลิกเพื่อสลับ)'"
-            [stateMotion]="true"
-            (clicked)="theme.cycleTemplate()"
-          />
-          <app-sf-button
-            trailing
-            variant="flat"
-            cssClass="e-round e-small e-icon-btn"
-            [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
-            aria-label="สลับโหมดสว่าง/มืด"
-            title="สลับโหมดสว่าง/มืด"
-            [stateMotion]="true"
-            (clicked)="theme.toggleTheme()"
-          />
-        </app-sf-app-bar>
-        <nav #tabNav class="shell-contextual-tabs" aria-label="หน้าในส่วนนี้">
-          <span
-            class="shell-tab-indicator"
-            aria-hidden="true"
-            [class.is-ready]="tabPill().ready"
-            [style.transform]="'translate3d(' + tabPill().x + 'px, ' + tabPill().y + 'px, 0)'"
-            [style.width.px]="tabPill().width"
-          ></span>
-          @for (item of flatItems(); track item.id) {
-            <a [routerLink]="item.route" [class.is-active]="isActive(item.route)">{{ item.text }}</a>
-          }
-        </nav>
+        <header class="shell-chrome">
+          <app-sf-app-bar class="shell-appbar-host" cssClass="shell-appbar" colorMode="Inherit" motion="none">
+            <app-sf-button
+              leading
+              variant="flat"
+              cssClass="e-round e-small e-icon-btn"
+              iconCss="e-icons e-menu"
+              [attr.aria-label]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
+              [attr.title]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
+              [stateMotion]="true"
+              (clicked)="toggleNav()"
+            />
+            <app-sf-button
+              trailing
+              variant="flat"
+              cssClass="e-round e-small e-icon-btn"
+              iconCss="e-icons e-highlight"
+              [attr.aria-label]="'ชุดสี: ' + theme.template()"
+              [attr.title]="'ชุดสี: ' + theme.template() + ' (คลิกเพื่อสลับ)'"
+              [stateMotion]="true"
+              (clicked)="theme.cycleTemplate()"
+            />
+            <app-sf-button
+              trailing
+              variant="flat"
+              cssClass="e-round e-small e-icon-btn"
+              [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
+              aria-label="สลับโหมดสว่าง/มืด"
+              title="สลับโหมดสว่าง/มืด"
+              [stateMotion]="true"
+              (clicked)="theme.toggleTheme()"
+            />
+          </app-sf-app-bar>
+          <nav #tabNav class="shell-contextual-tabs" aria-label="หน้าในส่วนนี้">
+            <span
+              class="shell-tab-indicator"
+              aria-hidden="true"
+              [class.is-ready]="tabPill().ready"
+              [style.transform]="'translate3d(' + tabPill().x + 'px, ' + tabPill().y + 'px, 0)'"
+              [style.width.px]="tabPill().width"
+            ></span>
+            @for (item of flatItems(); track item.id) {
+              <a [routerLink]="item.route" [class.is-active]="isActive(item.route)">{{ item.text }}</a>
+            }
+          </nav>
+        </header>
         <main
           class="shell-main"
           [class.route-swap]="!supportsViewTransition && routeTick() % 2 === 0"
@@ -127,25 +129,35 @@ import { ViewportService } from '../core/viewport.service';
         >
           <router-outlet />
         </main>
+        <footer class="shell-footer">
+          <span class="shell-footer__brand">Enterprise Shell</span>
+          <span class="shell-footer__meta">พื้นที่ทำงาน · แคตตาล็อก Syncfusion</span>
+        </footer>
       </div>
     </div>
     <ejs-toast #toast position="toastPosition" [showCloseButton]="true" />
   `,
   styles: `
+    :host {
+      display: block;
+      height: 100dvh;
+      height: 100vh;
+      overflow: hidden;
+    }
     .shell {
       display: flex;
-      min-height: 100vh;
-      min-height: 100dvh;
+      height: 100%;
+      max-height: 100%;
+      overflow: hidden;
       position: relative;
       z-index: var(--z-base);
     }
     .shell-nav {
       width: var(--shell-nav-width);
       flex: 0 0 var(--shell-nav-width);
-      min-height: 100vh;
-      min-height: 100dvh;
-      position: sticky;
-      top: 0;
+      height: 100%;
+      max-height: 100%;
+      position: relative;
       display: flex;
       flex-direction: column;
       padding: var(--space-4) var(--space-3);
@@ -168,6 +180,7 @@ import { ViewportService } from '../core/viewport.service';
       gap: 10px;
       margin-bottom: 18px;
       padding: 0 6px;
+      flex: none;
     }
     .shell-brand__mark {
       width: 32px;
@@ -187,7 +200,15 @@ import { ViewportService } from '../core/viewport.service';
       letter-spacing: var(--tracking-label);
       opacity: 0.75;
     }
-    .shell-nav__list { position: relative; }
+    .shell-nav__list {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
     .shell-nav__indicator {
       position: absolute;
       left: 0;
@@ -229,23 +250,34 @@ import { ViewportService } from '../core/viewport.service';
     }
     .shell.is-collapsed .shell-nav__item { justify-content: center; }
     .shell-nav__foot {
-      margin-top: auto;
+      flex: none;
+      margin-top: var(--space-3);
       display: flex;
       flex-direction: column;
       gap: var(--space-2);
-      padding: var(--space-2) var(--space-1);
+      padding: var(--space-2) var(--space-1) 0;
+      border-top: 1px solid color-mix(in srgb, var(--nav-ink) 12%, transparent);
     }
     .shell-body {
       flex: 1;
       min-width: 0;
+      min-height: 0;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       background: transparent;
     }
-    .shell-appbar-host {
+    .shell-chrome {
+      flex: none;
       position: sticky;
       top: 0;
       z-index: var(--z-sticky);
+      backdrop-filter: var(--blur-glass);
+      background: color-mix(in srgb, var(--paper) 82%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .shell-appbar-host {
+      display: block;
     }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
       color: var(--nav-ink);
@@ -299,11 +331,40 @@ import { ViewportService } from '../core/viewport.service';
       font-weight: 700;
     }
     .shell-main {
-      padding: var(--shell-main-pad);
-      padding-bottom: calc(var(--shell-main-pad) + var(--safe-bottom));
+      flex: 1 1 auto;
+      min-height: 0;
       min-width: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--shell-main-pad);
       width: min(100%, var(--content-max) + var(--shell-main-pad) * 2);
       margin-inline: auto;
+      scrollbar-gutter: stable;
+    }
+    .shell-footer {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      min-height: var(--shell-footer-height);
+      padding: 8px var(--shell-main-pad);
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      backdrop-filter: var(--blur-soft);
+      color: var(--muted);
+      font-size: var(--text-xs, 12px);
+    }
+    .shell-footer__brand {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .shell-footer__meta {
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .shell-backdrop {
       position: fixed;
@@ -320,10 +381,14 @@ import { ViewportService } from '../core/viewport.service';
     @media (max-width: 640px) {
       .shell-nav {
         position: fixed;
+        inset-block: 0;
+        left: 0;
         z-index: var(--z-nav);
         transform: translateX(-110%);
         width: min(var(--shell-nav-width), 86vw);
         flex-basis: auto;
+        height: 100dvh;
+        max-height: 100dvh;
         box-shadow: var(--shadow-floating);
       }
       .shell-nav.is-open { transform: none; }
@@ -332,11 +397,12 @@ import { ViewportService } from '../core/viewport.service';
       }
       .shell-main {
         padding: var(--shell-main-pad-mobile);
-        padding-bottom: calc(72px + var(--safe-bottom));
       }
-      .shell-contextual-tabs {
+      .shell-contextual-tabs,
+      .shell-footer {
         padding-inline: var(--shell-main-pad-mobile);
       }
+      .shell-footer__meta { display: none; }
     }
   `,
 })

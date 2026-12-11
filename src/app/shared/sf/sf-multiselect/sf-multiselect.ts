@@ -75,8 +75,6 @@ const BOUND = [
       [allowCustomValue]="view().allowCustomValue"
       [enableVirtualization]="view().enableVirtualization"
       [enableGroupCheckBox]="view().enableGroupCheckBox"
-      [itemTemplate]="view().itemTemplate"
-      [groupTemplate]="view().groupTemplate"
       [showClearButton]="view().showClearButton"
       [filterType]="view().filterType"
       [query]="view().query"
@@ -139,8 +137,8 @@ export class SfMultiSelectComponent {
       allowCustomValue: pick('allowCustomValue', this.allowCustomValue()),
       enableVirtualization: pick('enableVirtualization', this.enableVirtualization()),
       enableGroupCheckBox: pick('enableGroupCheckBox', this.enableGroupCheckBox()),
-      itemTemplate: pick('itemTemplate', this.itemTemplate() ?? null),
-      groupTemplate: pick('groupTemplate', this.groupTemplate() ?? null),
+      itemTemplate: pick('itemTemplate', this.itemTemplate()),
+      groupTemplate: pick('groupTemplate', this.groupTemplate()),
       showClearButton: pick('showClearButton', this.showClearButton()),
       filterType: pick('filterType', this.filterType()),
       query: pick('query', this.query()),
@@ -149,7 +147,17 @@ export class SfMultiSelectComponent {
 
   constructor() {
     effect(() => {
-      applySfModel(this.control(), sfModelExtra(this.options(), BOUND));
+      const control = this.control();
+      applySfModel(control, sfModelExtra(this.options(), BOUND));
+      // Do not bind null templates in the template — Syncfusion reads .elementRef on null.
+      if (!control?.element) return;
+      const view = this.view();
+      const templates: Record<string, unknown> = {};
+      if (view.itemTemplate) templates['itemTemplate'] = view.itemTemplate;
+      if (view.groupTemplate) templates['groupTemplate'] = view.groupTemplate;
+      if (Object.keys(templates).length) {
+        control.setProperties(templates, true);
+      }
     });
   }
 

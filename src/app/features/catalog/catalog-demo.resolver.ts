@@ -13,7 +13,7 @@ export interface CatalogDemoResolved {
  * snapshots the incoming screen, not the loading line.
  */
 export const catalogDemoResolver: ResolveFn<CatalogDemoResolved> = (route) => {
-  const entry = catalogEntryById(route.paramMap.get('id') ?? '');
+  const entry = catalogEntryById(route.paramMap.get('id') ?? route.paramMap.get('demo') ?? '');
   if (!entry) return { component: null, error: '' };
   return from(entry.demo()).pipe(
     map((component) => ({ component, error: '' })),

@@ -222,15 +222,26 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
     .ws-aside__mobile-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .ws-aside__mobile-pill { font-size: 12px; font-weight: 600; color: var(--primary-bright); }
     @media (min-width: 1100px) {
+      /* Stick inside .shell-main (the page scrollport), not the document. */
       .ws-aside--right:not(.is-locked) .ws-aside__panel:not(.is-collapsed),
       .ws-aside--left-nav:not(.is-locked) .ws-subnav {
         position: sticky;
-        top: 112px;
-        max-height: calc(100vh - 128px);
+        top: 0;
+        align-self: start;
+        max-height: calc(
+          100dvh - var(--shell-chrome-top, 96px) - var(--shell-footer-height, 44px) - var(--shell-main-pad, 16px) * 2
+        );
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      .ws-aside--left-nav:not(.is-locked) .ws-subnav__list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
       }
       .ws-aside.is-locked {
-        height: calc(100vh - var(--ws-chrome-offset, 148px));
-        max-height: calc(100vh - var(--ws-chrome-offset, 148px));
+        height: calc(100dvh - var(--ws-chrome-offset, 148px));
+        max-height: calc(100dvh - var(--ws-chrome-offset, 148px));
         overflow: hidden;
       }
     }

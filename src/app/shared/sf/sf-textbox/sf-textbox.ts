@@ -95,13 +95,15 @@ export class SfTextboxComponent {
       const options = this.options();
       if (!control?.element) return;
       sfPassThrough(control, options, BOUND);
-      control.setProperties(
-        {
-          prependTemplate: sfIconTemplate(options.prependIcon ?? this.prependIcon(), options.prependTemplate) ?? null,
-          appendTemplate: sfIconTemplate(options.appendIcon ?? this.appendIcon(), options.appendTemplate) ?? null,
-        },
-        true,
-      );
+      // Syncfusion template setters crash on null (read elementRef). Only pass real templates.
+      const templates: Record<string, string | Function> = {};
+      const prepend = sfIconTemplate(options.prependIcon ?? this.prependIcon(), options.prependTemplate);
+      const append = sfIconTemplate(options.appendIcon ?? this.appendIcon(), options.appendTemplate);
+      if (prepend) templates['prependTemplate'] = prepend;
+      if (append) templates['appendTemplate'] = append;
+      if (Object.keys(templates).length) {
+        control.setProperties(templates, true);
+      }
     });
   }
 

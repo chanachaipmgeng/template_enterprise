@@ -60,6 +60,9 @@
   --shell-main-pad: var(--space-4);
   --shell-main-pad-mobile: var(--space-3);
   --shell-aside-width: 300px;
+  /* App chrome outside the scrolling main pane (appbar + tabs + footer). */
+  --shell-chrome-top: 96px;
+  --shell-footer-height: 44px;
   --bp-sm: 640px;
   --bp-md: 900px;
   --bp-lg: 1100px;
