@@ -1,0 +1,30 @@
+- generic [ref=e4]:
+  - button "โหมดสว่าง" [ref=e5]
+  - generic [ref=e6]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - heading "พื้นที่ทำงานที่ต่อกันได้ เริ่มจากโครงเดียวกัน" [level=2] [ref=e12]
+        - paragraph [ref=e13]: กล่องงาน เอกสาร ทีม และรายงานไหลเข้าศูนย์กลางเดียวกัน
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - button [ref=e16]:
+            - strong [ref=e17]: กล่องงาน
+            - text: รับรายการเข้า
+          - button [ref=e18]:
+            - strong [ref=e19]: เอกสาร
+            - text: ไฟล์และแบบฟอร์ม
+        - generic [ref=e20]:
+          - generic [ref=e21]: ศูนย์กลาง
+          - strong [ref=e22]: Enterprise
+        - generic [ref=e23]:
+          - button [ref=e24]:
+            - strong [ref=e25]: ทีม
+            - text: สิทธิ์และบทบาท
+          - button [ref=e26]:
+            - strong [ref=e27]: รายงาน
+            - text: สรุปสถานะ
+    - generic [ref=e30]:
+      - paragraph [ref=e31]: เทมเพลตองค์กร
+      - heading "เข้าสู่ระบบ" [level=1] [ref=e32]
+      - paragraph [ref=e33]: ใช้บัญชีเดโมเพื่อดูโครงหน้าจอ เมนู และชุดคอมโพเนนต์
+      - button "เข้าใช้แบบเดโม" [ref=e34]

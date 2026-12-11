@@ -21,4 +21,11 @@ export { WorkspaceAsidebarComponent, type AsideNavItem, type WorkspaceAsideMode 
 export { DetailDrawerComponent } from './detail-drawer/detail-drawer';
 export { DateThaiPipe, DateTimePipe, formatDateOnly, formatDateTime, formatThaiDate, parseDate } from './date-format';
 export { EcosystemHubComponent, DEFAULT_ECOSYSTEM_NODES } from './ecosystem-hub/ecosystem-hub';
+export { PersonAvatarComponent, type PersonAvatarSize } from './person-avatar/person-avatar';
+export {
+  ProfileCardComponent,
+  type ProfileCardBadge,
+  type ProfileCardStat,
+  type ProfileCardVariant,
+} from './profile-card/profile-card';
 export { CountUpDirective } from '../motion/count-up';

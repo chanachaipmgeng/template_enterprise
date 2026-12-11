@@ -1,0 +1,157 @@
+- generic [ref=e36]:
+  - complementary [ref=e37]:
+    - generic [ref=e38]:
+      - generic [ref=e39]: ES
+      - strong [ref=e40]: Enterprise
+    - navigation [ref=e41]:
+      - paragraph [ref=e42]: พื้นที่ทำงาน
+      - link "หน้าแรก" [ref=e43] [cursor=pointer]:
+        - /url: /home
+      - link "รายการ" [ref=e45] [cursor=pointer]:
+        - /url: /records
+      - link "ชุดคอมโพเนนต์" [ref=e47] [cursor=pointer]:
+        - /url: /showcase
+      - link "แคตตาล็อก" [ref=e49] [cursor=pointer]:
+        - /url: /catalog
+      - link "ตั้งค่า" [ref=e51] [cursor=pointer]:
+        - /url: /settings
+    - generic [ref=e53]:
+      - generic [ref=e54]: ผู้ใช้เดโม
+      - button "ออกจากระบบ" [ref=e55]
+  - generic [ref=e56]:
+    - banner [ref=e57]:
+      - button "พับเมนู" [ref=e58] [cursor=pointer]
+      - button "สลับธีม" [ref=e59] [cursor=pointer]
+    - navigation "หน้าในส่วนนี้" [ref=e60]:
+      - link "หน้าแรก" [ref=e61] [cursor=pointer]:
+        - /url: /home
+      - link "รายการ" [ref=e62] [cursor=pointer]:
+        - /url: /records
+      - link "ชุดคอมโพเนนต์" [ref=e63] [cursor=pointer]:
+        - /url: /showcase
+      - link "แคตตาล็อก" [ref=e64] [cursor=pointer]:
+        - /url: /catalog
+      - link "ตั้งค่า" [ref=e65] [cursor=pointer]:
+        - /url: /settings
+    - main [ref=e66]:
+      - generic [ref=e69]:
+        - generic "หน้าแรก" [ref=e72]:
+          - region "หัวหน้าและดัชนี" [ref=e76]:
+            - generic [ref=e77]:
+              - paragraph [ref=e78]: พื้นที่ทำงาน
+              - generic [ref=e79]:
+                - heading "หน้าแรก" [level=1] [ref=e81]
+                - generic [ref=e82]: เดโม
+              - paragraph [ref=e83]: ภาพรวมงานของทีมในพื้นที่เดียวกัน
+            - generic [ref=e84]: พร้อมใช้งาน
+        - generic [ref=e90]:
+          - generic "กำลังทำ" [ref=e91]:
+            - article [ref=e94]:
+              - generic [ref=e96]:
+                - generic [ref=e97]: กำลังทำ
+                - generic [ref=e98]: "+3"
+              - strong [ref=e101]: "18"
+              - progressbar [ref=e102]
+              - img [ref=e106]:
+                - generic "Area series with7data points" [ref=e108]
+              - generic [ref=e110]: เทียบสัปดาห์ก่อน
+          - generic "เสร็จแล้ว" [ref=e111]:
+            - article [ref=e114]:
+              - generic [ref=e116]:
+                - generic [ref=e117]: เสร็จแล้ว
+                - generic [ref=e118]:
+                  - generic [ref=e119]: เป้า
+                  - generic [ref=e120]: "+6"
+              - strong [ref=e122]: "42"
+              - progressbar [ref=e123]
+              - img [ref=e127]:
+                - generic "Area series with7data points" [ref=e129]
+              - generic [ref=e131]: ปิดในรอบนี้
+          - generic "รอตรวจ" [ref=e132]:
+            - article [ref=e135]:
+              - generic [ref=e137]:
+                - generic [ref=e138]: รอตรวจ
+                - generic [ref=e139]: "-1"
+              - strong [ref=e142]: "6"
+              - progressbar [ref=e143]
+              - img [ref=e147]:
+                - generic "Line series with7data points" [ref=e149]
+              - generic [ref=e150]: รอผู้ดูแล
+          - generic "สมาชิก" [ref=e151]:
+            - article [ref=e154]:
+              - generic [ref=e156]:
+                - generic [ref=e157]: สมาชิก
+                - generic [ref=e158]: คงที่
+              - strong [ref=e160]: "9"
+              - img [ref=e163]:
+                - generic [ref=e164]:
+                  - 'img "1 : 8" [ref=e165]'
+                  - 'img "2 : 8" [ref=e166]'
+                  - 'img "3 : 9" [ref=e167]'
+                  - 'img "4 : 9" [ref=e168]'
+                  - 'img "5 : 9" [ref=e169]'
+                  - 'img "6 : 9" [ref=e170]'
+                  - 'img "7 : 9" [ref=e171]'
+              - generic [ref=e172]: ในทีมตัวอย่าง
+        - generic [ref=e174]:
+          - generic [ref=e176]:
+            - article [ref=e179]:
+              - heading "ปริมาณรายการรายวัน" [level=2] [ref=e180]
+              - region ". Syncfusion interactive chart." [ref=e185]:
+                - img "Interactive chart" [ref=e186]:
+                  - generic [ref=e189]:
+                    - generic [ref=e191]:
+                      - generic [ref=e192]: จ.
+                      - generic [ref=e193]: อ.
+                      - generic [ref=e194]: พ.
+                      - generic [ref=e195]: พฤ.
+                      - generic [ref=e196]: ศ.
+                    - generic [ref=e198]:
+                      - generic [ref=e199]: "0"
+                      - generic [ref=e200]: "5"
+                      - generic [ref=e201]: "10"
+                      - generic [ref=e202]: "15"
+                      - generic [ref=e203]: "20"
+                  - generic [ref=e204]:
+                    - region "เปิดใหม่,Column series with 5 data points" [ref=e205]:
+                      - img "จ.:8, เปิดใหม่" [ref=e206]
+                      - img "อ.:12, เปิดใหม่" [ref=e207]
+                      - img "พ.:9, เปิดใหม่" [ref=e208]
+                      - img "พฤ.:14, เปิดใหม่" [ref=e209]
+                      - img "ศ.:11, เปิดใหม่" [ref=e210]
+                    - region "ปิดแล้ว,Spline series with 5 data points" [ref=e211]
+                    - generic [ref=e213]:
+                      - 'img "จ.: 5, ปิดแล้ว" [ref=e214]'
+                      - 'img "อ.: 9, ปิดแล้ว" [ref=e215]'
+                      - 'img "พ.: 7, ปิดแล้ว" [ref=e216]'
+                      - 'img "พฤ.: 11, ปิดแล้ว" [ref=e217]'
+                      - 'img "ศ.: 13, ปิดแล้ว" [ref=e218]'
+                  - generic [ref=e222]:
+                    - button "เปิดใหม่ series is showing, press enter to hide the เปิดใหม่ series" [pressed] [ref=e223] [cursor=pointer]:
+                      - generic [ref=e225]: เปิดใหม่
+                    - button "ปิดแล้ว series is showing, press enter to hide the ปิดแล้ว series" [pressed] [ref=e226] [cursor=pointer]:
+                      - generic [ref=e228]: ปิดแล้ว
+            - generic "กิจกรรมล่าสุด" [ref=e229]:
+              - generic [ref=e232]:
+                - generic [ref=e233]:
+                  - generic [ref=e234]:
+                    - generic [ref=e235]: กิจกรรมล่าสุด
+                    - paragraph [ref=e236]: ตัวอย่างข้อมูลในเครื่อง
+                  - generic [ref=e237]: สด
+                - list [ref=e241]:
+                  - listitem [ref=e242]:
+                    - strong [ref=e243]: อัปเดตรายการสัญญาฉบับร่าง
+                    - generic [ref=e244]: วันนี้ 09:20
+                  - listitem [ref=e245]:
+                    - strong [ref=e246]: ส่งรายงานประจำสัปดาห์
+                    - generic [ref=e247]: เมื่อวาน 16:05
+                  - listitem [ref=e248]:
+                    - strong [ref=e249]: เพิ่มสมาชิกทีมปฏิบัติการ
+                    - generic [ref=e250]: เมื่อวาน 11:40
+          - complementary "สรุปวันนี้" [ref=e251]:
+            - generic [ref=e252]:
+              - generic [ref=e253]:
+                - heading "สรุปวันนี้" [level=3] [ref=e254]
+                - paragraph [ref=e255]: รายการล่าสุดของทีม
+              - button "พับแผงด้านข้าง" [ref=e259] [cursor=pointer]
+            - paragraph [ref=e262]: แผงนี้ใช้วางตัวกรองหรือสรุปสั้น ๆ ของหน้า โดยไม่บังคับทุกหน้าต้องมี
