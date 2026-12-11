@@ -2,12 +2,25 @@ import { Injectable, computed, signal } from '@angular/core';
 
 export type AppTheme = 'dark' | 'light';
 
+/** Accent templates — CSS lives in `src/styles/tokens/_semantic.scss`. */
+export type ShellTemplate = 'royal' | 'ocean' | 'forest' | 'sunset';
+
+export const SHELL_TEMPLATES: readonly { id: ShellTemplate; label: string }[] = [
+  { id: 'royal', label: 'รอยัล' },
+  { id: 'ocean', label: 'โอเชียน' },
+  { id: 'forest', label: 'ฟอเรสต์' },
+  { id: 'sunset', label: 'ซันเซ็ต' },
+] as const;
+
 const SF_THEME_VERSION = '2.4.0';
+const TEMPLATE_KEY = 'md-shell-template';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly _theme = signal<AppTheme>('dark');
+  private readonly _template = signal<ShellTemplate>('royal');
   readonly theme = this._theme.asReadonly();
+  readonly template = this._template.asReadonly();
   readonly isDark = computed(() => this._theme() === 'dark');
   readonly sfTheme = computed(() => (this._theme() === 'dark' ? 'Tailwind3Dark' : 'Tailwind3'));
 
@@ -21,6 +34,7 @@ export class ThemeService {
     }
     const urlParams = new URLSearchParams(window.location.search);
     const qTheme = urlParams.get('theme') as AppTheme | null;
+    const qTemplate = urlParams.get('template') as ShellTemplate | null;
     const saved =
       qTheme === 'light' || qTheme === 'dark'
         ? qTheme
@@ -30,10 +44,40 @@ export class ThemeService {
     } else {
       this.applyTheme('dark');
     }
+
+    const savedTemplate =
+      qTemplate && SHELL_TEMPLATES.some((t) => t.id === qTemplate)
+        ? qTemplate
+        : (localStorage.getItem(TEMPLATE_KEY) as ShellTemplate | null);
+    if (savedTemplate && SHELL_TEMPLATES.some((t) => t.id === savedTemplate)) {
+      this.applyTemplate(savedTemplate);
+    } else {
+      this.applyTemplate('royal');
+    }
   }
 
   toggleTheme(): void {
     this.applyTheme(this._theme() === 'dark' ? 'light' : 'dark');
+  }
+
+  cycleTemplate(): void {
+    const list = SHELL_TEMPLATES;
+    const idx = list.findIndex((t) => t.id === this._template());
+    const next = list[(idx + 1) % list.length]?.id ?? 'royal';
+    this.applyTemplate(next);
+  }
+
+  applyTemplate(id: ShellTemplate): void {
+    this._template.set(id);
+    if (typeof window === 'undefined') {
+      return;
+    }
+    try {
+      localStorage.setItem(TEMPLATE_KEY, id);
+    } catch {
+      /* storage may be blocked */
+    }
+    document.documentElement.dataset['shellTemplate'] = id;
   }
 
   applyTheme(mode: AppTheme): void {
@@ -77,9 +121,7 @@ export class ThemeService {
     if (linkEl && !linkEl.getAttribute('href')?.endsWith(targetHref)) {
       linkEl.addEventListener('load', finishSwitch, { once: true });
       linkEl.href = targetHref;
-      setTimeout(finishSwitch, 120);
-    } else {
-      finishSwitch();
     }
+    setTimeout(finishSwitch, 120);
   }
 }

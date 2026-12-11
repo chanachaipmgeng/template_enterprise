@@ -1,0 +1,80 @@
+/* Shared scales — not theme-specific. Override via CSS vars on :root / [data-shell-template]. */
+
+:root {
+  /* Space (4px base) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* Type */
+  --font-sans: Sarabun, 'Leelawadee UI', Tahoma, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --leading-tight: 1.25;
+  --leading-snug: 1.45;
+  --leading-relaxed: 1.65;
+  --tracking-label: 0.04em;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-pill: 9999px;
+  --radius-tile: var(--radius-sm);
+  --radius-nested: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-panel: var(--radius-xl);
+  --radius-rail: var(--radius-2xl);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-nordic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-instant: 90ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-slow: 320ms;
+  --dur-deliberate: 460ms;
+
+  /* Layout */
+  --shell-nav-width: 244px;
+  --shell-nav-collapsed: 64px;
+  --shell-main-pad: var(--space-4);
+  --shell-main-pad-mobile: var(--space-3);
+  --shell-aside-width: 300px;
+  --bp-sm: 640px;
+  --bp-md: 900px;
+  --bp-lg: 1100px;
+  --bp-xl: 1280px;
+  --content-max: 1280px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Elevation blur */
+  --blur-glass: blur(20px) saturate(165%);
+  --blur-soft: blur(28px) saturate(140%);
+
+  /* Z */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-drawer: 1100;
+  --z-nav: 1200;
+  --z-toast: 1400;
+}

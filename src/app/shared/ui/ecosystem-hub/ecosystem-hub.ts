@@ -34,21 +34,21 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
       }
       <div class="eco__stage">
         <svg viewBox="0 0 640 220" aria-hidden="true">
-          <ellipse cx="320" cy="110" rx="250" ry="78" fill="none" stroke="rgba(167,139,250,0.35)" />
-          <path id="ecoL0" d="M 90 48 C 190 48, 230 100, 292 108" fill="none" stroke="#6382f6" stroke-dasharray="3 5" />
-          <path id="ecoL1" d="M 90 172 C 190 172, 230 122, 292 114" fill="none" stroke="#fb7185" stroke-dasharray="3 5" />
-          <path id="ecoR0" d="M 550 48 C 450 48, 410 100, 348 108" fill="none" stroke="#38bdf8" stroke-dasharray="3 5" />
-          <path id="ecoR1" d="M 550 172 C 450 172, 410 122, 348 114" fill="none" stroke="#c084fc" stroke-dasharray="3 5" />
-          <circle r="3" fill="#93c5fd">
+          <ellipse cx="320" cy="110" rx="250" ry="78" fill="none" stroke="color-mix(in srgb, var(--ai-accent) 35%, transparent)" />
+          <path id="ecoL0" d="M 90 48 C 190 48, 230 100, 292 108" fill="none" stroke="var(--primary-bright)" stroke-dasharray="3 5" />
+          <path id="ecoL1" d="M 90 172 C 190 172, 230 122, 292 114" fill="none" stroke="var(--rose)" stroke-dasharray="3 5" />
+          <path id="ecoR0" d="M 550 48 C 450 48, 410 100, 348 108" fill="none" stroke="var(--cyan)" stroke-dasharray="3 5" />
+          <path id="ecoR1" d="M 550 172 C 450 172, 410 122, 348 114" fill="none" stroke="var(--violet)" stroke-dasharray="3 5" />
+          <circle r="3" fill="var(--primary-bright)">
             <animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#ecoL0" /></animateMotion>
           </circle>
-          <circle r="3" fill="#fda4af">
+          <circle r="3" fill="var(--rose)">
             <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ecoL1" /></animateMotion>
           </circle>
-          <circle r="3" fill="#7dd3fc">
+          <circle r="3" fill="var(--cyan)">
             <animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#ecoR0" /></animateMotion>
           </circle>
-          <circle r="3" fill="#ddd6fe">
+          <circle r="3" fill="var(--violet)">
             <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#ecoR1" /></animateMotion>
           </circle>
         </svg>
@@ -103,9 +103,13 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
       display: grid;
       place-content: center;
       text-align: center;
-      background: radial-gradient(circle at 30% 20%, rgba(99, 130, 246, 0.35), rgba(12, 15, 28, 0.92));
+      background: radial-gradient(
+        circle at 30% 20%,
+        color-mix(in srgb, var(--primary-bright) 35%, transparent),
+        color-mix(in srgb, var(--surface) 92%, #000)
+      );
       border: 1px solid var(--border-glow);
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.28);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--ai-accent) 28%, transparent);
     }
     .eco__core span { font-size: 11px; color: var(--muted); }
     @media (max-width: 640px) {

@@ -41,7 +41,7 @@ import {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .pw-shell { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .pw-shell { display: flex; flex-direction: column; gap: var(--space-4, 16px); min-width: 0; }
     .pw-head:empty,
     .pw-kpi:empty,
     .pw-tabs:empty,

@@ -1,0 +1,42 @@
+/* Ambient background — driven by semantic atmosphere tokens. */
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft mesh wash (both modes) */
+body::before {
+  background:
+    radial-gradient(980px 520px at 8% -8%, var(--atmosphere-a), transparent 62%),
+    radial-gradient(820px 480px at 108% 4%, var(--atmosphere-b), transparent 58%),
+    radial-gradient(640px 420px at 72% 108%, var(--atmosphere-c), transparent 55%);
+  opacity: 1;
+}
+
+/* Star dust (dark only; light sets --atmosphere-stars: 0) */
+body::after {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 72% 28%, color-mix(in srgb, var(--ai-accent) 55%, white), transparent),
+    radial-gradient(1px 1px at 38% 76%, color-mix(in srgb, var(--cyan) 50%, white), transparent),
+    radial-gradient(1.5px 1.5px at 88% 64%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(1px 1px at 54% 42%, rgba(255, 255, 255, 0.18), transparent);
+  opacity: var(--atmosphere-stars, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    transition: none;
+  }
+}

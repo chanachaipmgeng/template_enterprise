@@ -27,14 +27,7 @@
   border-bottom: 1px solid var(--border-glass);
 }
 
-.e-sidebar.shell-nav {
-  background: linear-gradient(180deg, #2746b3 0%, #3b60dc 100%) !important;
-  color: #ffffff !important;
-}
-
-body.e-dark-mode .e-sidebar.shell-nav {
-  background: linear-gradient(180deg, #10162c 0%, #0c1224 100%) !important;
-}
+/* Legacy e-sidebar shell chrome — unused; app-shell uses <aside class="shell-nav"> + tokens. */
 
 @media (max-width: 640px) {
   .e-dialog {

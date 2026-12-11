@@ -91,9 +91,19 @@ import { ViewportService } from '../core/viewport.service';
             trailing
             variant="flat"
             cssClass="e-round e-small e-icon-btn"
+            iconCss="e-icons e-highlight"
+            [attr.aria-label]="'ชุดสี: ' + theme.template()"
+            [attr.title]="'ชุดสี: ' + theme.template() + ' (คลิกเพื่อสลับ)'"
+            [stateMotion]="true"
+            (clicked)="theme.cycleTemplate()"
+          />
+          <app-sf-button
+            trailing
+            variant="flat"
+            cssClass="e-round e-small e-icon-btn"
             [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
-            aria-label="สลับธีม"
-            title="สลับธีม"
+            aria-label="สลับโหมดสว่าง/มืด"
+            title="สลับโหมดสว่าง/มืด"
             [stateMotion]="true"
             (clicked)="theme.toggleTheme()"
           />
@@ -122,42 +132,68 @@ import { ViewportService } from '../core/viewport.service';
     <ejs-toast #toast position="toastPosition" [showCloseButton]="true" />
   `,
   styles: `
-    .shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
-    .shell-nav {
-      width: 244px;
-      flex: 0 0 244px;
+    .shell {
+      display: flex;
       min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      z-index: var(--z-base);
+    }
+    .shell-nav {
+      width: var(--shell-nav-width);
+      flex: 0 0 var(--shell-nav-width);
+      min-height: 100vh;
+      min-height: 100dvh;
       position: sticky;
       top: 0;
       display: flex;
       flex-direction: column;
-      padding: 16px 12px;
-      color: #fff;
-      background: linear-gradient(180deg, #2746b3 0%, #3b60dc 100%);
+      padding: var(--space-4) var(--space-3);
+      color: var(--nav-ink);
+      background: linear-gradient(180deg, var(--nav-grad-from) 0%, var(--nav-grad-to) 100%);
+      border-right: 1px solid color-mix(in srgb, var(--nav-ink) 8%, transparent);
       transition:
         width var(--dur-base) var(--ease-crisp),
         flex-basis var(--dur-base) var(--ease-crisp),
-        transform 280ms var(--ease-nordic);
+        transform 280ms var(--ease-nordic),
+        background var(--dur-slow) var(--ease-crisp);
     }
-    :host-context(.e-dark-mode) .shell-nav,
-    :host-context(html.e-dark-mode) .shell-nav {
-      background: linear-gradient(180deg, #12182c 0%, #0c1222 100%);
-      border-right: 1px solid var(--border-glass);
+    .shell.is-collapsed .shell-nav {
+      width: var(--shell-nav-collapsed);
+      flex-basis: var(--shell-nav-collapsed);
     }
-    .shell.is-collapsed .shell-nav { width: 64px; flex-basis: 64px; }
-    .shell-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 0 6px; }
+    .shell-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
     .shell-brand__mark {
-      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-      background: #fff; color: #2746b3; font-weight: 700; font-size: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-xs);
+      display: grid;
+      place-items: center;
+      background: var(--nav-brand-mark-bg);
+      color: var(--nav-brand-mark-ink);
+      font-weight: 700;
+      font-size: var(--text-xs);
+      box-shadow: 0 6px 16px -8px color-mix(in srgb, #000 55%, transparent);
     }
-    .shell-nav__label { margin: 8px 8px 6px; font-size: 11px; letter-spacing: 0.04em; opacity: 0.75; }
+    .shell-nav__label {
+      margin: 8px 8px 6px;
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-label);
+      opacity: 0.75;
+    }
     .shell-nav__list { position: relative; }
     .shell-nav__indicator {
       position: absolute;
       left: 0;
       top: 0;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.16);
+      border-radius: var(--radius-nested);
+      background: var(--nav-pill);
       pointer-events: none;
       opacity: 0;
       z-index: 0;
@@ -173,35 +209,68 @@ import { ViewportService } from '../core/viewport.service';
     .shell-nav__item {
       position: relative;
       z-index: 1;
-      display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.82); text-decoration: none;
-      padding: 9px 10px; border-radius: 12px; margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--nav-ink-muted);
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: var(--radius-nested);
+      margin-bottom: 4px;
       transition: color 220ms var(--ease-nordic), background-color 220ms var(--ease-nordic);
     }
-    .shell-nav__item:hover { color: #fff; background: rgba(255,255,255,0.08); }
-    .shell-nav__item.is-active { color: #fff; background: transparent; }
+    .shell-nav__item:hover {
+      color: var(--nav-ink);
+      background: color-mix(in srgb, var(--nav-ink) 8%, transparent);
+    }
+    .shell-nav__item.is-active {
+      color: var(--nav-ink);
+      background: transparent;
+    }
     .shell.is-collapsed .shell-nav__item { justify-content: center; }
-    .shell-nav__foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 4px; }
-    .shell-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .shell-appbar-host { position: sticky; top: 0; z-index: 100; }
+    .shell-nav__foot {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-1);
+    }
+    .shell-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+    }
+    .shell-appbar-host {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+    }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.55);
+      color: var(--nav-ink);
+      border-color: color-mix(in srgb, var(--nav-ink) 55%, transparent);
       background: transparent;
     }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
+      color: var(--nav-ink);
+      background: color-mix(in srgb, var(--nav-ink) 12%, transparent);
     }
     .shell-contextual-tabs {
       position: relative;
-      display: flex; gap: 4px; padding: 8px 16px 0; overflow-x: auto;
+      display: flex;
+      gap: 4px;
+      padding: var(--space-2) var(--shell-main-pad) 0;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .shell-contextual-tabs::-webkit-scrollbar { display: none; }
     .shell-tab-indicator {
       position: absolute;
       left: 0;
       bottom: 0;
       height: 2px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: var(--primary-bright);
       pointer-events: none;
       opacity: 0;
@@ -211,24 +280,63 @@ import { ViewportService } from '../core/viewport.service';
       transition:
         transform 320ms var(--ease-nordic),
         width 320ms var(--ease-nordic),
-        opacity 160ms ease;
+        opacity 160ms ease,
+        background-color var(--dur-base) var(--ease-crisp);
     }
     .shell-contextual-tabs a {
-      color: var(--muted); text-decoration: none; padding: 8px 10px; border-bottom: 2px solid transparent;
-      white-space: nowrap; min-height: 40px; display: inline-flex; align-items: center;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
       transition: color 220ms var(--ease-nordic);
     }
-    .shell-contextual-tabs a.is-active { color: var(--ink); font-weight: 700; }
-    .shell-main { padding: 16px; min-width: 0; }
-    .shell-backdrop { position: fixed; inset: 0; border: 0; background: rgba(0,0,0,0.45); z-index: 1190; }
+    .shell-contextual-tabs a.is-active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .shell-main {
+      padding: var(--shell-main-pad);
+      padding-bottom: calc(var(--shell-main-pad) + var(--safe-bottom));
+      min-width: 0;
+      width: min(100%, var(--content-max) + var(--shell-main-pad) * 2);
+      margin-inline: auto;
+    }
+    .shell-backdrop {
+      position: fixed;
+      inset: 0;
+      border: 0;
+      background: color-mix(in srgb, #000 45%, transparent);
+      z-index: calc(var(--z-nav) - 10);
+    }
+    @media (max-width: 900px) {
+      .shell-main {
+        width: 100%;
+      }
+    }
     @media (max-width: 640px) {
       .shell-nav {
-        position: fixed; z-index: 1200; transform: translateX(-110%);
-        width: min(244px, 86vw); flex-basis: auto;
+        position: fixed;
+        z-index: var(--z-nav);
+        transform: translateX(-110%);
+        width: min(var(--shell-nav-width), 86vw);
+        flex-basis: auto;
+        box-shadow: var(--shadow-floating);
       }
       .shell-nav.is-open { transform: none; }
-      .shell.is-collapsed .shell-nav { width: min(244px, 86vw); }
-      .shell-main { padding: 12px 12px 72px; }
+      .shell.is-collapsed .shell-nav {
+        width: min(var(--shell-nav-width), 86vw);
+      }
+      .shell-main {
+        padding: var(--shell-main-pad-mobile);
+        padding-bottom: calc(72px + var(--safe-bottom));
+      }
+      .shell-contextual-tabs {
+        padding-inline: var(--shell-main-pad-mobile);
+      }
     }
   `,
 })

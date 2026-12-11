@@ -22,8 +22,8 @@
   color: #ffffff;
   font-weight: 700;
   letter-spacing: -0.02em;
-  border: 1.5px solid rgba(148, 179, 255, 0.28);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  border: 1.5px solid color-mix(in srgb, var(--primary-bright) 28%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 16%, transparent);
   user-select: none;
 
   .person-av__img {
@@ -42,10 +42,10 @@
   }
 }
 
-:host-context(body.e-light-mode) .person-av,
-:host-context(body:not(.e-dark-mode)) .person-av {
-  border-color: rgba(39, 70, 179, 0.2);
-  box-shadow: 0 2px 6px rgba(39, 70, 179, 0.12);
+:host-context(html.e-light-mode) .person-av,
+:host-context(html:not(.e-dark-mode)) .person-av {
+  border-color: color-mix(in srgb, var(--brand-1) 20%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-1) 12%, transparent);
 }
 
 .person-av--xs {

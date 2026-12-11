@@ -3,12 +3,12 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 export type PersonAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 const AVATAR_GRADIENTS = [
-  'linear-gradient(135deg, #2746b3 0%, #4361ee 100%)',
-  'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',
-  'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%)',
-  'linear-gradient(135deg, #b45309 0%, #d97706 100%)',
-  'linear-gradient(135deg, #be123c 0%, #e11d48 100%)',
-  'linear-gradient(135deg, #0369a1 0%, #0284c7 100%)',
+  'linear-gradient(135deg, var(--brand-1) 0%, var(--brand-3) 100%)',
+  'linear-gradient(135deg, var(--teal) 0%, color-mix(in srgb, var(--teal) 70%, #fff) 100%)',
+  'linear-gradient(135deg, var(--violet) 0%, var(--ai-accent) 100%)',
+  'linear-gradient(135deg, var(--amber) 0%, var(--coral) 100%)',
+  'linear-gradient(135deg, var(--rose) 0%, color-mix(in srgb, var(--rose) 70%, #fff) 100%)',
+  'linear-gradient(135deg, var(--cyan) 0%, color-mix(in srgb, var(--cyan) 65%, #fff) 100%)',
 ] as const;
 
 function hashIndex(seed: string): number {

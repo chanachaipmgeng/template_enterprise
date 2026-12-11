@@ -1,31 +1,16 @@
 /*
  * Thin layer on the bundled Syncfusion Tailwind 3 theme.
- * The theme files stay in public/assets/themes. This only adjusts type,
- * the theme radius scale, spacing, focus, and hover so controls feel like the shell.
- * Shell brand chrome (nav, hero, section panels) keeps its own rules.
+ * Shell semantic tokens (--color-sf-*, --primary) drive accent so template
+ * swaps (royal / ocean / forest / sunset) retint controls without per-demo CSS.
  */
 
 :root,
 :root.e-dark-mode,
-body.e-dark-mode {
-  --e-font-name: Sarabun, 'Leelawadee UI', Tahoma, sans-serif;
-  --e-radius: 2.5rem;
-  --color-sf-primary: rgba(99, 102, 241);
-  --color-sf-primary-bg-color: #6366f1;
-  --color-sf-primary-border-color: #6366f1;
-  --color-sf-primary-bg-color-hover: #818cf8;
-  --color-sf-primary-border-color-hover: #818cf8;
-}
-
+body.e-dark-mode,
 :root.e-light-mode,
 body.e-light-mode {
-  --e-font-name: Sarabun, 'Leelawadee UI', Tahoma, sans-serif;
+  --e-font-name: var(--font-sans, Sarabun, 'Leelawadee UI', Tahoma, sans-serif);
   --e-radius: 2.5rem;
-  --color-sf-primary: rgba(79, 70, 229);
-  --color-sf-primary-bg-color: #4f46e5;
-  --color-sf-primary-border-color: #4f46e5;
-  --color-sf-primary-bg-color-hover: #4338ca;
-  --color-sf-primary-border-color-hover: #4338ca;
 }
 
 .e-control,
@@ -36,30 +21,31 @@ body.e-light-mode {
 
 .e-control:not(.e-btn),
 .e-css:not(.e-btn) {
-  font-size: 14px;
+  font-size: var(--text-md, 14px);
 }
 
 .e-btn:not(.e-small):not(.e-icon-btn):not(.e-round) {
-  padding: 8px 14px;
+  padding: var(--space-2, 8px) 14px;
+  border-radius: var(--radius-sm, 10px);
 }
 
 .e-btn.e-small:not(.e-icon-btn) {
   min-height: 32px;
-  padding-inline: 12px;
+  padding-inline: var(--space-3, 12px);
 }
 
 .e-input-group,
 .e-input-group.e-control-wrapper {
   min-height: 36px;
+  border-radius: var(--radius-sm, 10px);
 }
 
-/* Zero specificity so sf-surface-motion keeps its own 220ms transition. */
 :where(.e-btn, .e-input-group, .e-chip, .e-list-item, .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap) {
   transition:
-    background-color 180ms var(--ease-crisp, ease),
-    border-color 180ms var(--ease-crisp, ease),
-    color 180ms var(--ease-crisp, ease),
-    box-shadow 180ms var(--ease-crisp, ease);
+    background-color var(--dur-fast, 180ms) var(--ease-crisp, ease),
+    border-color var(--dur-fast, 180ms) var(--ease-crisp, ease),
+    color var(--dur-fast, 180ms) var(--ease-crisp, ease),
+    box-shadow var(--dur-fast, 180ms) var(--ease-crisp, ease);
 }
 
 .e-control.e-btn:focus-visible,
@@ -67,63 +53,49 @@ body.e-light-mode {
 .e-ddl.e-input-focus,
 .e-multiselect.e-input-focus,
 .e-checkbox-wrapper:focus-within .e-frame {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sf-primary) 28%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-sf-primary, var(--primary)) 28%, transparent);
 }
 
-/* Loaded after the shell stylesheet, so hand the surface-motion ring back. */
 .sf-surface-motion :is(.e-btn, .e-list-item, .e-menu-item, .e-chip):focus-visible,
 :is(.e-btn, .e-chip).sf-surface-motion:focus-visible {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 38%, transparent);
 }
 
 .e-btn.e-btn-teal:not(.e-outline):not(:disabled) {
-  background: #0d9488;
-  border-color: #0f766e;
+  background: var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 80%, #000);
   color: #fff;
 }
 
 .e-btn.e-btn-teal:not(.e-outline):not(:disabled):hover {
-  background: #0f766e;
+  background: color-mix(in srgb, var(--teal) 85%, #000);
 }
 
 .e-btn.e-btn-violet:not(.e-outline):not(:disabled) {
-  background: #7c3aed;
-  border-color: #6d28d9;
+  background: var(--violet);
+  border-color: color-mix(in srgb, var(--violet) 80%, #000);
   color: #fff;
 }
 
 .e-btn.e-btn-violet:not(.e-outline):not(:disabled):hover {
-  background: #6d28d9;
+  background: color-mix(in srgb, var(--violet) 85%, #000);
 }
 
 .e-btn.e-outline.e-btn-teal:not(:disabled) {
-  border-color: #14b8a6;
-  color: #0f766e;
-  background: transparent;
+  border-color: var(--teal);
+  color: var(--teal);
 }
 
 .e-btn.e-outline.e-btn-violet:not(:disabled) {
-  border-color: #8b5cf6;
-  color: #6d28d9;
-  background: transparent;
+  border-color: var(--violet);
+  color: var(--violet);
 }
 
-.e-badge.e-badge-teal:not(.e-badge-ghost) {
-  background: #0d9488;
-  color: #fff;
+.e-chip-list .e-chip.e-active {
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
 }
 
-.e-badge.e-badge-violet:not(.e-badge-ghost) {
-  background: #7c3aed;
-  color: #fff;
-}
-
-.e-badge.e-badge-coral:not(.e-badge-ghost) {
-  background: #ea580c;
-  color: #fff;
-}
-
-.e-badge.e-badge-indigo:not(.e-badge-ghost) {
-  background: #4f46e5;
-  color: #fff;
+.e-card {
+  border-radius: var(--radius-card);
 }

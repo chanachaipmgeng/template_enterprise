@@ -11,137 +11,6 @@ html {
   scroll-behavior: smooth;
 }
 
-:root,
-.e-dark-mode {
-  --ink: #f1f5ff;
-  --muted: #9aa7c2;
-  --paper: #06070d;
-  --surface: #0c0f1c;
-  --card: rgba(12, 15, 28, 0.86);
-  --card-hover: rgba(17, 21, 40, 0.96);
-  --line: rgba(139, 92, 246, 0.14);
-  --line-bright: rgba(124, 92, 246, 0.45);
-  --primary: #3154cc;
-  --primary-rgb: 49, 84, 204;
-  --primary-hover: #2746b3;
-  --primary-bright: #6382f6;
-  --secondary: #5b72f2;
-  --ai-accent: #8b5cf6;
-  --ai-accent-rgb: 139, 92, 246;
-  --teal: #14b8a6;
-  --cyan: #38bdf8;
-  --violet: #a855f7;
-  --coral: #fb923c;
-  --indigo: #818cf8;
-  --emerald: #34d399;
-  --amber: #fbbf24;
-  --rose: #fb7185;
-  --good: #10b981;
-  --bad: #f43f5e;
-  --copper: #f59e0b;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-nordic: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur-instant: 90ms;
-  --dur-fast: 180ms;
-  --dur-base: 260ms;
-  --dur-slow: 320ms;
-  --dur-deliberate: 460ms;
-  --surface-glass: rgba(11, 14, 26, 0.8);
-  --surface-glass-strong: rgba(13, 16, 30, 0.94);
-  --surface-glass-hover: rgba(139, 92, 246, 0.08);
-  --surface-track: rgba(255, 255, 255, 0.06);
-  --border-glass: rgba(148, 163, 255, 0.14);
-  --border-glow: rgba(139, 92, 246, 0.34);
-  --blur-glass: blur(20px) saturate(165%);
-  --color-bg-subtle: rgba(17, 21, 38, 0.72);
-  --color-border-subtle: rgba(148, 163, 255, 0.12);
-  --color-fg-default: #e6ecff;
-  --radius-panel: 24px;
-  --radius-rail: 32px;
-  --radius-card: 18px;
-  --radius-nested: 14px;
-  --radius-tile: 10px;
-  --radius-pill: 9999px;
-  --shadow-card:
-    0 12px 32px -14px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(148, 163, 255, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-card-hover:
-    0 16px 38px -12px rgba(0, 0, 0, 0.85),
-    0 0 24px -8px rgba(139, 92, 246, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --shadow-pill: 0 2px 12px -2px rgba(0, 0, 0, 0.55);
-  --shadow-floating: 0 22px 48px -12px rgba(0, 0, 0, 0.72);
-  --tw-primary: #3154cc;
-  --color-sf-primary: #3154cc;
-  --color-sf-primary-hover: #2746b3;
-  --color-sf-surface: #0c0f1c;
-  --spotlight-color: rgba(139, 92, 246, 0.22);
-  color: var(--ink);
-  background: var(--paper);
-  color-scheme: dark;
-  font-family: Sarabun, 'Leelawadee UI', Tahoma, sans-serif;
-}
-
-:root.e-light-mode,
-body.e-light-mode {
-  color-scheme: light;
-  --ink: #142b50;
-  --muted: #5d6e8c;
-  --paper: #f3f6fd;
-  --surface: #ffffff;
-  --card: rgba(255, 255, 255, 0.86);
-  --card-hover: rgba(255, 255, 255, 0.98);
-  --line: rgba(39, 70, 179, 0.1);
-  --line-bright: rgba(39, 70, 179, 0.42);
-  --primary: #2746b3;
-  --primary-rgb: 39, 70, 179;
-  --primary-hover: #1f3999;
-  --primary-bright: #3b60dc;
-  --surface-glass: rgba(255, 255, 255, 0.8);
-  --surface-glass-strong: rgba(255, 255, 255, 0.96);
-  --surface-glass-hover: rgba(39, 70, 179, 0.045);
-  --surface-track: rgba(20, 43, 80, 0.06);
-  --border-glass: rgba(39, 70, 179, 0.1);
-  --border-glow: rgba(124, 58, 237, 0.22);
-  --blur-glass: blur(18px) saturate(155%);
-  --color-bg-subtle: #f7f9fe;
-  --color-border-subtle: rgba(39, 70, 179, 0.1);
-  --color-fg-default: #142b50;
-  --secondary: #4c68e5;
-  --ai-accent: #7c3aed;
-  --ai-accent-rgb: 124, 58, 237;
-  --teal: #0d9488;
-  --cyan: #0284c7;
-  --violet: #7c3aed;
-  --coral: #ea580c;
-  --indigo: #4f46e5;
-  --emerald: #059669;
-  --amber: #d97706;
-  --rose: #e11d48;
-  --shadow-card:
-    0 10px 30px -12px rgba(39, 70, 179, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94);
-  --shadow-card-hover:
-    0 14px 34px -12px rgba(39, 70, 179, 0.15),
-    0 0 0 1px rgba(124, 58, 237, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
-  --shadow-pill:
-    0 2px 8px -2px rgba(39, 70, 179, 0.12),
-    0 1px 2px rgba(20, 43, 80, 0.04);
-  --shadow-floating: 0 18px 42px -12px rgba(20, 43, 80, 0.16);
-  --tw-primary: #2746b3;
-  --color-sf-primary: #2746b3;
-  --color-sf-primary-hover: #1f3999;
-  --color-sf-surface: #ffffff;
-  --spotlight-color: rgba(49, 84, 204, 0.09);
-  color: var(--ink);
-  background: var(--paper);
-}
-
 *,
 *::before,
 *::after {
@@ -154,21 +23,7 @@ body {
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font-family: Sarabun, 'Leelawadee UI', Tahoma, sans-serif;
-}
-
-body.e-dark-mode::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1px 1px at 72% 28%, rgba(196, 181, 253, 0.4), transparent),
-    radial-gradient(1px 1px at 38% 76%, rgba(147, 197, 253, 0.28), transparent),
-    radial-gradient(1.5px 1.5px at 88% 64%, rgba(255, 255, 255, 0.22), transparent);
-  opacity: 0.55;
+  font-family: var(--font-sans);
 }
 
 .tabular-nums {
@@ -259,28 +114,27 @@ body.e-light-mode .cosmic-border-beam::before {
 
 .bento-obsidian-panel {
   position: relative;
-  border-radius: var(--radius-card, 18px);
-  border: 1px solid var(--border-glass, rgba(148, 163, 255, 0.14));
-  background: linear-gradient(165deg, rgba(14, 17, 32, 0.92) 0%, rgba(9, 11, 21, 0.96) 100%);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-glass);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--surface) 88%, var(--primary) 12%) 0%,
+    var(--surface) 100%
+  );
   box-shadow: var(--shadow-card);
   overflow: hidden;
   transition:
-    border-color var(--dur-fast, 180ms) ease,
-    box-shadow var(--dur-fast, 180ms) ease;
+    border-color var(--dur-fast) var(--ease-crisp),
+    box-shadow var(--dur-fast) var(--ease-crisp);
 }
 
 .bento-obsidian-panel:hover {
-  border-color: rgba(139, 92, 246, 0.36);
+  border-color: var(--border-glow);
   box-shadow: var(--shadow-card-hover);
 }
 
 body.e-light-mode .bento-obsidian-panel {
-  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
-  border-color: rgba(39, 70, 179, 0.12);
-}
-
-body.e-light-mode .bento-obsidian-panel:hover {
-  border-color: rgba(39, 70, 179, 0.32);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--color-bg-subtle) 100%);
 }
 
 @keyframes mwFadeUp {
@@ -730,7 +584,8 @@ html.is-catalog-route-nav::view-transition-old(shell-main) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.e-dark-mode::before,
+  body::before,
+  body::after,
   .cosmic-border-beam::before,
   .motion-wrap.has-border-beam > .e-card::after,
   .motion-wrap.has-border-beam > .login-card::after,

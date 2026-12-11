@@ -53,8 +53,36 @@ const HEX_ROLE: Record<string, ChartRole> = {
   '#94a3b8': 'muted',
 };
 
+function liveToken(name: string, fallback: string): string {
+  if (typeof document === 'undefined') return fallback;
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+function roleColor(role: ChartRole, isDark: boolean): string {
+  if (role === 'primary') {
+    return liveToken('--primary', ROLE_HEX.primary[isDark ? 'dark' : 'light']);
+  }
+  if (role === 'teal') return liveToken('--teal', ROLE_HEX.teal[isDark ? 'dark' : 'light']);
+  if (role === 'amber') return liveToken('--amber', ROLE_HEX.amber[isDark ? 'dark' : 'light']);
+  if (role === 'violet') return liveToken('--violet', ROLE_HEX.violet[isDark ? 'dark' : 'light']);
+  if (role === 'good') return liveToken('--good', ROLE_HEX.good[isDark ? 'dark' : 'light']);
+  if (role === 'danger') return liveToken('--bad', ROLE_HEX.danger[isDark ? 'dark' : 'light']);
+  if (role === 'info') return liveToken('--cyan', ROLE_HEX.info[isDark ? 'dark' : 'light']);
+  if (role === 'coral') return liveToken('--coral', ROLE_HEX.coral[isDark ? 'dark' : 'light']);
+  return ROLE_HEX[role][isDark ? 'dark' : 'light'];
+}
+
 export function chartPalette(isDark: boolean): string[] {
-  return isDark ? [...CHART_PALETTE_DARK] : [...CHART_PALETTE_LIGHT];
+  return [
+    roleColor('primary', isDark),
+    roleColor('teal', isDark),
+    roleColor('amber', isDark),
+    roleColor('violet', isDark),
+    roleColor('good', isDark),
+    roleColor('danger', isDark),
+    roleColor('info', isDark),
+    roleColor('coral', isDark),
+  ];
 }
 
 export function resolveChartHeight(height: string | undefined, fallback = '260px'): string {
@@ -104,14 +132,14 @@ export function resolveChartFill(color: string | undefined, isDark: boolean): st
   const trimmed = color.trim();
   const hex = normalizeHex(trimmed);
   if (hex && HEX_ROLE[hex]) {
-    return ROLE_HEX[HEX_ROLE[hex]][isDark ? 'dark' : 'light'];
+    return roleColor(HEX_ROLE[hex], isDark);
   }
   const rgba = trimmed.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
   if (rgba) {
     const key = rgbToHex(Number(rgba[1]), Number(rgba[2]), Number(rgba[3]));
     const role = HEX_ROLE[key];
     if (role) {
-      const base = ROLE_HEX[role][isDark ? 'dark' : 'light'];
+      const base = roleColor(role, isDark);
       if (rgba[4] != null && rgba[4] !== '1') return hexToRgba(base, Number(rgba[4]));
       return base;
     }
