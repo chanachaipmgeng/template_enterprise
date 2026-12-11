@@ -19,6 +19,7 @@ import {
   TabModel,
 } from '@syncfusion/ej2-navigations';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { sfSurfaceMotionClass } from '../../motion/sf-surface-motion';
 import { bindUnboundSfOptions, sfOption } from '../sf-options';
 
 export type SfTabOverflowMode = OverflowMode;
@@ -44,6 +45,7 @@ const BOUND = [
   'height',
   'width',
   'items',
+  'cssClass',
 ] as const;
 
 @Component({
@@ -60,6 +62,7 @@ const BOUND = [
         [headerPlacement]="bound().headerPlacement"
         [height]="bound().height"
         [width]="bound().width"
+        [cssClass]="surfaceClass()"
         (selected)="onSelected($event)"
         (removed)="onRemoved($event)"
         (dragged)="onDragged($event)"
@@ -94,6 +97,8 @@ export class SfTabsComponent {
   readonly height = input('auto');
   readonly width = input('100%');
   readonly motion = input<MotionInput>(undefined);
+  /** Eases the active tab header. The indicator slide stays on the shell stylesheet. */
+  readonly stateMotion = input(false);
   readonly options = input<Partial<TabModel>>({});
   readonly selectedChange = output<number>();
   readonly closed = output<number>();
@@ -113,6 +118,10 @@ export class SfTabsComponent {
       width: sfOption(options, 'width', this.width()),
     };
   });
+
+  protected readonly surfaceClass = computed(() =>
+    sfSurfaceMotionClass(this.stateMotion(), sfOption(this.options(), 'cssClass', '')),
+  );
 
   protected readonly panes = computed(() => {
     const fromOptions = this.options().items;

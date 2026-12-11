@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { BadgeTone, badgeToneClass, resolveBadgeTone } from '../badge';
+import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
+import { BadgeTone, resolveBadgeTone } from '../badge';
 
 @Component({
   selector: 'app-status-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span [class]="cssClass()">{{ displayLabel() }}</span>`,
-  styles: `
-    :host { display: inline-flex; max-width: 100%; }
-    span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  `,
+  imports: [SfBadgeComponent],
+  template: `<app-sf-badge [text]="displayLabel()" [tone]="resolvedTone()" [pill]="pill()" motion="none" />`,
+  styles: `:host { display: inline-flex; max-width: 100%; }`,
 })
 export class StatusBadgeComponent {
   readonly label = input('');
@@ -17,10 +16,9 @@ export class StatusBadgeComponent {
   readonly value = input<string | boolean | null>(null);
   readonly toneMap = input<Record<string, BadgeTone> | null>(null);
 
-  protected readonly cssClass = computed(() => {
+  protected readonly resolvedTone = computed(() => {
     const mapped = this.value() != null || this.toneMap();
-    const tone = mapped ? resolveBadgeTone(this.value(), this.toneMap(), this.tone()) : this.tone();
-    return badgeToneClass(tone, this.pill());
+    return mapped ? resolveBadgeTone(this.value(), this.toneMap(), this.tone()) : this.tone();
   });
 
   protected readonly displayLabel = computed(() => {

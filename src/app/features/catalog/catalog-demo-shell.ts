@@ -1,8 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ThemeService } from '../../core/theme.service';
+import { SfSurfaceMotionDirective } from '../../shared/motion/sf-surface-motion';
+import { SfBadgeComponent, SfBadgeTone } from '../../shared/sf/sf-badge/sf-badge';
+import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
+import { SfButtonGroupComponent, SfButtonGroupValue } from '../../shared/sf/sf-button-group/sf-button-group';
+import { SfCheckboxComponent } from '../../shared/sf/sf-checkbox/sf-checkbox';
+import { SfChip, SfChipsComponent } from '../../shared/sf/sf-chips/sf-chips';
+import { SfDropdownComponent } from '../../shared/sf/sf-dropdown/sf-dropdown';
 import { CatalogDemoContext } from './catalog-demo.context';
 import {
-  type CatalogSelectToggle,
   type CatalogStatus,
   catalogGroupLabel,
 } from './sf-catalog.registry';
@@ -13,9 +19,24 @@ const STATUS_LABEL: Record<CatalogStatus, string> = {
   missing: 'Missing',
 };
 
+const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
+  wrapped: 'success',
+  partial: 'warning',
+  missing: 'secondary',
+};
+
 @Component({
   selector: 'app-catalog-demo-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    SfSurfaceMotionDirective,
+    SfBadgeComponent,
+    SfButtonComponent,
+    SfButtonGroupComponent,
+    SfCheckboxComponent,
+    SfChipsComponent,
+    SfDropdownComponent,
+  ],
   template: `
     @if (entry(); as item) {
       <article class="cat-frame">
@@ -24,17 +45,19 @@ const STATUS_LABEL: Record<CatalogStatus, string> = {
             <p class="cat-frame__group">{{ groupLabel() }}</p>
             <h1>{{ item.label }}</h1>
             <p class="cat-frame__meta">
-              <span class="cat-status" [attr.data-status]="item.status">{{ statusLabel[item.status] }}</span>
+              <app-sf-badge [text]="statusLabel[item.status]" [tone]="statusTone[item.status]" motion="none" />
               @if (item.preview) {
-                <span class="cat-preview">Preview</span>
+                <app-sf-badge text="Preview" tone="warning" motion="none" />
               }
               <code>{{ item.pkg }}</code>
             </p>
           </div>
-          <div class="cat-theme" role="group" aria-label="พรีวิวธีม">
-            <button type="button" [class.is-active]="theme.theme() === 'light'" (click)="theme.applyTheme('light')">สว่าง</button>
-            <button type="button" [class.is-active]="theme.theme() === 'dark'" (click)="theme.applyTheme('dark')">มืด</button>
-          </div>
+          <app-sf-button-group
+            aria-label="พรีวิวธีม"
+            [items]="themeItems"
+            [value]="theme.theme()"
+            (valueChange)="onTheme($event)"
+          />
         </header>
 
         @if (!item.pkgVerified && item.pkgNote) {
@@ -46,7 +69,7 @@ const STATUS_LABEL: Record<CatalogStatus, string> = {
           <p class="cat-path">ใช้แบบกระจัดกระจาย <code>{{ item.adHoc }}</code></p>
         }
 
-        <section class="cat-stage" [attr.data-theme]="theme.theme()" aria-label="ตัวอย่างสด">
+        <section class="cat-stage" appSfSurfaceMotion [attr.data-theme]="theme.theme()" aria-label="ตัวอย่างสด">
           <ng-content />
         </section>
 
@@ -65,17 +88,21 @@ const STATUS_LABEL: Record<CatalogStatus, string> = {
                 @if (toggle.kind === 'select') {
                   <label class="cat-field">
                     <span>{{ toggle.feature }}</span>
-                    <select [value]="ctx.pick(toggle.id)" (change)="onSelect(toggle, $event)">
-                      @for (choice of toggle.choices; track choice.value) {
-                        <option [value]="choice.value">{{ choice.label }}</option>
-                      }
-                    </select>
+                    <app-sf-dropdown
+                      [data]="toggle.choices"
+                      [fields]="{ text: 'label', value: 'value' }"
+                      [value]="ctx.pick(toggle.id)"
+                      width="180px"
+                      (valueChange)="ctx.set(toggle.id, $event)"
+                    />
                   </label>
                 } @else {
-                  <label class="cat-check">
-                    <input type="checkbox" [checked]="ctx.on(toggle.id)" (change)="onCheck(toggle.id, $event)" />
-                    <span>{{ toggle.feature }}</span>
-                  </label>
+                  <app-sf-checkbox
+                    [label]="toggle.feature"
+                    [checked]="ctx.on(toggle.id)"
+                    motion="none"
+                    (checkedChange)="ctx.set(toggle.id, $event)"
+                  />
                 }
               }
             </div>
@@ -85,20 +112,20 @@ const STATUS_LABEL: Record<CatalogStatus, string> = {
         @if (planned().length) {
           <section class="cat-panel">
             <h2>{{ item.toggles.length ? 'ฟีเจอร์ที่ยังไม่ผูกกับตัวห่อ' : 'ฟีเจอร์ในรีจิสทรี' }}</h2>
-            <ul class="cat-chips">
-              @for (feature of planned(); track feature) {
-                <li>{{ feature }}</li>
-              }
-            </ul>
+            <app-sf-chips [chips]="plannedChips()" selection="None" motion="none" />
           </section>
         }
 
         <section class="cat-panel">
           <div class="cat-snippet__bar">
             <h2>วิธีใช้</h2>
-            <button type="button" class="e-btn e-small e-outline" (click)="copyUsage()">
-              {{ copied() ? 'คัดลอกแล้ว' : 'คัดลอก' }}
-            </button>
+            <app-sf-button
+              [content]="copied() ? 'คัดลอกแล้ว' : 'คัดลอก'"
+              variant="outline"
+              size="small"
+              [stateMotion]="true"
+              (clicked)="copyUsage()"
+            />
           </div>
           @if (copyFailed()) {
             <p class="fine">คัดลอกไม่สำเร็จ — เลือกข้อความด้านล่างแล้วคัดลอกเอง</p>
@@ -170,6 +197,11 @@ export class CatalogDemoShell {
   protected readonly ctx = inject(CatalogDemoContext);
   protected readonly theme = inject(ThemeService);
   protected readonly statusLabel = STATUS_LABEL;
+  protected readonly statusTone = STATUS_TONE;
+  protected readonly themeItems = [
+    { value: 'light', text: 'สว่าง' },
+    { value: 'dark', text: 'มืด' },
+  ];
   protected readonly copied = signal(false);
   protected readonly copyFailed = signal(false);
 
@@ -196,14 +228,12 @@ export class CatalogDemoShell {
 
   private copyTimer = 0;
 
-  protected onCheck(id: string, event: Event): void {
-    this.ctx.set(id, (event.target as HTMLInputElement).checked);
+  protected onTheme(value: SfButtonGroupValue): void {
+    if (value === 'light' || value === 'dark') this.theme.applyTheme(value);
   }
 
-  protected onSelect(toggle: CatalogSelectToggle, event: Event): void {
-    const raw = (event.target as HTMLSelectElement).value;
-    const match = toggle.choices.find((choice) => choice.value === raw);
-    this.ctx.set(toggle.id, match ? match.value : raw);
+  protected plannedChips(): SfChip[] {
+    return this.planned().map((feature) => ({ value: feature, text: feature }));
   }
 
   protected async copyUsage(): Promise<void> {

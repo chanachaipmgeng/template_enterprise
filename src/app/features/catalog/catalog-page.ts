@@ -2,6 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { CatalogRouteMotionDirective } from '../../shared/motion/catalog-route-motion';
+import { SfChip, SfChipsComponent } from '../../shared/sf/sf-chips/sf-chips';
+import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
 import { AsideNavItem } from '../../shared/ui/workspace-asidebar/workspace-asidebar';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import {
@@ -14,7 +17,7 @@ import {
 @Component({
   selector: 'app-catalog-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageWorkspaceComponent, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [PageWorkspaceComponent, RouterOutlet, RouterLink, RouterLinkActive, CatalogRouteMotionDirective, SfTextboxComponent, SfChipsComponent],
   template: `
     <app-page-workspace
       asideMode="left-nav"
@@ -26,28 +29,23 @@ import {
       (activeNavChange)="openOverview()"
     >
       <div asideFooter class="cat-menu">
-        <label class="cat-search">
-          <span class="e-icons e-search" aria-hidden="true"></span>
-          <input
-            type="search"
-            placeholder="ค้นหาคอมโพเนนต์"
-            [value]="query()"
-            (input)="onQuery($event)"
-          />
-        </label>
+        <app-sf-textbox
+          [value]="query()"
+          placeholder="ค้นหาคอมโพเนนต์"
+          prependIcon="e-icons e-search"
+          [showClearButton]="true"
+          motion="none"
+          (valueChange)="query.set($event)"
+        />
 
-        <div class="cat-filters" role="group" aria-label="กรองสถานะ">
-          @for (filter of filters(); track filter.id) {
-            <button
-              type="button"
-              [class.is-active]="statusFilter() === filter.id"
-              (click)="setStatus(filter.id)"
-            >
-              {{ filter.label }}
-              <span>{{ filter.count }}</span>
-            </button>
-          }
-        </div>
+        <app-sf-chips
+          [chips]="filterChips()"
+          [value]="statusSelection()"
+          selection="Single"
+          motion="none"
+          aria-label="กรองสถานะ"
+          (valueChange)="onStatusChips($event)"
+        />
 
         @if (matchCount() === 0) {
           <p class="cat-empty">ไม่พบรายการที่ตรงกับคำค้น</p>
@@ -79,7 +77,7 @@ import {
         }
       </div>
 
-      <div main class="cat-main">
+      <div main class="cat-main" appCatalogRouteMotion>
         <router-outlet />
       </div>
     </app-page-workspace>
@@ -87,20 +85,6 @@ import {
   styles: `
     .cat-main { min-width: 0; }
     .cat-menu { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .cat-search {
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-      border-radius: 12px; border: 1px solid var(--border-glass); background: var(--surface-track);
-    }
-    .cat-search input {
-      width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;
-    }
-    .cat-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-filters button {
-      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
-      border: 1px solid var(--border-glass); background: transparent; color: var(--muted);
-      font: inherit; font-size: 11px; font-weight: 700; padding: 4px 8px; cursor: pointer;
-    }
-    .cat-filters button.is-active { color: #fff; background: var(--primary); border-color: transparent; }
     .cat-empty { margin: 4px 2px; font-size: 12px; color: var(--muted); }
     .cat-group { border-top: 1px solid var(--line); padding-top: 8px; }
     .cat-group summary {
@@ -156,6 +140,11 @@ export class CatalogPage {
   });
   protected readonly onOverview = computed(() => this.activeId() === '');
 
+  protected readonly filterChips = computed<SfChip[]>(() =>
+    this.filters().map((filter) => ({ value: filter.id, text: `${filter.label} ${filter.count}` })),
+  );
+  protected readonly statusSelection = computed(() => [this.statusFilter()]);
+
   protected readonly filters = computed(() => {
     const counts = catalogCounts();
     return [
@@ -189,12 +178,11 @@ export class CatalogPage {
     this.visibleGroups().reduce((sum, group) => sum + group.items.length, 0),
   );
 
-  protected onQuery(event: Event): void {
-    this.query.set((event.target as HTMLInputElement).value);
-  }
-
-  protected setStatus(id: CatalogStatusFilter): void {
-    this.statusFilter.set(id);
+  protected onStatusChips(values: readonly string[]): void {
+    const next = values[0];
+    if (next === 'all' || next === 'wrapped' || next === 'partial' || next === 'missing') {
+      this.statusFilter.set(next);
+    }
   }
 
   protected openOverview(): void {

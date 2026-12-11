@@ -1,9 +1,7 @@
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
-import { TabScrollerDirective } from '../../shared/motion/tab-scroller.directive';
 import { AnimatedNumberComponent } from '../../shared/motion/animated-number';
 import { LivePulseComponent } from '../../shared/motion/live-pulse';
 import { SfCalendarComponent } from '../../shared/sf/sf-calendar/sf-calendar';
@@ -19,7 +17,9 @@ import { SfMultiSelectComponent } from '../../shared/sf/sf-multiselect/sf-multis
 import { SfNumberComponent } from '../../shared/sf/sf-number/sf-number';
 import { SfScheduleComponent, SfScheduleEvent } from '../../shared/sf/sf-schedule/sf-schedule';
 import { SfSplitterComponent } from '../../shared/sf/sf-splitter/sf-splitter';
+import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfStepperComponent, SfStepperStep } from '../../shared/sf/sf-stepper/sf-stepper';
+import { SfTabItem, SfTabsComponent } from '../../shared/sf/sf-tabs/sf-tabs';
 import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
 import { SfTooltipComponent } from '../../shared/sf/sf-tooltip/sf-tooltip';
 import { BadgeTone } from '../../shared/ui/badge';
@@ -185,11 +185,11 @@ const GANTT_TASKS: SfGanttTask[] = [
     SfSplitterComponent,
     SfStepperComponent,
     SfGanttComponent,
+    SfButtonComponent,
+    SfTabsComponent,
     WorkspaceAsidebarComponent,
-    TabScrollerDirective,
     DateThaiPipe,
     DateTimePipe,
-    NgClass,
   ],
   template: `
     <app-page-workspace
@@ -219,16 +219,16 @@ const GANTT_TASKS: SfGanttTask[] = [
 
         <app-section-card title="ปุ่มตามความหมาย" [delay]="30">
           <div class="row">
-            <button type="button" class="e-btn e-success">สำเร็จ</button>
-            <button type="button" class="e-btn e-info">ข้อมูล</button>
-            <button type="button" class="e-btn e-warning">เตือน</button>
-            <button type="button" class="e-btn e-btn-violet">ม่วง</button>
-            <button type="button" class="e-btn e-btn-teal">เขียวอมฟ้า</button>
-            <button type="button" class="e-btn e-outline e-success">เส้นขอบสำเร็จ</button>
-            <button type="button" class="e-btn e-outline e-warning">เส้นขอบเตือน</button>
-            <button type="button" class="e-btn e-outline e-btn-violet">เส้นขอบม่วง</button>
+            <app-sf-button content="สำเร็จ" variant="success" [stateMotion]="true" />
+            <app-sf-button content="ข้อมูล" variant="info" [stateMotion]="true" />
+            <app-sf-button content="เตือน" variant="warning" [stateMotion]="true" />
+            <app-sf-button content="ม่วง" cssClass="e-btn-violet" [stateMotion]="true" />
+            <app-sf-button content="เขียวอมฟ้า" cssClass="e-btn-teal" [stateMotion]="true" />
+            <app-sf-button content="เส้นขอบสำเร็จ" variant="success" cssClass="e-outline" [stateMotion]="true" />
+            <app-sf-button content="เส้นขอบเตือน" variant="warning" cssClass="e-outline" [stateMotion]="true" />
+            <app-sf-button content="เส้นขอบม่วง" cssClass="e-outline e-btn-violet" [stateMotion]="true" />
             <app-sf-tooltip content="คำอธิบายสั้น ๆ ของปุ่มนี้" position="TopCenter">
-              <button type="button" class="e-btn e-outline e-info">ชี้เพื่อดูคำใบ้</button>
+              <app-sf-button content="ชี้เพื่อดูคำใบ้" variant="info" cssClass="e-outline" [stateMotion]="true" />
             </app-sf-tooltip>
           </div>
         </app-section-card>
@@ -280,7 +280,7 @@ const GANTT_TASKS: SfGanttTask[] = [
           }
           @case ('drawer') {
         <app-section-card title="ลิ้นชัก" subtitle="รายละเอียดด้านข้าง ไม่ผูกกับหน้ารายการ">
-          <button type="button" class="e-btn e-primary" (click)="drawerOpen.set(true)">เปิดรายละเอียด</button>
+          <app-sf-button content="เปิดรายละเอียด" variant="primary" [stateMotion]="true" (clicked)="drawerOpen.set(true)" />
           <app-detail-drawer
             [open]="drawerOpen()"
             title="ร่างขอบเขต"
@@ -291,7 +291,7 @@ const GANTT_TASKS: SfGanttTask[] = [
             <p>รายละเอียดตัวอย่างของรายการจำลอง ปิดได้จากปุ่มหรือพื้นหลัง</p>
             <app-status-badge label="ร่าง" tone="secondary" />
             <div footer>
-              <button type="button" class="e-btn" (click)="drawerOpen.set(false)">ปิด</button>
+              <app-sf-button content="ปิด" [stateMotion]="true" (clicked)="drawerOpen.set(false)" />
             </div>
           </app-detail-drawer>
         </app-section-card>
@@ -312,23 +312,8 @@ const GANTT_TASKS: SfGanttTask[] = [
         </app-section-card>
           }
           @case ('tabs') {
-        <app-section-card title="แท็บขีดเส้น" subtitle="เลื่อนในแนวนอนเมื่อจอแคบ" [delay]="140" [refreshKey]="hubTab()">
-          <div class="hub-underline-tabs" appTabScroller role="tablist" aria-label="ตัวอย่างแท็บ">
-            @for (tab of hubTabs; track tab.id) {
-              <button
-                type="button"
-                class="hub-underline-tab"
-                role="tab"
-                [class.is-active]="hubTab() === tab.id"
-                [attr.aria-selected]="hubTab() === tab.id"
-                (click)="hubTab.set(tab.id)"
-              >
-                <span class="e-icons" [ngClass]="tab.icon" aria-hidden="true"></span>
-                {{ tab.label }}
-              </button>
-            }
-          </div>
-          <p class="tab-stage-in">กำลังดูหมวด {{ hubLabel() }}</p>
+        <app-section-card title="แท็บ" subtitle="เลื่อนในแนวนอนเมื่อจอแคบ" [delay]="140" [refreshKey]="hubTab()">
+          <app-sf-tabs [items]="hubTabItems" [selected]="hubTabIndex()" [stateMotion]="true" (selectedChange)="onHubTab($event)" />
         </app-section-card>
           }
           @case ('workspace') {
@@ -444,15 +429,13 @@ const GANTT_TASKS: SfGanttTask[] = [
           <app-sf-splitter height="340px" masterSize="38%" masterMin="180px">
             <div master class="master-list">
               @for (item of boardItems; track item.id) {
-                <button
-                  type="button"
-                  class="e-btn e-outline master-btn"
-                  [class.is-on]="boardId() === item.id"
-                  (click)="pickBoard(item.id)"
-                >
-                  <strong>{{ item.title }}</strong>
-                  <span class="fine">{{ item.owner }}</span>
-                </button>
+                <app-sf-button
+                  [content]="item.title + ' · ' + item.owner"
+                  variant="outline"
+                  [cssClass]="boardId() === item.id ? 'master-btn is-on' : 'master-btn'"
+                  [stateMotion]="true"
+                  (clicked)="pickBoard(item.id)"
+                />
               }
             </div>
             <div detail>
@@ -468,8 +451,8 @@ const GANTT_TASKS: SfGanttTask[] = [
                   }
                 </div>
                 <div class="wizard-actions">
-                  <button type="button" class="e-btn e-outline" [disabled]="wizardStep() === 0" (click)="wizardStep.set(wizardStep() - 1)">ย้อนกลับ</button>
-                  <button type="button" class="e-btn e-primary" [disabled]="wizardStep() === wizardSteps.length - 1" (click)="wizardStep.set(wizardStep() + 1)">ถัดไป</button>
+                  <app-sf-button content="ย้อนกลับ" variant="outline" [disabled]="wizardStep() === 0" [stateMotion]="true" (clicked)="wizardStep.set(wizardStep() - 1)" />
+                  <app-sf-button content="ถัดไป" variant="primary" [disabled]="wizardStep() === wizardSteps.length - 1" [stateMotion]="true" (clicked)="wizardStep.set(wizardStep() + 1)" />
                 </div>
               }
             </div>
@@ -496,8 +479,9 @@ const GANTT_TASKS: SfGanttTask[] = [
     .people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
     .board-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; align-items: start; }
     .master-list { display: grid; gap: 8px; }
-    .master-btn { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 2px; }
-    .master-btn.is-on { border-color: var(--primary) !important; color: var(--primary-bright) !important; }
+    .master-list app-sf-button { display: block; width: 100%; }
+    .master-list ::ng-deep .e-btn { width: 100%; justify-content: flex-start; }
+    .master-list ::ng-deep .master-btn.is-on { box-shadow: inset 0 0 0 1px var(--color-sf-primary, var(--primary)); }
     .wizard-body { margin-top: 12px; }
     .wizard-actions { display: flex; gap: 8px; margin-top: 12px; }
     @media (max-width: 800px) {
@@ -535,13 +519,17 @@ export class ShowcasePage {
     { text: 'เอกสาร', value: 'docs' },
     { text: 'การเงิน', value: 'finance' },
   ];
-  protected readonly hubTabs = [
-    { id: 'overview', label: 'ภาพรวม', icon: 'e-home' },
-    { id: 'forms', label: 'ฟอร์ม', icon: 'e-edit' },
-    { id: 'lists', label: 'รายการ', icon: 'e-table' },
-    { id: 'reports', label: 'รายงาน', icon: 'e-chart' },
-    { id: 'people', label: 'บุคคล', icon: 'e-people' },
+  protected readonly hubTabItems: SfTabItem[] = [
+    { id: 'overview', text: 'ภาพรวม', iconCss: 'e-icons e-home', content: 'กำลังดูหมวด ภาพรวม' },
+    { id: 'forms', text: 'ฟอร์ม', iconCss: 'e-icons e-edit', content: 'กำลังดูหมวด ฟอร์ม' },
+    { id: 'lists', text: 'รายการ', iconCss: 'e-icons e-table', content: 'กำลังดูหมวด รายการ' },
+    { id: 'reports', text: 'รายงาน', iconCss: 'e-icons e-chart', content: 'กำลังดูหมวด รายงาน' },
+    { id: 'people', text: 'บุคคล', iconCss: 'e-icons e-people', content: 'กำลังดูหมวด บุคคล' },
   ];
+  protected readonly hubTabIndex = computed(() => {
+    const index = this.hubTabItems.findIndex((tab) => tab.id === this.hubTab());
+    return index < 0 ? 0 : index;
+  });
   protected readonly hubNav: AsideNavItem[] = [
     { id: 'overview', label: 'ภาพรวม', description: 'สรุปสั้น', icon: 'e-icons e-home', badge: 2, badgeTone: 'primary' },
     { id: 'forms', label: 'ฟอร์ม', description: 'ช่องกรอก', icon: 'e-icons e-edit' },
@@ -659,8 +647,9 @@ export class ShowcasePage {
     if (step >= 0 && step < this.wizardSteps.length) this.wizardStep.set(step);
   }
 
-  protected hubLabel(): string {
-    return this.hubTabs.find((tab) => tab.id === this.hubTab())?.label ?? '';
+  protected onHubTab(index: number): void {
+    const id = this.hubTabItems[index]?.id;
+    if (id) this.hubTab.set(id);
   }
 
   protected hubNavLabel(): string {

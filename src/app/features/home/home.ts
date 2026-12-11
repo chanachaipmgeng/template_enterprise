@@ -7,7 +7,9 @@ import { KpiStatCardComponent } from '../../shared/ui/kpi-stat/kpi-stat';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { SectionCardComponent } from '../../shared/ui/section-card/section-card';
+import { SfCardComponent } from '../../shared/sf/sf-card/sf-card';
 import { SfChartComponent, SfChartSeriesConfig } from '../../shared/sf/sf-chart/sf-chart';
+import { SfListViewComponent } from '../../shared/sf/sf-listview/sf-listview';
 import { HomeStore } from './data';
 
 @Component({
@@ -18,7 +20,9 @@ import { HomeStore } from './data';
     PageHeadComponent,
     KpiStatCardComponent,
     SectionCardComponent,
+    SfCardComponent,
     SfChartComponent,
+    SfListViewComponent,
     BentoSpotlightDirective,
     MotionWrapperComponent,
     StaggerDirective,
@@ -39,20 +43,18 @@ import { HomeStore } from './data';
       </div>
       <div main class="home-grid">
         <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
-          <article class="e-card bento-obsidian-panel home-card" appBentoSpotlight>
-            <h2>ปริมาณรายการรายวัน</h2>
+          <app-sf-card class="home-card" title="ปริมาณรายการรายวัน" motion="none" appBentoSpotlight>
             <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
-          </article>
+          </app-sf-card>
         </app-motion-wrapper>
         <app-section-card title="กิจกรรมล่าสุด" subtitle="ตัวอย่างข้อมูลในเครื่อง" badge="สด" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
-          <ul class="activity" appStagger>
-            @for (item of store.activities(); track item.id) {
-              <li>
-                <strong>{{ item.title }}</strong>
-                <span class="fine">{{ item.when }}</span>
-              </li>
-            }
-          </ul>
+          <ng-template #activityRow let-item>
+            <div class="activity-row">
+              <strong>{{ item.text }}</strong>
+              <span class="fine">{{ item.tooltip }}</span>
+            </div>
+          </ng-template>
+          <app-sf-listview [items]="activityItems()" [itemTemplate]="activityRow" cssClass="home-activity" motion="none" />
         </app-section-card>
       </div>
       <div aside>
@@ -62,10 +64,8 @@ import { HomeStore } from './data';
   `,
   styles: `
     .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
-    .home-card { padding: 16px; }
-    .home-card h2 { margin: 0 0 8px; font-size: 16px; }
-    .activity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .activity li { display: flex; flex-direction: column; gap: 2px; }
+    .home-card { min-width: 0; }
+    .activity-row { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
     @media (max-width: 900px) {
       .home-grid { grid-template-columns: 1fr; }
     }
@@ -77,6 +77,9 @@ export class HomePage {
   protected readonly doneSpark = [20, 24, 22, 30, 28, 36, 42];
   protected readonly reviewSpark = [9, 8, 11, 7, 8, 6, 6];
   protected readonly teamSpark = [8, 8, 9, 9, 9, 9, 9];
+  protected readonly activityItems = computed(() =>
+    this.store.activities().map((item) => ({ id: item.id, text: item.title, tooltip: item.when })),
+  );
   protected readonly chartSeries = computed<SfChartSeriesConfig[]>(() => [
     { type: 'Column', dataSource: this.store.chart(), xName: 'x', yName: 'opened', name: 'เปิดใหม่', fill: '#3154cc' },
     { type: 'Spline', dataSource: this.store.chart(), xName: 'x', yName: 'closed', name: 'ปิดแล้ว', fill: '#14b8a6' },

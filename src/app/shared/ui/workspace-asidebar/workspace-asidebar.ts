@@ -11,7 +11,10 @@ import {
   signal,
 } from '@angular/core';
 import { TabScrollerDirective } from '../../motion/tab-scroller.directive';
+import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
+import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
+import { BadgeTone } from '../badge';
 
 export type AsideBadgeTone = 'primary' | 'info' | 'success' | 'warning' | 'danger' | 'secondary';
 
@@ -31,7 +34,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
 @Component({
   selector: 'app-workspace-asidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfTooltipComponent, TabScrollerDirective],
+  imports: [SfTooltipComponent, SfBadgeComponent, SfButtonComponent, TabScrollerDirective],
   template: `
     <div
       class="ws-aside"
@@ -73,7 +76,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
                   }
                 </span>
                 @if (item.badge !== undefined && item.badge !== null && item.badge !== '') {
-                  <span class="ws-subnav__badge" [attr.data-tone]="item.badgeTone || 'secondary'">{{ item.badge }}</span>
+                  <app-sf-badge [text]="'' + item.badge" [tone]="badgeTone(item)" motion="none" />
                 }
               </button>
             }
@@ -120,9 +123,15 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
                 <ng-content select="[asideActions]" />
                 @if (collapsible()) {
                   <app-sf-tooltip content="พับแผง" position="BottomCenter">
-                    <button type="button" class="ws-aside__toggle" (click)="toggleAside()" aria-label="พับแผงด้านข้าง">
-                      <span class="e-icons e-chevron-right" aria-hidden="true"></span>
-                    </button>
+                    <app-sf-button
+                      variant="flat"
+                      cssClass="e-round e-small e-icon-btn"
+                      iconCss="e-icons e-chevron-right"
+                      aria-label="พับแผงด้านข้าง"
+                      title="พับแผงด้านข้าง"
+                      [stateMotion]="true"
+                      (clicked)="toggleAside()"
+                    />
                   </app-sf-tooltip>
                 }
               </div>
@@ -310,6 +319,10 @@ export class WorkspaceAsidebarComponent {
 
   protected itemLabel(item: AsideNavItem): string {
     return item.label || item.text || item.id;
+  }
+
+  protected badgeTone(item: AsideNavItem): BadgeTone {
+    return item.badgeTone ?? 'secondary';
   }
 
   protected selectNav(id: string): void {

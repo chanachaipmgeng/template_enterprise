@@ -71,6 +71,7 @@ const AGGREGATES: AggregateRowModel[] = [
     <app-sf-grid
       [data]="rows"
       [columns]="columns"
+      [stateMotion]="true"
       [options]="options()"
       [aggregates]="options().aggregates ? aggregates : []"
       [detailTemplate]="options().detailTemplate ? detailTpl : null"

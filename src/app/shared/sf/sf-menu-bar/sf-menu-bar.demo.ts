@@ -31,7 +31,7 @@ const ITEMS: SfMenuItem[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SfMenuBarComponent],
   template: `
-    <app-sf-menu-bar [items]="items" motion="none" [options]="options()" (select)="picked.set($event.item.text ?? '')" />
+    <app-sf-menu-bar [items]="items" motion="none" [stateMotion]="true" [options]="options()" (select)="picked.set($event.item.text ?? '')" />
     <p class="fine">เลือก: {{ picked() || 'ยังไม่เลือก' }}</p>
   `,
   styles: `

@@ -41,6 +41,7 @@ const VIEWS = new Set<SfScheduleView>(['Day', 'Week', 'Month', 'Agenda', 'Timeli
       [workHours]="workHours"
       [resources]="resources"
       [options]="options()"
+      [stateMotion]="true"
       height="460px"
     />
   `,

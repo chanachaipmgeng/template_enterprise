@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { SF_PREVIEW_ENABLED } from '../../shared/sf/sf-preview';
+import { catalogDemoResolver } from './catalog-demo.resolver';
 
 export const CATALOG_ROUTES: Routes = [
   {
@@ -14,6 +15,7 @@ export const CATALOG_ROUTES: Routes = [
       },
       {
         path: ':id',
+        resolve: { demo: catalogDemoResolver },
         loadComponent: () => import('./catalog-demo-host').then((m) => m.CatalogDemoHost),
       },
     ],

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, model, output, viewChild } from '@angular/core';
 import { ButtonComponent, ButtonModule, type ButtonModel } from '@syncfusion/ej2-angular-buttons';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { sfSurfaceMotionClass } from '../../motion/sf-surface-motion';
 import {
   sfButtonCssClass,
   type SfButtonIconPosition,
@@ -76,6 +77,8 @@ export class SfButtonComponent {
   readonly disabled = input(false);
   readonly cssClass = input('');
   readonly motion = input<MotionInput>('none');
+  /** Eases pressed, active, and focus-visible. No scale, so popups keep their anchor. */
+  readonly stateMotion = input(false);
   readonly options = input<SfButtonOptions>({});
   readonly pressed = model(false);
   readonly clicked = output<MouseEvent>();
@@ -100,7 +103,10 @@ export class SfButtonComponent {
     return this.resolvedVariant() === 'primary';
   });
   protected readonly resolvedCssClass = computed(() =>
-    sfButtonCssClass(this.resolvedVariant(), this.options().size ?? this.size(), this.options().cssClass ?? this.cssClass()),
+    sfSurfaceMotionClass(
+      this.stateMotion(),
+      sfButtonCssClass(this.resolvedVariant(), this.options().size ?? this.size(), this.options().cssClass ?? this.cssClass()),
+    ),
   );
   protected readonly resolvedMotion = computed(() => this.options().motion ?? this.motion());
 

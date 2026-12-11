@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
+import { SfProgressBarComponent, SfProgressTone } from '../../sf/sf-progress-bar/sf-progress-bar';
 import { SfSparklineComponent } from '../../sf/sf-sparkline/sf-sparkline';
-import { BadgeTone, badgeToneClass } from '../badge';
+import { BadgeTone } from '../badge';
 import { BentoSpotlightDirective } from '../../motion/bento-spotlight.directive';
 import { CountUpDirective } from '../../motion/count-up';
 import { MotionGlowTone, MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
@@ -26,7 +28,7 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
 @Component({
   selector: 'app-kpi-stat',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSparklineComponent, CountUpDirective, BentoSpotlightDirective, MotionWrapperComponent],
+  imports: [SfSparklineComponent, SfBadgeComponent, SfProgressBarComponent, CountUpDirective, BentoSpotlightDirective, MotionWrapperComponent],
   template: `
     <app-motion-wrapper
       [config]="motion()"
@@ -47,10 +49,10 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
             @if (badge() || trendValue()) {
               <span class="kpi__chips">
                 @if (badge()) {
-                  <span [class]="badgeClass()">{{ badge() }}</span>
+                  <app-sf-badge [text]="badge()" [tone]="badgeTone()" motion="none" />
                 }
                 @if (trendValue()) {
-                  <span [class]="trendClass()">{{ trendValue() }}</span>
+                  <app-sf-badge [text]="trendValue()" [tone]="trendTone()" motion="none" />
                 }
               </span>
             }
@@ -61,9 +63,7 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
         </div>
         <strong class="tabular-nums" [appCountUp]="value()">{{ value() }}</strong>
         @if (progress() != null) {
-          <span class="kpi__track" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
-            <span class="kpi__fill" [style.width.%]="progress()"></span>
-          </span>
+          <app-sf-progress-bar [value]="progress() ?? 0" kind="Linear" height="12px" [showLabel]="false" [tone]="progressTone()" motion="none" />
         }
         @if (hasSparkline()) {
           <div class="kpi__spark">
@@ -117,8 +117,6 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
     .kpi[data-accent='violet'] strong,
     .kpi[data-accent='coral'] strong,
     .kpi[data-accent='info'] strong { color: var(--kpi-accent); }
-    .kpi__track { display: block; height: 6px; border-radius: 999px; background: var(--surface-track); overflow: hidden; }
-    .kpi__fill { display: block; height: 100%; border-radius: inherit; background: var(--kpi-accent, #3b60dc); transition: width var(--dur-base) var(--ease-nordic); }
     .kpi__spark { min-height: 44px; min-width: 0; }
   `,
 })
@@ -168,12 +166,22 @@ export class KpiStatCardComponent {
     return ACCENT_SPARK[this.accent()];
   }
 
-  protected badgeClass(): string {
-    return badgeToneClass(this.badgeTone());
-  }
+  protected readonly trendTone = computed<BadgeTone>(() =>
+    this.trendDirection() === 'up' ? 'success' : this.trendDirection() === 'down' ? 'danger' : 'secondary',
+  );
 
-  protected trendClass(): string {
-    const tone = this.trendDirection() === 'up' ? 'success' : this.trendDirection() === 'down' ? 'danger' : 'secondary';
-    return badgeToneClass(tone);
-  }
+  protected readonly progressTone = computed<SfProgressTone>(() => {
+    switch (this.accent()) {
+      case 'success':
+      case 'teal':
+        return 'Success';
+      case 'warning':
+      case 'coral':
+        return 'Warning';
+      case 'danger':
+        return 'Danger';
+      default:
+        return 'Info';
+    }
+  });
 }

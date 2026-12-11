@@ -7,8 +7,7 @@ export type SfSkeletonShimmer = `${ShimmerEffect}`;
 
 /**
  * One Syncfusion skeleton shape.
- * shared/ui/loading-skeleton stays a multi-row shell placeholder and does not compose this:
- * line, card, and table stacks keep the shell shimmer, and swapping them for ejs-skeleton would change that look.
+ * shared/ui/loading-skeleton stacks these shapes for line, card, and table placeholders.
  */
 @Component({
   selector: 'app-sf-skeleton',

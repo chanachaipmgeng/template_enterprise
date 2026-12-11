@@ -1,45 +1,33 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { SfSkeletonComponent, SfSkeletonShape } from '../../sf/sf-skeleton/sf-skeleton';
 
 export type LoadingSkeletonVariant = 'line' | 'card' | 'table';
 
 @Component({
   selector: 'app-loading-skeleton',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MotionWrapperComponent],
+  imports: [SfSkeletonComponent],
   template: `
-    <app-motion-wrapper variant="fade-up" [loading]="true">
-    <div class="skel" [attr.data-variant]="variant()" aria-hidden="true">
+    <div class="skel" aria-hidden="true">
       @for (row of rows(); track row) {
-        <span class="skel__bar"></span>
+        <app-sf-skeleton [shape]="shape()" [height]="barHeight()" width="100%" motion="none" />
       }
     </div>
-    </app-motion-wrapper>
   `,
   styles: `
     .skel { display: flex; flex-direction: column; gap: 8px; }
-    .skel__bar {
-      display: block;
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--surface-track), var(--border-glass), var(--surface-track));
-      background-size: 200% 100%;
-      animation: skelShine 1.4s linear infinite;
-    }
-    .skel[data-variant='card'] .skel__bar { height: 72px; border-radius: var(--radius-nested); }
-    .skel[data-variant='table'] .skel__bar { height: 18px; }
-    @keyframes skelShine {
-      from { background-position: 100% 0; }
-      to { background-position: -100% 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .skel__bar { animation: none; }
-    }
   `,
 })
 export class LoadingSkeletonComponent {
   readonly variant = input<LoadingSkeletonVariant>('line');
   readonly count = input(3);
+
+  protected readonly shape = computed<SfSkeletonShape>(() => (this.variant() === 'card' ? 'Rectangle' : 'Text'));
+  protected readonly barHeight = computed(() => {
+    if (this.variant() === 'card') return '72px';
+    if (this.variant() === 'table') return '18px';
+    return '14px';
+  });
 
   protected rows(): number[] {
     return Array.from({ length: Math.max(1, this.count()) }, (_, i) => i);

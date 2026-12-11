@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfDialogComponent } from '../../sf/sf-dialog/sf-dialog';
 
 @Component({
   selector: 'app-confirm-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfDialogComponent],
+  imports: [SfDialogComponent, SfButtonComponent],
   template: `
     <app-sf-dialog
       [visible]="visible()"
@@ -14,8 +15,8 @@ import { SfDialogComponent } from '../../sf/sf-dialog/sf-dialog';
     >
       <p>{{ message() }}</p>
       <div footer class="confirm-actions">
-        <button type="button" class="e-btn" (click)="cancelled.emit()">ยกเลิก</button>
-        <button type="button" class="e-btn e-primary" (click)="confirmed.emit()">{{ confirmLabel() }}</button>
+        <app-sf-button content="ยกเลิก" [stateMotion]="true" (clicked)="cancelled.emit()" />
+        <app-sf-button [content]="confirmLabel()" variant="primary" [stateMotion]="true" (clicked)="confirmed.emit()" />
       </div>
     </app-sf-dialog>
   `,

@@ -12,6 +12,7 @@ import { CatalogDemoContext } from '../catalog-demo.context';
       [tabs]="tabs"
       [selected]="index()"
       motion="none"
+      [stateMotion]="true"
       [options]="options()"
       (selectedChange)="index.set($event)"
     />

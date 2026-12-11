@@ -28,6 +28,7 @@ import {
   YearService,
 } from '@syncfusion/ej2-angular-schedule';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { sfSurfaceMotionClass } from '../../motion/sf-surface-motion';
 import { sfHas, sfPick, watchSfOptions } from '../sf-pass';
 
 const DEFAULT_VIEWS: SfScheduleView[] = ['Day', 'Week', 'Month', 'Agenda'];
@@ -63,6 +64,7 @@ const BOUND = [
   'quickInfoTemplates',
   'group',
   'resources',
+  'cssClass',
 ] as const;
 
 export type SfScheduleView = View;
@@ -116,6 +118,7 @@ export const SF_SCHEDULE_EXPORT_PROVIDERS = [ExcelExportService, ICalendarExport
         [quickInfoTemplates]="resolvedQuickInfo()"
         [group]="resolvedGroup()"
         [resources]="resolvedResources()"
+        [cssClass]="surfaceClass()"
       />
     </app-motion-wrapper>
   `,
@@ -142,6 +145,8 @@ export class SfScheduleComponent {
   readonly firstDayOfWeek = input(1);
   readonly options = input<Partial<ScheduleModel>>({});
   readonly motion = input<MotionInput>('none');
+  /** Eases the selected appointment and cell. Does not transition position or size. */
+  readonly stateMotion = input(false);
 
   private readonly schedule = viewChild(ScheduleComponent);
 
@@ -149,6 +154,9 @@ export class SfScheduleComponent {
     watchSfOptions(this.schedule, this.options, BOUND);
   }
 
+  protected readonly surfaceClass = computed(() =>
+    sfSurfaceMotionClass(this.stateMotion(), typeof this.options().cssClass === 'string' ? this.options().cssClass : ''),
+  );
   protected readonly resolvedWidth = computed(() => sfPick(this.options(), 'width', '100%'));
   protected readonly resolvedHeight = computed(() => sfPick(this.options(), 'height', this.height()));
   protected readonly resolvedSelectedDate = computed(() => new Date(sfPick(this.options(), 'selectedDate', this.selectedDate())));

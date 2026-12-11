@@ -3,17 +3,22 @@ import { Router } from '@angular/router';
 import { SessionService } from '../../core/session';
 import { ThemeService } from '../../core/theme.service';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
+import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { EcosystemHubComponent } from '../../shared/ui/ecosystem-hub/ecosystem-hub';
 
 @Component({
   selector: 'app-login-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [EcosystemHubComponent, MotionWrapperComponent],
+  imports: [EcosystemHubComponent, MotionWrapperComponent, SfButtonComponent],
   template: `
     <div class="login-cosmos">
-      <button type="button" class="theme-toggle e-btn e-outline" (click)="theme.toggleTheme()">
-        {{ theme.isDark() ? 'โหมดสว่าง' : 'โหมดมืด' }}
-      </button>
+      <app-sf-button
+        class="theme-toggle"
+        variant="outline"
+        [content]="theme.isDark() ? 'โหมดสว่าง' : 'โหมดมืด'"
+        [stateMotion]="true"
+        (clicked)="theme.toggleTheme()"
+      />
       <div class="login-layout">
         <app-ecosystem-hub mode="showcase" />
         <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [delay]="80">
@@ -21,7 +26,7 @@ import { EcosystemHubComponent } from '../../shared/ui/ecosystem-hub/ecosystem-h
             <p class="fine">เทมเพลตองค์กร</p>
             <h1>เข้าสู่ระบบ</h1>
             <p class="fine">ใช้บัญชีเดโมเพื่อดูโครงหน้าจอ เมนู และชุดคอมโพเนนต์</p>
-            <button type="submit" class="e-btn e-primary">เข้าใช้แบบเดโม</button>
+            <app-sf-button content="เข้าใช้แบบเดโม" variant="primary" [stateMotion]="true" (clicked)="enter($event)" />
           </form>
         </app-motion-wrapper>
       </div>
@@ -32,7 +37,7 @@ import { EcosystemHubComponent } from '../../shared/ui/ecosystem-hub/ecosystem-h
     .login-layout { width: min(980px, 100%); display: grid; gap: 20px; }
     h1 { margin: 4px 0 8px; }
     .login-card { display: flex; flex-direction: column; gap: 10px; }
-    .login-card .e-btn { align-self: flex-start; margin-top: 8px; }
+    .login-card app-sf-button { align-self: flex-start; margin-top: 8px; }
   `,
 })
 export class LoginPage {

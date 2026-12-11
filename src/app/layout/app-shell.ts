@@ -13,9 +13,9 @@ import {
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
-import { SidebarModule, AppBarModule } from '@syncfusion/ej2-angular-navigations';
 import { ToastComponent, ToastModule } from '@syncfusion/ej2-angular-notifications';
-import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
+import { SfAppBarComponent } from '../shared/sf/sf-app-bar/sf-app-bar';
+import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
 import { navForRole } from '../core/navigation';
 import { SessionService } from '../core/session';
 import { ShellNotice, shellNoticeCssClass, shellNoticeTitle } from '../core/shell-notice';
@@ -25,7 +25,7 @@ import { ViewportService } from '../core/viewport.service';
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, SidebarModule, AppBarModule, ToastModule, ButtonModule],
+  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent],
   template: `
     <div class="shell" [class.is-collapsed]="collapsed()" [class.is-mobile]="viewport.isMobile()">
       @if (viewport.isMobile() && mobileOpen()) {
@@ -71,20 +71,33 @@ import { ViewportService } from '../core/viewport.service';
           @if (!collapsed() || viewport.isMobile()) {
             <span>{{ session.user()?.name }}</span>
           }
-          <button type="button" class="e-btn e-small e-outline" (click)="logout()">ออกจากระบบ</button>
+          <app-sf-button content="ออกจากระบบ" variant="outline" size="small" cssClass="shell-logout" [stateMotion]="true" (clicked)="logout()" />
         </div>
       </aside>
 
       <div class="shell-body">
-        <header class="shell-appbar e-appbar">
-          <button type="button" class="icon-btn" [attr.aria-label]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'" (click)="toggleNav()">
-            <span class="e-icons e-menu" aria-hidden="true"></span>
-          </button>
-          <span class="shell-appbar__spacer"></span>
-          <button type="button" class="icon-btn" aria-label="สลับธีม" (click)="theme.toggleTheme()">
-            <span class="e-icons" [class.e-brightness]="theme.isDark()" [class.e-circle-info]="!theme.isDark()" aria-hidden="true"></span>
-          </button>
-        </header>
+        <app-sf-app-bar class="shell-appbar-host" cssClass="shell-appbar" colorMode="Inherit" motion="none">
+          <app-sf-button
+            leading
+            variant="flat"
+            cssClass="e-round e-small e-icon-btn"
+            iconCss="e-icons e-menu"
+            [attr.aria-label]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
+            [attr.title]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
+            [stateMotion]="true"
+            (clicked)="toggleNav()"
+          />
+          <app-sf-button
+            trailing
+            variant="flat"
+            cssClass="e-round e-small e-icon-btn"
+            [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
+            aria-label="สลับธีม"
+            title="สลับธีม"
+            [stateMotion]="true"
+            (clicked)="theme.toggleTheme()"
+          />
+        </app-sf-app-bar>
         <nav #tabNav class="shell-contextual-tabs" aria-label="หน้าในส่วนนี้">
           <span
             class="shell-tab-indicator"
@@ -169,15 +182,15 @@ import { ViewportService } from '../core/viewport.service';
     .shell.is-collapsed .shell-nav__item { justify-content: center; }
     .shell-nav__foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 4px; }
     .shell-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .shell-appbar {
-      display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 16px;
-      position: sticky; top: 0; z-index: 100;
-      background: var(--surface-glass-strong); border-bottom: 1px solid var(--border-glass);
+    .shell-appbar-host { position: sticky; top: 0; z-index: 100; }
+    .shell-nav__foot ::ng-deep .shell-logout.e-btn {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.55);
+      background: transparent;
     }
-    .shell-appbar__spacer { flex: 1; }
-    .icon-btn {
-      width: 36px; height: 36px; border: 0; border-radius: 10px; cursor: pointer;
-      background: transparent; color: var(--ink);
+    .shell-nav__foot ::ng-deep .shell-logout.e-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
     }
     .shell-contextual-tabs {
       position: relative;

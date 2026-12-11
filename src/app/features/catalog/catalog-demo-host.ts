@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, signal, type Type } from '@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CatalogDemoContext } from './catalog-demo.context';
+import { type CatalogDemoResolved } from './catalog-demo.resolver';
 import { CatalogDemoShell } from './catalog-demo-shell';
 import { catalogEntryById } from './sf-catalog.registry';
 
@@ -42,29 +43,21 @@ export class CatalogDemoHost {
   private readonly route = inject(ActivatedRoute);
   protected readonly demoType = signal<Type<unknown> | null>(null);
   protected readonly loadError = signal('');
-  private request = 0;
 
   constructor() {
-    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
-      const entry = catalogEntryById(params.get('id') ?? '');
-      const ticket = ++this.request;
-      this.demoType.set(null);
-      this.loadError.set('');
+    this.route.data.pipe(takeUntilDestroyed()).subscribe((data) => {
+      const id = this.route.snapshot.paramMap.get('id') ?? '';
+      const entry = catalogEntryById(id);
+      const resolved = data['demo'] as CatalogDemoResolved | undefined;
       if (!entry) {
         this.ctx.clear();
+        this.demoType.set(null);
+        this.loadError.set('');
         return;
       }
-      this.ctx.bind(entry);
-      void entry
-        .demo()
-        .then((component) => {
-          if (ticket !== this.request) return;
-          this.demoType.set(component);
-        })
-        .catch((error: unknown) => {
-          if (ticket !== this.request) return;
-          this.loadError.set(error instanceof Error ? error.message : 'โหลดเดโมไม่สำเร็จ');
-        });
+      if (this.ctx.entry()?.id !== entry.id) this.ctx.bind(entry);
+      this.loadError.set(resolved?.error ?? '');
+      this.demoType.set(resolved?.component ?? null);
     });
   }
 }

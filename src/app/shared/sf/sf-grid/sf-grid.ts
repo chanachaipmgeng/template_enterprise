@@ -43,6 +43,7 @@ import {
 } from '@syncfusion/ej2-angular-grids';
 import { ViewportService } from '../../../core/viewport.service';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { sfSurfaceMotionClass } from '../../motion/sf-surface-motion';
 import { BadgeTone, resolveBadgeTone } from '../../ui/badge';
 import { formatDateOnly, formatDateTime } from '../../ui/date-format';
 import { StatusBadgeComponent } from '../../ui/status-badge/status-badge';
@@ -175,6 +176,7 @@ const GRID_BOUND_KEYS = new Set<keyof GridModel>([
   'aggregates',
   'gridLines',
   'rowHeight',
+  'cssClass',
   'columns',
   'detailTemplate',
   'rowTemplate',
@@ -262,6 +264,7 @@ let nextGridId = 1;
             [aggregates]="aggregateRows()"
             [rowHeight]="rowHeight()"
             [gridLines]="gridLines()"
+            [cssClass]="surfaceClass()"
             (toolbarClick)="onToolbarClick($event)"
             (rowSelected)="rowSelected.emit($event)"
           >
@@ -456,6 +459,8 @@ export class SfGridComponent {
   readonly rowTemplate = input<TemplateRef<{ $implicit: object }> | null>(null);
   readonly aggregates = input<readonly AggregateRowModel[]>([]);
   readonly options = input<SfGridOptions>({});
+  /** Eases the selected row. Does not move cells — color and the leading bar only. */
+  readonly stateMotion = input(false);
   readonly rowSelected = output<RowSelectEventArgs>();
   readonly cellAction = output<{ column: SfGridColumn; row: object }>();
 
@@ -508,6 +513,9 @@ export class SfGridComponent {
   });
   protected readonly allowSelection = computed(() => this.options().model?.allowSelection ?? true);
   protected readonly gridLines = computed(() => this.options().model?.gridLines ?? 'Horizontal');
+  protected readonly surfaceClass = computed(() =>
+    sfSurfaceMotionClass(this.stateMotion(), this.options().model?.cssClass),
+  );
 
   protected readonly height = computed(() => {
     const fromModel = this.options().model?.height;

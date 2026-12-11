@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ShellNotice } from '../../core/shell-notice';
 import { ViewportService } from '../../core/viewport.service';
+import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfDialogComponent } from '../../shared/sf/sf-dialog/sf-dialog';
 import { SfGridColumn, SfGridComponent, listGridOptions } from '../../shared/sf/sf-grid/sf-grid';
 import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
@@ -25,6 +26,7 @@ import { RecordRow, RecordsStore } from './data';
     SfGridComponent,
     SfDialogComponent,
     SfTextboxComponent,
+    SfButtonComponent,
     FormFieldComponent,
     ConfirmDialogComponent,
     StatusBadgeComponent,
@@ -35,7 +37,7 @@ import { RecordRow, RecordsStore } from './data';
     <app-page-workspace asideMode="none">
       <div head>
         <app-page-head title="รายการ" description="ตารางตัวอย่างพร้อมตัวกรอง รายละเอียด และฟอร์มสร้าง" breadcrumb="พื้นที่ทำงาน">
-          <button type="button" class="e-btn e-success" (click)="createOpen.set(true)">สร้างรายการ</button>
+          <app-sf-button content="สร้างรายการ" variant="success" [stateMotion]="true" (clicked)="createOpen.set(true)" />
         </app-page-head>
       </div>
       <div tabs>
@@ -65,7 +67,7 @@ import { RecordRow, RecordsStore } from './data';
         <p>รายละเอียดตัวอย่างของรายการนี้ เปิดจากแถวในตาราง</p>
       }
       <div footer>
-        <button type="button" class="e-btn e-danger e-outline" (click)="confirmOpen.set(true)">ลบรายการ</button>
+        <app-sf-button content="ลบรายการ" variant="danger" cssClass="e-outline" [stateMotion]="true" (clicked)="confirmOpen.set(true)" />
       </div>
     </app-detail-drawer>
 
@@ -74,8 +76,8 @@ import { RecordRow, RecordsStore } from './data';
         <app-sf-textbox [value]="draftTitle()" placeholder="ชื่อรายการ" (valueChange)="draftTitle.set($event)" />
       </app-form-field>
       <div class="dialog-actions">
-        <button type="button" class="e-btn" (click)="createOpen.set(false)">ยกเลิก</button>
-        <button type="button" class="e-btn e-primary" (click)="saveDraft()">บันทึก</button>
+        <app-sf-button content="ยกเลิก" [stateMotion]="true" (clicked)="createOpen.set(false)" />
+        <app-sf-button content="บันทึก" variant="primary" [stateMotion]="true" (clicked)="saveDraft()" />
       </div>
     </app-sf-dialog>
 

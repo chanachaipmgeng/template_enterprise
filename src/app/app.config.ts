@@ -1,7 +1,9 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, Router, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { httpPassInterceptor } from './core/http-pass.interceptor';
+import { endCatalogRouteMotion } from './shared/motion/catalog-route-motion';
+import { prefersReducedMotion } from './shared/motion/count-up';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -14,9 +16,16 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions({
         skipInitialTransition: true,
         onViewTransitionCreated: ({ transition }) => {
-          if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const navigationId = inject(Router).getCurrentNavigation()?.id;
+          const finish = () => {
+            if (navigationId != null) endCatalogRouteMotion(navigationId);
+          };
+          if (prefersReducedMotion()) {
             transition.skipTransition();
+            finish();
+            return;
           }
+          transition.finished.finally(finish);
         },
       }),
     ),

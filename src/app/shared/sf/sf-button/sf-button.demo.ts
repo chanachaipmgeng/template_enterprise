@@ -23,6 +23,7 @@ const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: str
         content="บันทึกแบบร่าง"
         variant="primary"
         iconCss="e-icons e-check"
+        [stateMotion]="true"
         [pressed]="pressed()"
         [options]="options()"
         (pressedChange)="pressed.set($event)"
@@ -32,7 +33,7 @@ const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: str
     <p class="fine">กด {{ clicks() }} ครั้ง · สถานะ {{ pressed() ? 'เลือก' : 'ปกติ' }}</p>
     <div class="row">
       @for (sample of samples; track sample.variant) {
-        <app-sf-button [content]="sample.label" [variant]="sample.variant" [iconCss]="sample.iconCss ?? ''" />
+        <app-sf-button [content]="sample.label" [variant]="sample.variant" [iconCss]="sample.iconCss ?? ''" [stateMotion]="true" />
       }
     </div>
   `,

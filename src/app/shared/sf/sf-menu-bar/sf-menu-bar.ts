@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input, output, viewChild 
 import { MenuComponent, MenuModule } from '@syncfusion/ej2-angular-navigations';
 import { MenuEventArgs, MenuItemModel, MenuModel, Orientation } from '@syncfusion/ej2-navigations';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { sfSurfaceMotionClass } from '../../motion/sf-surface-motion';
 import { SfMenuItem } from '../sf-context-menu/sf-context-menu';
 import { bindUnboundSfOptions, sfOption } from '../sf-options';
 
 export type { SfMenuItem };
 
-const BOUND = ['items', 'orientation', 'hamburgerMode', 'showItemOnClick', 'template', 'title', 'target'] as const;
+const BOUND = ['items', 'orientation', 'hamburgerMode', 'showItemOnClick', 'template', 'title', 'target', 'cssClass'] as const;
 
 @Component({
   selector: 'app-sf-menu-bar',
@@ -23,6 +24,7 @@ const BOUND = ['items', 'orientation', 'hamburgerMode', 'showItemOnClick', 'temp
         [template]="bound().template"
         [title]="bound().title"
         [target]="bound().target"
+        [cssClass]="surfaceClass()"
         (select)="select.emit($event)"
       />
     </app-motion-wrapper>
@@ -41,6 +43,8 @@ export class SfMenuBarComponent {
   readonly title = input('');
   readonly target = input('');
   readonly motion = input<MotionInput>('none');
+  /** Eases selected and focused items, including submenus portaled to the body. */
+  readonly stateMotion = input(false);
   readonly options = input<Partial<MenuModel>>({});
   readonly select = output<MenuEventArgs>();
 
@@ -60,6 +64,10 @@ export class SfMenuBarComponent {
       target: target || undefined,
     };
   });
+
+  protected readonly surfaceClass = computed(() =>
+    sfSurfaceMotionClass(this.stateMotion(), sfOption(this.options(), 'cssClass', '')),
+  );
 
   constructor() {
     bindUnboundSfOptions(this.host, this.options, BOUND);

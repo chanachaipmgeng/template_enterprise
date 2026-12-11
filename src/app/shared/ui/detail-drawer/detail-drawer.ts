@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, HostListener, input, output } from '@angular/core';
-import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
+import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
 
 @Component({
   selector: 'app-detail-drawer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ButtonModule, SfTooltipComponent],
+  imports: [SfButtonComponent, SfTooltipComponent],
   template: `
     @if (open()) {
       <div class="detail-drawer__backdrop" aria-hidden="true" (click)="close.emit()"></div>
@@ -26,14 +26,15 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
           <div class="detail-drawer__actions">
             <ng-content select="[headerActions]" />
             <app-sf-tooltip content="ปิด" position="BottomCenter">
-              <button
-                ejs-button
-                cssClass="e-flat e-round e-small"
+              <app-sf-button
+                variant="flat"
+                cssClass="e-round e-small e-icon-btn"
                 iconCss="e-icons e-close"
-                type="button"
                 aria-label="ปิด"
-                (click)="close.emit()"
-              ></button>
+                title="ปิด"
+                [stateMotion]="true"
+                (clicked)="close.emit()"
+              />
             </app-sf-tooltip>
           </div>
         </header>
