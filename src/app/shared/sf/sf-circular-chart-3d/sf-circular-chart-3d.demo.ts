@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogNumber, catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_CIRCULAR_CHART3D_DATALABEL_PROVIDERS,
@@ -18,28 +19,46 @@ const SLICES = [
 @Component({
   selector: 'app-sf-circular-chart-3d-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfCircularChart3DComponent],
+  imports: [SfCircularChart3DComponent, CatalogVariants, CatalogVariant],
   providers: [
     ...SF_CIRCULAR_CHART3D_DATALABEL_PROVIDERS,
     ...SF_CIRCULAR_CHART3D_EXPORT_PROVIDERS,
     ...SF_CIRCULAR_CHART3D_SELECTION_PROVIDERS,
   ],
   template: `
-    <app-sf-circular-chart-3d
-      [data]="slices"
-      [innerRadius]="innerRadius()"
-      [explode]="explode()"
-      [tilt]="tilt()"
-      [rotation]="rotation()"
-      [depth]="depth()"
-      [enableRotation]="rotationOn()"
-      [dataLabels]="labels()"
-      height="320px"
-      motion="none"
-    />
-    <div class="row">
-      <button type="button" class="e-btn e-small e-outline" (click)="print()">พิมพ์</button>
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-circular-chart-3d
+          [data]="slices"
+          [innerRadius]="innerRadius()"
+          [explode]="explode()"
+          [tilt]="tilt()"
+          [rotation]="rotation()"
+          [depth]="depth()"
+          [enableRotation]="rotationOn()"
+          [dataLabels]="labels()"
+          height="280px"
+          motion="none"
+        />
+        <div class="row">
+          <button type="button" class="e-btn e-small e-outline" (click)="print()">พิมพ์</button>
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="พาย">
+        <app-sf-circular-chart-3d
+          [data]="slices"
+          innerRadius="0%"
+          [explode]="false"
+          [tilt]="8"
+          [rotation]="0"
+          [depth]="36"
+          [enableRotation]="false"
+          [dataLabels]="true"
+          height="240px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `.row { display: flex; gap: 8px; margin-top: 10px; }`,
 })

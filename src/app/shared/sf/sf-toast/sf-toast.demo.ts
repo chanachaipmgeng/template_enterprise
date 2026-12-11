@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { type ToastModel } from '@syncfusion/ej2-angular-notifications';
+import { type ToastModel, type ToastPositionModel } from '@syncfusion/ej2-angular-notifications';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfToastComponent, SfToastService, sfToastTitle, type SfToastSeverity } from './sf-toast';
 
 const ITEMS: readonly { severity: SfToastSeverity; label: string; css: string; content: string }[] = [
@@ -13,7 +14,7 @@ const ITEMS: readonly { severity: SfToastSeverity; label: string; css: string; c
 @Component({
   selector: 'app-catalog-toast-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfToastComponent],
+  imports: [SfToastComponent, CatalogVariants, CatalogVariant],
   template: `
     <app-sf-toast
       [position]="{ X: 'Right', Y: 'Bottom' }"
@@ -23,11 +24,32 @@ const ITEMS: readonly { severity: SfToastSeverity; label: string; css: string; c
       [showCloseButton]="true"
       [options]="options()"
     />
-    <div class="row">
-      @for (item of items; track item.severity) {
-        <button type="button" [class]="'e-btn ' + item.css" (click)="send(item)">{{ item.label }}</button>
-      }
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="ความรุนแรง">
+        <div class="row">
+          @for (item of items; track item.severity) {
+            <button type="button" [class]="'e-btn ' + item.css" (click)="send(item)">{{ item.label }}</button>
+          }
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="มุมซ้ายล่าง">
+        <div class="row">
+          <button type="button" class="e-btn e-warning" (click)="send(items[2], leftBottom)">คำเตือน</button>
+          <button type="button" class="e-btn e-danger" (click)="send(items[3], leftBottom)">ผิดพลาด</button>
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="กึ่งกลางบน">
+        <div class="row">
+          <button type="button" class="e-btn e-info" (click)="send(items[0], centerTop)">ข้อมูล</button>
+          <button type="button" class="e-btn e-success" (click)="send(items[1], centerTop)">สำเร็จ</button>
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ซ้อนด้านบน">
+        <div class="row">
+          <button type="button" class="e-btn" (click)="stack()">ส่งสองข้อความ</button>
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
     <p class="fine">{{ note() || 'หัวข้อภาษาไทยมาจาก locale ของ toast' }}</p>
   `,
   styles: `
@@ -41,11 +63,15 @@ export class ToastCatalogDemo {
   protected readonly items = ITEMS;
   protected readonly note = signal('');
   protected readonly options = computed(() => this.ctx.options() as Partial<ToastModel>);
+  protected readonly leftBottom: ToastPositionModel = { X: 'Left', Y: 'Bottom' };
+  protected readonly centerTop: ToastPositionModel = { X: 'Center', Y: 'Top' };
+  protected readonly rightTop: ToastPositionModel = { X: 'Right', Y: 'Top' };
 
-  protected send(item: (typeof ITEMS)[number]): void {
+  protected send(item: (typeof ITEMS)[number], position?: ToastPositionModel): void {
     this.toasts.show({
       severity: item.severity,
       content: item.content,
+      position,
       buttons: [
         {
           text: 'รับทราบ',
@@ -53,5 +79,10 @@ export class ToastCatalogDemo {
         },
       ],
     });
+  }
+
+  protected stack(): void {
+    this.send(this.items[1], this.rightTop);
+    this.send(this.items[3], this.rightTop);
   }
 }

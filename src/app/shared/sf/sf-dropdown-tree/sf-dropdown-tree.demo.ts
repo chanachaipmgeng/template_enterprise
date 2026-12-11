@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { sfCatalogOptions } from '../sf-demo';
 import { SfDropdownTreeComponent, type SfDropdownTreeOptions } from './sf-dropdown-tree';
 
 const NODES = [
@@ -26,34 +27,84 @@ const NODES = [
 @Component({
   selector: 'app-sf-dropdown-tree-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfDropdownTreeComponent],
+  imports: [SfDropdownTreeComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="field">
-      <app-sf-dropdown-tree
-        [data]="nodes"
-        [fields]="fields"
-        [value]="value()"
-        placeholder="เลือกหน่วยงาน"
-        [showCheckBox]="true"
-        [allowFiltering]="true"
-        [showSelectAll]="true"
-        [treeSettings]="treeSettings"
-        [options]="options()"
-        (valueChange)="value.set($event)"
-      />
-    </div>
-    <p class="fine">ค่า: {{ value().join(', ') || 'ยังไม่เลือก' }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ปกติ">
+        <div class="field">
+          <app-sf-dropdown-tree
+            [data]="nodes"
+            [fields]="fields"
+            [value]="value()"
+            placeholder="เลือกหน่วยงาน"
+            [showCheckBox]="true"
+            [allowFiltering]="true"
+            [showSelectAll]="true"
+            [treeSettings]="treeSettings"
+            [options]="options()"
+            (valueChange)="value.set($event)"
+          />
+        </div>
+        <p class="fine">ค่า: {{ value().join(', ') || 'ยังไม่เลือก' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เลือกโหนดเดียว">
+        <div class="field">
+          <app-sf-dropdown-tree
+            [data]="nodes"
+            [fields]="fields"
+            [value]="single()"
+            placeholder="เลือกหนึ่งหน่วยงาน"
+            [showCheckBox]="false"
+            [allowMultiSelection]="false"
+            [allowFiltering]="true"
+            [showClearButton]="true"
+            [treeSettings]="openSettings"
+            (valueChange)="single.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="เลือกหลายโหนด">
+        <div class="field">
+          <app-sf-dropdown-tree
+            [data]="nodes"
+            [fields]="fields"
+            [value]="multi()"
+            placeholder="เลือกได้หลายหน่วยงาน"
+            [showCheckBox]="false"
+            [allowMultiSelection]="true"
+            [showClearButton]="true"
+            [treeSettings]="openSettings"
+            (valueChange)="multi.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <div class="field">
+          <app-sf-dropdown-tree
+            [data]="nodes"
+            [fields]="fields"
+            [value]="locked"
+            placeholder="ปิดใช้"
+            [showCheckBox]="true"
+            [disabled]="true"
+          />
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 320px; }
-    .fine { margin: 8px 0 0; }
+    .field { max-width: 360px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class SfDropdownTreeCatalogDemo {
-  private readonly ctx = inject(CatalogDemoContext);
   protected readonly nodes = NODES;
   protected readonly fields = { text: 'text', value: 'id', child: 'children' };
   protected readonly treeSettings = { autoCheck: true, expandOn: 'Click' as const };
+  protected readonly openSettings = { expandOn: 'Click' as const };
   protected readonly value = signal<string[]>(['ops']);
-  protected readonly options = computed(() => this.ctx.options() as SfDropdownTreeOptions);
+  protected readonly single = signal<string[]>(['fin']);
+  protected readonly multi = signal<string[]>(['ops', 'north']);
+  protected readonly locked = ['ops'];
+  protected readonly options = sfCatalogOptions<SfDropdownTreeOptions>();
 }

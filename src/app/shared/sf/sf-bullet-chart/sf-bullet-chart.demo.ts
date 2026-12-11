@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfBulletChartComponent, type SfBulletRange, type SfBulletRow } from './sf-bullet-chart';
 
@@ -19,18 +20,34 @@ const RANGES: SfBulletRange[] = [
 @Component({
   selector: 'app-sf-bullet-chart-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfBulletChartComponent],
+  imports: [SfBulletChartComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-bullet-chart
-      [data]="rows"
-      [ranges]="ranges"
-      [orientation]="orientation()"
-      [minimum]="0"
-      [maximum]="100"
-      title="ความคืบหน้า"
-      height="160px"
-      motion="none"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-bullet-chart
+          [data]="rows"
+          [ranges]="ranges"
+          [orientation]="orientation()"
+          [minimum]="0"
+          [maximum]="100"
+          title="ความคืบหน้า"
+          height="140px"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="แนวตั้ง">
+        <app-sf-bullet-chart
+          [data]="rows"
+          [ranges]="ranges"
+          orientation="Vertical"
+          [minimum]="0"
+          [maximum]="100"
+          title="ความคืบหน้า"
+          height="220px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class SfBulletChartCatalogDemo {

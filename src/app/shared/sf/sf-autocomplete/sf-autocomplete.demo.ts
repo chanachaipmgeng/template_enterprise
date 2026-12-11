@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { sfCatalogOptions } from '../sf-demo';
 import { SF_DROPDOWN_VIRTUAL_PROVIDERS, SfAutoCompleteComponent, type SfAutoCompleteOptions } from './sf-autocomplete';
 
 interface StatusRow {
@@ -30,34 +31,82 @@ const VIRTUAL_STATUSES: StatusRow[] = Array.from({ length: 80 }, (_, index) => {
 @Component({
   selector: 'app-sf-autocomplete-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfAutoCompleteComponent],
+  imports: [SfAutoCompleteComponent, CatalogVariants, CatalogVariant],
   providers: SF_DROPDOWN_VIRTUAL_PROVIDERS,
   template: `
-    <div class="field">
-      <app-sf-autocomplete
-        [data]="rows()"
-        [fields]="fields"
-        [value]="value()"
-        placeholder="พิมพ์เพื่อค้นสถานะ"
-        [highlight]="true"
-        [groupBy]="'group'"
-        [itemTemplate]="itemTemplate"
-        [options]="options()"
-        (valueChange)="value.set($event)"
-      />
-    </div>
-    <p class="fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ปกติ">
+        <div class="field">
+          <app-sf-autocomplete
+            [data]="rows()"
+            [fields]="fields"
+            [value]="value()"
+            placeholder="พิมพ์เพื่อค้นสถานะ"
+            [highlight]="true"
+            [groupBy]="'group'"
+            [itemTemplate]="itemTemplate"
+            [options]="options()"
+            (valueChange)="value.set($event)"
+          />
+        </div>
+        <p class="fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เส้นขอบ · ปุ่มดรอปดาวน์">
+        <div class="field">
+          <app-sf-autocomplete
+            [data]="statuses"
+            [fields]="flatFields"
+            [value]="popupValue()"
+            placeholder="พิมพ์หรือเปิดรายการ"
+            cssClass="e-outline"
+            [showPopupButton]="true"
+            [autofill]="true"
+            [filterType]="'StartsWith'"
+            [highlight]="true"
+            (valueChange)="popupValue.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="อ่านอย่างเดียว · ปิดใช้">
+        <div class="row">
+          <div class="field">
+            <app-sf-autocomplete
+              [data]="statuses"
+              [fields]="flatFields"
+              value="review"
+              placeholder="อ่านอย่างเดียว"
+              [readOnly]="true"
+              [showClearButton]="false"
+            />
+          </div>
+          <div class="field">
+            <app-sf-autocomplete
+              [data]="statuses"
+              [fields]="flatFields"
+              value="done"
+              placeholder="ปิดใช้"
+              [disabled]="true"
+              [showClearButton]="false"
+            />
+          </div>
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 320px; }
-    .fine { margin: 8px 0 0; }
+    .field { max-width: 360px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .row .field { flex: 1 1 200px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class SfAutoCompleteCatalogDemo {
-  private readonly ctx = inject(CatalogDemoContext);
   protected readonly fields = { text: 'text', value: 'id', groupBy: 'group', disabled: 'disabled' };
+  protected readonly flatFields = { text: 'text', value: 'id', disabled: 'disabled' };
   protected readonly itemTemplate = '<span>${text}</span><span style="float:right;opacity:.55">${id}</span>';
+  protected readonly statuses = STATUSES;
   protected readonly value = signal('draft');
-  protected readonly options = computed(() => this.ctx.options() as SfAutoCompleteOptions);
+  protected readonly popupValue = signal('doing');
+  protected readonly options = sfCatalogOptions<SfAutoCompleteOptions>();
   protected readonly rows = computed(() => (this.options().enableVirtualization ? VIRTUAL_STATUSES : STATUSES));
 }

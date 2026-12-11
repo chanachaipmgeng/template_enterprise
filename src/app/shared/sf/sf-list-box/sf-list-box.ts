@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, viewChild } from '@angular/core';
 import {
+  CheckBoxSelectionService,
   ListBoxComponent,
   ListBoxModule,
   type FieldSettingsModel,
@@ -34,6 +35,7 @@ let listBoxSeq = 0;
   selector: 'app-sf-list-box',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ListBoxModule],
+  providers: [CheckBoxSelectionService],
   template: `
     <div class="sf-list-box" [class.sf-list-box--dual]="dual()">
       <ejs-listbox

@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { type RichTextEditorModel } from '@syncfusion/ej2-angular-richtexteditor';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfMarkdownEditorComponent, SF_MARKDOWN_TOOLBAR_PROVIDERS } from './sf-markdown-editor';
 
@@ -33,23 +34,36 @@ const INITIAL = `# บันทึกประจำวัน
 @Component({
   selector: 'app-catalog-markdown-editor-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfMarkdownEditorComponent],
+  imports: [SfMarkdownEditorComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_MARKDOWN_TOOLBAR_PROVIDERS],
   template: `
-    <app-sf-markdown-editor
-      [value]="initial"
-      placeholder="เขียนมาร์กดาวน์"
-      previewLabel="พรีวิว"
-      [splitPreview]="split()"
-      [options]="options()"
-      (valueChange)="live.set($event)"
-    />
-    <div class="row">
-      <button type="button" class="e-btn e-small e-outline" (click)="checkFormatter()">
-        ตรวจ formatter
-      </button>
-    </div>
-    <p class="fine">{{ live().length }} อักขระในมาร์กดาวน์ · {{ formatterState() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-markdown-editor
+          [value]="initial"
+          placeholder="เขียนมาร์กดาวน์"
+          previewLabel="พรีวิว"
+          [splitPreview]="split()"
+          [options]="options()"
+          (valueChange)="live.set($event)"
+        />
+        <div class="row">
+          <button type="button" class="e-btn e-small e-outline" (click)="checkFormatter()">
+            ตรวจ formatter
+          </button>
+        </div>
+        <p class="fine">{{ live().length }} อักขระในมาร์กดาวน์ · {{ formatterState() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="ไม่แยกพรีวิว">
+        <app-sf-markdown-editor
+          [value]="plain"
+          placeholder="เขียนมาร์กดาวน์"
+          [splitPreview]="false"
+          height="220px"
+          [options]="plainOptions"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .row {
@@ -66,6 +80,10 @@ export class MarkdownEditorCatalogDemo {
   }) as SfCatalogToggleSource | null;
   private readonly editor = viewChild(SfMarkdownEditorComponent);
   protected readonly initial = INITIAL;
+  protected readonly plain = '# สรุปสั้น\n\nไม่แยกพรีวิว';
+  protected readonly plainOptions: Partial<RichTextEditorModel> = {
+    toolbarSettings: { items: ['Bold', 'Italic', '|', 'OrderedList', 'UnorderedList'] },
+  };
   protected readonly live = signal(INITIAL);
   protected readonly formatterState = signal('ยังไม่ตรวจ');
   protected readonly split = computed(() => catalogOn(this.ctx, 'split', true));

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { type ScheduleModel } from '@syncfusion/ej2-angular-schedule';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { sfCatalogOn, sfCatalogOptions, sfCatalogPick } from '../sf-demo';
 import {
   SF_SCHEDULE_EDIT_PROVIDERS,
@@ -27,23 +28,39 @@ const VIEWS = new Set<SfScheduleView>(['Day', 'Week', 'Month', 'Agenda', 'Timeli
 @Component({
   selector: 'app-sf-schedule-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfScheduleComponent],
+  imports: [SfScheduleComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_SCHEDULE_TIMELINE_PROVIDERS, ...SF_SCHEDULE_EDIT_PROVIDERS],
   template: `
-    <app-sf-schedule
-      [events]="events"
-      [selectedDate]="selectedDate"
-      [currentView]="view()"
-      [views]="viewList"
-      [readonly]="locked()"
-      [allowDragAndDrop]="!locked()"
-      [allowResizing]="!locked()"
-      [workHours]="workHours"
-      [resources]="resources"
-      [options]="options()"
-      [stateMotion]="true"
-      height="460px"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-schedule
+          [events]="events"
+          [selectedDate]="selectedDate"
+          [currentView]="view()"
+          [views]="viewList"
+          [readonly]="locked()"
+          [allowDragAndDrop]="!locked()"
+          [allowResizing]="!locked()"
+          [workHours]="workHours"
+          [resources]="resources"
+          [options]="options()"
+          [stateMotion]="true"
+          height="460px"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="เดือน · อ่านอย่างเดียว">
+        <app-sf-schedule
+          [events]="events"
+          [selectedDate]="selectedDate"
+          currentView="Month"
+          [views]="monthViews"
+          [readonly]="true"
+          [allowDragAndDrop]="false"
+          [allowResizing]="false"
+          height="380px"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class SfScheduleDemo {
@@ -53,6 +70,7 @@ export class SfScheduleDemo {
   protected readonly events = EVENTS;
   protected readonly selectedDate = new Date(2026, 11, 11);
   protected readonly viewList: SfScheduleView[] = ['Day', 'Week', 'Month', 'Agenda', 'TimelineWeek'];
+  protected readonly monthViews: SfScheduleView[] = ['Month'];
   protected readonly workHours = { highlight: true, start: '08:30', end: '17:30' };
   protected readonly resources = [
     {

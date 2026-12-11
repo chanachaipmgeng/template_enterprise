@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type InPlaceEditorModel, type InputType } from '@syncfusion/ej2-angular-inplace-editor';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_INPLACE_MULTISELECT_PROVIDERS,
@@ -32,21 +33,47 @@ const TYPE_LABEL: Record<string, string> = {
 @Component({
   selector: 'app-catalog-in-place-editor-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfInPlaceEditorComponent],
+  imports: [SfInPlaceEditorComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_INPLACE_MULTISELECT_PROVIDERS, ...SF_INPLACE_RTE_PROVIDERS],
   template: `
-    <p class="fine">{{ typeLabel() }} — คลิกค่าแล้วยืนยันหรือยกเลิก</p>
-    @for (key of [editorKey()]; track key) {
-      <app-sf-in-place-editor
-        [value]="value()"
-        [options]="options()"
-        (valueChange)="onValue($event)"
-        (saved)="onSaved($event)"
-        (cancelled)="onCancelled()"
-      />
-    }
-    <p class="fine">ค่า: {{ shown() }}</p>
-    <p class="fine">{{ status() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <p class="fine">{{ typeLabel() }} — คลิกค่าแล้วยืนยันหรือยกเลิก</p>
+        @for (key of [editorKey()]; track key) {
+          <app-sf-in-place-editor
+            [value]="value()"
+            [options]="options()"
+            (valueChange)="onValue($event)"
+            (saved)="onSaved($event)"
+            (cancelled)="onCancelled()"
+          />
+        }
+        <p class="fine">ค่า: {{ shown() }}</p>
+        <p class="fine">{{ status() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="อินไลน์ · ข้อความ">
+        <app-sf-in-place-editor
+          value="ขอบเขตรอบนี้"
+          mode="Inline"
+          editableOn="Click"
+          type="Text"
+          name="InlineNote"
+          emptyText="ว่าง"
+          [model]="inlineModel"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ป๊อปอัป · รายการ">
+        <app-sf-in-place-editor
+          value="active"
+          mode="Popup"
+          editableOn="Click"
+          type="DropDownList"
+          name="PopupStatus"
+          emptyText="ว่าง"
+          [model]="statusModel"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .fine {
@@ -60,6 +87,11 @@ export class InPlaceEditorCatalogDemo {
   }) as SfCatalogToggleSource | null;
   private readonly edited = signal<{ type: string; value: SfInPlaceValue } | null>(null);
   protected readonly status = signal('ยังไม่บันทึก');
+  protected readonly inlineModel: InPlaceEditorModel['model'] = { placeholder: 'พิมพ์แล้วกดบันทึก' };
+  protected readonly statusModel: InPlaceEditorModel['model'] = {
+    dataSource: STATUSES,
+    fields: { text: 'text', value: 'id' },
+  };
 
   protected readonly editorType = computed(
     () => catalogPick(this.ctx, 'type', 'Text') as InputType,

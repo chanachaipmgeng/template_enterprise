@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { type GanttModel } from '@syncfusion/ej2-angular-gantt';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import {
   SF_GANTT_CRITICAL_PATH_PROVIDERS,
@@ -38,7 +39,7 @@ const TASKS: SfGanttTask[] = [
 @Component({
   selector: 'app-sf-gantt-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfGanttComponent],
+  imports: [SfGanttComponent, CatalogVariants, CatalogVariant],
   providers: [
     ...SF_GANTT_EDIT_PROVIDERS,
     ...SF_GANTT_TOOLBAR_PROVIDERS,
@@ -47,20 +48,36 @@ const TASKS: SfGanttTask[] = [
     ...SF_GANTT_PDF_EXPORT_PROVIDERS,
   ],
   template: `
-    <app-sf-gantt
-      [tasks]="tasks"
-      [resources]="resources"
-      [projectStart]="start"
-      [projectEnd]="end"
-      [editSettings]="editSettings"
-      [toolbar]="toolbar"
-      [renderBaseline]="true"
-      [enableCriticalPath]="true"
-      [allowExcelExport]="true"
-      [allowPdfExport]="true"
-      [options]="options()"
-      height="440px"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="เปิดเส้นฐาน">
+        <app-sf-gantt
+          [tasks]="tasks"
+          [resources]="resources"
+          [projectStart]="start"
+          [projectEnd]="end"
+          [editSettings]="editSettings"
+          [toolbar]="toolbar"
+          [renderBaseline]="true"
+          [enableCriticalPath]="true"
+          [allowExcelExport]="true"
+          [allowPdfExport]="true"
+          [options]="options()"
+          height="440px"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดเส้นฐาน">
+        <app-sf-gantt
+          [tasks]="tasks"
+          [resources]="resources"
+          [projectStart]="start"
+          [projectEnd]="end"
+          [toolbar]="plainToolbar"
+          [renderBaseline]="false"
+          [enableCriticalPath]="false"
+          height="320px"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class SfGanttDemo {
@@ -71,4 +88,5 @@ export class SfGanttDemo {
   protected readonly end = new Date(2026, 11, 31);
   protected readonly editSettings = { allowEditing: true, allowTaskbarEditing: true };
   protected readonly toolbar = ['ZoomIn', 'ZoomOut', 'ZoomToFit', 'ExcelExport', 'PdfExport'];
+  protected readonly plainToolbar = ['ZoomToFit'];
 }

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type AssistViewModel, type ToolbarSettingsModel } from '@syncfusion/ej2-angular-interactive-chat';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfAiMockService } from '../sf-ai-mock/sf-ai-mock';
 import { SfAiAssistViewComponent, type SfAiAssistViewOptions } from './sf-ai-assistview';
 
@@ -21,26 +22,42 @@ const ATTACHMENTS = {
 @Component({
   selector: 'app-sf-ai-assistview-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfAiAssistViewComponent],
+  imports: [SfAiAssistViewComponent, CatalogVariants, CatalogVariant],
   template: `
     <p class="assist-demo__note">
       ส่งคำถามแล้วคำตอบจะค่อย ๆ ปรากฏจาก <code>SfAiMockService.stream</code> ไฟล์แนบถูกยกเลิกก่อนอัปโหลด
     </p>
-    @for (token of [shellKey()]; track token) {
-      <app-sf-ai-assistview
-        [promptSuggestions]="suggestions"
-        promptSuggestionsHeader="คำถามที่ลองได้"
-        [assist]="stream"
-        [views]="views()"
-        [toolbarSettings]="toolbar()"
-        [promptToolbarSettings]="promptToolbar"
-        [bannerTemplate]="banner()"
-        [promptItemTemplate]="promptTemplate()"
-        [attachmentSettings]="attachments"
-        [options]="options()"
-        (beforeAttachmentUpload)="keepOffline($event)"
-      />
-    }
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        @for (token of [shellKey()]; track token) {
+          <app-sf-ai-assistview
+            [promptSuggestions]="suggestions"
+            promptSuggestionsHeader="คำถามที่ลองได้"
+            [assist]="stream"
+            [views]="views()"
+            [toolbarSettings]="toolbar()"
+            [promptToolbarSettings]="promptToolbar"
+            [bannerTemplate]="banner()"
+            [promptItemTemplate]="promptTemplate()"
+            [attachmentSettings]="attachments"
+            [options]="options()"
+            (beforeAttachmentUpload)="keepOffline($event)"
+          />
+        }
+      </app-catalog-variant>
+      <app-catalog-variant label="ไม่มีไฟล์แนบ">
+        <app-sf-ai-assistview
+          [promptSuggestions]="suggestions"
+          promptSuggestionsHeader="ลองถาม"
+          promptPlaceholder="พิมพ์คำถามสั้นๆ"
+          [assist]="stream"
+          [toolbarSettings]="quietToolbar"
+          [enableAttachments]="false"
+          [showHeader]="true"
+          height="280px"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .assist-demo__note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
@@ -52,6 +69,7 @@ export class SfAiAssistViewDemo {
 
   protected readonly suggestions = SUGGESTIONS;
   protected readonly promptToolbar = PROMPT_TOOLBAR;
+  protected readonly quietToolbar: ToolbarSettingsModel = { items: [] };
   protected readonly attachments = ATTACHMENTS;
   protected readonly stream = (prompt: string) => this.ai.stream(prompt);
   protected readonly options = computed(() => this.ctx.options() as SfAiAssistViewOptions);

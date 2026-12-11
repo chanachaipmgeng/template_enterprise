@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfAiMockService } from '../sf-ai-mock/sf-ai-mock';
 import { SfSmartPasteComponent, type SfSmartPasteField, type SfSmartPasteOptions } from './sf-smart-paste';
 
@@ -15,7 +16,7 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
 @Component({
   selector: 'app-sf-smart-paste-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSmartPasteComponent],
+  imports: [SfSmartPasteComponent, CatalogVariants, CatalogVariant],
   template: `
     <div class="paste-demo">
       <label class="paste-demo__clip">
@@ -26,12 +27,34 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
         ปุ่มอยู่ในฟอร์มเดียวกับช่องด้านล่าง และส่งคำอธิบายจาก
         <code>data-smartpaste-description</code> เข้า <code>SfAiMockService.smartPasteHandler</code>
       </p>
-      <app-sf-smart-paste
-        [fields]="fields"
-        [aiAssistHandler]="handler"
-        content="วางอัจฉริยะ"
-        [options]="options()"
-      />
+      <app-catalog-variants>
+        <app-catalog-variant label="หลัก">
+          <app-sf-smart-paste
+            [fields]="fields"
+            [aiAssistHandler]="handler"
+            content="วางอัจฉริยะ"
+            [options]="options()"
+          />
+        </app-catalog-variant>
+        <app-catalog-variant label="ไอคอนขวา · ไม่ใช่หลัก">
+          <app-sf-smart-paste
+            [fields]="fields"
+            [aiAssistHandler]="handler"
+            content="วางจากคลิป"
+            iconCss="e-icons e-paste"
+            iconPosition="Right"
+            [isPrimary]="false"
+          />
+        </app-catalog-variant>
+        <app-catalog-variant label="ปิดใช้">
+          <app-sf-smart-paste
+            [fields]="fields"
+            [aiAssistHandler]="handler"
+            content="วางอัจฉริยะ"
+            [disabled]="true"
+          />
+        </app-catalog-variant>
+      </app-catalog-variants>
     </div>
   `,
   styles: `

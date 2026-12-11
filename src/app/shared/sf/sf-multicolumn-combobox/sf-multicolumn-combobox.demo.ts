@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { sfCatalogOptions } from '../sf-demo';
 import {
   SfMultiColumnComboBoxComponent,
   type SfMultiColumn,
@@ -36,34 +37,86 @@ const COLUMNS: SfMultiColumn[] = [
 @Component({
   selector: 'app-sf-multicolumn-combobox-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfMultiColumnComboBoxComponent],
+  imports: [SfMultiColumnComboBoxComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="field">
-      <app-sf-multicolumn-combobox
-        [data]="rows()"
-        [columns]="columns"
-        [fields]="fields"
-        [value]="value()"
-        placeholder="เลือกสำนักงาน"
-        [allowFiltering]="true"
-        [gridSettings]="gridSettings"
-        [options]="options()"
-        (valueChange)="value.set($event)"
-      />
-    </div>
-    <p class="fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ปกติ">
+        <div class="field">
+          <app-sf-multicolumn-combobox
+            [data]="rows()"
+            [columns]="columns"
+            [fields]="fields"
+            [value]="value()"
+            placeholder="เลือกสำนักงาน"
+            [allowFiltering]="true"
+            [gridSettings]="gridSettings"
+            [options]="options()"
+            (valueChange)="value.set($event)"
+          />
+        </div>
+        <p class="fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เส้นขอบ · ล้างค่า">
+        <div class="field">
+          <app-sf-multicolumn-combobox
+            [data]="offices"
+            [columns]="columns"
+            [fields]="fields"
+            [value]="outlined()"
+            placeholder="ค้นหาสำนักงาน"
+            cssClass="e-outline"
+            [allowFiltering]="true"
+            [allowSorting]="false"
+            [filterType]="'Contains'"
+            [showClearButton]="true"
+            [gridSettings]="lineSettings"
+            (valueChange)="outlined.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="อ่านอย่างเดียว · ปิดใช้">
+        <div class="row">
+          <div class="field">
+            <app-sf-multicolumn-combobox
+              [data]="offices"
+              [columns]="columns"
+              [fields]="fields"
+              value="KK-03"
+              placeholder="อ่านอย่างเดียว"
+              [readOnly]="true"
+              [showClearButton]="false"
+            />
+          </div>
+          <div class="field">
+            <app-sf-multicolumn-combobox
+              [data]="offices"
+              [columns]="columns"
+              [fields]="fields"
+              value="SK-04"
+              placeholder="ปิดใช้"
+              [disabled]="true"
+              [showClearButton]="false"
+            />
+          </div>
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .field { max-width: 360px; }
-    .fine { margin: 8px 0 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .row .field { flex: 1 1 200px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class SfMultiColumnComboBoxCatalogDemo {
-  private readonly ctx = inject(CatalogDemoContext);
   protected readonly columns = COLUMNS;
   protected readonly fields = { text: 'name', value: 'code' };
   protected readonly gridSettings = { enableAltRow: true, gridLines: 'Both' as const };
+  protected readonly lineSettings = { enableAltRow: false, gridLines: 'Horizontal' as const };
+  protected readonly offices = OFFICES;
   protected readonly value = signal('BK-01');
-  protected readonly options = computed(() => this.ctx.options() as SfMultiColumnComboBoxOptions);
+  protected readonly outlined = signal('CM-02');
+  protected readonly options = sfCatalogOptions<SfMultiColumnComboBoxOptions>();
   protected readonly rows = computed(() => (this.options().enableVirtualization ? VIRTUAL_OFFICES : OFFICES));
 }

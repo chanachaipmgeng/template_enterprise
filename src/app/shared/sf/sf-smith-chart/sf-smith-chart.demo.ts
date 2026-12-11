@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfSmithChartComponent, type SfSmithPoint, type SfSmithRenderType } from './sf-smith-chart';
 
@@ -15,16 +16,30 @@ const POINTS: SfSmithPoint[] = [
 @Component({
   selector: 'app-sf-smith-chart-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSmithChartComponent],
+  imports: [SfSmithChartComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-smith-chart
-      [points]="points"
-      [renderType]="renderType()"
-      [markers]="markers()"
-      [dataLabels]="labels()"
-      height="360px"
-      motion="none"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-smith-chart
+          [points]="points"
+          [renderType]="renderType()"
+          [markers]="markers()"
+          [dataLabels]="labels()"
+          height="280px"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="แอดมิตแตนซ์">
+        <app-sf-smith-chart
+          [points]="points"
+          renderType="Admittance"
+          [markers]="true"
+          [dataLabels]="false"
+          height="240px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class SfSmithChartCatalogDemo {

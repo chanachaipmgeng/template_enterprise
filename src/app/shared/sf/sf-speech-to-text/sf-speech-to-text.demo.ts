@@ -1,33 +1,52 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfSpeechToTextComponent, SfSpeechToTextOptions } from './sf-speech-to-text';
 
 @Component({
   selector: 'app-sf-speech-to-text-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSpeechToTextComponent],
+  imports: [SfSpeechToTextComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-speech-to-text
-      lang="th-TH"
-      [interim]="true"
-      [options]="options()"
-      (listeningChange)="listening.set($event)"
-      (transcriptChange)="onTranscript($event.text, $event.interim)"
-      (error)="fault.set($event)"
-    >
-      เบราว์เซอร์นี้ไม่รองรับการแปลงเสียงเป็นข้อความ
-    </app-sf-speech-to-text>
-    <p class="fine">
-      กำลังฟัง: {{ listening() ? 'ใช่' : 'ไม่' }}
-      @if (fault()) {
-        · {{ fault() }}
-      }
-    </p>
-    <p class="fine">ถอดความ: {{ text() || '—' }}{{ interim() ? ' …' : '' }}</p>
+    <app-catalog-variants layout="row">
+      <app-catalog-variant label="หลัก">
+        <app-sf-speech-to-text
+          lang="th-TH"
+          [interim]="true"
+          [options]="options()"
+          (listeningChange)="listening.set($event)"
+          (transcriptChange)="onTranscript($event.text, $event.interim)"
+          (error)="fault.set($event)"
+        >
+          เบราว์เซอร์นี้ไม่รองรับการแปลงเสียงเป็นข้อความ
+        </app-sf-speech-to-text>
+        <p class="fine">
+          กำลังฟัง: {{ listening() ? 'ใช่' : 'ไม่' }}
+          @if (fault()) {
+            · {{ fault() }}
+          }
+        </p>
+        <p class="fine">ถอดความ: {{ text() || '—' }}{{ interim() ? ' …' : '' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เล็ก">
+        <app-sf-speech-to-text cssClass="e-small" [showTooltip]="false">
+          ไม่รองรับ · ปุ่มเล็ก
+        </app-sf-speech-to-text>
+      </app-catalog-variant>
+      <app-catalog-variant label="เน้นสี">
+        <app-sf-speech-to-text cssClass="e-primary" lang="en-US" [interim]="false">
+          ไม่รองรับ · ปุ่มเน้นสี
+        </app-sf-speech-to-text>
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <app-sf-speech-to-text [disabled]="true">
+          ไม่รองรับ · ปิดใช้
+        </app-sf-speech-to-text>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .fine { margin: 0; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class SfSpeechToTextDemo {

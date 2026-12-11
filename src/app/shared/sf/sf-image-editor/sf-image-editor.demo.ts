@@ -7,6 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfImageEditorComponent } from './sf-image-editor';
 
@@ -17,22 +18,35 @@ import { SfImageEditorComponent } from './sf-image-editor';
 @Component({
   selector: 'app-catalog-image-editor-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfImageEditorComponent],
+  imports: [SfImageEditorComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-image-editor
-      [src]="src"
-      [toolbar]="toolbar()"
-      [allowUndoRedo]="undo()"
-      (exported)="onExported($event.base64)"
-    />
-    <div class="row">
-      <button type="button" class="e-btn e-small e-outline" (click)="exportPng()">
-        ส่งออก base64
-      </button>
-      <button type="button" class="e-btn e-small e-outline" (click)="rotate()">หมุน 90°</button>
-      <button type="button" class="e-btn e-small e-outline" (click)="flip()">พลิกแนวนอน</button>
-    </div>
-    <p class="fine">{{ note() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-image-editor
+          [src]="src"
+          [toolbar]="toolbar()"
+          [allowUndoRedo]="undo()"
+          (exported)="onExported($event.base64)"
+        />
+        <div class="row">
+          <button type="button" class="e-btn e-small e-outline" (click)="exportPng()">
+            ส่งออก base64
+          </button>
+          <button type="button" class="e-btn e-small e-outline" (click)="rotate()">หมุน 90°</button>
+          <button type="button" class="e-btn e-small e-outline" (click)="flip()">พลิกแนวนอน</button>
+        </div>
+        <p class="fine">{{ note() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <app-sf-image-editor
+          [src]="src"
+          [toolbar]="lockedToolbar"
+          [allowUndoRedo]="false"
+          [disabled]="true"
+          height="240px"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .row {
@@ -53,6 +67,7 @@ export class ImageEditorCatalogDemo {
   private readonly editor = viewChild(SfImageEditorComponent);
   protected readonly src = drawMockImage();
   protected readonly note = signal('ยังไม่ได้ส่งออก');
+  protected readonly lockedToolbar = ['ZoomIn', 'ZoomOut'];
   protected readonly undo = computed(() => catalogOn(this.ctx, 'undo', true));
   protected readonly toolbar = computed(() => {
     const items: string[] = [];

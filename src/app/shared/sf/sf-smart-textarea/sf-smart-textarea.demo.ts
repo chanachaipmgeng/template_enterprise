@@ -1,26 +1,51 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfAiMockService } from '../sf-ai-mock/sf-ai-mock';
 import { SfSmartTextAreaComponent, type SfSmartTextAreaOptions } from './sf-smart-textarea';
 
 @Component({
   selector: 'app-sf-smart-textarea-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSmartTextAreaComponent],
+  imports: [SfSmartTextAreaComponent, CatalogVariants, CatalogVariant],
   template: `
     <div class="area-demo">
       <p class="area-demo__note">
         พิมพ์ <strong>สรุปรายงาน</strong> แล้วหยุดครู่หนึ่ง ข้อเสนอมาจาก
         <code>SfAiMockService.smartSuggestHandler</code> กด Tab เพื่อรับข้อความ
       </p>
-      <app-sf-smart-textarea
-        [userRole]="role"
-        [userPhrases]="phrases"
-        [aiSuggestionHandler]="handler"
-        placeholder="บันทึก"
-        [rows]="5"
-        [options]="options()"
-      />
+      <app-catalog-variants>
+        <app-catalog-variant label="หลัก">
+          <app-sf-smart-textarea
+            [userRole]="role"
+            [userPhrases]="phrases"
+            [aiSuggestionHandler]="handler"
+            placeholder="บันทึก"
+            [rows]="5"
+            [options]="options()"
+          />
+        </app-catalog-variant>
+        <app-catalog-variant label="ข้อเสนอในป๊อปอัป">
+          <app-sf-smart-textarea
+            [userRole]="role"
+            [userPhrases]="phrases"
+            [aiSuggestionHandler]="handler"
+            placeholder="บันทึก"
+            [rows]="4"
+            showSuggestionOnPopup="Enable"
+          />
+        </app-catalog-variant>
+        <app-catalog-variant label="ป้ายลอย">
+          <app-sf-smart-textarea
+            [userRole]="role"
+            [userPhrases]="phrases"
+            [aiSuggestionHandler]="handler"
+            placeholder="บันทึกย่อ"
+            [rows]="3"
+            floatLabelType="Always"
+          />
+        </app-catalog-variant>
+      </app-catalog-variants>
     </div>
   `,
   styles: `

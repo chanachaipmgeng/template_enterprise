@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { sfCatalogOptions } from '../sf-demo';
 import { SF_DROPDOWN_VIRTUAL_PROVIDERS, SfMultiSelectComponent, type SfMultiSelectOptions } from './sf-multiselect';
 
 interface TagRow {
@@ -25,30 +26,96 @@ const VIRTUAL_TAGS: TagRow[] = Array.from({ length: 80 }, (_, index) => {
 @Component({
   selector: 'app-sf-multiselect-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfMultiSelectComponent],
+  imports: [SfMultiSelectComponent, CatalogVariants, CatalogVariant],
   providers: SF_DROPDOWN_VIRTUAL_PROVIDERS,
   template: `
-    <div class="field">
-      <app-sf-multiselect
-        [items]="rows()"
-        [fields]="fields"
-        [groupBy]="'group'"
-        [value]="value()"
-        [options]="options()"
-        (valueChange)="value.set($event)"
-      />
-    </div>
-    <p class="fine">เลือก: {{ value().join(', ') || 'ยังไม่เลือก' }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ปกติ">
+        <div class="field">
+          <app-sf-multiselect
+            [items]="rows()"
+            [fields]="fields"
+            [groupBy]="'group'"
+            [value]="value()"
+            placeholder="เลือกแบบกล่อง"
+            [options]="options()"
+            (valueChange)="value.set($event)"
+          />
+        </div>
+        <p class="fine">เลือก: {{ value().join(', ') || 'ยังไม่เลือก' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="ค่าเริ่มต้น · คั่นรายการ">
+        <div class="row">
+          <div class="field">
+            <app-sf-multiselect
+              [items]="tags"
+              [fields]="flatFields"
+              [value]="plain()"
+              mode="Default"
+              placeholder="โหมดเริ่มต้น"
+              (valueChange)="plain.set($event)"
+            />
+          </div>
+          <div class="field">
+            <app-sf-multiselect
+              [items]="tags"
+              [fields]="flatFields"
+              [value]="delimited()"
+              mode="Delimiter"
+              [allowCustomValue]="true"
+              [showClearButton]="true"
+              placeholder="คั่นด้วยจุลภาค"
+              (valueChange)="delimited.set($event)"
+            />
+          </div>
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ช่องทำเครื่องหมาย">
+        <div class="field">
+          <app-sf-multiselect
+            [items]="tags"
+            [fields]="fields"
+            [groupBy]="'group'"
+            [value]="checked()"
+            mode="CheckBox"
+            [showSelectAll]="true"
+            [enableGroupCheckBox]="true"
+            [allowFiltering]="true"
+            placeholder="เลือกด้วยช่องทำเครื่องหมาย"
+            (valueChange)="checked.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <div class="field">
+          <app-sf-multiselect
+            [items]="tags"
+            [fields]="flatFields"
+            [value]="locked"
+            mode="Box"
+            placeholder="ปิดใช้"
+            [disabled]="true"
+          />
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .field { max-width: 360px; }
-    .fine { margin: 8px 0 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .row .field { flex: 1 1 200px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class SfMultiSelectCatalogDemo {
-  private readonly ctx = inject(CatalogDemoContext);
   protected readonly fields = { text: 'text', value: 'value', groupBy: 'group' };
+  protected readonly flatFields = { text: 'text', value: 'value' };
+  protected readonly tags = TAGS;
   protected readonly value = signal<string[]>(['docs']);
-  protected readonly options = computed(() => this.ctx.options() as SfMultiSelectOptions);
+  protected readonly plain = signal<string[]>(['reports']);
+  protected readonly delimited = signal<string[]>(['docs', 'forms', 'budget']);
+  protected readonly checked = signal<string[]>(['docs', 'plan']);
+  protected readonly locked = ['docs', 'forms'];
+  protected readonly options = sfCatalogOptions<SfMultiSelectOptions>();
   protected readonly rows = computed(() => (this.options().enableVirtualization ? VIRTUAL_TAGS : TAGS));
 }

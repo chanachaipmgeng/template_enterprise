@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { type AxisModel, type ChartModel } from '@syncfusion/ej2-angular-charts';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfChartComponent, type SfChartOptions, type SfChartSeriesConfig, type SfChartSeriesType } from './sf-chart';
 import {
@@ -54,7 +55,7 @@ const CANDLES = dailyCandles(24);
 @Component({
   selector: 'app-sf-chart-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfChartComponent],
+  imports: [SfChartComponent, CatalogVariants, CatalogVariant],
   providers: [
     ...SF_CHART_BAR_PROVIDERS,
     ...SF_CHART_STACK_PROVIDERS,
@@ -72,21 +73,28 @@ const CANDLES = dailyCandles(24);
     ...SF_CHART_SELECTION_PROVIDERS,
   ],
   template: `
-    <app-sf-chart
-      [series]="series()"
-      [options]="options()"
-      [primaryXAxis]="xAxis()"
-      [crosshair]="crosshair()"
-      [zoomSettings]="zoom()"
-      [annotations]="annotations()"
-      [selectionMode]="selection()"
-      [enableExport]="exportOn()"
-      height="280px"
-      motion="none"
-    />
-    <div class="row">
-      <button type="button" class="e-btn e-small e-outline" (click)="print()">พิมพ์</button>
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-chart
+          [series]="series()"
+          [options]="options()"
+          [primaryXAxis]="xAxis()"
+          [crosshair]="crosshair()"
+          [zoomSettings]="zoom()"
+          [annotations]="annotations()"
+          [selectionMode]="selection()"
+          [enableExport]="exportOn()"
+          height="260px"
+          motion="none"
+        />
+        <div class="row">
+          <button type="button" class="e-btn e-small e-outline" (click)="print()">พิมพ์</button>
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="เส้น">
+        <app-sf-chart [series]="lineSeries" height="200px" motion="none" />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -100,7 +108,7 @@ export class SfChartCatalogDemo {
   protected readonly series = computed(() => chartSeries(this.seriesType(), catalogOn(this.ctx, 'dataLabels', false)));
   protected readonly options = computed<SfChartOptions>(() => ({
     ...((this.ctx?.options() ?? {}) as SfChartOptions),
-    height: '280px',
+    height: '260px',
     motion: 'none',
   }));
   protected readonly xAxis = computed<AxisModel>(() =>
@@ -124,6 +132,7 @@ export class SfChartCatalogDemo {
     return value as NonNullable<ChartModel['selectionMode']>;
   });
   protected readonly exportOn = computed(() => catalogOn(this.ctx, 'export', false));
+  protected readonly lineSeries = chartSeries('Line', false);
 
   protected print(): void {
     this.chart()?.print();

@@ -54,8 +54,6 @@ const BOUND = [
         [dataSource]="view().dataSource"
         [fields]="view().fields"
         [mentionChar]="view().mentionChar"
-        [itemTemplate]="view().itemTemplate"
-        [displayTemplate]="view().displayTemplate"
         [highlight]="view().highlight"
         [minLength]="view().minLength"
         [suggestionCount]="view().suggestionCount"
@@ -129,7 +127,17 @@ export class SfMentionComponent {
       this.discovered.set(found instanceof HTMLElement ? found : null);
     });
     effect(() => {
-      applySfModel(this.control(), sfModelExtra(this.options(), BOUND));
+      const control = this.control();
+      applySfModel(control, sfModelExtra(this.options(), BOUND));
+      // Do not bind null templates in the template — Syncfusion reads .elementRef on null.
+      if (!control?.element) return;
+      const view = this.view();
+      const templates: Record<string, unknown> = {};
+      if (view.itemTemplate) templates['itemTemplate'] = view.itemTemplate;
+      if (view.displayTemplate) templates['displayTemplate'] = view.displayTemplate;
+      if (Object.keys(templates).length) {
+        control.setProperties(templates, true);
+      }
     });
   }
 }

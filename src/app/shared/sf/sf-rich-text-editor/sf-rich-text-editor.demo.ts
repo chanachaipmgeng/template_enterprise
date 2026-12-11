@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ToolbarType, type RichTextEditorModel } from '@syncfusion/ej2-angular-richtexteditor';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import {
   catalogOn,
   catalogOption,
@@ -31,19 +32,32 @@ const INITIAL = '<p>สรุปงานที่เปิดอยู่ พ�
 @Component({
   selector: 'app-catalog-rich-text-editor-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfRichTextEditorComponent],
+  imports: [SfRichTextEditorComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_RTE_FULL_PROVIDERS],
   template: `
-    <app-sf-rich-text-editor
-      [value]="initial"
-      [placeholder]="placeholder"
-      [height]="height"
-      [preset]="preset()"
-      [mentions]="mentions()"
-      [options]="options()"
-      (valueChange)="live.set($event)"
-    />
-    <p class="fine">{{ live().length }} อักขระในค่าล่าสุด</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-rich-text-editor
+          [value]="initial"
+          [placeholder]="placeholder"
+          [height]="height"
+          [preset]="preset()"
+          [mentions]="mentions()"
+          [options]="options()"
+          (valueChange)="live.set($event)"
+        />
+        <p class="fine">{{ live().length }} อักขระในค่าล่าสุด</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="อ่านอย่างเดียว">
+        <app-sf-rich-text-editor
+          [value]="locked"
+          placeholder="อ่านอย่างเดียว"
+          height="180px"
+          preset="basic"
+          [readonly]="true"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .fine {
@@ -56,6 +70,7 @@ export class RichTextEditorCatalogDemo {
     optional: true,
   }) as SfCatalogToggleSource | null;
   protected readonly initial = INITIAL;
+  protected readonly locked = '<p>บันทึกนี้เปิดให้อ่านอย่างเดียว</p>';
   protected readonly placeholder = 'พิมพ์บันทึก';
   protected readonly height = '320px';
   protected readonly live = signal(INITIAL);

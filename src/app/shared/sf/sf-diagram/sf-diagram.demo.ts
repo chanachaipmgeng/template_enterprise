@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { type ConnectorModel, type LayoutType, type NodeModel } from '@syncfusion/ej2-angular-diagrams';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfDiagramComponent } from './sf-diagram';
 import { SF_DIAGRAM_EXPORT_PROVIDERS, SF_DIAGRAM_LAYOUT_PROVIDERS } from './sf-diagram.providers';
@@ -34,28 +35,45 @@ const SYMBOLS: NodeModel[] = [
 @Component({
   selector: 'app-sf-diagram-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfDiagramComponent],
+  imports: [SfDiagramComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_DIAGRAM_LAYOUT_PROVIDERS, ...SF_DIAGRAM_EXPORT_PROVIDERS],
   template: `
-    <app-sf-diagram
-      [nodes]="nodes"
-      [connectors]="connectors"
-      [symbols]="symbols"
-      [layout]="layout()"
-      [snapping]="snapping()"
-      [undoRedo]="undoRedo()"
-      [showPalette]="palette()"
-      [showOverview]="overview()"
-      height="480px"
-      motion="none"
-    />
-    <div class="row">
-      <button type="button" class="e-btn e-small e-outline" (click)="save()">บันทึก JSON</button>
-      <button type="button" class="e-btn e-small e-outline" (click)="restore()">โหลด</button>
-      <button type="button" class="e-btn e-small e-outline" (click)="undo()">ย้อนกลับ</button>
-      <button type="button" class="e-btn e-small e-outline" (click)="redo()">ทำซ้ำ</button>
-    </div>
-    <p class="fine">{{ note() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-diagram
+          [nodes]="nodes"
+          [connectors]="connectors"
+          [symbols]="symbols"
+          [layout]="layout()"
+          [snapping]="snapping()"
+          [undoRedo]="undoRedo()"
+          [showPalette]="palette()"
+          [showOverview]="overview()"
+          height="420px"
+          motion="none"
+        />
+        <div class="row">
+          <button type="button" class="e-btn e-small e-outline" (click)="save()">บันทึก JSON</button>
+          <button type="button" class="e-btn e-small e-outline" (click)="restore()">โหลด</button>
+          <button type="button" class="e-btn e-small e-outline" (click)="undo()">ย้อนกลับ</button>
+          <button type="button" class="e-btn e-small e-outline" (click)="redo()">ทำซ้ำ</button>
+        </div>
+        <p class="fine">{{ note() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="ไม่มีจานสัญลักษณ์">
+        <app-sf-diagram
+          [nodes]="nodes"
+          [connectors]="connectors"
+          layout="HierarchicalTree"
+          [snapping]="false"
+          [undoRedo]="false"
+          [showPalette]="false"
+          [showOverview]="false"
+          height="280px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

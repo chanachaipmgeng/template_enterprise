@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfButtonComponent, type SfButtonOptions, type SfButtonVariant } from './sf-button';
 
 const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: string }[] = [
@@ -16,31 +17,42 @@ const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: str
 @Component({
   selector: 'app-catalog-button-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfButtonComponent],
+  imports: [SfButtonComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="row">
-      <app-sf-button
-        content="บันทึกแบบร่าง"
-        variant="primary"
-        iconCss="e-icons e-check"
-        [stateMotion]="true"
-        [pressed]="pressed()"
-        [options]="options()"
-        (pressedChange)="pressed.set($event)"
-        (clicked)="clicks.update((count) => count + 1)"
-      />
-    </div>
-    <p class="fine">กด {{ clicks() }} ครั้ง · สถานะ {{ pressed() ? 'เลือก' : 'ปกติ' }}</p>
-    <div class="row">
-      @for (sample of samples; track sample.variant) {
-        <app-sf-button [content]="sample.label" [variant]="sample.variant" [iconCss]="sample.iconCss ?? ''" [stateMotion]="true" />
-      }
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="หลัก">
+        <div class="row">
+          <app-sf-button
+            content="บันทึกแบบร่าง"
+            variant="primary"
+            iconCss="e-icons e-check"
+            [stateMotion]="true"
+            [pressed]="pressed()"
+            [options]="options()"
+            (pressedChange)="pressed.set($event)"
+            (clicked)="clicks.update((count) => count + 1)"
+          />
+        </div>
+        <p class="fine">กด {{ clicks() }} ครั้ง · สถานะ {{ pressed() ? 'เลือก' : 'ปกติ' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="รูปแบบ">
+        <div class="row">
+          @for (sample of samples; track sample.variant) {
+            <app-sf-button [content]="sample.label" [variant]="sample.variant" [iconCss]="sample.iconCss ?? ''" [stateMotion]="true" />
+          }
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ขนาด · ปิดใช้">
+        <div class="row">
+          <app-sf-button content="เล็ก" variant="primary" size="small" iconCss="e-icons e-check" [stateMotion]="true" />
+          <app-sf-button content="ปิดใช้" variant="outline" [disabled]="true" />
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .row + .row { margin-top: 12px; }
-    .fine { margin: 8px 0 12px; color: var(--muted); font-size: 13px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class ButtonCatalogDemo {

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { type BarcodeType } from '@syncfusion/ej2-angular-barcode-generator';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfBarcodeComponent, type SfBarcodeKind } from './sf-barcode';
 
@@ -10,21 +11,45 @@ const TYPES = ['Code128', 'Code39', 'Ean8', 'Ean13', 'UpcA', 'Codabar'] as const
 @Component({
   selector: 'app-sf-barcode-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfBarcodeComponent],
+  imports: [SfBarcodeComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-barcode
-      [kind]="kind()"
-      [value]="value()"
-      [type]="type()"
-      [showText]="showText()"
-      width="240px"
-      height="120px"
-      motion="none"
-    />
-    <div class="row">
-      <button type="button" class="e-btn e-small e-outline" (click)="exportCode()">ส่งออก base64</button>
-    </div>
-    <p class="fine">{{ note() }}</p>
+    <app-catalog-variants layout="row">
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-barcode
+          [kind]="kind()"
+          [value]="value()"
+          [type]="type()"
+          [showText]="showText()"
+          width="220px"
+          height="120px"
+          motion="none"
+        />
+        <div class="row">
+          <button type="button" class="e-btn e-small e-outline" (click)="exportCode()">ส่งออก base64</button>
+        </div>
+        <p class="fine">{{ note() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="คิวอาร์โค้ด">
+        <app-sf-barcode
+          kind="qrcode"
+          value="https://example.test/catalog"
+          [showText]="false"
+          width="140px"
+          height="140px"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ดาต้าเมทริกซ์">
+        <app-sf-barcode
+          kind="datamatrix"
+          value="CATALOG-2569"
+          [showText]="false"
+          width="140px"
+          height="140px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .row { display: flex; gap: 8px; margin-top: 10px; }

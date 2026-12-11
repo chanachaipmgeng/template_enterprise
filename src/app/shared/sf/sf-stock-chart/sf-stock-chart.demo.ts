@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type PeriodsModel, type StockChartIndicatorModel } from '@syncfusion/ej2-angular-charts';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_STOCK_EXPORT_PROVIDERS,
@@ -24,25 +25,52 @@ const PRICES = dailyPrices(90);
 @Component({
   selector: 'app-sf-stock-chart-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfStockChartComponent],
+  imports: [SfStockChartComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_STOCK_INDICATOR_PROVIDERS, ...SF_STOCK_TRENDLINE_PROVIDERS, ...SF_STOCK_EXPORT_PROVIDERS],
   template: `
-    <app-sf-stock-chart
-      [series]="series()"
-      [periods]="periods"
-      [indicators]="indicators()"
-      [periodSelector]="periodSelector()"
-      [rangeNavigator]="rangeNavigator()"
-      [crosshair]="crosshair()"
-      [enableExport]="exportOn()"
-      height="420px"
-      motion="none"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-stock-chart
+          [series]="series()"
+          [periods]="periods"
+          [indicators]="indicators()"
+          [periodSelector]="periodSelector()"
+          [rangeNavigator]="rangeNavigator()"
+          [crosshair]="crosshair()"
+          [enableExport]="exportOn()"
+          height="360px"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="เส้น">
+        <app-sf-stock-chart
+          [series]="lineSeries"
+          [indicators]="lineIndicators"
+          [periodSelector]="false"
+          [rangeNavigator]="false"
+          [crosshair]="false"
+          height="220px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class SfStockChartCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;
   protected readonly periods = PERIODS;
+  protected readonly lineIndicators: StockChartIndicatorModel[] = [];
+  protected readonly lineSeries: SfStockSeries[] = [{
+    type: 'Line',
+    dataSource: PRICES,
+    xName: 'date',
+    yName: 'close',
+    open: 'open',
+    high: 'high',
+    low: 'low',
+    close: 'close',
+    name: 'ราคา',
+  }];
   protected readonly periodSelector = computed(() => catalogOn(this.ctx, 'periodSelector', true));
   protected readonly rangeNavigator = computed(() => catalogOn(this.ctx, 'rangeNavigator', true));
   protected readonly crosshair = computed(() => catalogOn(this.ctx, 'crosshair', true));

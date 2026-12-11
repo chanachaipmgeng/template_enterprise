@@ -1,26 +1,34 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type SkeletonModel } from '@syncfusion/ej2-angular-notifications';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfSkeletonComponent } from './sf-skeleton';
 
 @Component({
   selector: 'app-catalog-skeleton-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSkeletonComponent],
+  imports: [SfSkeletonComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="stack">
-      <app-sf-skeleton shape="Text" label="กำลังโหลด" [options]="options()" />
-      <app-sf-skeleton shape="Text" width="70%" label="กำลังโหลด" />
-      <div class="row">
+    <app-catalog-variants>
+      <app-catalog-variant label="ข้อความ">
+        <div class="stack">
+          <app-sf-skeleton shape="Text" label="กำลังโหลด" [options]="options()" />
+          <app-sf-skeleton shape="Text" width="70%" label="กำลังโหลด" />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="วงกลม">
         <app-sf-skeleton class="shape" shape="Circle" label="กำลังโหลด" />
+      </app-catalog-variant>
+      <app-catalog-variant label="สี่เหลี่ยมจัตุรัส">
         <app-sf-skeleton class="shape" shape="Square" label="กำลังโหลด" />
-      </div>
-      <app-sf-skeleton shape="Rectangle" width="100%" height="72px" shimmerEffect="Fade" label="กำลังโหลด" />
-    </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="สี่เหลี่ยมผืนผ้า · จาง">
+        <app-sf-skeleton shape="Rectangle" width="100%" height="72px" shimmerEffect="Fade" label="กำลังโหลด" />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .stack { display: flex; flex-direction: column; gap: 12px; }
-    .row { display: flex; gap: 16px; align-items: center; }
     .shape { width: 48px; }
   `,
 })

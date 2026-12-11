@@ -197,6 +197,7 @@ export function buildThaiCldr(): { main: { th: CalendarBag } } {
       MMMd: 'd MMM',
       MMMMd: 'd MMMM',
       Md: 'd/M',
+      d: 'd',
     },
   };
   return { main: { th: base } };

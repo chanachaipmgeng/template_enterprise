@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfBadgeComponent, type SfBadgeOptions, type SfBadgeTone } from './sf-badge';
 
 const TONES: readonly { tone: SfBadgeTone; text: string }[] = [
@@ -13,24 +14,29 @@ const TONES: readonly { tone: SfBadgeTone; text: string }[] = [
 @Component({
   selector: 'app-catalog-badge-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfBadgeComponent],
+  imports: [SfBadgeComponent, CatalogVariants, CatalogVariant],
   template: `
-    <div class="stack">
-      <app-sf-badge text="4" tone="danger" [overlay]="true" position="Top" [options]="options()">
-        <span class="target">กล่องงาน</span>
-      </app-sf-badge>
-      <app-sf-badge [dot]="true" tone="success" [overlay]="true" text="ใหม่" position="Bottom">
-        <span class="target">แจ้งเตือน</span>
-      </app-sf-badge>
-      <div class="row">
-        @for (item of tones; track item.tone) {
-          <app-sf-badge [text]="item.text" [tone]="item.tone" />
-        }
-      </div>
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="ทับมุมบน">
+        <app-sf-badge text="4" tone="danger" [overlay]="true" position="Top" [options]="options()">
+          <span class="target">กล่องงาน</span>
+        </app-sf-badge>
+      </app-catalog-variant>
+      <app-catalog-variant label="จุดมุมล่าง">
+        <app-sf-badge [dot]="true" tone="success" [overlay]="true" text="ใหม่" position="Bottom">
+          <span class="target">แจ้งเตือน</span>
+        </app-sf-badge>
+      </app-catalog-variant>
+      <app-catalog-variant label="โทนสี">
+        <div class="row">
+          @for (item of tones; track item.tone) {
+            <app-sf-badge [text]="item.text" [tone]="item.tone" />
+          }
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
-    .stack { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; }
     .target {
       display: inline-flex;

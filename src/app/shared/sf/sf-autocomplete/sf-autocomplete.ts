@@ -64,8 +64,6 @@ const BOUND = [
       [readonly]="view().readonly"
       [cssClass]="view().cssClass"
       [width]="view().width"
-      [itemTemplate]="view().itemTemplate"
-      [groupTemplate]="view().groupTemplate"
       [query]="view().query"
       (change)="onChange($event)"
       (filtering)="filtering.emit($event)"
@@ -133,7 +131,17 @@ export class SfAutoCompleteComponent {
 
   constructor() {
     effect(() => {
-      applySfModel(this.control(), sfModelExtra(this.options(), BOUND));
+      const control = this.control();
+      applySfModel(control, sfModelExtra(this.options(), BOUND));
+      // Do not bind null templates in the template — Syncfusion reads .elementRef on null.
+      if (!control?.element) return;
+      const view = this.view();
+      const templates: Record<string, unknown> = {};
+      if (view.itemTemplate) templates['itemTemplate'] = view.itemTemplate;
+      if (view.groupTemplate) templates['groupTemplate'] = view.groupTemplate;
+      if (Object.keys(templates).length) {
+        control.setProperties(templates, true);
+      }
     });
   }
 

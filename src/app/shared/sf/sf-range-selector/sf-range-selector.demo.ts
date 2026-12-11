@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type IChangedEventArgs, type PeriodsModel } from '@syncfusion/ej2-angular-charts';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfRangeSelectorComponent, type SfRangeSeriesType, type SfRangeValueType } from './sf-range-selector';
 
@@ -18,20 +19,46 @@ const ROWS = dailyValues(90);
 @Component({
   selector: 'app-sf-range-selector-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfRangeSelectorComponent],
+  imports: [SfRangeSelectorComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-range-selector
-      [data]="rows"
-      xName="x"
-      yName="y"
-      [valueType]="valueType()"
-      [seriesType]="seriesType()"
-      [periods]="periods"
-      height="160px"
-      motion="none"
-      (changed)="onChanged($event)"
-    />
-    <p class="fine">{{ span() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-range-selector
+          [data]="rows"
+          xName="x"
+          yName="y"
+          [valueType]="valueType()"
+          [seriesType]="seriesType()"
+          [periods]="periods"
+          height="150px"
+          motion="none"
+          (changed)="onChanged($event)"
+        />
+        <p class="fine">{{ span() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เส้น">
+        <app-sf-range-selector
+          [data]="rows"
+          xName="x"
+          yName="y"
+          valueType="DateTime"
+          seriesType="Line"
+          height="120px"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ขั้นบันได">
+        <app-sf-range-selector
+          [data]="rows"
+          xName="x"
+          yName="y"
+          valueType="DateTime"
+          seriesType="StepLine"
+          height="120px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `.fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }`,
 })

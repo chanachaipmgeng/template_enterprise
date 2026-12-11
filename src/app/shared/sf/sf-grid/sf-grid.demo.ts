@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type AggregateRowModel } from '@syncfusion/ej2-angular-grids';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import {
   SF_GRID_AGGREGATE_PROVIDERS,
   SF_GRID_CONTEXT_MENU_PROVIDERS,
@@ -54,7 +55,7 @@ const AGGREGATES: AggregateRowModel[] = [
 @Component({
   selector: 'app-sf-grid-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfGridComponent],
+  imports: [SfGridComponent, CatalogVariants, CatalogVariant],
   providers: [
     ...SF_GRID_EDIT_PROVIDERS,
     ...SF_GRID_GROUP_PROVIDERS,
@@ -68,15 +69,22 @@ const AGGREGATES: AggregateRowModel[] = [
     ...SF_GRID_SELECTION_PROVIDERS,
   ],
   template: `
-    <app-sf-grid
-      [data]="rows"
-      [columns]="columns"
-      [stateMotion]="true"
-      [options]="options()"
-      [aggregates]="options().aggregates ? aggregates : []"
-      [detailTemplate]="options().detailTemplate ? detailTpl : null"
-      [rowTemplate]="options().rowTemplate ? rowTpl : null"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-grid
+          [data]="rows"
+          [columns]="columns"
+          [stateMotion]="true"
+          [options]="options()"
+          [aggregates]="options().aggregates ? aggregates : []"
+          [detailTemplate]="options().detailTemplate ? detailTpl : null"
+          [rowTemplate]="options().rowTemplate ? rowTpl : null"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="กะทัดรัด · เลือกแถว">
+        <app-sf-grid [data]="compactRows" [columns]="columns" [options]="compactOptions" />
+      </app-catalog-variant>
+    </app-catalog-variants>
     <ng-template #detailTpl let-row>
       <div class="sf-grid-demo-detail">
         <p>{{ row.title }}</p>
@@ -105,8 +113,18 @@ const AGGREGATES: AggregateRowModel[] = [
 export class SfGridCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true });
   protected readonly rows = ROWS.map((row) => ({ ...row }));
+  protected readonly compactRows = ROWS.slice(0, 12).map((row) => ({ ...row }));
   protected readonly columns = COLUMNS;
   protected readonly aggregates = AGGREGATES;
+  protected readonly compactOptions: SfGridOptions = {
+    paging: true,
+    pageSize: 5,
+    sorting: true,
+    density: 'compact',
+    checkboxSelection: true,
+    height: 260,
+    motion: 'none',
+  };
   protected readonly options = computed<SfGridOptions>(() => {
     const raw: SfGridOptions = {
       ...((this.ctx?.options() ?? {}) as SfGridOptions),

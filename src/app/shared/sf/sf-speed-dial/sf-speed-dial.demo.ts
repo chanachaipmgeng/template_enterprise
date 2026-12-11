@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfSpeedDialComponent, type SfSpeedDialItem, type SfSpeedDialOptions } from './sf-speed-dial';
 
 const ITEMS: readonly SfSpeedDialItem[] = [
@@ -11,20 +12,55 @@ const ITEMS: readonly SfSpeedDialItem[] = [
 @Component({
   selector: 'app-catalog-speed-dial-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSpeedDialComponent],
+  imports: [SfSpeedDialComponent, CatalogVariants, CatalogVariant],
   template: `
     <ng-template #dialItem let-item>
       <span class="sd-item">{{ item.text }}</span>
     </ng-template>
-    <app-sf-speed-dial
-      openIconCss="e-icons e-plus"
-      closeIconCss="e-icons e-close"
-      [items]="items"
-      [itemTemplate]="useTemplate() ? dialItem : null"
-      [options]="options()"
-      (itemClick)="picked.set($event.item?.text ?? '')"
-    />
-    <p class="fine">รายการ: {{ picked() || '—' }}</p>
+    <app-catalog-variants layout="row">
+      <app-catalog-variant label="หลัก">
+        <app-sf-speed-dial
+          openIconCss="e-icons e-plus"
+          closeIconCss="e-icons e-close"
+          [items]="items"
+          [itemTemplate]="useTemplate() ? dialItem : null"
+          [options]="options()"
+          (itemClick)="picked.set($event.item?.text ?? '')"
+        />
+        <p class="fine">รายการ: {{ picked() || '—' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="รัศมี">
+        <app-sf-speed-dial
+          content="รัศมี"
+          openIconCss="e-icons e-plus"
+          closeIconCss="e-icons e-close"
+          mode="Radial"
+          position="BottomLeft"
+          [items]="items"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ชี้เพื่อเปิด">
+        <app-sf-speed-dial
+          content="ชี้"
+          openIconCss="e-icons e-plus"
+          closeIconCss="e-icons e-close"
+          direction="Down"
+          position="TopRight"
+          [opensOnHover]="true"
+          [items]="items"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <app-sf-speed-dial
+          content="ปิด"
+          openIconCss="e-icons e-plus"
+          closeIconCss="e-icons e-close"
+          position="BottomCenter"
+          [disabled]="true"
+          [items]="items"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .sd-item { padding: 0 8px; font-size: 12px; white-space: nowrap; }

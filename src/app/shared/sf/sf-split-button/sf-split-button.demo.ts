@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { type SfMenuItem } from '../sf-dropdown-menu/sf-dropdown-menu';
 import { SfSplitButtonComponent, type SfSplitButtonOptions } from './sf-split-button';
 
@@ -13,18 +14,37 @@ const ITEMS: readonly SfMenuItem[] = [
 @Component({
   selector: 'app-catalog-split-button-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfSplitButtonComponent],
+  imports: [SfSplitButtonComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-split-button
-      content="บันทึก"
-      iconCss="e-icons e-check"
-      variant="primary"
-      [items]="items"
-      [options]="options()"
-      (click)="last.set('ปุ่มหลัก')"
-      (select)="last.set($event.item?.text ?? '')"
-    />
-    <p class="fine">การทำงานล่าสุด: {{ last() || '—' }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="หลัก">
+        <app-sf-split-button
+          content="บันทึก"
+          iconCss="e-icons e-check"
+          variant="primary"
+          [items]="items"
+          [options]="options()"
+          (click)="last.set('ปุ่มหลัก')"
+          (select)="last.set($event.item?.text ?? '')"
+        />
+        <p class="fine">การทำงานล่าสุด: {{ last() || '—' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เส้นขอบ">
+        <app-sf-split-button content="ส่งออก" iconCss="e-icons e-export" variant="outline" [items]="items" />
+      </app-catalog-variant>
+      <app-catalog-variant label="ไอคอนบน · สำเร็จ">
+        <app-sf-split-button
+          content="ยืนยัน"
+          iconCss="e-icons e-check"
+          iconPosition="Top"
+          variant="success"
+          [items]="items"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <app-sf-split-button content="บันทึก" iconCss="e-icons e-check" [disabled]="true" [items]="items" />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }

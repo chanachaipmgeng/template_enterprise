@@ -6,6 +6,7 @@ import {
   ContentType,
 } from '@syncfusion/ej2-angular-blockeditor';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfBlockEditorComponent } from './sf-block-editor';
 
@@ -136,19 +137,31 @@ const CORE_COMMANDS: readonly CommandItemModel[] = [
 @Component({
   selector: 'app-catalog-block-editor-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfBlockEditorComponent],
+  imports: [SfBlockEditorComponent, CatalogVariants, CatalogVariant],
   template: `
-    @for (key of [editorKey()]; track key) {
-      <app-sf-block-editor
-        [blocks]="blocks()"
-        [commands]="commands()"
-        [dragReorder]="drag()"
-        (blocksChange)="onBlocks($event)"
-      />
-    }
-    @if (showJson()) {
-      <pre class="json">{{ jsonText() }}</pre>
-    }
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        @for (key of [editorKey()]; track key) {
+          <app-sf-block-editor
+            [blocks]="blocks()"
+            [commands]="commands()"
+            [dragReorder]="drag()"
+            (blocksChange)="onBlocks($event)"
+          />
+        }
+        @if (showJson()) {
+          <pre class="json">{{ jsonText() }}</pre>
+        }
+      </app-catalog-variant>
+      <app-catalog-variant label="อ่านอย่างเดียว">
+        <app-sf-block-editor
+          [blocks]="checklist"
+          [readOnly]="true"
+          [dragReorder]="false"
+          height="240px"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .json {
@@ -167,6 +180,7 @@ export class BlockEditorCatalogDemo {
     optional: true,
   }) as SfCatalogToggleSource | null;
   protected readonly jsonText = signal('');
+  protected readonly checklist: readonly BlockModel[] = CHECKLIST.map((block) => ({ ...block }));
   protected readonly sample = computed(() => catalogPick(this.ctx, 'sample', 'all'));
   protected readonly commandMode = computed(() => catalogPick(this.ctx, 'commands', 'built-in'));
   protected readonly editorKey = computed(() => `${this.sample()}|${this.commandMode()}`);

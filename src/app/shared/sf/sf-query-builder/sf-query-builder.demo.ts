@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, 
 import { DataManager, type Query } from '@syncfusion/ej2-data';
 import { type ColumnsModel, type RuleModel } from '@syncfusion/ej2-angular-querybuilder';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { SfGridComponent, type SfGridColumn, type SfGridOptions } from '../sf-grid/sf-grid';
 import {
   SF_QUERY_BUILDER_LIBRARY_PROVIDERS,
@@ -38,6 +39,11 @@ const INITIAL_RULE: RuleModel = {
   rules: [{ field: 'owner', label: 'ผู้รับผิดชอบ', type: 'string', operator: 'equal', value: 'มาลา' }],
 };
 
+const DONE_RULE: RuleModel = {
+  condition: 'and',
+  rules: [{ field: 'status', label: 'สถานะ', type: 'string', operator: 'equal', value: 'เสร็จ' }],
+};
+
 const GRID_COLUMNS: SfGridColumn[] = [
   { field: 'id', headerText: 'รหัส', width: 90, isPrimaryKey: true },
   { field: 'title', headerText: 'รายการ', width: 220 },
@@ -51,24 +57,38 @@ const GRID_OPTIONS: SfGridOptions = { paging: false, sorting: true, height: 280,
 @Component({
   selector: 'app-sf-query-builder-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfQueryBuilderComponent, SfGridComponent],
+  imports: [SfQueryBuilderComponent, SfGridComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_QUERY_BUILDER_LIBRARY_PROVIDERS],
   template: `
-    <div class="qb-demo">
-      <p class="qb-demo__note">เงื่อนไขด้านล่างกรองตารางจำลองผ่าน DataManager ชุดเดียวกัน</p>
-      <app-sf-query-builder
-        #builder
-        [columns]="columns"
-        [rule]="rule"
-        [dataSource]="rows"
-        [options]="options()"
-        (ruleChange)="onRules($event)"
-      />
-      <p class="qb-demo__export">SQL: {{ sql() || '—' }}</p>
-      <p class="qb-demo__export">Mongo: {{ mongo() || '—' }}</p>
-      <p class="qb-demo__count">{{ filtered().length }} จาก {{ total }} รายการ</p>
-      <app-sf-grid [data]="filtered()" [columns]="gridColumns" [options]="gridOptions" />
-    </div>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <div class="qb-demo">
+          <p class="qb-demo__note">เงื่อนไขด้านล่างกรองตารางจำลองผ่าน DataManager ชุดเดียวกัน</p>
+          <app-sf-query-builder
+            #builder
+            [columns]="columns"
+            [rule]="rule"
+            [dataSource]="rows"
+            [options]="options()"
+            (ruleChange)="onRules($event)"
+          />
+          <p class="qb-demo__export">SQL: {{ sql() || '—' }}</p>
+          <p class="qb-demo__export">Mongo: {{ mongo() || '—' }}</p>
+          <p class="qb-demo__count">{{ filtered().length }} จาก {{ total }} รายการ</p>
+          <app-sf-grid [data]="filtered()" [columns]="gridColumns" [options]="gridOptions" />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="แนวตั้ง · อ่านอย่างเดียว">
+        <p class="qb-demo__note">เงื่อนไขสถานะเรียงแนวตั้ง และแก้ไม่ได้</p>
+        <app-sf-query-builder
+          [columns]="columns"
+          [rule]="doneRule"
+          [dataSource]="rows"
+          displayMode="Vertical"
+          [readOnly]="true"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
     .qb-demo { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -84,6 +104,7 @@ export class SfQueryBuilderDemo {
 
   protected readonly columns = COLUMNS;
   protected readonly rule = INITIAL_RULE;
+  protected readonly doneRule = DONE_RULE;
   protected readonly rows = ROWS;
   protected readonly total = ROWS.length;
   protected readonly gridColumns = GRID_COLUMNS;

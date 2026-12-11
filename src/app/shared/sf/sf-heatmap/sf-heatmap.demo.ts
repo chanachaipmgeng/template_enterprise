@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type ISelectedEventArgs } from '@syncfusion/ej2-angular-heatmap';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfHeatMapComponent, type SfHeatMapCellType, type SfHeatMapPaletteType } from './sf-heatmap';
 
@@ -20,22 +21,40 @@ const Y_LABELS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.'];
 @Component({
   selector: 'app-sf-heatmap-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfHeatMapComponent],
+  imports: [SfHeatMapComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-heatmap
-      [data]="data"
-      [xLabels]="xLabels"
-      [yLabels]="yLabels"
-      [cellType]="cellType()"
-      [showLabels]="labels()"
-      [paletteType]="paletteType()"
-      [tooltip]="tooltip()"
-      [selection]="selection()"
-      height="320px"
-      motion="none"
-      (cellSelected)="onCell($event)"
-    />
-    <p class="fine">{{ note() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-heatmap
+          [data]="data"
+          [xLabels]="xLabels"
+          [yLabels]="yLabels"
+          [cellType]="cellType()"
+          [showLabels]="labels()"
+          [paletteType]="paletteType()"
+          [tooltip]="tooltip()"
+          [selection]="selection()"
+          height="260px"
+          motion="none"
+          (cellSelected)="onCell($event)"
+        />
+        <p class="fine">{{ note() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="ช่องฟอง">
+        <app-sf-heatmap
+          [data]="data"
+          [xLabels]="xLabels"
+          [yLabels]="yLabels"
+          cellType="Bubble"
+          [showLabels]="true"
+          paletteType="Gradient"
+          [tooltip]="true"
+          [selection]="false"
+          height="220px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `.fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }`,
 })

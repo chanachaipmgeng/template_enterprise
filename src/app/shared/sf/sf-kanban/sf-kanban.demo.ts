@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type DragEventArgs } from '@syncfusion/ej2-angular-kanban';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfKanbanComponent, type SfKanbanCard, type SfKanbanColumn } from './sf-kanban';
 
@@ -8,6 +9,17 @@ const COLUMNS: SfKanbanColumn[] = [
   { key: 'todo', header: 'รอดำเนินการ', minCount: 1, maxCount: 4, allowToggle: true },
   { key: 'doing', header: 'กำลังทำ', minCount: 1, maxCount: 2, allowToggle: true },
   { key: 'done', header: 'เสร็จ', allowToggle: true },
+];
+
+const QUIET_COLUMNS: SfKanbanColumn[] = [
+  { key: 'todo', header: 'รอดำเนินการ', allowToggle: true },
+  { key: 'doing', header: 'กำลังทำ', allowToggle: true },
+  { key: 'hold', header: 'พัก', allowToggle: true },
+];
+
+const QUIET_CARDS: SfKanbanCard[] = [
+  { id: 'q1', title: 'ร่างขอบเขตงาน', status: 'todo', summary: 'เก็บหัวข้อกับเจ้าของงาน' },
+  { id: 'q2', title: 'ตรวจแบบฟอร์ม', status: 'doing', summary: 'เทียบฟิลด์ที่ขาด' },
 ];
 
 const CARDS: SfKanbanCard[] = [
@@ -22,20 +34,36 @@ const CARDS: SfKanbanCard[] = [
 @Component({
   selector: 'app-sf-kanban-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfKanbanComponent],
+  imports: [SfKanbanComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-kanban
-      [columns]="columns"
-      [cards]="cards"
-      [allowDragAndDrop]="drag()"
-      [dialogEditing]="dialog()"
-      [cardTemplate]="cardTpl"
-      [swimlaneTemplate]="laneTpl"
-      height="480px"
-      motion="none"
-      (dragStop)="onDrag($event)"
-    />
-    <p class="fine">{{ note() }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-kanban
+          [columns]="columns"
+          [cards]="cards"
+          [allowDragAndDrop]="drag()"
+          [dialogEditing]="dialog()"
+          [cardTemplate]="cardTpl"
+          [swimlaneTemplate]="laneTpl"
+          height="420px"
+          motion="none"
+          (dragStop)="onDrag($event)"
+        />
+        <p class="fine">{{ note() }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดลาก · คอลัมน์ว่าง">
+        <app-sf-kanban
+          [columns]="quietColumns"
+          [cards]="quietCards"
+          [allowDragAndDrop]="false"
+          [dialogEditing]="false"
+          [showEmptyColumn]="true"
+          [cardTemplate]="cardTpl"
+          height="280px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
     <ng-template #cardTpl let-row>
       <div class="card">
         <strong>{{ row.Title }}</strong>
@@ -56,6 +84,8 @@ export class SfKanbanCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;
   protected readonly columns = COLUMNS;
   protected readonly cards = CARDS;
+  protected readonly quietColumns = QUIET_COLUMNS;
+  protected readonly quietCards = QUIET_CARDS;
   protected readonly note = signal('ลากบัตรเพื่อดูเหตุการณ์');
   protected readonly drag = computed(() => catalogOn(this.ctx, 'allowDragAndDrop', true));
   protected readonly dialog = computed(() => catalogOn(this.ctx, 'dialogEditing', true));

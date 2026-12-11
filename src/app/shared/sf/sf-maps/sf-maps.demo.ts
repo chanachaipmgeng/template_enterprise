@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
 import { catalogOn, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_MAPS_EXPORT_PROVIDERS,
@@ -70,22 +71,41 @@ const BANDS: SfMapColorBand[] = [
 @Component({
   selector: 'app-sf-maps-catalog-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfMapsComponent],
+  imports: [SfMapsComponent, CatalogVariants, CatalogVariant],
   providers: [...SF_MAPS_NAVIGATION_PROVIDERS, ...SF_MAPS_SELECTION_PROVIDERS, ...SF_MAPS_EXPORT_PROVIDERS],
   template: `
-    <app-sf-maps
-      [shapeData]="shapes"
-      shapePropertyPath="name"
-      [data]="data"
-      colorValuePath="density"
-      [colorMapping]="bands"
-      [markers]="markers()"
-      [bubbles]="bubbles()"
-      [zoom]="zoom()"
-      projection="Mercator"
-      height="420px"
-      motion="none"
-    />
+    <app-catalog-variants>
+      <app-catalog-variant label="ตามตัวเลือก">
+        <app-sf-maps
+          [shapeData]="shapes"
+          shapePropertyPath="name"
+          [data]="data"
+          colorValuePath="density"
+          [colorMapping]="bands"
+          [markers]="markers()"
+          [bubbles]="bubbles()"
+          [zoom]="zoom()"
+          projection="Mercator"
+          height="340px"
+          motion="none"
+        />
+      </app-catalog-variant>
+      <app-catalog-variant label="ไม่มีหมุด">
+        <app-sf-maps
+          [shapeData]="shapes"
+          shapePropertyPath="name"
+          [data]="data"
+          colorValuePath="density"
+          [colorMapping]="bands"
+          [markers]="shapeMarkers"
+          [bubbles]="shapeBubbles"
+          [zoom]="false"
+          projection="Mercator"
+          height="240px"
+          motion="none"
+        />
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
 })
 export class SfMapsCatalogDemo {
@@ -93,6 +113,8 @@ export class SfMapsCatalogDemo {
   protected readonly shapes = SHAPES;
   protected readonly data = DATA;
   protected readonly bands = BANDS;
+  protected readonly shapeMarkers: SfMapMarker[] = [];
+  protected readonly shapeBubbles: SfMapBubble[] = [];
   protected readonly zoom = computed(() => catalogOn(this.ctx, 'zoom', true));
   protected readonly markers = computed(() => (catalogOn(this.ctx, 'markers', true) ? MARKERS : []));
   protected readonly bubbles = computed(() => (catalogOn(this.ctx, 'bubbles', true) ? BUBBLES : []));

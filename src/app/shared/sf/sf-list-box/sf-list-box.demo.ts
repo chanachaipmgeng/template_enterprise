@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { sfCatalogOptions } from '../sf-demo';
 import { SfListBoxComponent, type SfListBoxOptions } from './sf-list-box';
 
 const AVAILABLE = [
@@ -19,32 +20,80 @@ const CHOSEN = [
 @Component({
   selector: 'app-sf-list-box-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfListBoxComponent],
+  imports: [SfListBoxComponent, CatalogVariants, CatalogVariant],
   template: `
-    <app-sf-list-box
-      [data]="available"
-      [targetData]="chosen"
-      [value]="value()"
-      [targetValue]="targetValue()"
-      selection="Multiple"
-      [showCheckbox]="true"
-      [allowFiltering]="true"
-      [options]="options()"
-      (valueChange)="value.set($event)"
-      (targetValueChange)="targetValue.set($event)"
-    />
-    <p class="fine">ซ้าย: {{ value().join(', ') || '—' }} · ขวา: {{ targetValue().join(', ') || '—' }}</p>
+    <app-catalog-variants>
+      <app-catalog-variant label="ปกติ">
+        <div class="wide">
+          <app-sf-list-box
+            [data]="available"
+            [targetData]="chosen"
+            [value]="value()"
+            [targetValue]="targetValue()"
+            selection="Multiple"
+            [showCheckbox]="true"
+            [allowFiltering]="true"
+            [options]="options()"
+            (valueChange)="value.set($event)"
+            (targetValueChange)="targetValue.set($event)"
+          />
+        </div>
+        <p class="fine">ซ้าย: {{ value().join(', ') || '—' }} · ขวา: {{ targetValue().join(', ') || '—' }}</p>
+      </app-catalog-variant>
+      <app-catalog-variant label="เลือกเดียว">
+        <div class="field">
+          <app-sf-list-box
+            [data]="singleRows"
+            [value]="singleValue()"
+            selection="Single"
+            [height]="220"
+            (valueChange)="singleValue.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ช่องทำเครื่องหมาย">
+        <div class="field">
+          <app-sf-list-box
+            [data]="checkRows"
+            [value]="checkValue()"
+            selection="Multiple"
+            [showCheckbox]="true"
+            [showSelectAll]="true"
+            [height]="240"
+            (valueChange)="checkValue.set($event)"
+          />
+        </div>
+      </app-catalog-variant>
+      <app-catalog-variant label="ปิดใช้">
+        <div class="field">
+          <app-sf-list-box
+            [data]="lockedRows"
+            [value]="lockedValue"
+            selection="Multiple"
+            [showCheckbox]="true"
+            [height]="200"
+            [disabled]="true"
+          />
+        </div>
+      </app-catalog-variant>
+    </app-catalog-variants>
   `,
   styles: `
-    :host { display: block; max-width: 640px; }
-    .fine { margin: 8px 0 0; }
+    .wide { max-width: 640px; }
+    .field { max-width: 360px; }
+    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
   `,
 })
 export class SfListBoxCatalogDemo {
-  private readonly ctx = inject(CatalogDemoContext);
-  protected readonly available = AVAILABLE;
-  protected readonly chosen = CHOSEN;
+  protected readonly available = AVAILABLE.map((row) => ({ ...row }));
+  protected readonly chosen = CHOSEN.map((row) => ({ ...row }));
+  protected readonly singleRows = AVAILABLE.map((row) => ({ ...row }));
+  protected readonly checkRows = AVAILABLE.map((row) => ({ ...row }));
+  protected readonly lockedRows = AVAILABLE.map((row) => ({ ...row }));
   protected readonly value = signal<string[]>(['docs']);
   protected readonly targetValue = signal<string[]>(['notice']);
-  protected readonly options = computed(() => this.ctx.options() as SfListBoxOptions);
+  protected readonly singleValue = signal<string[]>(['forms']);
+  protected readonly checkValue = signal<string[]>(['docs', 'reports']);
+  protected readonly lockedValue = ['budget'];
+  protected readonly options = sfCatalogOptions<SfListBoxOptions>();
 }
