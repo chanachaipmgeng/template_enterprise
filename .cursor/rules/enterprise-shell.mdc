@@ -1,0 +1,32 @@
+---
+description: สถาปัตยกรรมและขอบเขตของเทมเพลต enterprise-shell
+alwaysApply: true
+---
+
+# Enterprise Shell
+
+Angular 22 standalone + signals + OnPush, Syncfusion ห่อที่ `app-sf-*`, ธีม Obsidian Royal, ข้อความไทยเป็นค่าเริ่มต้น
+
+## โครงสร้าง
+
+- `src/app/core` — session, guards, interceptor, i18n, notice, confirm, validators
+- `src/app/layout` — เชลล์ เมนู toast และ confirm host
+- `src/app/features` — หน้า home, records, catalog, showcase, settings
+- `src/app/shared/sf` — ตัวห่อ Syncfusion
+- `src/app/shared/ui` — ชิ้นส่วนหน้า เช่น form-field, page-status, confirm dialog
+
+## กติกา
+
+- ใช้ `app-sf-*` ในหน้าฟีเจอร์ ยกเว้นจอ showcase ที่ประเมินของใหม่
+- รายการฝั่งเซิร์ฟเวอร์ใช้ `ListQuery` / `ListPage` และ `app-sf-grid` โหมด `serverPaging`
+- ซ่อนปุ่มตามบทบาทด้วย `*appHasRole` คู่กับ `roleGuard`
+- คำขอดูข้อมูลที่หน้าโชว์ `PageStatus` เองให้ตั้ง `skipGlobalErrorToast()`
+- ยืนยันการทำลายข้อมูลผ่าน `ConfirmService`
+- ตรวจเบอร์ไทยและเลขบัตรด้วย `thai-validators` แล้วส่งเข้า `app-form-field`
+- ดาวน์โหลดไฟล์ผ่าน `file-download` พร้อม UTF-8 BOM เมื่อเป็น CSV
+- `environment.useMockApi` เป็นค่าเริ่มต้น ปิดเมื่อมี API จริง แล้วใช้ `proxy.conf.json`
+- ยังไม่เปิด PWA จนกว่าจะมีโฮสต์จริง
+- Signal Forms ใช้กับฟอร์มสั้นได้ ฟอร์มหลักยังเป็น signals + `app-form-field`
+- อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
+
+อ่านเพิ่มที่ `AGENTS.md` และ `docs/architecture.md`

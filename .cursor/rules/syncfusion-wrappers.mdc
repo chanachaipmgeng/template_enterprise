@@ -1,0 +1,18 @@
+---
+description: สัญญาตัวห่อ Syncfusion ใน shared/sf
+globs: src/app/shared/sf/**/*.ts
+alwaysApply: false
+---
+
+# Syncfusion wrappers
+
+- พาธ `src/app/shared/sf/sf-<name>/sf-<name>.ts` และ selector `app-sf-<name>`
+- standalone + OnPush + `input()` / `output()` / `model()`
+- ห้ามใส่ชนิดข้อมูลธุรกิจในตัวห่อ ข้อมูลจำลองอยู่ในแคตตาล็อก
+- เปิด `options` เพื่อส่งพร็อพเพอร์ตี้ Syncfusion โดยไม่แยกสาขาตัวห่อ เมื่อชนกับ input หลัก ให้ `options` ชนะ
+- บริการหนัก เช่น edit/export เป็น opt-in ผ่าน provider array
+- ข้อความภาษาไทยของแพ็กเกจใหม่อยู่ที่ `src/app/core/syncfusion-th.ts`
+- Preview ของ Modern Rich Text Editor, Form Builder, Form Renderer อยู่หลัง `SF_PREVIEW_ENABLED` และเรนเดอร์ได้ที่ `/catalog`
+- อย่าติดตั้งเมเจอร์ใหม่ของ Form Builder/Renderer เพราะยังไม่มีรุ่น 32.2.x
+
+รายละเอียดสัญญาอยู่ใน `src/app/shared/sf/README.md`

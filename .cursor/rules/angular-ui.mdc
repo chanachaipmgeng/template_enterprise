@@ -1,0 +1,20 @@
+---
+description: กติกาหน้าจอ Angular ของเทมเพลต ทั้ง signals, OnPush, ฟอร์ม และสถานะหน้า
+globs: src/app/**/*.ts
+alwaysApply: false
+---
+
+# Angular UI
+
+- คอมโพเนนต์เป็น standalone, `ChangeDetectionStrategy.OnPush`, ใช้ `signal` / `computed` / `input` / `output`
+- เทมเพลตใช้ `@if` / `@for` และ `strictTemplates`
+- โครงหน้าใช้ `PageWorkspace`, `PageHead`, `PageStatus`
+- ฟอร์มหลักใช้ signals คู่กับ `app-form-field` แสดงข้อผิดพลาดหลัง blur หรือหลังส่ง
+- ปุ่มและการควบคุมในหน้าธุรกิจใช้ตัวห่อ `app-sf-*`
+- ข้อความที่สลับภาษาเรียก `t()` และอ่าน `localeSignal()` ใน `computed`
+- ห้ามใส่ `:hover` แบบ `transform` บน `.e-btn`, `.e-card`, `.e-dialog`
+
+```ts
+// ดี: หน้าถือสถานะด้วย signals แล้วส่งเข้าโครงหน้า
+protected readonly loading = signal(false);
+```

@@ -1,0 +1,17 @@
+---
+description: กติกาเพิ่มและแก้หน้าฟีเจอร์ รวมรายการ สิทธิ์ และชั้น API
+globs: src/app/features/**/*.ts
+alwaysApply: false
+---
+
+# Feature pages
+
+- แต่ละฟีเจอร์มีโฟลเดอร์ของตัวเอง พร้อมหน้าและ `routes.ts` แล้วโหลดด้วย `loadChildren`
+- ดึงข้อมูลผ่าน `api.ts` ของฟีเจอร์ เพื่อสลับ mock กับ HTTP จาก `useMockApi`
+- หน้ารายการจริงใช้ `ListQuery` / `ListPage` และกริด `serverPaging`
+- หน้าโชว์ `PageStatus` เองต้องเรียก API ด้วย `skipGlobalErrorToast()`
+- จำกัดบทบาทด้วย `roleGuard` ในเส้นทาง และ `*appHasRole` ที่ปุ่ม
+- งานทำลายข้อมูลถามผ่าน `ConfirmService.ask()` ก่อนลงมือ
+- อย่าผูก Syncfusion ตรงในหน้าธุรกิจ ให้เรียก `app-sf-*`
+
+ตัวอย่างรายการอยู่ที่ `src/app/features/records/`
