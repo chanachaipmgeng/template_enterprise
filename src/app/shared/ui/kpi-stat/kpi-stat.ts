@@ -86,7 +86,15 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
   `,
   styles: `
     :host { display: flex; flex-direction: column; min-width: 0; height: 100%; }
-    .kpi { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; min-height: 124px; }
+    .kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      min-height: 124px;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
     .kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .kpi[data-layout='icon-start'] .kpi__top { flex-direction: row-reverse; justify-content: flex-end; }
     .kpi__caption { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -95,7 +103,7 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
     .kpi__icon {
       width: 36px;
       height: 36px;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;

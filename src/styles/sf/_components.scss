@@ -5,6 +5,11 @@
   transform: none;
 }
 
+.e-dialog {
+  border-radius: var(--radius-panel) !important;
+  overflow: hidden;
+}
+
 .e-card.section-card {
   border-radius: var(--radius-card) !important;
   background: var(--card) !important;

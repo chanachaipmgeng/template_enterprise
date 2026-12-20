@@ -58,13 +58,13 @@ export interface SfModernRichTextEditorOptions {
       flex-direction: column;
       gap: 8px;
       padding: 14px;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       border: 1px dashed var(--border-glass, #d7dbe7);
       background: var(--surface, transparent);
     }
     .sf-modern-gap__chip {
       align-self: flex-start;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       padding: 2px 8px;
       font-size: 11px;
       font-weight: 700;

@@ -31,13 +31,14 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border: 1px solid color-mix(in srgb, var(--danger, #e11d48) 28%, var(--line));
       border-radius: var(--radius-panel, 24px);
       background: color-mix(in srgb, var(--danger, #e11d48) 8%, var(--surface));
+      box-shadow: var(--shadow-card);
     }
     .error__icon {
       width: 44px;
       height: 44px;
       display: grid;
       place-items: center;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: color-mix(in srgb, var(--danger, #e11d48) 16%, transparent);
       color: var(--danger, #e11d48);
       font-size: 18px;

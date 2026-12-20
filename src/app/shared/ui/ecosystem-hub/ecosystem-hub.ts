@@ -99,7 +99,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
       z-index: 1;
       width: 132px;
       height: 132px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       display: grid;
       place-content: center;
       text-align: center;

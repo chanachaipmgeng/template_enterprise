@@ -411,7 +411,18 @@ let nextGridId = 1;
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .sf-grid-host { min-width: 0; overflow: auto; }
+    .sf-grid-host {
+      min-width: 0;
+      overflow: auto;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-glass);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      box-shadow: var(--shadow-card);
+    }
+    .sf-grid-host ::ng-deep .e-grid {
+      border: 0;
+      border-radius: inherit;
+    }
     .sf-grid-host[data-density='compact'] ::ng-deep .e-grid .e-rowcell,
     .sf-grid-host[data-density='compact'] ::ng-deep .e-grid .e-headercell {
       padding-top: 6px !important;
@@ -424,8 +435,8 @@ let nextGridId = 1;
     }
     .sf-grid-progress { display: flex; align-items: center; gap: 8px; min-width: 84px; }
     .sf-grid-progress__val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 12.5px; min-width: 36px; text-align: right; }
-    .sf-grid-progress__track { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-track); overflow: hidden; }
-    .sf-grid-progress__fill { display: block; height: 100%; border-radius: 999px; }
+    .sf-grid-progress__track { flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--surface-track); overflow: hidden; }
+    .sf-grid-progress__fill { display: block; height: 100%; border-radius: var(--radius-pill); }
     .sf-grid-metric { font-variant-numeric: tabular-nums; font-weight: 600; }
     .sf-grid-muted { color: var(--muted); }
     .sf-grid-date { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
@@ -436,7 +447,7 @@ let nextGridId = 1;
       text-overflow: ellipsis;
       white-space: nowrap;
       padding: 2px 6px;
-      border-radius: 6px;
+      border-radius: var(--radius-xs);
       font-family: ui-monospace, monospace;
       font-size: 12px;
       background: rgba(148, 163, 184, 0.14);
@@ -458,7 +469,7 @@ let nextGridId = 1;
       align-items: center;
       gap: 4px;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       font-size: 12px;
       font-weight: 600;
     }

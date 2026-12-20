@@ -41,7 +41,7 @@ html:root[data-shell-mode='classic'] {
   --radius-lg: 4px;
   --radius-xl: 6px;
   --radius-2xl: 8px;
-  --radius-pill: 4px;
+  --radius-pill: 9999px;
   --radius-tile: 3px;
   --radius-nested: 4px;
   --radius-card: 4px;
@@ -296,13 +296,34 @@ html:root[data-header-tone='ink'] .shell-search {
 }
 
 /* —— Layouts —— */
+.shell {
+  transition:
+    gap var(--dur-base) var(--ease-nordic),
+    padding var(--dur-base) var(--ease-nordic),
+    background-color var(--dur-base) var(--ease-nordic);
+}
+
+.shell-nav,
+.shell-body,
+.shell-chrome {
+  transition:
+    width var(--dur-base) var(--ease-nordic),
+    flex-basis var(--dur-base) var(--ease-nordic),
+    border-radius var(--dur-base) var(--ease-nordic),
+    box-shadow var(--dur-base) var(--ease-nordic),
+    background-color var(--dur-base) var(--ease-nordic),
+    opacity var(--dur-fast) var(--ease-nordic),
+    transform var(--dur-base) var(--ease-nordic);
+}
+
 .shell-topnav {
   display: none;
   align-items: center;
   gap: 4px;
   min-width: 0;
   overflow-x: auto;
-  padding: 0 8px 8px;
+  padding: 4px 10px 10px;
+  scrollbar-width: thin;
 }
 
 .shell[data-layout='top'] .shell-topnav {
@@ -317,23 +338,57 @@ html:root[data-header-tone='ink'] .shell-search {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
   border-radius: var(--radius-nested);
   color: var(--header-muted);
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    color var(--dur-fast) var(--ease-nordic),
+    background-color var(--dur-fast) var(--ease-nordic),
+    border-color var(--dur-fast) var(--ease-nordic),
+    box-shadow var(--dur-fast) var(--ease-nordic);
 }
 
-.shell-topnav a:hover,
-.shell-topnav a.is-active {
+.shell-topnav a:hover {
   color: var(--header-ink);
   background: color-mix(in srgb, var(--header-ink) 10%, transparent);
+}
+
+.shell-topnav a.is-active {
+  color: var(--header-ink);
+  border-color: color-mix(in srgb, var(--header-ink) 18%, transparent);
+  background: color-mix(in srgb, var(--header-ink) 12%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.shell-topnav a:focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 2px;
 }
 
 .shell:not(.is-mobile)[data-layout='rail'] .shell-nav {
   width: var(--shell-nav-collapsed);
   flex-basis: var(--shell-nav-collapsed);
+  padding-inline: 8px;
+}
+
+.shell:not(.is-mobile)[data-layout='rail'] .shell-brand {
+  justify-content: center;
+  padding: 0;
+  margin-bottom: 14px;
+}
+
+.shell:not(.is-mobile)[data-layout='rail'] .shell-nav__item {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.shell:not(.is-mobile)[data-layout='rail'] .shell-nav__foot {
+  align-items: center;
+  padding-inline: 0;
 }
 
 .shell[data-layout='inset'] {
@@ -347,6 +402,7 @@ html:root[data-header-tone='ink'] .shell-search {
   align-self: stretch;
   border-radius: var(--radius-panel);
   border: 1px solid color-mix(in srgb, var(--nav-ink) 10%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
 .shell[data-layout='inset'] .shell-body {
@@ -354,6 +410,7 @@ html:root[data-header-tone='ink'] .shell-search {
   border: 1px solid var(--line);
   overflow: hidden;
   background: color-mix(in srgb, var(--surface) 55%, transparent);
+  box-shadow: var(--shadow-card);
 }
 
 .shell.is-mobile[data-layout='inset'] {
@@ -365,6 +422,7 @@ html:root[data-header-tone='ink'] .shell-search {
 .shell.is-mobile[data-layout='inset'] .shell-body {
   border-radius: 0;
   border: 0;
+  box-shadow: none;
 }
 
 @media (max-width: 640px) {
@@ -395,4 +453,58 @@ html:root[data-header-tone='ink'] .shell-search {
   background: var(--surface-glass-strong);
   box-shadow: var(--shadow-floating);
   backdrop-filter: var(--blur-glass);
+}
+
+@keyframes appearanceFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes appearanceDockIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduce']) .appearance-backdrop {
+    animation: appearanceFadeIn var(--dur-fast) var(--ease-nordic) both;
+  }
+  html:not([data-motion='reduce']) .appearance-dock {
+    animation: appearanceDockIn var(--dur-base) var(--ease-nordic) both;
+  }
+}
+
+html[data-motion='full'] .appearance-backdrop {
+  animation: appearanceFadeIn var(--dur-fast) var(--ease-nordic) both;
+}
+
+html[data-motion='full'] .appearance-dock {
+  animation: appearanceDockIn var(--dur-base) var(--ease-nordic) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .shell,
+  html:not([data-motion='full']) .shell-nav,
+  html:not([data-motion='full']) .shell-body,
+  html:not([data-motion='full']) .shell-chrome,
+  html:not([data-motion='full']) .shell-topnav a {
+    transition: none;
+  }
+}
+
+html[data-motion='reduce'] .shell,
+html[data-motion='reduce'] .shell-nav,
+html[data-motion='reduce'] .shell-body,
+html[data-motion='reduce'] .shell-chrome,
+html[data-motion='reduce'] .shell-topnav a,
+html[data-motion='reduce'] .appearance-backdrop,
+html[data-motion='reduce'] .appearance-dock {
+  animation: none;
+  transition: none;
 }

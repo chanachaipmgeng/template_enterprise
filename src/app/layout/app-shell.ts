@@ -244,7 +244,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
     .shell-brand__mark {
       width: 32px;
       height: 32px;
-      border-radius: var(--radius-xs);
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
       background: var(--nav-brand-mark-bg);
@@ -303,6 +303,10 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       color: var(--nav-ink);
       background: color-mix(in srgb, var(--nav-ink) 8%, transparent);
     }
+    .shell-nav__item:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--nav-ink) 72%, transparent);
+      outline-offset: 2px;
+    }
     .shell-nav__item.is-active {
       color: var(--nav-ink);
       background: transparent;
@@ -351,6 +355,18 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       color: var(--header-muted, var(--muted));
       font: inherit;
       cursor: pointer;
+      transition:
+        border-color var(--dur-fast) var(--ease-nordic),
+        background-color var(--dur-fast) var(--ease-nordic),
+        box-shadow var(--dur-fast) var(--ease-nordic);
+    }
+    .shell-search:hover,
+    .shell-search:focus-visible {
+      border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    .shell-search:focus-visible {
+      outline: none;
     }
     .shell-search kbd {
       margin-left: auto;
@@ -379,7 +395,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       height: 28px;
       display: grid;
       place-items: center;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: color-mix(in srgb, var(--primary) 18%, transparent);
       color: var(--header-ink, var(--ink));
       font-size: 12px;

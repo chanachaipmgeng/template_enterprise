@@ -47,7 +47,7 @@ export const SF_SANKEY_GAP = {
       gap: 6px;
       padding: 16px;
       border: 1px dashed var(--border, rgba(148, 163, 184, 0.5));
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
     }
     .sf-sankey-gap p { margin: 0; font: 13px/1.4 Sarabun, Tahoma, sans-serif; }
   `,

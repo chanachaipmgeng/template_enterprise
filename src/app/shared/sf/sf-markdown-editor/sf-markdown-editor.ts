@@ -102,7 +102,7 @@ export const SF_MARKDOWN_TOOLBAR = [
       padding: 12px;
       overflow: auto;
       border: 1px solid var(--border-glass, #d7dbe7);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       background: var(--surface, transparent);
     }
     .sf-md__label {

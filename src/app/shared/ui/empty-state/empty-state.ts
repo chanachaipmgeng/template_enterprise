@@ -34,13 +34,14 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border: 1px dashed var(--line);
       border-radius: var(--radius-panel, 24px);
       background: color-mix(in srgb, var(--surface) 72%, transparent);
+      box-shadow: var(--shadow-card);
     }
     .empty__icon {
       width: 44px;
       height: 44px;
       display: grid;
       place-items: center;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: color-mix(in srgb, var(--primary) 14%, transparent);
       color: var(--primary-bright, var(--primary));
       font-size: 18px;

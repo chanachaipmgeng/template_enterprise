@@ -145,7 +145,7 @@ import { environment } from '../../../environments/environment';
       height: 40px;
       display: grid;
       place-items: center;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: linear-gradient(145deg, var(--primary), var(--ai-accent));
       color: #fff;
       font-weight: 700;
@@ -210,7 +210,7 @@ import { environment } from '../../../environments/environment';
       gap: 10px;
       min-height: 64px;
       padding: 10px 12px;
-      border-radius: 16px;
+      border-radius: var(--radius-nested);
       border: 1px solid var(--border-glass);
       background: color-mix(in oklab, var(--surface) 72%, transparent);
       color: inherit;
@@ -222,13 +222,25 @@ import { environment } from '../../../environments/environment';
     }
     .role-option:hover {
       border-color: color-mix(in oklab, var(--primary) 45%, var(--border-glass));
+      box-shadow: var(--shadow-card);
     }
+    @media (prefers-reduced-motion: no-preference) {
+      :host-context(html:not([data-motion='reduce'])) .role-option {
+        transition:
+          border-color 180ms var(--ease-nordic, ease),
+          background-color 180ms var(--ease-nordic, ease),
+          box-shadow 180ms var(--ease-nordic, ease),
+          transform 180ms var(--ease-nordic, ease);
+      }
+      :host-context(html:not([data-motion='reduce'])) .role-option:hover { transform: translateY(-1px); }
+    }
+    :host-context(html[data-motion='full']) .role-option:hover { transform: translateY(-1px); }
     .role-option__mark {
       width: 40px;
       height: 40px;
       display: grid;
       place-items: center;
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       background: color-mix(in oklab, var(--primary) 16%, transparent);
       color: var(--primary-bright, var(--primary));
       font-weight: 700;

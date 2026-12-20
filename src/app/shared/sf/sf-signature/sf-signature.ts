@@ -48,7 +48,7 @@ const BOUND = [
       width: 100%;
       height: 180px;
       border: 1px solid var(--border-glass, #d0d7de);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       touch-action: none;
     }
   `,

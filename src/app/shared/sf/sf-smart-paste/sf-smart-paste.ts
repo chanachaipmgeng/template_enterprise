@@ -65,7 +65,7 @@ let pasteSeq = 0;
     label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink); }
     input {
       font: inherit; color: var(--ink); background: var(--surface);
-      border: 1px solid var(--border-glass); border-radius: 10px; padding: 8px 10px;
+      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 8px 10px;
     }
   `,
 })

@@ -197,6 +197,10 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border-color: var(--primary);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
     }
+    .choice:hover, .tone:hover, .swatch:hover {
+      border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
+      box-shadow: var(--shadow-card);
+    }
     .choice:has(input:focus-visible), .tone:focus-visible, .swatch:focus-visible {
       outline: 2px solid var(--primary-bright);
       outline-offset: 2px;
@@ -205,10 +209,10 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
     .swatch__chip, .tone__chip {
       width: 100%;
       height: 18px;
-      border-radius: 6px;
+      border-radius: var(--radius-xs);
       background: linear-gradient(135deg, var(--swatch-a, var(--primary)), var(--swatch-b, var(--ai-accent)));
     }
-    .tone__chip { width: 18px; height: 18px; border-radius: 999px; }
+    .tone__chip { width: 18px; height: 18px; border-radius: var(--radius-pill); }
     .swatch[data-template='royal'] { --swatch-a: #3154cc; --swatch-b: #7c5cff; }
     .swatch[data-template='ocean'] { --swatch-a: #0e7490; --swatch-b: #22d3ee; }
     .swatch[data-template='forest'] { --swatch-a: #047857; --swatch-b: #34d399; }

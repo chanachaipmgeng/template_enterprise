@@ -272,7 +272,7 @@ app-section-card > app-motion-wrapper {
   left: 0;
   right: 0;
   height: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(90deg, transparent, var(--primary-bright, #4c68e5), #38bdf8, transparent);
   pointer-events: none;
   z-index: 8;
@@ -286,7 +286,7 @@ app-section-card > app-motion-wrapper {
   right: 0;
   height: 2px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   z-index: 9;
   pointer-events: none;
   background: rgba(46, 79, 200, 0.12);
@@ -661,7 +661,9 @@ html.is-catalog-route-nav::view-transition-old(shell-main) {
 
     .tab-stage-in,
     .detail-drawer,
-    .palette {
+    .palette,
+    .appearance-backdrop,
+    .appearance-dock {
       animation: none !important;
       transform: none !important;
     }
@@ -693,7 +695,9 @@ html[data-motion='reduce'] .motion-reveal {
 
 html[data-motion='reduce'] .detail-drawer,
 html[data-motion='reduce'] .palette,
-html[data-motion='reduce'] .tab-stage-in {
+html[data-motion='reduce'] .tab-stage-in,
+html[data-motion='reduce'] .appearance-backdrop,
+html[data-motion='reduce'] .appearance-dock {
   animation: none !important;
   transform: none !important;
 }
@@ -749,7 +753,7 @@ html[data-motion='reduce'] .bento-spotlight-host::after {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
 
 .hub-underline-tab::after {
@@ -759,7 +763,7 @@ html[data-motion='reduce'] .bento-spotlight-host::after {
   right: 8px;
   bottom: 0;
   height: 2.5px;
-  border-radius: 2px 2px 0 0;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
   background: transparent;
   transform: scaleX(0.3);
   opacity: 0;

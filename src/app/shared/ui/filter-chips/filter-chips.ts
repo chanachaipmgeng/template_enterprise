@@ -62,9 +62,10 @@ export interface FilterChipOption {
       align-items: center;
       gap: 2px;
       padding: 3px;
-      border-radius: 16px;
+      border-radius: var(--radius-nested);
       background: var(--surface-track);
       border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-card);
     }
     .app-filter-chips.is-nowrap { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; }
     .chip-pill-indicator {

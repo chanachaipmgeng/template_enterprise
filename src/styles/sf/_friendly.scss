@@ -10,7 +10,7 @@ body.e-dark-mode,
 :root.e-light-mode,
 body.e-light-mode {
   --e-font-name: var(--font-sans, Sarabun, 'Leelawadee UI', Tahoma, sans-serif);
-  --e-radius: 2.5rem;
+  --e-radius: var(--radius-sm, 10px);
 }
 
 .e-control,
