@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
 import { ViewportService } from '../../core/viewport.service';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
@@ -12,6 +13,7 @@ import { DetailDrawerComponent } from '../../shared/ui/detail-drawer/detail-draw
 import { FilterChipOption, FilterChipsComponent } from '../../shared/ui/filter-chips/filter-chips';
 import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
+import { PageStatusComponent } from '../../shared/ui/page-status/page-status';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge/status-badge';
 import { RecordRow, RecordsStore } from './data';
@@ -22,6 +24,7 @@ import { RecordRow, RecordsStore } from './data';
   imports: [
     PageWorkspaceComponent,
     PageHeadComponent,
+    PageStatusComponent,
     FilterChipsComponent,
     SfGridComponent,
     SfDialogComponent,
@@ -36,20 +39,50 @@ import { RecordRow, RecordsStore } from './data';
   template: `
     <app-page-workspace asideMode="none">
       <div head>
-        <app-page-head title="รายการ" description="ตารางตัวอย่างพร้อมตัวกรอง รายละเอียด และฟอร์มสร้าง" breadcrumb="พื้นที่ทำงาน">
-          <app-sf-button content="สร้างรายการ" variant="success" [stateMotion]="true" (clicked)="createOpen.set(true)" />
+        <app-page-head
+          title="รายการ"
+          description="ตารางพร้อมตัวกรอง รายละเอียด และฟอร์มสร้าง"
+          [crumbs]="[{ label: 'พื้นที่ทำงาน', route: '/home' }, { label: 'รายการ' }]"
+        >
+          <app-sf-button content="สร้างรายการ" variant="success" [stateMotion]="true" (clicked)="openCreate()" />
         </app-page-head>
       </div>
       <div tabs>
         <app-filter-chips [options]="chips()" [value]="store.query().status ?? 'ทั้งหมด'" (valueChange)="store.setStatus($event)" />
       </div>
       <div main>
-        <app-sf-grid
-          [data]="store.filtered()"
-          [columns]="columns"
-          [options]="gridOptions"
-          (rowSelected)="openRow($event)"
-        />
+        <app-page-status
+          [loading]="store.loading()"
+          [error]="store.error()"
+          [empty]="store.loaded() && store.filtered().length === 0"
+          emptyTitle="ไม่พบรายการ"
+          emptyDescription="ลองเปลี่ยนตัวกรอง หรือสร้างรายการใหม่"
+          emptyAction="สร้างรายการ"
+          skeleton="table"
+          [skeletonCount]="6"
+          (retry)="store.load()"
+          (emptyActionClick)="openCreate()"
+        >
+          @if (viewport.isMobile()) {
+            <div class="record-cards">
+              @for (row of store.filtered(); track row.id) {
+                <button type="button" class="record-card" (click)="openRecord(row)">
+                  <span class="record-card__code">{{ row.code }}</span>
+                  <strong>{{ row.title }}</strong>
+                  <span class="fine">{{ row.owner }}</span>
+                  <app-status-badge [label]="row.status" [value]="row.status" [toneMap]="toneMap" />
+                </button>
+              }
+            </div>
+          } @else {
+            <app-sf-grid
+              [data]="store.filtered()"
+              [columns]="columns"
+              [options]="gridOptions"
+              (rowSelected)="openRow($event)"
+            />
+          }
+        </app-page-status>
       </div>
     </app-page-workspace>
 
@@ -58,13 +91,36 @@ import { RecordRow, RecordsStore } from './data';
       [title]="selected()?.title || 'รายละเอียด'"
       [subtitle]="drawerSubtitle()"
       [width]="viewport.isMobile() ? '100%' : '560px'"
-      (close)="drawerOpen.set(false)"
+      (closed)="drawerOpen.set(false)"
     >
       @if (selected(); as row) {
         <p class="fine">อัปเดต {{ row.updatedOn | dateThai:true }}</p>
         <app-status-badge [label]="row.status" [value]="row.status" [toneMap]="toneMap" />
-        <p>ความคืบหน้า {{ row.progress }}% · {{ row.active ? 'เปิดใช้งาน' : 'ปิดใช้งาน' }}</p>
-        <p>รายละเอียดตัวอย่างของรายการนี้ เปิดจากแถวในตาราง</p>
+        <p>{{ row.description }}</p>
+        <dl class="detail-grid">
+          <div><dt>ผู้รับผิดชอบ</dt><dd>{{ row.owner }}</dd></div>
+          <div><dt>ความคืบหน้า</dt><dd>{{ row.progress }}%</dd></div>
+          <div><dt>การใช้งาน</dt><dd>{{ row.active ? 'เปิดใช้งาน' : 'ปิดใช้งาน' }}</dd></div>
+          <div>
+            <dt>เอกสาร</dt>
+            <dd>
+              @if (row.docUrl) {
+                <a [href]="row.docUrl" target="_blank" rel="noopener noreferrer">เปิดเอกสาร</a>
+              } @else {
+                —
+              }
+            </dd>
+          </div>
+        </dl>
+        <h3>ประวัติ</h3>
+        <ul class="history">
+          @for (item of row.history; track item.at + item.text) {
+            <li>
+              <span class="fine">{{ item.at | dateThai:true }}</span>
+              <span>{{ item.text }}</span>
+            </li>
+          }
+        </ul>
       }
       <div footer>
         <app-sf-button content="ลบรายการ" variant="danger" cssClass="e-outline" [stateMotion]="true" (clicked)="confirmOpen.set(true)" />
@@ -72,8 +128,13 @@ import { RecordRow, RecordsStore } from './data';
     </app-detail-drawer>
 
     <app-sf-dialog header="สร้างรายการ" width="520px" [visible]="createOpen()" (closed)="createOpen.set(false)">
-      <app-form-field label="ชื่อรายการ">
-        <app-sf-textbox [value]="draftTitle()" placeholder="ชื่อรายการ" (valueChange)="draftTitle.set($event)" />
+      <app-form-field label="ชื่อรายการ" hint="อย่างน้อย 2 ตัวอักษร" [required]="true" [error]="titleError()" controlId="record-title">
+        <app-sf-textbox
+          [value]="draftTitle()"
+          placeholder="ชื่อรายการ"
+          (valueChange)="onTitleInput($event)"
+          (blur)="titleTouched.set(true)"
+        />
       </app-form-field>
       <div class="dialog-actions">
         <app-sf-button content="ยกเลิก" [stateMotion]="true" (clicked)="createOpen.set(false)" />
@@ -92,18 +153,49 @@ import { RecordRow, RecordsStore } from './data';
   `,
   styles: `
     .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; }
+    .detail-grid dt { font-size: 12px; color: var(--muted); }
+    .detail-grid dd { margin: 2px 0 0; }
+    h3 { margin: 8px 0 0; font-size: 14px; }
+    .history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .history li { display: flex; flex-direction: column; gap: 2px; }
+    .record-cards { display: flex; flex-direction: column; gap: 10px; }
+    .record-card {
+      display: grid;
+      gap: 4px;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card, 18px);
+      background: var(--surface);
+      color: inherit;
+      text-align: left;
+      font: inherit;
+    }
+    .record-card__code { font-size: 12px; color: var(--muted); }
   `,
 })
-export class RecordsPage {
+export class RecordsPage implements OnInit {
   protected readonly store = inject(RecordsStore);
   protected readonly viewport = inject(ViewportService);
   private readonly notice = inject(ShellNotice);
+  private readonly session = inject(SessionService);
   protected readonly toneMap = statusToneMap;
   protected readonly drawerOpen = signal(false);
   protected readonly createOpen = signal(false);
   protected readonly confirmOpen = signal(false);
   protected readonly selectedId = signal<string | null>(null);
   protected readonly draftTitle = signal('');
+  protected readonly titleTouched = signal(false);
+  protected readonly submitted = signal(false);
+
+  protected readonly titleError = computed(() => {
+    if (!this.titleTouched() && !this.submitted()) return '';
+    const title = this.draftTitle().trim();
+    if (!title) return 'กรอกชื่อรายการ';
+    if (title.length < 2) return 'ชื่อรายการอย่างน้อย 2 ตัวอักษร';
+    return '';
+  });
 
   protected readonly columns: SfGridColumn[] = [
     { field: 'code', headerText: 'รหัส', width: 120, isPrimaryKey: true, cellType: 'code' },
@@ -149,29 +241,49 @@ export class RecordsPage {
     return row ? `${row.code} · ${row.owner}` : '';
   });
 
+  ngOnInit(): void {
+    this.store.load();
+  }
+
+  protected openCreate(): void {
+    this.draftTitle.set('');
+    this.titleTouched.set(false);
+    this.submitted.set(false);
+    this.createOpen.set(true);
+  }
+
+  protected onTitleInput(value: string): void {
+    this.draftTitle.set(value);
+  }
+
   protected openRow(event: { data?: object }): void {
     const row = event.data as RecordRow | undefined;
     if (!row?.id) return;
+    this.openRecord(row);
+  }
+
+  protected openRecord(row: RecordRow): void {
     this.selectedId.set(row.id);
     this.drawerOpen.set(true);
   }
 
   protected saveDraft(): void {
-    const title = this.draftTitle().trim();
-    if (!title) {
-      this.notice.warning('กรอกชื่อรายการก่อนบันทึก');
+    this.submitted.set(true);
+    if (this.titleError()) {
       return;
     }
+    const title = this.draftTitle().trim();
     this.store.add({
       code: `ES-${1100 + this.store.all().length}`,
       title,
-      owner: 'ผู้ใช้เดโม',
+      owner: this.session.user()?.name ?? 'ผู้ใช้เดโม',
       status: 'ร่าง',
       progress: 0,
       active: true,
-      updatedOn: '2026-12-11',
+      updatedOn: new Date().toISOString(),
+      description: 'รายการใหม่ที่สร้างจากเทมเพลต',
+      history: [{ at: new Date().toISOString(), text: 'สร้างรายการ' }],
     });
-    this.draftTitle.set('');
     this.createOpen.set(false);
     this.notice.success('บันทึกรายการแล้ว');
   }

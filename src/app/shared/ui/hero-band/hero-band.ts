@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CountUpDirective } from '../../motion/count-up';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { BreadcrumbComponent, BreadcrumbItem } from '../breadcrumb/breadcrumb';
 
 export type HeroBandAccent = 'primary' | 'teal' | 'violet' | 'amber' | 'emerald' | 'rose' | 'cyan';
 
@@ -14,12 +15,14 @@ export interface HeroBandMetric {
 @Component({
   selector: 'app-hero-band',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CountUpDirective, MotionWrapperComponent],
+  imports: [CountUpDirective, MotionWrapperComponent, BreadcrumbComponent],
   template: `
     <app-motion-wrapper [config]="motion()" variant="slide-in" [refreshKey]="refreshSignature()">
     <section class="hero-band" [attr.aria-label]="ariaLabel()">
       <div class="hero-band__copy">
-        @if (crumb()) {
+        @if (crumbs().length) {
+          <app-breadcrumb class="hero-band__crumb" [items]="crumbs()" />
+        } @else if (crumb()) {
           <p class="hero-band__crumb">{{ crumb() }}</p>
         }
         <div class="hero-band__title-row">
@@ -71,7 +74,7 @@ export interface HeroBandMetric {
       box-shadow: var(--shadow-card);
       transition: background var(--dur-slow, 320ms) var(--ease-crisp, ease);
     }
-    .hero-band__crumb { margin: 0 0 4px; opacity: 0.82; font-size: var(--text-sm, 12px); }
+    .hero-band__crumb { margin: 0 0 4px; opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }
     .hero-band__title-row { display: flex; align-items: center; gap: 8px; }
     h1 { margin: 0; font-size: var(--text-2xl, 24px); line-height: var(--leading-tight, 1.2); }
     .hero-band__dot {
@@ -99,6 +102,7 @@ export class HeroBandComponent {
   readonly title = input('');
   readonly subtitle = input('');
   readonly crumb = input('');
+  readonly crumbs = input<readonly BreadcrumbItem[]>([]);
   readonly metrics = input<readonly HeroBandMetric[]>([]);
   readonly ariaLabel = input('หัวหน้าและดัชนี');
   readonly motion = input<MotionInput>('slide-in');

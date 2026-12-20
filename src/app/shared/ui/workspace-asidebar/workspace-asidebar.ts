@@ -264,7 +264,7 @@ export class WorkspaceAsidebarComponent {
   readonly asideTitle = input('');
   readonly asideSubtitle = input('');
   readonly asideWidth = input<number | string>(280);
-  readonly chromeOffset = input('148px');
+  readonly chromeOffset = input('108px');
   readonly lockViewport = input(false);
   readonly collapsible = input(true);
   readonly defaultCollapsed = input(false);

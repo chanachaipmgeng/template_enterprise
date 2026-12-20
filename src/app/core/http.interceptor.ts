@@ -1,0 +1,45 @@
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
+import { PreferencesService } from './preferences';
+import { SessionService } from './session';
+import { ShellNotice } from './shell-notice';
+
+export const httpInterceptor: HttpInterceptorFn = (req, next) => {
+  const session = inject(SessionService);
+  const notice = inject(ShellNotice);
+  const prefs = inject(PreferencesService);
+  const router = inject(Router);
+  const token = session.token();
+  const authed = token
+    ? req.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`,
+          'X-Org-Client': 'enterprise-shell',
+        },
+      })
+    : req;
+
+  return next(authed).pipe(
+    catchError((error: unknown) => {
+      if (error instanceof HttpErrorResponse) {
+        if (error.status === 401) {
+          session.signOut();
+          void router.navigateByUrl('/login');
+        } else if (prefs.noticesEnabled()) {
+          notice.error(httpErrorText(error));
+        }
+      }
+      return throwError(() => error);
+    }),
+  );
+};
+
+function httpErrorText(error: HttpErrorResponse): string {
+  if (error.status === 0) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้';
+  if (error.status === 403) return 'ไม่มีสิทธิ์ทำรายการนี้';
+  if (error.status === 404) return 'ไม่พบข้อมูลที่ขอ';
+  if (error.status >= 500) return 'เซิร์ฟเวอร์ขัดข้อง ลองใหม่ภายหลัง';
+  return 'คำขอล้มเหลว';
+}

@@ -4,6 +4,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  HostListener,
   computed,
   effect,
   inject,
@@ -14,31 +15,36 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 import { ToastComponent, ToastModule } from '@syncfusion/ej2-angular-notifications';
-import { SfAppBarComponent } from '../shared/sf/sf-app-bar/sf-app-bar';
-import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
+import { environment } from '../../environments/environment';
+import { t } from '../core/i18n';
 import { navForRole } from '../core/navigation';
+import { PreferencesService } from '../core/preferences';
 import { SessionService } from '../core/session';
 import { ShellNotice, shellNoticeCssClass, shellNoticeTitle } from '../core/shell-notice';
 import { ThemeService } from '../core/theme.service';
 import { ViewportService } from '../core/viewport.service';
+import { SfAppBarComponent } from '../shared/sf/sf-app-bar/sf-app-bar';
+import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
+import { CommandPaletteComponent } from '../shared/ui/command-palette/command-palette';
 
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent],
+  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent],
   template: `
+    <a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
     <div class="shell" [class.is-collapsed]="collapsed()" [class.is-mobile]="viewport.isMobile()">
       @if (viewport.isMobile() && mobileOpen()) {
-        <button type="button" class="shell-backdrop" aria-label="ปิดเมนู" (click)="mobileOpen.set(false)"></button>
+        <button type="button" class="shell-backdrop" [attr.aria-label]="closeMenuLabel" (click)="mobileOpen.set(false)"></button>
       }
       <aside class="shell-nav" [class.is-open]="!viewport.isMobile() || mobileOpen()">
         <div class="shell-brand">
-          <span class="shell-brand__mark">ES</span>
+          <span class="shell-brand__mark">{{ productMark }}</span>
           @if (!collapsed() || viewport.isMobile()) {
-            <strong>Enterprise</strong>
+            <strong>{{ productName }}</strong>
           }
         </div>
-        <nav #sideNav class="shell-nav__list">
+        <nav #sideNav class="shell-nav__list" aria-label="เมนูหลัก">
           <span
             class="shell-nav__indicator"
             aria-hidden="true"
@@ -56,6 +62,7 @@ import { ViewportService } from '../core/viewport.service';
                 class="shell-nav__item"
                 [routerLink]="item.route"
                 [class.is-active]="isActive(item.route)"
+                [attr.aria-current]="isActive(item.route) ? 'page' : null"
                 [title]="item.text"
                 (click)="mobileOpen.set(false)"
               >
@@ -70,8 +77,9 @@ import { ViewportService } from '../core/viewport.service';
         <div class="shell-nav__foot">
           @if (!collapsed() || viewport.isMobile()) {
             <span>{{ session.user()?.name }}</span>
+            <span class="fine">{{ roleLabel() }}</span>
           }
-          <app-sf-button content="ออกจากระบบ" variant="outline" size="small" cssClass="shell-logout" [stateMotion]="true" (clicked)="logout()" />
+          <app-sf-button [content]="signOutLabel" variant="outline" size="small" cssClass="shell-logout" [stateMotion]="true" (clicked)="logout()" />
         </div>
       </aside>
 
@@ -83,18 +91,23 @@ import { ViewportService } from '../core/viewport.service';
               variant="flat"
               cssClass="e-round e-small e-icon-btn"
               iconCss="e-icons e-menu"
-              [attr.aria-label]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
-              [attr.title]="viewport.isMobile() ? 'เปิดเมนู' : 'พับเมนู'"
+              [ariaLabel]="viewport.isMobile() ? openMenuLabel : collapseMenuLabel"
+              [title]="viewport.isMobile() ? openMenuLabel : collapseMenuLabel"
               [stateMotion]="true"
               (clicked)="toggleNav()"
             />
+            <button type="button" class="shell-search" [attr.aria-label]="commandLabel" (click)="paletteOpen.set(true)">
+              <span class="e-icons e-search" aria-hidden="true"></span>
+              <span>{{ commandLabel }}</span>
+              <kbd>{{ commandHint }}</kbd>
+            </button>
             <app-sf-button
               trailing
               variant="flat"
               cssClass="e-round e-small e-icon-btn"
               iconCss="e-icons e-highlight"
-              [attr.aria-label]="'ชุดสี: ' + theme.template()"
-              [attr.title]="'ชุดสี: ' + theme.template() + ' (คลิกเพื่อสลับ)'"
+              [ariaLabel]="cycleTemplateLabel + ': ' + theme.template()"
+              [title]="cycleTemplateLabel"
               [stateMotion]="true"
               (clicked)="theme.cycleTemplate()"
             />
@@ -103,38 +116,29 @@ import { ViewportService } from '../core/viewport.service';
               variant="flat"
               cssClass="e-round e-small e-icon-btn"
               [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
-              aria-label="สลับโหมดสว่าง/มืด"
-              title="สลับโหมดสว่าง/มืด"
+              [ariaLabel]="toggleThemeLabel"
+              [title]="toggleThemeLabel"
               [stateMotion]="true"
               (clicked)="theme.toggleTheme()"
             />
           </app-sf-app-bar>
-          <nav #tabNav class="shell-contextual-tabs" aria-label="หน้าในส่วนนี้">
-            <span
-              class="shell-tab-indicator"
-              aria-hidden="true"
-              [class.is-ready]="tabPill().ready"
-              [style.transform]="'translate3d(' + tabPill().x + 'px, ' + tabPill().y + 'px, 0)'"
-              [style.width.px]="tabPill().width"
-            ></span>
-            @for (item of flatItems(); track item.id) {
-              <a [routerLink]="item.route" [class.is-active]="isActive(item.route)">{{ item.text }}</a>
-            }
-          </nav>
         </header>
         <main
+          id="shell-main"
           class="shell-main"
+          tabindex="-1"
           [class.route-swap]="!supportsViewTransition && routeTick() % 2 === 0"
           [class.route-swap-alt]="!supportsViewTransition && routeTick() % 2 === 1"
         >
           <router-outlet />
         </main>
         <footer class="shell-footer">
-          <span class="shell-footer__brand">Enterprise Shell</span>
-          <span class="shell-footer__meta">พื้นที่ทำงาน · แคตตาล็อก Syncfusion</span>
+          <span class="shell-footer__brand">{{ productName }}</span>
+          <span class="shell-footer__meta">{{ footerMeta() }}</span>
         </footer>
       </div>
     </div>
+    <app-command-palette [open]="paletteOpen()" (closed)="paletteOpen.set(false)" />
     <ejs-toast #toast position="toastPosition" [showCloseButton]="true" />
   `,
   styles: `
@@ -143,6 +147,19 @@ import { ViewportService } from '../core/viewport.service';
       height: 100dvh;
       height: 100vh;
       overflow: hidden;
+    }
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 2000;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .skip-link:focus {
+      top: 12px;
     }
     .shell {
       display: flex;
@@ -258,6 +275,7 @@ import { ViewportService } from '../core/viewport.service';
       padding: var(--space-2) var(--space-1) 0;
       border-top: 1px solid color-mix(in srgb, var(--nav-ink) 12%, transparent);
     }
+    .shell-nav__foot .fine { opacity: 0.75; font-size: var(--text-xs); }
     .shell-body {
       flex: 1;
       min-width: 0;
@@ -276,8 +294,25 @@ import { ViewportService } from '../core/viewport.service';
       background: color-mix(in srgb, var(--paper) 82%, transparent);
       border-bottom: 1px solid var(--line);
     }
-    .shell-appbar-host {
-      display: block;
+    .shell-appbar-host { display: block; }
+    .shell-search {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: min(360px, 46vw);
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+    }
+    .shell-search kbd {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
     }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
       color: var(--nav-ink);
@@ -287,48 +322,6 @@ import { ViewportService } from '../core/viewport.service';
     .shell-nav__foot ::ng-deep .shell-logout.e-btn:hover {
       color: var(--nav-ink);
       background: color-mix(in srgb, var(--nav-ink) 12%, transparent);
-    }
-    .shell-contextual-tabs {
-      position: relative;
-      display: flex;
-      gap: 4px;
-      padding: var(--space-2) var(--shell-main-pad) 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .shell-contextual-tabs::-webkit-scrollbar { display: none; }
-    .shell-tab-indicator {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2px;
-      border-radius: var(--radius-pill);
-      background: var(--primary-bright);
-      pointer-events: none;
-      opacity: 0;
-    }
-    .shell-tab-indicator.is-ready {
-      opacity: 1;
-      transition:
-        transform 320ms var(--ease-nordic),
-        width 320ms var(--ease-nordic),
-        opacity 160ms ease,
-        background-color var(--dur-base) var(--ease-crisp);
-    }
-    .shell-contextual-tabs a {
-      color: var(--muted);
-      text-decoration: none;
-      padding: 8px 10px;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      transition: color 220ms var(--ease-nordic);
-    }
-    .shell-contextual-tabs a.is-active {
-      color: var(--ink);
-      font-weight: 700;
     }
     .shell-main {
       flex: 1 1 auto;
@@ -342,6 +335,7 @@ import { ViewportService } from '../core/viewport.service';
       margin-inline: auto;
       scrollbar-gutter: stable;
     }
+    .shell-main:focus { outline: none; }
     .shell-footer {
       flex: none;
       display: flex;
@@ -374,9 +368,9 @@ import { ViewportService } from '../core/viewport.service';
       z-index: calc(var(--z-nav) - 10);
     }
     @media (max-width: 900px) {
-      .shell-main {
-        width: 100%;
-      }
+      .shell-main { width: 100%; }
+      .shell-search { min-width: 0; }
+      .shell-search kbd { display: none; }
     }
     @media (max-width: 640px) {
       .shell-nav {
@@ -395,14 +389,11 @@ import { ViewportService } from '../core/viewport.service';
       .shell.is-collapsed .shell-nav {
         width: min(var(--shell-nav-width), 86vw);
       }
-      .shell-main {
-        padding: var(--shell-main-pad-mobile);
-      }
-      .shell-contextual-tabs,
-      .shell-footer {
-        padding-inline: var(--shell-main-pad-mobile);
-      }
+      .shell-main { padding: var(--shell-main-pad-mobile); }
+      .shell-footer { padding-inline: var(--shell-main-pad-mobile); }
       .shell-footer__meta { display: none; }
+      .shell-search span:not(.e-icons) { display: none; }
+      .shell-search { min-width: 36px; justify-content: center; padding: 0 10px; }
     }
   `,
 })
@@ -410,17 +401,17 @@ export class AppShell implements AfterViewInit {
   protected readonly theme = inject(ThemeService);
   protected readonly session = inject(SessionService);
   protected readonly viewport = inject(ViewportService);
+  private readonly prefs = inject(PreferencesService);
   private readonly router = inject(Router);
   private readonly notice = inject(ShellNotice);
   private readonly toast = viewChild<ToastComponent>('toast');
-  private readonly tabNav = viewChild<ElementRef<HTMLElement>>('tabNav');
   private readonly sideNav = viewChild<ElementRef<HTMLElement>>('sideNav');
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly collapsed = signal(false);
-  protected readonly tabPill = signal({ x: 0, y: 0, width: 0, ready: false });
   protected readonly navPill = signal({ x: 0, y: 0, width: 0, height: 0, ready: false });
   protected readonly routeTick = signal(0);
+  protected readonly paletteOpen = signal(false);
   protected readonly supportsViewTransition =
     typeof document !== 'undefined' && typeof document.startViewTransition === 'function';
   private lastRouteIndex = -1;
@@ -429,6 +420,17 @@ export class AppShell implements AfterViewInit {
   protected readonly toastPosition = { X: 'Right', Y: 'Bottom' };
   protected readonly sections = computed(() => navForRole(this.session.role()));
   protected readonly flatItems = computed(() => this.sections().flatMap((section) => section.items));
+  protected readonly productName = environment.productName;
+  protected readonly productMark = environment.productMark;
+  protected readonly skipLabel = t('skipToContent');
+  protected readonly signOutLabel = t('signOut');
+  protected readonly openMenuLabel = t('openMenu');
+  protected readonly collapseMenuLabel = t('collapseMenu');
+  protected readonly closeMenuLabel = t('closeMenu');
+  protected readonly toggleThemeLabel = t('toggleTheme');
+  protected readonly cycleTemplateLabel = t('cycleTemplate');
+  protected readonly commandLabel = t('commandPalette');
+  protected readonly commandHint = t('commandHint');
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -439,7 +441,13 @@ export class AppShell implements AfterViewInit {
     { initialValue: this.router.url },
   );
 
+  protected readonly footerMeta = computed(() => {
+    const path = this.url().split('?')[0];
+    return path.startsWith('/catalog') ? t('catalogFooter') : t('footerMeta');
+  });
+
   constructor() {
+    this.prefs.density();
     effect(() => {
       this.url();
       this.collapsed();
@@ -450,6 +458,7 @@ export class AppShell implements AfterViewInit {
     });
     this.theme.applyTheme(this.theme.theme());
     this.notice.bind((payload) => {
+      if (!this.prefs.noticesEnabled() && payload.type !== 'error') return;
       const type = payload.type ?? 'info';
       this.toast()?.show({
         content: payload.text,
@@ -464,12 +473,29 @@ export class AppShell implements AfterViewInit {
     this.scheduleIndicators();
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => this.scheduleIndicators());
-      const tabs = this.tabNav()?.nativeElement;
       const nav = this.sideNav()?.nativeElement;
-      if (tabs) this.resizeObserver.observe(tabs);
       if (nav) this.resizeObserver.observe(nav);
     }
     this.destroyRef.onDestroy(() => this.resizeObserver?.disconnect());
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected onKey(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.paletteOpen.update((open) => !open);
+    }
+    if (event.key === 'Escape' && this.mobileOpen()) {
+      this.mobileOpen.set(false);
+    }
+  }
+
+  protected roleLabel(): string {
+    const role = this.session.role();
+    if (role === 'admin') return 'ผู้ดูแล';
+    if (role === 'lead') return 'หัวหน้าทีม';
+    if (role === 'member') return 'สมาชิก';
+    return '';
   }
 
   private syncRouteShift(): void {
@@ -487,24 +513,7 @@ export class AppShell implements AfterViewInit {
 
   private scheduleIndicators(): void {
     if (typeof requestAnimationFrame === 'undefined') return;
-    requestAnimationFrame(() => {
-      this.measureTabPill();
-      this.measureNavPill();
-    });
-  }
-
-  private measureTabPill(): void {
-    const nav = this.tabNav()?.nativeElement;
-    const active = nav?.querySelector<HTMLElement>('a.is-active');
-    if (!nav || !active) return;
-    const navRect = nav.getBoundingClientRect();
-    const rect = active.getBoundingClientRect();
-    this.tabPill.set({
-      x: Math.round(rect.left - navRect.left + nav.scrollLeft),
-      y: 0,
-      width: Math.round(rect.width),
-      ready: true,
-    });
+    requestAnimationFrame(() => this.measureNavPill());
   }
 
   private measureNavPill(): void {
@@ -525,6 +534,11 @@ export class AppShell implements AfterViewInit {
   protected isActive(route: string): boolean {
     const path = this.url().split('?')[0];
     return path === route || path.startsWith(`${route}/`);
+  }
+
+  protected focusMain(event: Event): void {
+    event.preventDefault();
+    document.getElementById('shell-main')?.focus();
   }
 
   protected toggleNav(): void {

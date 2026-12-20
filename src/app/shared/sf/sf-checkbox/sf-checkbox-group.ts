@@ -49,7 +49,10 @@ export class SfCheckboxGroupComponent {
   readonly valueChange = output<string[]>();
 
   protected itemOptions(): Partial<CheckBoxModel> {
-    const { indeterminate: _indeterminate, checked: _checked, label: _label, ...rest } = this.options();
+    const rest = { ...this.options() };
+    delete rest.indeterminate;
+    delete rest.checked;
+    delete rest.label;
     return rest;
   }
 

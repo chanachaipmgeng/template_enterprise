@@ -1,0 +1,46 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+export interface BreadcrumbItem {
+  label: string;
+  route?: string;
+}
+
+@Component({
+  selector: 'app-breadcrumb',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink],
+  template: `
+    <nav class="crumb" aria-label="เส้นทางหน้า">
+      <ol>
+        @for (item of items(); track item.label; let last = $last) {
+          <li>
+            @if (item.route && !last) {
+              <a [routerLink]="item.route">{{ item.label }}</a>
+            } @else {
+              <span [attr.aria-current]="last ? 'page' : null">{{ item.label }}</span>
+            }
+          </li>
+        }
+      </ol>
+    </nav>
+  `,
+  styles: `
+    .crumb ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: var(--text-sm, 12px);
+    }
+    .crumb li { display: inline-flex; align-items: center; gap: 6px; }
+    .crumb li:not(:last-child)::after { content: '/'; opacity: 0.7; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  `,
+})
+export class BreadcrumbComponent {
+  readonly items = input<readonly BreadcrumbItem[]>([]);
+}

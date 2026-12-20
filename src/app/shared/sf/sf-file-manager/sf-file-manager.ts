@@ -182,10 +182,10 @@ export function sfMemoryFileSystem(entries: readonly SfFileEntry[]): SfFileEntry
   return rows;
 }
 
-function toFileRow(entry: SfFileEntry): { [key: string]: Object } {
-  const row: { [key: string]: Object } = {};
+function toFileRow(entry: SfFileEntry): { [key: string]: object } {
+  const row: { [key: string]: object } = {};
   for (const [key, value] of Object.entries(entry)) {
-    if (value != null) row[key] = value as Object;
+    if (value != null) row[key] = value as object;
   }
   return row;
 }

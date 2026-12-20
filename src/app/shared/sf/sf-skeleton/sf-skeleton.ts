@@ -52,7 +52,7 @@ export class SfSkeletonComponent {
       height,
       shimmer: (options.shimmerEffect as SfSkeletonShimmer | undefined) ?? this.resolvedShimmer(),
       visible: options.visible ?? this.visible(),
-      label: options.label ?? (this.label() || 'Loading...'),
+      label: options.label ?? (this.label() || 'กำลังโหลด'),
       cssClass: options.cssClass ?? this.cssClass(),
     };
   });

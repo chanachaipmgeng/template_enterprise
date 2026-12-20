@@ -11,7 +11,7 @@ export interface SfSwitchOptions extends Partial<SwitchModel> {
   motion?: MotionInput;
 }
 
-const BOUND = ['checked', 'onLabel', 'offLabel', 'disabled', 'cssClass', 'name', 'size', 'motion'] as const;
+const BOUND = ['checked', 'onLabel', 'offLabel', 'disabled', 'cssClass', 'name', 'size', 'motion', 'htmlAttributes'] as const;
 
 @Component({
   selector: 'app-sf-switch',
@@ -28,6 +28,7 @@ const BOUND = ['checked', 'onLabel', 'offLabel', 'disabled', 'cssClass', 'name',
           [disabled]="pick('disabled', disabled())"
           [cssClass]="css()"
           [name]="pick('name', name())"
+          [htmlAttributes]="switchAttrs()"
           (change)="onChange($event)"
         />
       </span>
@@ -44,6 +45,7 @@ export class SfSwitchComponent {
   readonly disabled = input(false);
   readonly size = input<SfSwitchSize>('medium');
   readonly name = input('');
+  readonly ariaLabel = input('');
   readonly cssClass = input('');
   readonly motion = input<MotionInput>('none');
   readonly options = input<SfSwitchOptions>({});
@@ -69,6 +71,11 @@ export class SfSwitchComponent {
 
   protected resolvedSize(): SfSwitchSize {
     return this.options().size ?? this.size();
+  }
+
+  protected switchAttrs(): Record<string, string> {
+    const label = this.ariaLabel().trim();
+    return label ? { 'aria-label': label } : {};
   }
 
   protected onChange(event: { checked?: boolean }): void {

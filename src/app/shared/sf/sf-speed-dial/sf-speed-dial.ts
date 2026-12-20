@@ -56,7 +56,7 @@ export interface SfSpeedDialOptions extends Partial<SpeedDialModel> {
         [popupTemplate]="resolvedPopupTemplate()"
         [radialSettings]="resolvedRadial()"
         (clicked)="onItemClick($event)"
-      ></button>
+      >{{ resolvedContent() }}</button>
     </div>
   `,
   styles: `
@@ -110,8 +110,8 @@ export class SfSpeedDialComponent {
   );
   protected readonly resolvedRadial = computed(() => this.options().radialSettings ?? this.radialFallback);
   protected readonly ignoredMotion = computed(() => {
-    this.motion();
-    this.options().motion;
+    void this.motion();
+    void this.options().motion;
     return 'none';
   });
 

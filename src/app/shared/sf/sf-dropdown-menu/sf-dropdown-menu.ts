@@ -52,7 +52,7 @@ export interface SfDropdownMenuOptions extends Partial<DropDownButtonModel> {
       [enableHtmlSanitizer]="options().enableHtmlSanitizer ?? true"
       [enableRtl]="options().enableRtl ?? false"
       (select)="onSelect($event)"
-    ></button>
+    >{{ resolvedContent() }}</button>
   `,
   styles: `
     :host { display: inline-block; vertical-align: middle; }
@@ -90,8 +90,8 @@ export class SfDropdownMenuComponent {
     () => this.itemTemplate() ?? this.options().itemTemplate ?? '',
   );
   protected readonly ignoredMotion = computed(() => {
-    this.motion();
-    this.options().motion;
+    void this.motion();
+    void this.options().motion;
     return 'none';
   });
 

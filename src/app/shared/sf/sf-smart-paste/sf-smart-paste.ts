@@ -55,7 +55,7 @@ let pasteSeq = 0;
           [isPrimary]="resolvedPrimary()"
           [disabled]="resolvedDisabled()"
           [aiAssistHandler]="resolvedHandler()"
-        ></button>
+        >{{ resolvedContent() }}</button>
       </form>
     </app-motion-wrapper>
   `,

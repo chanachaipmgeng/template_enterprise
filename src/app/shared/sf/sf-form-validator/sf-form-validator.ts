@@ -18,7 +18,7 @@ import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper
 import { SF_FORM_VALIDATOR_TH, registerSfFormsThai } from '../sf-forms-l10n';
 
 /** Rules for one named field. A value may be a parameter, or `[parameter | validatorFn, message]`. */
-export type SfFormFieldRules = { [rule: string]: Object };
+export type SfFormFieldRules = { [rule: string]: unknown };
 
 /** Syncfusion FormValidator rules, keyed by the control `name`. */
 export type SfFormRules = { [name: string]: SfFormFieldRules };
@@ -141,7 +141,7 @@ export class SfFormValidatorComponent {
       const config = this.validatorConfig();
       const validator = this.validator;
       if (!validator) return;
-      validator.rules = mergeRules(this.html5Rules, rules);
+      validator.rules = mergeRules(this.html5Rules, rules) as NonNullable<FormValidatorModel['rules']>;
       this.applyConfig(validator, config);
     });
     effect((onCleanup) => {
@@ -243,7 +243,7 @@ export class SfFormValidatorComponent {
   private createModel(rules: SfFormRules): FormValidatorModel {
     const config = this.validatorConfig();
     const model: FormValidatorModel = {
-      rules,
+      rules: rules as NonNullable<FormValidatorModel['rules']>,
       locale: config.locale,
       errorElement: config.errorElement,
       validationComplete: (args) => this.onValidated(args),
@@ -288,7 +288,7 @@ export class SfFormValidatorComponent {
     bin?.appendChild(error);
   }
 
-  private onValidated(args: Object | FormEventArgs): void {
+  private onValidated(args: unknown): void {
     if (!isFormEvent(args) || !args.inputName) return;
     if (args.status === 'failure' && args.message) this.sfMessages.set(args.inputName, args.message);
     else this.sfMessages.delete(args.inputName);
@@ -368,7 +368,7 @@ function applyRuleMessages(rules: SfFormRules, messages: Readonly<Record<string,
   return next;
 }
 
-function withMessage(value: Object, message: string | undefined): Object {
+function withMessage(value: unknown, message: string | undefined): unknown {
   if (!message) return value;
   if (Array.isArray(value)) {
     if (value.length >= 2 && typeof value[1] === 'string') return value;
@@ -486,7 +486,7 @@ function formatTemplate(template: string, values: readonly unknown[]): string {
   });
 }
 
-function isFormEvent(args: Object | FormEventArgs): args is FormEventArgs {
+function isFormEvent(args: unknown): args is FormEventArgs {
   return typeof args === 'object' && args !== null && 'inputName' in args;
 }
 

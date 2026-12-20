@@ -96,7 +96,7 @@ export class SfTextboxComponent {
       if (!control?.element) return;
       sfPassThrough(control, options, BOUND);
       // Syncfusion template setters crash on null (read elementRef). Only pass real templates.
-      const templates: Record<string, string | Function> = {};
+      const templates: Record<string, string | ((...args: never[]) => unknown)> = {};
       const prepend = sfIconTemplate(options.prependIcon ?? this.prependIcon(), options.prependTemplate);
       const append = sfIconTemplate(options.appendIcon ?? this.appendIcon(), options.appendTemplate);
       if (prepend) templates['prependTemplate'] = prepend;

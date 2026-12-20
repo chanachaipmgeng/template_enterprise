@@ -45,7 +45,7 @@ export interface FilterChipOption {
           (click)="select(opt.id)"
         >
           <span>{{ opt.label }}</span>
-          @if (opt.count != null) {
+          @if (opt.count !== null && opt.count !== undefined) {
             <span class="tabular-nums">{{ opt.count }}</span>
           }
         </button>

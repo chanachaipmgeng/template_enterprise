@@ -9,7 +9,8 @@
     "build": "ng build",
     "catalog-coverage": "node scripts/catalog-coverage-check.mjs",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "ng lint"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
@@ -62,13 +63,23 @@
     "zone.js": "0.16.0"
   },
   "devDependencies": {
+    "@angular-eslint/builder": "^22.8.0",
+    "@angular-eslint/eslint-plugin": "^22.8.0",
+    "@angular-eslint/eslint-plugin-template": "^22.8.0",
+    "@angular-eslint/template-parser": "^22.8.0",
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "22.3.2",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "^22.8.0",
     "autoprefixer": "10.4.21",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
     "postcss": "8.5.34",
     "prettier": "^3.8.1",
     "tailwindcss": "3.4.19",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   }
 }

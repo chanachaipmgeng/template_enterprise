@@ -58,7 +58,7 @@ import { BOARD_ITEMS } from '../fixtures';
       [title]="title()"
       [subtitle]="owner() + ' · ' + requestId()"
       width="440px"
-      (close)="drawerOpen.set(false)"
+      (closed)="drawerOpen.set(false)"
     >
       @for (stamp of [requestId()]; track stamp) {
         <p class="fine">รหัสคำขอ</p>

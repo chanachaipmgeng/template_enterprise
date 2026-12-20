@@ -16,10 +16,10 @@ export function sfPick<T, K extends keyof T>(
 /** Icon CSS such as `e-search` becomes a prepend/append template. Unsafe tokens are dropped. */
 export function sfIconTemplate(
   icon: string | undefined,
-  template?: string | Function,
-): string | Function | undefined {
+  template?: unknown,
+): string | ((...args: never[]) => unknown) | undefined {
   if (typeof template === 'function' || (typeof template === 'string' && template.length > 0)) {
-    return template;
+    return template as string | ((...args: never[]) => unknown);
   }
   if (!icon) return undefined;
   const tokens = icon.split(/\s+/).filter((part) => /^[A-Za-z0-9_-]+$/.test(part));

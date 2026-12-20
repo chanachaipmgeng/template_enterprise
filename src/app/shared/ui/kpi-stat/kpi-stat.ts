@@ -62,7 +62,7 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
           }
         </div>
         <strong class="tabular-nums" [appCountUp]="value()">{{ value() }}</strong>
-        @if (progress() != null) {
+        @if (progress() !== null && progress() !== undefined) {
           <app-sf-progress-bar [value]="progress() ?? 0" kind="Linear" height="12px" [showLabel]="false" [tone]="progressTone()" motion="none" />
         }
         @if (hasSparkline()) {

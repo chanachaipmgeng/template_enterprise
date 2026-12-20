@@ -34,6 +34,9 @@ export function parseDate(raw: string | Date | null | undefined): Date | null {
 
 /** 23/11/2026 23:00 น. */
 export function formatDateTime(raw: string | Date | null | undefined, withUnit = true): string {
+  if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.trim())) {
+    return formatDateOnly(raw);
+  }
   const date = parseDate(raw);
   if (!date) return '—';
   const day = String(date.getDate()).padStart(2, '0');
@@ -52,6 +55,9 @@ export function formatThaiDate(raw: string | Date | null | undefined, includeTim
   const month = THAI_MONTH_SHORT[date.getMonth()] ?? '';
   const year = date.getFullYear();
   if (!includeTime) return `${day} ${month} ${year}`;
+  if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.trim())) {
+    return `${day} ${month} ${year}`;
+  }
   const hours = String(date.getHours()).padStart(2, '0');
   const minutes = String(date.getMinutes()).padStart(2, '0');
   return `${day} ${month} ${year} ${hours}:${minutes} น.`;

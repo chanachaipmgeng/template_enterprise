@@ -49,7 +49,7 @@ export interface SfProgressButtonOptions extends Partial<ProgressButtonModel> {
         (progress)="progress.emit($event)"
         (end)="end.emit($event)"
         (fail)="fail.emit($event)"
-      ></button>
+      >{{ resolvedContent() }}</button>
     </app-motion-wrapper>
   `,
   styles: `

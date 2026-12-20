@@ -50,7 +50,7 @@ const BOUND = [
           (onStop)="onStop()"
           (onError)="onError($event)"
           (transcriptChanged)="onTranscript($event)"
-        ></button>
+        >{{ transcript() || 'พูดเพื่อพิมพ์' }}</button>
       }
     </app-motion-wrapper>
   `,

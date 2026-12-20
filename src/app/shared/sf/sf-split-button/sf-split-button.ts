@@ -85,8 +85,8 @@ export class SfSplitButtonComponent {
     () => this.itemTemplate() ?? this.options().itemTemplate ?? '',
   );
   protected readonly ignoredMotion = computed(() => {
-    this.motion();
-    this.options().motion;
+    void this.motion();
+    void this.options().motion;
     return 'none';
   });
 

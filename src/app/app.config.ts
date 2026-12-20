@@ -1,7 +1,14 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  ErrorHandler,
+  inject,
+  provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideRouter, Router, withInMemoryScrolling, withViewTransitions } from '@angular/router';
-import { httpPassInterceptor } from './core/http-pass.interceptor';
+import { AppErrorHandler } from './core/app-error.handler';
+import { httpInterceptor } from './core/http.interceptor';
 import { endCatalogRouteMotion } from './shared/motion/catalog-route-motion';
 import { prefersReducedMotion } from './shared/motion/count-up';
 import { routes } from './app.routes';
@@ -10,6 +17,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
+    { provide: ErrorHandler, useClass: AppErrorHandler },
     provideRouter(
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
@@ -29,6 +37,6 @@ export const appConfig: ApplicationConfig = {
         },
       }),
     ),
-    provideHttpClient(withInterceptors([httpPassInterceptor])),
+    provideHttpClient(withInterceptors([httpInterceptor])),
   ],
 };

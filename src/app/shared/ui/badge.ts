@@ -47,7 +47,7 @@ export function resolveBadgeTone(
 }
 
 export const statusToneMap: Record<string, BadgeTone> = {
-  ร่าง: 'secondary',
+  ร่าง: 'info',
   กำลังทำ: 'primary',
   รอตรวจ: 'warning',
   เสร็จ: 'success',

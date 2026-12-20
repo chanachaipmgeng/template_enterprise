@@ -8,7 +8,8 @@ export type LoadingSkeletonVariant = 'line' | 'card' | 'table';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SfSkeletonComponent],
   template: `
-    <div class="skel" aria-hidden="true">
+    <div class="skel" aria-busy="true" aria-live="polite">
+      <span class="visually-hidden">กำลังโหลด</span>
       @for (row of rows(); track row) {
         <app-sf-skeleton [shape]="shape()" [height]="barHeight()" width="100%" motion="none" />
       }
@@ -16,6 +17,13 @@ export type LoadingSkeletonVariant = 'line' | 'card' | 'table';
   `,
   styles: `
     .skel { display: flex; flex-direction: column; gap: 8px; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
   `,
 })
 export class LoadingSkeletonComponent {

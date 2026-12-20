@@ -14,8 +14,8 @@ import { KANBAN_CARDS, KANBAN_COLUMNS } from '../fixtures';
         <p class="fine">{{ note() }}</p>
         <div class="board">
           <app-sf-kanban [columns]="columns" [cards]="cards" height="400px" />
-          <div class="fab-layer" (click)="addCard($event)">
-            <app-sf-fab content="เพิ่มการ์ด" iconCss="e-icons e-plus" position="BottomRight" />
+          <div class="fab-layer">
+            <app-sf-fab content="เพิ่มการ์ด" iconCss="e-icons e-plus" position="BottomRight" (clicked)="addCard()" />
           </div>
         </div>
       </app-section-card>
@@ -42,9 +42,7 @@ export class ShowcaseBoardScreen {
   protected readonly note = signal('กด «เพิ่มการ์ด» มุมขวาล่างเพื่อจำลองงานใหม่ กระดานยังเป็นชุดตัวอย่าง');
   private additions = 0;
 
-  protected addCard(event: MouseEvent): void {
-    const target = event.target;
-    if (!(target instanceof Element) || !target.closest('.e-fab')) return;
+  protected addCard(): void {
     this.additions += 1;
     this.note.set(`ขอเพิ่มการ์ดแล้ว ${this.additions} ครั้ง — กระดานยังแสดง ${this.cards.length} ใบจากชุดตัวอย่าง`);
   }

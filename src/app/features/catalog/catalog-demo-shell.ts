@@ -86,16 +86,17 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
             <div class="cat-toggles">
               @for (toggle of item.toggles; track toggle.id) {
                 @if (toggle.kind === 'select') {
-                  <label class="cat-field">
-                    <span>{{ toggle.feature }}</span>
+                  <div class="cat-field">
+                    <span [id]="'cat-toggle-' + toggle.id">{{ toggle.feature }}</span>
                     <app-sf-dropdown
                       [data]="toggle.choices"
                       [fields]="{ text: 'label', value: 'value' }"
                       [value]="ctx.pick(toggle.id)"
                       width="180px"
+                      [attr.aria-labelledby]="'cat-toggle-' + toggle.id"
                       (valueChange)="ctx.set(toggle.id, $event)"
                     />
-                  </label>
+                  </div>
                 } @else {
                   <app-sf-checkbox
                     [label]="toggle.feature"

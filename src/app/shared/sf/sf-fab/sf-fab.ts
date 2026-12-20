@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
 import { FabModule, type FabModel, type FabPosition } from '@syncfusion/ej2-angular-buttons';
 import { MotionInput } from '../../motion/motion-wrapper';
 import { sfButtonCssClass, type SfButtonSize, type SfButtonVariant } from '../sf-button-style';
@@ -35,7 +35,8 @@ export interface SfFabOptions extends Partial<FabModel> {
         [visible]="resolvedVisible()"
         [enableHtmlSanitizer]="options().enableHtmlSanitizer ?? true"
         [enableRtl]="options().enableRtl ?? false"
-      ></button>
+        (click)="clicked.emit($event)"
+      >{{ resolvedContent() }}</button>
     </div>
   `,
   styles: `
@@ -59,6 +60,7 @@ export class SfFabComponent {
   readonly cssClass = input('');
   readonly motion = input<MotionInput>('none');
   readonly options = input<SfFabOptions>({});
+  readonly clicked = output<MouseEvent>();
 
   protected readonly resolvedContent = computed(() => this.options().content ?? this.content());
   protected readonly resolvedIconCss = computed(() => this.options().iconCss ?? this.iconCss());
@@ -75,8 +77,8 @@ export class SfFabComponent {
     ),
   );
   protected readonly ignoredMotion = computed(() => {
-    this.motion();
-    this.options().motion;
+    void this.motion();
+    void this.options().motion;
     return 'none';
   });
 

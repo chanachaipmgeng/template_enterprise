@@ -40,7 +40,6 @@ export function retainSfFileUploadMock(): () => void {
         send.call(this, body ?? null);
         return;
       }
-      const xhr = this;
       const fake = {
         readyState: 4,
         status: 200,
@@ -56,10 +55,10 @@ export function retainSfFileUploadMock(): () => void {
         total: 1,
       } as unknown as ProgressEvent;
       window.setTimeout(() => {
-        const progress = xhr.upload?.onprogress;
-        if (progress) progress.call(xhr, event);
-        const load = xhr.onload;
-        if (load) load.call(xhr, event);
+        const progress = this.upload?.onprogress;
+        if (progress) progress.call(this, event);
+        const load = this.onload;
+        if (load) load.call(this, event);
       }, 40);
     } as typeof XMLHttpRequest.prototype.send;
   }

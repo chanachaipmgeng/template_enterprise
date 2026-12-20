@@ -38,6 +38,8 @@ export interface SfButtonOptions extends Partial<ButtonModel> {
         [enablePersistence]="options().enablePersistence ?? false"
         [enableRtl]="options().enableRtl ?? false"
         [attr.aria-busy]="resolvedLoading() ? 'true' : null"
+        [attr.aria-label]="ariaLabel() || null"
+        [attr.title]="title() || null"
         (click)="onClick($event)"
       ></button>
     </app-motion-wrapper>
@@ -76,6 +78,8 @@ export class SfButtonComponent {
   readonly loading = input(false);
   readonly disabled = input(false);
   readonly cssClass = input('');
+  readonly ariaLabel = input('');
+  readonly title = input('');
   readonly motion = input<MotionInput>('none');
   /** Eases pressed, active, and focus-visible. No scale, so popups keep their anchor. */
   readonly stateMotion = input(false);

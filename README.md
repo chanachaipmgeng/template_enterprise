@@ -14,24 +14,33 @@ npm start
 
 แอปเปิดที่ `http://127.0.0.1:4300` หน้าแรกหลังเข้าสู่ระบบคือ `/home`
 
-เข้าสู่ระบบด้วยปุ่ม **เข้าใช้แบบเดโม** ไม่มีการต่อระบบยืนยันตัวตนจริง
+เข้าสู่ระบบด้วยบัญชีเดโม เลือกบทบาทผู้ดูแล หัวหน้าทีม หรือสมาชิก เพื่อดูเมนูและสิทธิ์ ไม่มีการต่อระบบยืนยันตัวตนจริง
+
+สมาชิกจะไม่เห็นเมนูตั้งค่า และเปิด `/settings` แล้วจะไปหน้าไม่มีสิทธิ์
+
+กด `Ctrl+K` เพื่อค้นหาหน้าและคอมโพเนนต์
 
 ## คำสั่ง
 
 ```powershell
 npm run build
+npm test -- --watch=false
+npm run lint
 ```
 
 `prestart` และ `prebuild` จะเขียนไฟล์ไลเซนส์จาก `.env` แล้วประกอบธีม Tailwind 3 ไปที่ `public/assets/themes/`
 
 ## โครงสร้าง
 
-- `src/app/core` — ธีม, เซสชัน, เมนู, การแจ้งเตือน, ตัวดัก HTTP
-- `src/app/layout` — แถบข้าง 244/64, AppBar, แท็บตามหน้า
-- `src/app/shared/ui` — คอมโพเนนต์กลาง
+- `src/environments` — ค่าคอนฟิกต่อสภาพแวดล้อม และสวิตช์ข้อมูลจำลอง
+- `src/app/core` — ธีม, เซสชัน, สิทธิ์, เมนู, การแจ้งเตือน, ตัวดัก HTTP, ค่ากำหนดหน้าจอ
+- `src/app/layout` — แถบข้าง 244/64, AppBar, แผงค้นหา
+- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง และผิดพลาด
 - `src/app/shared/motion` — spotlight, reveal, stagger, count-up
 - `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`
 - `src/app/features` — หน้า lazy: login, home, records, showcase, catalog, settings
+
+หน้าแรกและรายการใช้ชั้น API ในโฟลเดอร์ฟีเจอร์ เมื่อ `useMockApi` เป็น `true` จะใช้ข้อมูลในเครื่อง เมื่อเป็น `false` จะเรียก `apiUrl`
 
 ## กติกาภาพ
 
@@ -41,4 +50,4 @@ npm run build
 - ข้อความหน้าจอหลักเป็นภาษาไทย
 - คอมโพเนนต์ใช้ `OnPush`, `signal`, และ `@if` / `@for`
 
-เพิ่มฟีเจอร์ใหม่เป็นโฟลเดอร์ใน `features/` แล้วโหลดด้วย `loadChildren` จาก `app.routes.ts`
+เพิ่มฟีเจอร์ใหม่เป็นโฟลเดอร์ใน `features/` แล้วโหลดด้วย `loadChildren` จาก `app.routes.ts` ถ้าหน้าจำกัดบทบาท ให้ใส่ `roleGuard` ที่เส้นทางนั้น

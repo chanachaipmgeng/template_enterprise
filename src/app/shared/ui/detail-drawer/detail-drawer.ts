@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, HostListener, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  effect,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
 
@@ -7,68 +15,67 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SfButtonComponent, SfTooltipComponent],
   template: `
-    @if (open()) {
-      <div class="detail-drawer__backdrop" aria-hidden="true" (click)="close.emit()"></div>
-      <aside
-        class="detail-drawer"
-        [style.width]="width()"
-        role="dialog"
-        aria-modal="true"
-        [attr.aria-label]="title()"
-      >
-        <header class="detail-drawer__head">
-          <div class="detail-drawer__titles">
-            <h2>{{ title() }}</h2>
-            @if (subtitle()) {
-              <p>{{ subtitle() }}</p>
-            }
-          </div>
-          <div class="detail-drawer__actions">
-            <ng-content select="[headerActions]" />
-            <app-sf-tooltip content="ปิด" position="BottomCenter">
-              <app-sf-button
-                variant="flat"
-                cssClass="e-round e-small e-icon-btn"
-                iconCss="e-icons e-close"
-                aria-label="ปิด"
-                title="ปิด"
-                [stateMotion]="true"
-                (clicked)="close.emit()"
-              />
-            </app-sf-tooltip>
-          </div>
-        </header>
-        <div class="detail-drawer__body">
-          <ng-content />
+    <dialog
+      #dlg
+      class="detail-drawer"
+      closedby="any"
+      [style.width]="width()"
+      aria-labelledby="detail-drawer-title"
+      (close)="onNativeClose()"
+    >
+      <header class="detail-drawer__head">
+        <div class="detail-drawer__titles">
+          <h1 id="detail-drawer-title">{{ title() }}</h1>
+          @if (subtitle()) {
+            <p>{{ subtitle() }}</p>
+          }
         </div>
-        <footer class="detail-drawer__foot">
-          <ng-content select="[footer]" />
-        </footer>
-      </aside>
-    }
+        <div class="detail-drawer__actions">
+          <ng-content select="[headerActions]" />
+          <app-sf-tooltip content="ปิด" position="BottomCenter">
+            <app-sf-button
+              variant="flat"
+              cssClass="e-round e-small e-icon-btn"
+              iconCss="e-icons e-close"
+              ariaLabel="ปิด"
+              title="ปิด"
+              [stateMotion]="true"
+              (clicked)="requestClose()"
+            />
+          </app-sf-tooltip>
+        </div>
+      </header>
+      <div class="detail-drawer__body">
+        <ng-content />
+      </div>
+      <footer class="detail-drawer__foot">
+        <ng-content select="[footer]" />
+      </footer>
+    </dialog>
   `,
   styles: `
     :host { display: contents; }
-    .detail-drawer__backdrop {
-      position: fixed;
-      inset: 56px 0 0 0;
-      z-index: 40;
-      background: rgba(2, 6, 23, 0.6);
-      backdrop-filter: blur(2px);
-    }
     .detail-drawer {
-      position: fixed;
-      top: 56px;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
+      margin: 0 0 0 auto;
+      height: 100dvh;
+      max-height: 100dvh;
       max-width: 100%;
+      padding: 0;
+      border: 0;
+      border-left: 1px solid var(--border-glass);
       background: var(--surface);
       color: var(--ink);
-      border-left: 1px solid var(--border-glass);
       box-shadow: var(--shadow-floating);
+      display: none;
+      flex-direction: column;
+      overscroll-behavior: contain;
+    }
+    .detail-drawer[open] { display: flex; }
+    .detail-drawer::backdrop {
+      background: color-mix(in srgb, #020617 60%, transparent);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
     .detail-drawer__head,
     .detail-drawer__foot {
@@ -82,7 +89,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
     .detail-drawer__head { border-bottom: 1px solid var(--line); }
     .detail-drawer__foot { border-top: 1px solid var(--line); justify-content: flex-end; }
     .detail-drawer__titles { min-width: 0; flex: 1; }
-    .detail-drawer__titles h2 {
+    .detail-drawer__titles h1 {
       margin: 0;
       font-size: 16px;
       line-height: 1.3;
@@ -115,10 +122,27 @@ export class DetailDrawerComponent {
   readonly title = input('รายละเอียด');
   readonly subtitle = input('');
   readonly width = input('580px');
-  readonly close = output<void>();
+  readonly closed = output<void>();
 
-  @HostListener('document:keydown.escape')
-  protected onEscape(): void {
-    if (this.open()) this.close.emit();
+  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dlg');
+
+  constructor() {
+    effect(() => {
+      const el = this.dialog()?.nativeElement;
+      if (!el) return;
+      if (this.open() && !el.open) {
+        el.showModal();
+      } else if (!this.open() && el.open) {
+        el.close();
+      }
+    });
+  }
+
+  protected requestClose(): void {
+    this.dialog()?.nativeElement.close();
+  }
+
+  protected onNativeClose(): void {
+    if (this.open()) this.closed.emit();
   }
 }

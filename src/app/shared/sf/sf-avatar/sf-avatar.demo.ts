@@ -5,8 +5,6 @@ import {
   SfAvatarComponent,
   type SfAvatarBadge,
   type SfAvatarOptions,
-  type SfAvatarShape,
-  type SfAvatarSize,
 } from './sf-avatar';
 
 const SIZES = ['xsmall', 'small', 'medium', 'large', 'xlarge'] as const;

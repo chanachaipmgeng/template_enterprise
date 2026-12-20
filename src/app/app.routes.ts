@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
+import { guestGuard } from './core/guest.guard';
 
 export const routes: Routes = [
   {
     path: 'login',
+    canMatch: [guestGuard],
     loadChildren: () => import('./features/auth/routes').then((m) => m.AUTH_ROUTES),
   },
   {
@@ -17,7 +19,9 @@ export const routes: Routes = [
       { path: 'showcase', loadChildren: () => import('./features/showcase/routes').then((m) => m.SHOWCASE_ROUTES) },
       { path: 'catalog', loadChildren: () => import('./features/catalog/routes').then((m) => m.CATALOG_ROUTES) },
       { path: 'settings', loadChildren: () => import('./features/settings/routes').then((m) => m.SETTINGS_ROUTES) },
+      { path: 'forbidden', loadComponent: () => import('./features/errors/forbidden').then((m) => m.ForbiddenPage) },
+      { path: '**', loadComponent: () => import('./features/errors/not-found').then((m) => m.NotFoundPage) },
     ],
   },
-  { path: '**', redirectTo: 'home' },
+  { path: '**', redirectTo: 'login' },
 ];

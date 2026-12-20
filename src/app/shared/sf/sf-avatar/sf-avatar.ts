@@ -103,8 +103,8 @@ export class SfAvatarComponent {
 
   constructor() {
     effect(() => {
-      this.options().image;
-      this.image();
+      void this.options().image;
+      void this.image();
       this.imageFailed.set(false);
     });
   }

@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BentoSpotlightDirective } from '../../shared/motion/bento-spotlight.directive';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { LivePulseComponent } from '../../shared/motion/live-pulse';
 import { KpiStatCardComponent } from '../../shared/ui/kpi-stat/kpi-stat';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
+import { PageStatusComponent } from '../../shared/ui/page-status/page-status';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { SectionCardComponent } from '../../shared/ui/section-card/section-card';
+import { StatusBadgeComponent } from '../../shared/ui/status-badge/status-badge';
 import { SfCardComponent } from '../../shared/sf/sf-card/sf-card';
 import { SfChartComponent, SfChartSeriesConfig } from '../../shared/sf/sf-chart/sf-chart';
 import { SfListViewComponent } from '../../shared/sf/sf-listview/sf-listview';
+import { statusToneMap } from '../../shared/ui/badge';
 import { HomeStore } from './data';
 
 @Component({
@@ -18,8 +22,10 @@ import { HomeStore } from './data';
   imports: [
     PageWorkspaceComponent,
     PageHeadComponent,
+    PageStatusComponent,
     KpiStatCardComponent,
     SectionCardComponent,
+    StatusBadgeComponent,
     SfCardComponent,
     SfChartComponent,
     SfListViewComponent,
@@ -27,11 +33,16 @@ import { HomeStore } from './data';
     MotionWrapperComponent,
     StaggerDirective,
     LivePulseComponent,
+    RouterLink,
   ],
   template: `
-    <app-page-workspace asideMode="split" asideTitle="สรุปวันนี้" persistKey="home" asideSubtitle="รายการล่าสุดของทีม">
+    <app-page-workspace asideMode="split" asideTitle="สรุปวันนี้" persistKey="home" asideSubtitle="รายการที่ต้องติดตาม">
       <div head>
-        <app-page-head title="หน้าแรก" description="ภาพรวมงานของทีมในพื้นที่เดียวกัน" breadcrumb="พื้นที่ทำงาน" badge="เดโม">
+        <app-page-head
+          title="หน้าแรก"
+          description="ภาพรวมงานของทีมในพื้นที่เดียวกัน"
+          [crumbs]="[{ label: 'พื้นที่ทำงาน', route: '/home' }, { label: 'หน้าแรก' }]"
+        >
           <app-live-pulse label="พร้อมใช้งาน" />
         </app-page-head>
       </div>
@@ -41,38 +52,63 @@ import { HomeStore } from './data';
         <app-kpi-stat title="รอตรวจ" [value]="store.reviewCount()" hint="รอผู้ดูแล" accent="warning" layout="icon-start" iconCss="e-icons e-clock" trendValue="-1" trendDirection="down" [progress]="22" [sparklineData]="reviewSpark" sparklineType="Line" [delay]="90" />
         <app-kpi-stat title="สมาชิก" [value]="store.teamCount()" hint="ในทีมตัวอย่าง" accent="violet" layout="stack" iconCss="e-icons e-people" trendValue="คงที่" trendDirection="flat" [sparklineData]="teamSpark" sparklineType="Column" [delay]="135" />
       </div>
-      <div main class="home-grid">
-        <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
-          <app-sf-card class="home-card" title="ปริมาณรายการรายวัน" motion="none" appBentoSpotlight>
-            <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
-          </app-sf-card>
-        </app-motion-wrapper>
-        <app-section-card title="กิจกรรมล่าสุด" subtitle="ตัวอย่างข้อมูลในเครื่อง" badge="สด" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
-          <ng-template #activityRow let-item>
-            <div class="activity-row">
-              <strong>{{ item.text }}</strong>
-              <span class="fine">{{ item.tooltip }}</span>
-            </div>
-          </ng-template>
-          <app-sf-listview [items]="activityItems()" [itemTemplate]="activityRow" cssClass="home-activity" motion="none" />
-        </app-section-card>
+      <div main>
+        <app-page-status
+          [loading]="store.loading()"
+          [error]="store.error()"
+          skeleton="card"
+          [skeletonCount]="3"
+          (retry)="store.load()"
+        >
+          <div class="home-grid">
+            <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
+              <app-sf-card class="home-card" title="ปริมาณรายการรายวัน" motion="none" appBentoSpotlight>
+                <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
+              </app-sf-card>
+            </app-motion-wrapper>
+            <app-section-card title="กิจกรรมล่าสุด" subtitle="ข้อมูลจากชั้นบริการของเทมเพลต" badge="สด" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
+              <ng-template #activityRow let-item>
+                <div class="activity-row">
+                  <strong>{{ item.text }}</strong>
+                  <span class="fine">{{ item.tooltip }}</span>
+                </div>
+              </ng-template>
+              <app-sf-listview [items]="activityItems()" [itemTemplate]="activityRow" cssClass="home-activity" motion="none" />
+            </app-section-card>
+          </div>
+        </app-page-status>
       </div>
       <div aside>
-        <p class="fine">แผงนี้ใช้วางตัวกรองหรือสรุปสั้น ๆ ของหน้า โดยไม่บังคับทุกหน้าต้องมี</p>
+        @for (item of store.today(); track item.title) {
+          <a class="today-row" routerLink="/records">
+            <strong>{{ item.title }}</strong>
+            <span class="fine">{{ item.owner }}</span>
+            <app-status-badge [label]="item.status" [value]="item.status" [toneMap]="toneMap" />
+          </a>
+        }
       </div>
     </app-page-workspace>
   `,
   styles: `
-    .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
+    .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-4, 16px); }
     .home-card { min-width: 0; }
     .activity-row { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+    .today-row {
+      display: grid;
+      gap: 4px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+    }
     @media (max-width: 900px) {
       .home-grid { grid-template-columns: 1fr; }
     }
   `,
 })
-export class HomePage {
+export class HomePage implements OnInit {
   protected readonly store = inject(HomeStore);
+  protected readonly toneMap = statusToneMap;
   protected readonly openSpark = [6, 8, 7, 11, 9, 14, 18];
   protected readonly doneSpark = [20, 24, 22, 30, 28, 36, 42];
   protected readonly reviewSpark = [9, 8, 11, 7, 8, 6, 6];
@@ -84,4 +120,8 @@ export class HomePage {
     { type: 'Column', dataSource: this.store.chart(), xName: 'x', yName: 'opened', name: 'เปิดใหม่', fill: '#3154cc' },
     { type: 'Spline', dataSource: this.store.chart(), xName: 'x', yName: 'closed', name: 'ปิดแล้ว', fill: '#14b8a6' },
   ]);
+
+  ngOnInit(): void {
+    this.store.load();
+  }
 }
