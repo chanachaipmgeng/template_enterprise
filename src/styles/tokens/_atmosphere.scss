@@ -35,8 +35,13 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  html:not([data-motion='full']) body::before,
+  html:not([data-motion='full']) body::after {
     transition: none;
   }
+}
+
+html[data-motion='reduce'] body::before,
+html[data-motion='reduce'] body::after {
+  transition: none;
 }

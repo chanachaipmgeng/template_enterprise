@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, signal } from '@angular/core';
+import { prefersReducedMotion } from './count-up';
 
 @Component({
   selector: 'app-animated-number',
@@ -43,7 +44,7 @@ export class AnimatedNumberComponent {
   private animateTo(target: number, duration: number): void {
     if (this.rafId) cancelAnimationFrame(this.rafId);
     const reduced =
-      typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      typeof window !== 'undefined' && prefersReducedMotion();
     if (reduced || typeof requestAnimationFrame === 'undefined') {
       this.currentVal = target;
       this.displayed.set(target);

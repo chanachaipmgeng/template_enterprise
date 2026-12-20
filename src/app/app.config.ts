@@ -3,9 +3,11 @@ import {
   ApplicationConfig,
   ErrorHandler,
   inject,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
   provideZoneChangeDetection,
 } from '@angular/core';
+import { PreferencesService } from './core/preferences';
 import { provideRouter, Router, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 import { AppErrorHandler } from './core/app-error.handler';
 import { httpInterceptor } from './core/http.interceptor';
@@ -38,5 +40,8 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideHttpClient(withInterceptors([httpInterceptor])),
+    provideAppInitializer(() => {
+      inject(PreferencesService);
+    }),
   ],
 };

@@ -1,3 +1,4 @@
+import { localeSignal, t } from './i18n';
 import { AccessRole } from './session';
 
 export type SidebarSubItem = {
@@ -66,9 +67,21 @@ export const NAV_SECTIONS: readonly SidebarSection[] = [
   },
 ];
 
+const NAV_TEXT: Record<string, 'navHome' | 'navRecords' | 'navCatalog' | 'navShowcase' | 'navSettings'> = {
+  'hub-home': 'navHome',
+  'hub-records': 'navRecords',
+  'hub-catalog': 'navCatalog',
+  'hub-showcase': 'navShowcase',
+  'hub-settings': 'navSettings',
+};
+
 export function navForRole(role: AccessRole | null): SidebarSection[] {
+  localeSignal();
   return NAV_SECTIONS.map((section) => ({
     ...section,
-    items: section.items.filter((item) => !item.roles || (role != null && item.roles.includes(role))),
+    label: t('navWorkspace'),
+    items: section.items
+      .filter((item) => !item.roles || (role != null && item.roles.includes(role)))
+      .map((item) => ({ ...item, text: t(NAV_TEXT[item.id] ?? 'navHome') })),
   })).filter((section) => section.items.length > 0);
 }

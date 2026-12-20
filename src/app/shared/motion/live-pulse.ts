@@ -38,8 +38,9 @@ export type LivePulseTone = 'success' | 'primary' | 'warning' | 'danger' | 'info
       100% { transform: scale(2.1); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .live-pulse__dot::after { animation: none; }
+      :host-context(html:not([data-motion='full'])) .live-pulse__dot::after { animation: none; }
     }
+    :host-context(html[data-motion='reduce']) .live-pulse__dot::after { animation: none; }
   `,
 })
 export class LivePulseComponent {

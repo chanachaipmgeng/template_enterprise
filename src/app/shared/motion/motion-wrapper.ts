@@ -11,6 +11,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { prefersReducedMotion } from './count-up';
 
 export type MotionVariant = 'fade-up' | 'scale-glass' | 'slide-in' | 'cascade' | 'none';
 export type MotionGlowTone = 'none' | 'primary' | 'good' | 'warning' | 'danger' | 'ai';
@@ -184,8 +185,7 @@ export class MotionWrapperComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initialized = true;
     const cfg = this.resolved();
-    const reducedMotion =
-      typeof window === 'undefined' || Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    const reducedMotion = typeof window === 'undefined' || prefersReducedMotion();
 
     if (cfg.disabled || reducedMotion || cfg.variant === 'none') {
       this.revealed.set(true);
@@ -249,7 +249,7 @@ export class MotionWrapperComponent implements AfterViewInit {
 
   private triggerRefreshPulse(): void {
     if (this.resolved().disabled) return;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window !== 'undefined' && prefersReducedMotion()) {
       return;
     }
     if (this.refreshTimer) clearTimeout(this.refreshTimer);

@@ -1,6 +1,11 @@
 import { Directive, ElementRef, OnChanges, OnDestroy, OnInit, inject, input } from '@angular/core';
 
 export function prefersReducedMotion(): boolean {
+  if (typeof document !== 'undefined') {
+    const pref = document.documentElement.dataset['motion'];
+    if (pref === 'reduce') return true;
+    if (pref === 'full') return false;
+  }
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 

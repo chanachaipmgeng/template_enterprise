@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { localeSignal, t } from '../../../core/i18n';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { ErrorStateComponent } from '../error-state/error-state';
 import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-skeleton/loading-skeleton';
@@ -10,13 +11,13 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
   template: `
     @if (loading()) {
       <div class="status" aria-busy="true" aria-live="polite">
-        <span class="visually-hidden">กำลังโหลด</span>
+        <span class="visually-hidden">{{ copy().loading }}</span>
         <app-loading-skeleton [variant]="skeleton()" [count]="skeletonCount()" />
       </div>
     } @else if (error()) {
-      <app-error-state [title]="errorTitle()" [description]="error()" (retry)="retry.emit()" />
+      <app-error-state [title]="errorTitle() || copy().errorTitle" [description]="error()" (retry)="retry.emit()" />
     } @else if (empty()) {
-      <app-empty-state [title]="emptyTitle()" [description]="emptyDescription()" [actionLabel]="emptyAction()" (action)="emptyActionClick.emit()" />
+      <app-empty-state [title]="emptyTitle() || copy().emptyTitle" [description]="emptyDescription()" [actionLabel]="emptyAction()" (action)="emptyActionClick.emit()" />
     } @else {
       <ng-content />
     }
@@ -40,12 +41,20 @@ export class PageStatusComponent {
   readonly loading = input(false);
   readonly error = input('');
   readonly empty = input(false);
-  readonly errorTitle = input('โหลดข้อมูลไม่สำเร็จ');
-  readonly emptyTitle = input('ยังไม่มีรายการ');
+  readonly errorTitle = input('');
+  readonly emptyTitle = input('');
   readonly emptyDescription = input('');
   readonly emptyAction = input('');
   readonly skeleton = input<LoadingSkeletonVariant>('line');
   readonly skeletonCount = input(4);
   readonly retry = output<void>();
   readonly emptyActionClick = output<void>();
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      loading: t('loading'),
+      errorTitle: t('errorTitle'),
+      emptyTitle: t('emptyTitle'),
+    };
+  });
 }

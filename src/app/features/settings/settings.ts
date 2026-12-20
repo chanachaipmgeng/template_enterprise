@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { t } from '../../core/i18n';
-import { PreferencesService } from '../../core/preferences';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { localeSignal, t } from '../../core/i18n';
+import { MotionPref, PreferencesService } from '../../core/preferences';
 import { SessionService } from '../../core/session';
 import { SHELL_TEMPLATES, ThemeService } from '../../core/theme.service';
+import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfSwitchComponent } from '../../shared/sf/sf-switch/sf-switch';
+import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-messages';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { SectionCardComponent } from '../../shared/ui/section-card/section-card';
-import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-messages';
 
 @Component({
   selector: 'app-settings-page',
@@ -20,58 +21,65 @@ import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-mes
     SfButtonComponent,
     SfSwitchComponent,
     FlashMessagesComponent,
+    StaggerDirective,
   ],
   template: `
     <app-page-workspace asideMode="none">
       <div head>
         <app-page-head
-          [title]="title"
-          [description]="lead"
-          [crumbs]="[{ label: 'พื้นที่ทำงาน', route: '/home' }, { label: 'ตั้งค่า' }]"
+          [title]="copy().settingsTitle"
+          [description]="copy().settingsLead"
+          [crumbs]="[{ label: copy().workspace, route: '/home' }, { label: copy().settingsTitle }]"
         />
       </div>
       <div notices>
-        <app-flash-messages message="ค่าที่เปลี่ยนในหน้านี้ถูกเก็บในเบราว์เซอร์ของเครื่องนี้" tone="info" />
+        <app-flash-messages [message]="copy().settingsSaved" tone="info" />
       </div>
-      <div main class="settings-grid">
-        <app-section-card title="โปรไฟล์" subtitle="บัญชีเดโมของเทมเพลต" glowTone="primary">
+      <div main class="settings-grid" appStagger>
+        <app-section-card [title]="copy().profile" [subtitle]="copy().profileLead" glowTone="primary">
           <dl class="meta">
-            <div><dt>ชื่อ</dt><dd>{{ session.user()?.name }}</dd></div>
-            <div><dt>บทบาท</dt><dd>{{ roleLabel() }}</dd></div>
+            <div><dt>{{ copy().name }}</dt><dd>{{ session.user()?.name }}</dd></div>
+            <div><dt>{{ copy().role }}</dt><dd>{{ roleLabel() }}</dd></div>
           </dl>
         </app-section-card>
 
-        <app-section-card title="ธีม" subtitle="โหมดสว่าง มืด และชุดสี" glowTone="primary">
+        <app-section-card [title]="copy().theme" [subtitle]="copy().themeLead" glowTone="primary">
           <div class="row">
             <app-sf-button
-              [content]="theme.isDark() ? 'ใช้โหมดสว่าง' : 'ใช้โหมดมืด'"
+              [content]="theme.isDark() ? copy().useLight : copy().useDark"
               variant="outline"
               [stateMotion]="true"
               (clicked)="theme.toggleTheme()"
             />
           </div>
-          <div class="row wrap">
+          <div class="swatches" role="list">
             @for (item of templates; track item.id) {
-              <app-sf-button
-                [content]="item.label"
-                [variant]="theme.template() === item.id ? 'primary' : 'outline'"
-                [stateMotion]="true"
-                (clicked)="theme.applyTemplate(item.id)"
-              />
+              <button
+                type="button"
+                class="swatch"
+                role="listitem"
+                [class.is-active]="theme.template() === item.id"
+                [attr.data-template]="item.id"
+                [attr.aria-pressed]="theme.template() === item.id"
+                (click)="theme.applyTemplate(item.id)"
+              >
+                <span class="swatch__chip" aria-hidden="true"></span>
+                <span>{{ item.label }}</span>
+              </button>
             }
           </div>
         </app-section-card>
 
-        <app-section-card title="ความหนาแน่น" subtitle="ระยะห่างของหน้าจอ" glowTone="primary">
+        <app-section-card [title]="copy().density" [subtitle]="copy().densityLead" glowTone="primary">
           <div class="row">
             <app-sf-button
-              content="สบายตา"
+              [content]="copy().comfortable"
               [variant]="prefs.density() === 'comfortable' ? 'primary' : 'outline'"
               [stateMotion]="true"
               (clicked)="prefs.setDensity('comfortable')"
             />
             <app-sf-button
-              content="กะทัดรัด"
+              [content]="copy().compact"
               [variant]="prefs.density() === 'compact' ? 'primary' : 'outline'"
               [stateMotion]="true"
               (clicked)="prefs.setDensity('compact')"
@@ -79,12 +87,42 @@ import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-mes
           </div>
         </app-section-card>
 
-        <app-section-card title="การแจ้งเตือน" subtitle="โทสต์เมื่อบันทึกหรือเกิดข้อผิดพลาด" glowTone="primary">
+        <app-section-card [title]="copy().language" [subtitle]="copy().languageLead" glowTone="primary">
+          <div class="row">
+            <app-sf-button
+              [content]="copy().thai"
+              [variant]="prefs.locale() === 'th' ? 'primary' : 'outline'"
+              [stateMotion]="true"
+              (clicked)="prefs.setLocale('th')"
+            />
+            <app-sf-button
+              [content]="copy().english"
+              [variant]="prefs.locale() === 'en' ? 'primary' : 'outline'"
+              [stateMotion]="true"
+              (clicked)="prefs.setLocale('en')"
+            />
+          </div>
+        </app-section-card>
+
+        <app-section-card [title]="copy().motion" [subtitle]="copy().motionLead" glowTone="primary">
+          <div class="row wrap">
+            @for (item of motionOptions(); track item.id) {
+              <app-sf-button
+                [content]="item.label"
+                [variant]="prefs.motion() === item.id ? 'primary' : 'outline'"
+                [stateMotion]="true"
+                (clicked)="prefs.setMotion(item.id)"
+              />
+            }
+          </div>
+        </app-section-card>
+
+        <app-section-card [title]="copy().notices" [subtitle]="copy().noticesLead" glowTone="primary">
           <div class="switch-row">
-            <span id="settings-notices-label">แสดงการแจ้งเตือน</span>
+            <span id="settings-notices-label">{{ copy().showNotices }}</span>
             <app-sf-switch
               [checked]="prefs.noticesEnabled()"
-              ariaLabel="แสดงการแจ้งเตือน"
+              [ariaLabel]="copy().showNotices"
               (checkedChange)="prefs.setNoticesEnabled($event)"
             />
           </div>
@@ -100,8 +138,44 @@ import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-mes
     .row { display: flex; gap: 8px; margin-top: 8px; }
     .wrap { flex-wrap: wrap; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius-sm, 10px);
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-nordic, ease), box-shadow 180ms var(--ease-nordic, ease), transform 180ms var(--ease-nordic, ease);
+    }
+    .swatch:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); }
+    .swatch.is-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .swatch__chip {
+      width: 100%;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--swatch-a), var(--swatch-b));
+    }
+    .swatch[data-template='royal'] { --swatch-a: #3154cc; --swatch-b: #7c5cff; }
+    .swatch[data-template='ocean'] { --swatch-a: #0e7490; --swatch-b: #22d3ee; }
+    .swatch[data-template='forest'] { --swatch-a: #047857; --swatch-b: #34d399; }
+    .swatch[data-template='sunset'] { --swatch-a: #c2410c; --swatch-b: #fb7185; }
+    @media (prefers-reduced-motion: no-preference) {
+      :host-context(html:not([data-motion='reduce'])) .swatch:hover { transform: translateY(-1px); }
+    }
+    :host-context(html[data-motion='full']) .swatch:hover { transform: translateY(-1px); }
+    :host-context(html[data-motion='reduce']) .swatch:hover { transform: none; }
     @media (max-width: 900px) {
       .settings-grid { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   `,
 })
@@ -110,14 +184,51 @@ export class SettingsPage {
   protected readonly prefs = inject(PreferencesService);
   protected readonly session = inject(SessionService);
   protected readonly templates = SHELL_TEMPLATES;
-  protected readonly title = t('settingsTitle');
-  protected readonly lead = t('settingsLead');
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      settingsTitle: t('settingsTitle'),
+      settingsLead: t('settingsLead'),
+      settingsSaved: t('settingsSaved'),
+      workspace: t('workspace'),
+      profile: t('profile'),
+      profileLead: t('profileLead'),
+      name: t('name'),
+      role: t('role'),
+      theme: t('theme'),
+      themeLead: t('themeLead'),
+      useLight: t('useLight'),
+      useDark: t('useDark'),
+      density: t('density'),
+      densityLead: t('densityLead'),
+      comfortable: t('comfortable'),
+      compact: t('compact'),
+      language: t('language'),
+      languageLead: t('languageLead'),
+      thai: t('thai'),
+      english: t('english'),
+      motion: t('motion'),
+      motionLead: t('motionLead'),
+      notices: t('notices'),
+      noticesLead: t('noticesLead'),
+      showNotices: t('showNotices'),
+    };
+  });
+  protected readonly motionOptions = computed(() => {
+    localeSignal();
+    return [
+      { id: 'system' as MotionPref, label: t('motionSystem') },
+      { id: 'reduce' as MotionPref, label: t('motionReduce') },
+      { id: 'full' as MotionPref, label: t('motionFull') },
+    ];
+  });
 
   protected roleLabel(): string {
+    localeSignal();
     const role = this.session.role();
-    if (role === 'admin') return 'ผู้ดูแล';
-    if (role === 'lead') return 'หัวหน้าทีม';
-    if (role === 'member') return 'สมาชิก';
+    if (role === 'admin') return t('roleAdmin');
+    if (role === 'lead') return t('roleLead');
+    if (role === 'member') return t('roleMember');
     return '—';
   }
 }

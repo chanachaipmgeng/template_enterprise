@@ -1,18 +1,23 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { localeSignal, t } from '../../../core/i18n';
+import { MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 
 @Component({
   selector: 'app-error-state',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfButtonComponent],
+  imports: [SfButtonComponent, MotionWrapperComponent],
   template: `
-    <div class="error" role="alert">
-      <strong>{{ title() }}</strong>
-      @if (description()) {
-        <p class="fine">{{ description() }}</p>
-      }
-      <app-sf-button content="ลองใหม่" variant="outline" [stateMotion]="true" (clicked)="retry.emit()" />
-    </div>
+    <app-motion-wrapper variant="fade-up">
+      <div class="error" role="alert">
+        <span class="error__icon e-icons e-circle-info" aria-hidden="true"></span>
+        <strong>{{ title() || copy().title }}</strong>
+        @if (description()) {
+          <p class="fine">{{ description() }}</p>
+        }
+        <app-sf-button [content]="copy().retry" variant="outline" [stateMotion]="true" (clicked)="retry.emit()" />
+      </div>
+    </app-motion-wrapper>
   `,
   styles: `
     .error {
@@ -20,16 +25,33 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       flex-direction: column;
       align-items: center;
       gap: var(--space-2, 8px);
-      padding: 36px 20px;
+      padding: 40px 20px;
       text-align: center;
       color: var(--muted);
+      border: 1px solid color-mix(in srgb, var(--danger, #e11d48) 28%, var(--line));
+      border-radius: var(--radius-panel, 24px);
+      background: color-mix(in srgb, var(--danger, #e11d48) 8%, var(--surface));
+    }
+    .error__icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--danger, #e11d48) 16%, transparent);
+      color: var(--danger, #e11d48);
+      font-size: 18px;
     }
     .error strong { color: var(--ink); font-size: var(--text-lg, 16px); }
-    .error p { margin: 0; }
+    .error p { margin: 0; max-width: 36ch; }
   `,
 })
 export class ErrorStateComponent {
-  readonly title = input('โหลดข้อมูลไม่สำเร็จ');
+  readonly title = input('');
   readonly description = input('');
   readonly retry = output<void>();
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return { title: t('errorTitle'), retry: t('retry') };
+  });
 }

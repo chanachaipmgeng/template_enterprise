@@ -1,4 +1,5 @@
 import { AfterViewInit, DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
+import { prefersReducedMotion } from './count-up';
 
 @Directive({
   selector: '[appStagger]',
@@ -13,7 +14,7 @@ export class StaggerDirective implements AfterViewInit {
 
   ngAfterViewInit(): void {
     const host = this.el.nativeElement;
-    if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window === 'undefined' || prefersReducedMotion()) {
       return;
     }
 

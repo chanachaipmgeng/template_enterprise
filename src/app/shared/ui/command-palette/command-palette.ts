@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { localeSignal, t } from '../../../core/i18n';
 import { navForRole } from '../../../core/navigation';
 import { SessionService } from '../../../core/session';
 import { SHOWCASE_DEMOS } from '../../../features/showcase/demos';
@@ -27,18 +28,18 @@ export interface CommandItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dialog #dlg class="palette" closedby="any" aria-labelledby="palette-title" (close)="onNativeClose()">
-      <h2 id="palette-title">ค้นหาหน้าและคอมโพเนนต์</h2>
+      <h2 id="palette-title">{{ copy().title }}</h2>
       <input
         #query
         class="palette__query"
         type="search"
         [value]="queryText()"
-        placeholder="พิมพ์ชื่อหน้า หรือชื่อคอมโพเนนต์"
-        aria-label="ค้นหาหน้าและคอมโพเนนต์"
+        [placeholder]="copy().placeholder"
+        [attr.aria-label]="copy().title"
         (input)="onQuery($event)"
         (keydown)="onKey($event)"
       />
-      <ul class="palette__list" role="listbox" aria-label="ผลการค้นหา">
+      <ul class="palette__list" role="listbox" [attr.aria-label]="copy().title">
         @for (item of filtered(); track item.id; let i = $index) {
           <li>
             <button
@@ -53,7 +54,7 @@ export interface CommandItem {
             </button>
           </li>
         } @empty {
-          <li class="palette__empty">ไม่พบรายการที่ตรงกับคำค้น</li>
+          <li class="palette__empty">{{ copy().empty }}</li>
         }
       </ul>
     </dialog>
@@ -70,11 +71,48 @@ export interface CommandItem {
       color: var(--ink);
       box-shadow: var(--shadow-floating);
       overscroll-behavior: contain;
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-nordic, ease);
+      transition-behavior: allow-discrete;
+    }
+    .palette[open] {
+      opacity: 1;
+      @starting-style { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :host-context(html:not([data-motion='reduce'])) .palette { transform: translateY(10px) scale(0.98); }
+      :host-context(html:not([data-motion='reduce'])) .palette[open] {
+        transform: none;
+        @starting-style { transform: translateY(10px) scale(0.98); }
+      }
+    }
+    :host-context(html[data-motion='full']) .palette { transform: translateY(10px) scale(0.98); }
+    :host-context(html[data-motion='full']) .palette[open] {
+      transform: none;
+      @starting-style { transform: translateY(10px) scale(0.98); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :host-context(html:not([data-motion='full'])) .palette,
+      :host-context(html:not([data-motion='full'])) .palette::backdrop {
+        transition-duration: 100ms;
+      }
     }
     .palette::backdrop {
-      background: color-mix(in srgb, #020617 55%, transparent);
+      background: color-mix(in srgb, #020617 0%, transparent);
       overflow: hidden;
       overscroll-behavior: contain;
+      transition-property: background-color, display, overlay;
+      transition-duration: 220ms;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+    .palette[open]::backdrop {
+      background: color-mix(in srgb, #020617 55%, transparent);
+      @starting-style {
+        background: color-mix(in srgb, #020617 0%, transparent);
+      }
     }
     h2 { margin: 0 0 12px; font-size: 16px; }
     .palette__query {
@@ -128,23 +166,32 @@ export class CommandPaletteComponent {
   protected readonly queryText = signal('');
   protected readonly activeIndex = signal(0);
   private readonly catalogItems = signal<CommandItem[]>([]);
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      title: t('commandPalette'),
+      placeholder: t('palettePlaceholder'),
+      empty: t('paletteEmpty'),
+    };
+  });
 
   protected readonly items = computed<CommandItem[]>(() => {
+    localeSignal();
     const nav = navForRole(this.session.role()).flatMap((section) =>
       section.items.map((item) => ({
         id: `nav-${item.id}`,
         label: item.text,
-        hint: 'หน้า',
+        hint: t('palettePage'),
         route: item.route,
       })),
     );
     const showcase = SHOWCASE_DEMOS.map((demo) => ({
       id: `show-${demo.id}`,
       label: demo.label,
-      hint: 'จอตัวอย่าง',
+      hint: t('paletteShowcase'),
       route: `/showcase/${demo.id}`,
     }));
-    return [...nav, ...showcase, ...this.catalogItems()];
+    return [...nav, ...showcase, ...this.catalogItems().map((item) => ({ ...item, hint: t('paletteCatalog') }))];
   });
 
   protected readonly filtered = computed(() => {

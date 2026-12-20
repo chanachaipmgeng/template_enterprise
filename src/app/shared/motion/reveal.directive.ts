@@ -1,4 +1,5 @@
 import { AfterViewInit, DestroyRef, Directive, ElementRef, inject, input, Renderer2 } from '@angular/core';
+import { prefersReducedMotion } from './count-up';
 
 export type RevealVariant = 'fade-up' | 'fade-in' | 'scale-soft' | 'slide-left' | 'slide-right';
 
@@ -17,7 +18,7 @@ export class RevealDirective implements AfterViewInit {
 
   ngAfterViewInit(): void {
     const node = this.el.nativeElement;
-    if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window === 'undefined' || prefersReducedMotion()) {
       return;
     }
 

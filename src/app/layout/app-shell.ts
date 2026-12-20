@@ -16,7 +16,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 import { ToastComponent, ToastModule } from '@syncfusion/ej2-angular-notifications';
 import { environment } from '../../environments/environment';
-import { t } from '../core/i18n';
+import { localeSignal, t } from '../core/i18n';
 import { navForRole } from '../core/navigation';
 import { PreferencesService } from '../core/preferences';
 import { SessionService } from '../core/session';
@@ -96,11 +96,16 @@ import { CommandPaletteComponent } from '../shared/ui/command-palette/command-pa
               [stateMotion]="true"
               (clicked)="toggleNav()"
             />
+            <p class="shell-page">{{ pageTitle() }}</p>
             <button type="button" class="shell-search" [attr.aria-label]="commandLabel" (click)="paletteOpen.set(true)">
               <span class="e-icons e-search" aria-hidden="true"></span>
               <span>{{ commandLabel }}</span>
               <kbd>{{ commandHint }}</kbd>
             </button>
+            <div class="shell-user" [attr.title]="session.user()?.name">
+              <span class="shell-user__mark" aria-hidden="true">{{ userMark() }}</span>
+              <span class="shell-user__name">{{ session.user()?.name }}</span>
+            </div>
             <app-sf-button
               trailing
               variant="flat"
@@ -314,6 +319,42 @@ import { CommandPaletteComponent } from '../shared/ui/command-palette/command-pa
       font-size: 11px;
       color: var(--muted);
     }
+    .shell-page {
+      margin: 0 12px 0 4px;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shell-user {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 8px;
+      min-width: 0;
+    }
+    .shell-user__mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 18%, transparent);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .shell-user__name {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
       color: var(--nav-ink);
       border-color: color-mix(in srgb, var(--nav-ink) 55%, transparent);
@@ -371,6 +412,7 @@ import { CommandPaletteComponent } from '../shared/ui/command-palette/command-pa
       .shell-main { width: 100%; }
       .shell-search { min-width: 0; }
       .shell-search kbd { display: none; }
+      .shell-page, .shell-user__name { display: none; }
     }
     @media (max-width: 640px) {
       .shell-nav {
@@ -422,15 +464,38 @@ export class AppShell implements AfterViewInit {
   protected readonly flatItems = computed(() => this.sections().flatMap((section) => section.items));
   protected readonly productName = environment.productName;
   protected readonly productMark = environment.productMark;
-  protected readonly skipLabel = t('skipToContent');
-  protected readonly signOutLabel = t('signOut');
-  protected readonly openMenuLabel = t('openMenu');
-  protected readonly collapseMenuLabel = t('collapseMenu');
-  protected readonly closeMenuLabel = t('closeMenu');
-  protected readonly toggleThemeLabel = t('toggleTheme');
-  protected readonly cycleTemplateLabel = t('cycleTemplate');
-  protected readonly commandLabel = t('commandPalette');
-  protected readonly commandHint = t('commandHint');
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      skipToContent: t('skipToContent'),
+      signOut: t('signOut'),
+      openMenu: t('openMenu'),
+      collapseMenu: t('collapseMenu'),
+      closeMenu: t('closeMenu'),
+      toggleTheme: t('toggleTheme'),
+      cycleTemplate: t('cycleTemplate'),
+      commandPalette: t('commandPalette'),
+      commandHint: t('commandHint'),
+    };
+  });
+  protected get skipLabel(): string { return this.copy().skipToContent; }
+  protected get signOutLabel(): string { return this.copy().signOut; }
+  protected get openMenuLabel(): string { return this.copy().openMenu; }
+  protected get collapseMenuLabel(): string { return this.copy().collapseMenu; }
+  protected get closeMenuLabel(): string { return this.copy().closeMenu; }
+  protected get toggleThemeLabel(): string { return this.copy().toggleTheme; }
+  protected get cycleTemplateLabel(): string { return this.copy().cycleTemplate; }
+  protected get commandLabel(): string { return this.copy().commandPalette; }
+  protected get commandHint(): string { return this.copy().commandHint; }
+  protected readonly pageTitle = computed(() => {
+    localeSignal();
+    const path = this.url().split('?')[0];
+    const item = this.flatItems().find((entry) => path === entry.route || path.startsWith(`${entry.route}/`));
+    if (item) return item.text;
+    if (path === '/forbidden') return t('forbiddenTitle');
+    return t('notFoundTitle');
+  });
+  protected readonly userMark = computed(() => (this.session.user()?.name ?? 'อ').slice(0, 1));
 
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -442,6 +507,7 @@ export class AppShell implements AfterViewInit {
   );
 
   protected readonly footerMeta = computed(() => {
+    localeSignal();
     const path = this.url().split('?')[0];
     return path.startsWith('/catalog') ? t('catalogFooter') : t('footerMeta');
   });
@@ -491,10 +557,11 @@ export class AppShell implements AfterViewInit {
   }
 
   protected roleLabel(): string {
+    localeSignal();
     const role = this.session.role();
-    if (role === 'admin') return 'ผู้ดูแล';
-    if (role === 'lead') return 'หัวหน้าทีม';
-    if (role === 'member') return 'สมาชิก';
+    if (role === 'admin') return t('roleAdmin');
+    if (role === 'lead') return t('roleLead');
+    if (role === 'member') return t('roleMember');
     return '';
   }
 

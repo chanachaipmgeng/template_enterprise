@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { t } from '../../core/i18n';
+import { localeSignal, t } from '../../core/i18n';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
+import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
-import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
 
 @Component({
   selector: 'app-forbidden-page',
@@ -13,12 +13,12 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
   template: `
     <app-page-workspace asideMode="none">
       <div head>
-        <app-page-head [title]="title" description="สิทธิ์ของบัญชีนี้ไม่ครอบคลุมหน้าดังกล่าว" />
+        <app-page-head [title]="copy().title" [description]="copy().lead" />
       </div>
       <div main>
-        <app-empty-state [title]="title" [description]="body">
+        <app-empty-state [title]="copy().title" [description]="copy().body" iconCss="e-circle-info">
           <a routerLink="/home">
-            <app-sf-button content="กลับหน้าแรก" variant="primary" [stateMotion]="true" />
+            <app-sf-button [content]="copy().backHome" variant="primary" [stateMotion]="true" />
           </a>
         </app-empty-state>
       </div>
@@ -26,6 +26,13 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
   `,
 })
 export class ForbiddenPage {
-  protected readonly title = t('forbiddenTitle');
-  protected readonly body = t('forbiddenBody');
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      title: t('forbiddenTitle'),
+      lead: t('forbiddenLead'),
+      body: t('forbiddenBody'),
+      backHome: t('backHome'),
+    };
+  });
 }

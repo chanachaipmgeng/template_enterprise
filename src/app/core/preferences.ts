@@ -1,17 +1,24 @@
 import { Injectable, signal } from '@angular/core';
+import { Locale, applyLocale, localeSignal, setLocale } from './i18n';
 
 export type Density = 'comfortable' | 'compact';
+export type MotionPref = 'system' | 'reduce' | 'full';
 
 const DENSITY_KEY = 'es-density';
 const NOTICE_KEY = 'es-notices';
+const MOTION_KEY = 'es-motion';
 
 @Injectable({ providedIn: 'root' })
 export class PreferencesService {
   readonly density = signal<Density>(readDensity());
   readonly noticesEnabled = signal(readNotices());
+  readonly motion = signal<MotionPref>(readMotion());
+  readonly locale = localeSignal;
 
   constructor() {
     this.applyDensity(this.density());
+    this.applyMotion(this.motion());
+    applyLocale(this.locale());
   }
 
   setDensity(density: Density): void {
@@ -33,9 +40,28 @@ export class PreferencesService {
     }
   }
 
+  setMotion(motion: MotionPref): void {
+    this.motion.set(motion);
+    this.applyMotion(motion);
+    try {
+      localStorage.setItem(MOTION_KEY, motion);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  setLocale(locale: Locale): void {
+    setLocale(locale);
+  }
+
   private applyDensity(density: Density): void {
     if (typeof document === 'undefined') return;
     document.documentElement.dataset['density'] = density;
+  }
+
+  private applyMotion(motion: MotionPref): void {
+    if (typeof document === 'undefined') return;
+    document.documentElement.dataset['motion'] = motion;
   }
 }
 
@@ -47,4 +73,10 @@ function readDensity(): Density {
 function readNotices(): boolean {
   if (typeof localStorage === 'undefined') return true;
   return localStorage.getItem(NOTICE_KEY) !== '0';
+}
+
+function readMotion(): MotionPref {
+  if (typeof localStorage === 'undefined') return 'system';
+  const value = localStorage.getItem(MOTION_KEY);
+  return value === 'reduce' || value === 'full' ? value : 'system';
 }

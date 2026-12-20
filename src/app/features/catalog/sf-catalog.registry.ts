@@ -7,19 +7,19 @@ import { type Type } from '@angular/core';
  */
 
 export const SF_CATALOG_GROUPS = [
-  { id: 'smart-components', label: 'Smart Components' },
-  { id: 'grids', label: 'Grids' },
-  { id: 'interactive-chat', label: 'Interactive Chat' },
-  { id: 'file-viewers', label: 'File Viewers & Editors' },
-  { id: 'layout', label: 'Layout' },
-  { id: 'data-visualization', label: 'Data Visualization' },
-  { id: 'buttons', label: 'Buttons' },
-  { id: 'calendars', label: 'Calendars' },
-  { id: 'inputs', label: 'Inputs' },
-  { id: 'forms', label: 'Forms' },
-  { id: 'dropdowns', label: 'Dropdowns' },
-  { id: 'navigation', label: 'Navigation' },
-  { id: 'notifications', label: 'Notifications' },
+  { id: 'smart-components', label: 'คอมโพเนนต์อัจฉริยะ' },
+  { id: 'grids', label: 'ตาราง' },
+  { id: 'interactive-chat', label: 'แชทโต้ตอบ' },
+  { id: 'file-viewers', label: 'ดูและแก้ไขไฟล์' },
+  { id: 'layout', label: 'เลย์เอาต์' },
+  { id: 'data-visualization', label: 'แสดงผลข้อมูล' },
+  { id: 'buttons', label: 'ปุ่ม' },
+  { id: 'calendars', label: 'ปฏิทิน' },
+  { id: 'inputs', label: 'ช่องกรอก' },
+  { id: 'forms', label: 'ฟอร์ม' },
+  { id: 'dropdowns', label: 'รายการเลือก' },
+  { id: 'navigation', label: 'นำทาง' },
+  { id: 'notifications', label: 'การแจ้งเตือน' },
 ] as const;
 
 export type CatalogGroupId = (typeof SF_CATALOG_GROUPS)[number]['id'];

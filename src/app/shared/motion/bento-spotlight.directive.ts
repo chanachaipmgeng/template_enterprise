@@ -1,4 +1,5 @@
 import { DestroyRef, Directive, ElementRef, NgZone, OnInit, inject, input } from '@angular/core';
+import { prefersReducedMotion } from './count-up';
 
 @Directive({
   selector: '[appBentoSpotlight]',
@@ -19,7 +20,7 @@ export class BentoSpotlightDirective implements OnInit {
     if (color && color.trim().length > 0) {
       el.style.setProperty('--spotlight-color', color.trim());
     }
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       return;
     }
 

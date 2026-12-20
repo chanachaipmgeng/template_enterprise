@@ -146,8 +146,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shell-shine:hover::after {
+  html:not([data-motion='full']) .shell-shine:hover::after {
     animation: none;
     opacity: 0;
   }
+}
+
+html[data-motion='reduce'] .shell-shine:hover::after {
+  animation: none;
+  opacity: 0;
 }

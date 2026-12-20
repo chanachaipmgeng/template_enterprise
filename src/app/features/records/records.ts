@@ -9,6 +9,7 @@ import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
 import { statusToneMap } from '../../shared/ui/badge';
 import { ConfirmDialogComponent } from '../../shared/ui/confirm-dialog/confirm-dialog';
 import { DateThaiPipe } from '../../shared/ui/date-format';
+import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { DetailDrawerComponent } from '../../shared/ui/detail-drawer/detail-drawer';
 import { FilterChipOption, FilterChipsComponent } from '../../shared/ui/filter-chips/filter-chips';
 import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
@@ -35,6 +36,7 @@ import { RecordRow, RecordsStore } from './data';
     StatusBadgeComponent,
     DetailDrawerComponent,
     DateThaiPipe,
+    StaggerDirective,
   ],
   template: `
     <app-page-workspace asideMode="none">
@@ -64,7 +66,7 @@ import { RecordRow, RecordsStore } from './data';
           (emptyActionClick)="openCreate()"
         >
           @if (viewport.isMobile()) {
-            <div class="record-cards">
+            <div class="record-cards" appStagger>
               @for (row of store.filtered(); track row.id) {
                 <button type="button" class="record-card" (click)="openRecord(row)">
                   <span class="record-card__code">{{ row.code }}</span>
@@ -171,7 +173,18 @@ import { RecordRow, RecordsStore } from './data';
       color: inherit;
       text-align: left;
       font: inherit;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-nordic, ease), box-shadow 180ms var(--ease-nordic, ease), transform 180ms var(--ease-nordic, ease);
     }
+    .record-card:hover,
+    .record-card:focus-visible {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :host-context(html:not([data-motion='reduce'])) .record-card:hover { transform: translateY(-1px); }
+    }
+    :host-context(html[data-motion='full']) .record-card:hover { transform: translateY(-1px); }
     .record-card__code { font-size: 12px; color: var(--muted); }
   `,
 })
