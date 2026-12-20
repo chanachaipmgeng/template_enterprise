@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { exportCsv } from '../../core/file-download';
+import { HasRoleDirective } from '../../core/has-role.directive';
 import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
 import { ViewportService } from '../../core/viewport.service';
@@ -37,6 +39,7 @@ import { RecordRow, RecordsStore } from './data';
     DetailDrawerComponent,
     DateThaiPipe,
     StaggerDirective,
+    HasRoleDirective,
   ],
   template: `
     <app-page-workspace asideMode="none">
@@ -46,7 +49,9 @@ import { RecordRow, RecordsStore } from './data';
           description="ตารางพร้อมตัวกรอง รายละเอียด และฟอร์มสร้าง"
           [crumbs]="[{ label: 'พื้นที่ทำงาน', route: '/home' }, { label: 'รายการ' }]"
         >
-          <app-sf-button content="สร้างรายการ" variant="success" [stateMotion]="true" (clicked)="openCreate()" />
+          <ng-container *appHasRole="editorRoles">
+            <app-sf-button content="สร้างรายการ" variant="success" [stateMotion]="true" (clicked)="openCreate()" />
+          </ng-container>
         </app-page-head>
       </div>
       <div tabs>
@@ -56,10 +61,10 @@ import { RecordRow, RecordsStore } from './data';
         <app-page-status
           [loading]="store.loading()"
           [error]="store.error()"
-          [empty]="store.loaded() && store.filtered().length === 0"
+          [empty]="store.loaded() && store.total() === 0"
           emptyTitle="ไม่พบรายการ"
           emptyDescription="ลองเปลี่ยนตัวกรอง หรือสร้างรายการใหม่"
-          emptyAction="สร้างรายการ"
+          [emptyAction]="canEdit() ? 'สร้างรายการ' : ''"
           skeleton="table"
           [skeletonCount]="6"
           (retry)="store.load()"
@@ -76,12 +81,21 @@ import { RecordRow, RecordsStore } from './data';
                 </button>
               }
             </div>
+            <div class="record-pager">
+              <app-sf-button content="ก่อนหน้า" variant="outline" [disabled]="(store.query().page ?? 1) <= 1" (clicked)="store.setPage((store.query().page ?? 1) - 1)" />
+              <span class="fine">หน้า {{ store.query().page ?? 1 }} จาก {{ store.pageCount() }}</span>
+              <app-sf-button content="ถัดไป" variant="outline" [disabled]="(store.query().page ?? 1) >= store.pageCount()" (clicked)="store.setPage((store.query().page ?? 1) + 1)" />
+            </div>
           } @else {
             <app-sf-grid
               [data]="store.filtered()"
               [columns]="columns"
               [options]="gridOptions"
+              [totalCount]="store.total()"
+              [page]="store.query().page ?? 1"
               (rowSelected)="openRow($event)"
+              (stateChange)="store.applyGridState($event)"
+              (csvExport)="exportFilteredCsv()"
             />
           }
         </app-page-status>
@@ -125,7 +139,9 @@ import { RecordRow, RecordsStore } from './data';
         </ul>
       }
       <div footer>
-        <app-sf-button content="ลบรายการ" variant="danger" cssClass="e-outline" [stateMotion]="true" (clicked)="confirmOpen.set(true)" />
+        <ng-container *appHasRole="editorRoles">
+          <app-sf-button content="ลบรายการ" variant="danger" cssClass="e-outline" [stateMotion]="true" (clicked)="confirmOpen.set(true)" />
+        </ng-container>
       </div>
     </app-detail-drawer>
 
@@ -186,6 +202,7 @@ import { RecordRow, RecordsStore } from './data';
     }
     :host-context(html[data-motion='full']) .record-card:hover { transform: translateY(-1px); }
     .record-card__code { font-size: 12px; color: var(--muted); }
+    .record-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
   `,
 })
 export class RecordsPage implements OnInit {
@@ -194,6 +211,7 @@ export class RecordsPage implements OnInit {
   private readonly notice = inject(ShellNotice);
   private readonly session = inject(SessionService);
   protected readonly toneMap = statusToneMap;
+  protected readonly editorRoles = ['admin', 'lead'] as const;
   protected readonly drawerOpen = signal(false);
   protected readonly createOpen = signal(false);
   protected readonly confirmOpen = signal(false);
@@ -201,6 +219,7 @@ export class RecordsPage implements OnInit {
   protected readonly draftTitle = signal('');
   protected readonly titleTouched = signal(false);
   protected readonly submitted = signal(false);
+  protected readonly canEdit = computed(() => this.session.hasRole(this.editorRoles));
 
   protected readonly titleError = computed(() => {
     if (!this.titleTouched() && !this.submitted()) return '';
@@ -227,20 +246,22 @@ export class RecordsPage implements OnInit {
     autoFreezeDesktop: 1,
     excelExport: true,
     csvExport: true,
+    csvExportExternal: true,
     columnChooser: true,
     exportFileName: 'records',
+    serverPaging: true,
+    persistKey: 'records',
   });
 
   protected readonly chips = computed<FilterChipOption[]>(() => {
-    const rows = this.store.all();
-    const count = (status: string) => rows.filter((row) => row.status === status).length;
+    const counts = this.store.statusCounts();
     return [
-      { id: 'ทั้งหมด', label: 'ทั้งหมด', count: rows.length },
-      { id: 'ร่าง', label: 'ร่าง', count: count('ร่าง') },
-      { id: 'กำลังทำ', label: 'กำลังทำ', count: count('กำลังทำ') },
-      { id: 'รอตรวจ', label: 'รอตรวจ', count: count('รอตรวจ') },
-      { id: 'เสร็จ', label: 'เสร็จ', count: count('เสร็จ') },
-      { id: 'ระงับ', label: 'ระงับ', count: count('ระงับ') },
+      { id: 'ทั้งหมด', label: 'ทั้งหมด', count: counts['ทั้งหมด'] ?? this.store.total() },
+      { id: 'ร่าง', label: 'ร่าง', count: counts['ร่าง'] ?? 0 },
+      { id: 'กำลังทำ', label: 'กำลังทำ', count: counts['กำลังทำ'] ?? 0 },
+      { id: 'รอตรวจ', label: 'รอตรวจ', count: counts['รอตรวจ'] ?? 0 },
+      { id: 'เสร็จ', label: 'เสร็จ', count: counts['เสร็จ'] ?? 0 },
+      { id: 'ระงับ', label: 'ระงับ', count: counts['ระงับ'] ?? 0 },
     ];
   });
 
@@ -259,6 +280,7 @@ export class RecordsPage implements OnInit {
   }
 
   protected openCreate(): void {
+    if (!this.canEdit()) return;
     this.draftTitle.set('');
     this.titleTouched.set(false);
     this.submitted.set(false);
@@ -287,7 +309,7 @@ export class RecordsPage implements OnInit {
     }
     const title = this.draftTitle().trim();
     this.store.add({
-      code: `ES-${1100 + this.store.all().length}`,
+      code: `ES-${1100 + (this.store.statusCounts()['ทั้งหมด'] ?? this.store.total())}`,
       title,
       owner: this.session.user()?.name ?? 'ผู้ใช้เดโม',
       status: 'ร่าง',
@@ -307,5 +329,26 @@ export class RecordsPage implements OnInit {
     this.confirmOpen.set(false);
     this.drawerOpen.set(false);
     this.notice.success('ลบรายการแล้ว');
+  }
+
+  protected exportFilteredCsv(): void {
+    this.store.matching().subscribe({
+      next: (rows) => {
+        exportCsv(
+          rows,
+          [
+            { field: 'code', headerText: 'รหัส' },
+            { field: 'title', headerText: 'ชื่อรายการ' },
+            { field: 'owner', headerText: 'ผู้รับผิดชอบ' },
+            { field: 'status', headerText: 'สถานะ' },
+            { field: 'progress', headerText: 'ความคืบหน้า' },
+            { field: 'updatedOn', headerText: 'อัปเดต' },
+          ],
+          'records',
+        );
+        this.notice.success('ส่งออก CSV แล้ว');
+      },
+      error: () => this.notice.error('ส่งออก CSV ไม่สำเร็จ'),
+    });
   }
 }

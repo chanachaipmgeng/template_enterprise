@@ -2,7 +2,9 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
+import { SKIP_GLOBAL_ERROR_TOAST } from './http-context';
 import { PreferencesService } from './preferences';
+import { safeReturnUrl } from './return-url';
 import { SessionService } from './session';
 import { ShellNotice } from './shell-notice';
 
@@ -26,8 +28,9 @@ export const httpInterceptor: HttpInterceptorFn = (req, next) => {
       if (error instanceof HttpErrorResponse) {
         if (error.status === 401) {
           session.signOut();
-          void router.navigateByUrl('/login');
-        } else if (prefs.noticesEnabled()) {
+          const returnUrl = safeReturnUrl(router.url);
+          void router.navigate(['/login'], { queryParams: { returnUrl } });
+        } else if (prefs.noticesEnabled() && !req.context.get(SKIP_GLOBAL_ERROR_TOAST)) {
           notice.error(httpErrorText(error));
         }
       }

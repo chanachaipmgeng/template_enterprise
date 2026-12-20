@@ -129,6 +129,12 @@ export interface SfGridOptions {
   contextMenu?: boolean;
   /** Requires `SF_GRID_SELECTION_PROVIDERS`. Adds a leading checkbox column. */
   checkboxSelection?: boolean;
+  /** Parent owns paging, sorting, and search. `data` is the current page. */
+  serverPaging?: boolean;
+  /** Persist hidden columns, sort, and search under `es-grid-<key>`. */
+  persistKey?: string;
+  /** When true, toolbar CSV emits `csvExport` instead of the Syncfusion exporter. */
+  csvExportExternal?: boolean;
   /**
    * Any GridModel field. Wins over the flags above when both set the same behavior.
    * `columns` stays on the `columns` input so cell types keep working.
@@ -196,6 +202,20 @@ export function listGridOptions(overrides: SfGridOptions = {}): SfGridOptions {
   };
 }
 
+export interface SfGridState {
+  page: number;
+  pageSize: number;
+  sort?: string;
+  sortDir?: 'asc' | 'desc';
+  search?: string;
+}
+
+interface GridPersistState {
+  hidden?: string[];
+  sort?: { field: string; dir: 'Ascending' | 'Descending' };
+  search?: string;
+}
+
 const DEFAULT_BADGE_TONES: Record<string, BadgeTone> = {
   ร่าง: 'info',
   กำลังทำ: 'primary',
@@ -248,7 +268,7 @@ let nextGridId = 1;
             [allowGrouping]="grouping()"
             [groupSettings]="groupSettings()"
             [showColumnChooser]="columnChooser()"
-            [allowExcelExport]="excelExport() || csvExport()"
+            [allowExcelExport]="excelExport() || csvExportEnabled()"
             [allowPdfExport]="pdfExport()"
             [frozenColumns]="frozen()"
             [toolbar]="toolbar()"
@@ -267,6 +287,8 @@ let nextGridId = 1;
             [cssClass]="surfaceClass()"
             (toolbarClick)="onToolbarClick($event)"
             (rowSelected)="rowSelected.emit($event)"
+            (created)="onCreated()"
+            (actionComplete)="onActionComplete($event)"
           >
             @if (projectDetail(); as tpl) {
               <ng-template #detailTemplate let-row>
@@ -459,10 +481,14 @@ export class SfGridComponent {
   readonly rowTemplate = input<TemplateRef<{ $implicit: object }> | null>(null);
   readonly aggregates = input<readonly AggregateRowModel[]>([]);
   readonly options = input<SfGridOptions>({});
+  readonly totalCount = input(0);
+  readonly page = input(1);
   /** Eases the selected row. Does not move cells — color and the leading bar only. */
   readonly stateMotion = input(false);
   readonly rowSelected = output<RowSelectEventArgs>();
   readonly cellAction = output<{ column: SfGridColumn; row: object }>();
+  readonly stateChange = output<SfGridState>();
+  readonly csvExport = output<void>();
 
   constructor() {
     effect(() => {
@@ -491,7 +517,7 @@ export class SfGridComponent {
   protected readonly resizable = computed(() => this.options().model?.allowResizing ?? this.options().resizable ?? true);
   protected readonly columnChooser = computed(() => this.options().model?.showColumnChooser ?? this.options().columnChooser ?? false);
   protected readonly excelExport = computed(() => this.options().model?.allowExcelExport ?? this.options().excelExport ?? false);
-  protected readonly csvExport = computed(() => this.options().csvExport ?? false);
+  protected readonly csvExportEnabled = computed(() => this.options().csvExport ?? false);
   protected readonly pdfExport = computed(() => this.options().model?.allowPdfExport ?? this.options().pdfExport ?? false);
   protected readonly density = computed(() => this.options().density ?? 'default');
   protected readonly grouping = computed(() => this.options().model?.allowGrouping ?? this.options().grouping ?? false);
@@ -532,16 +558,25 @@ export class SfGridComponent {
     return null;
   });
 
-  protected readonly dataSource = computed(() => this.options().model?.dataSource ?? this.data());
+  protected readonly serverPaging = computed(() => this.options().serverPaging ?? false);
+
+  protected readonly dataSource = computed(() => {
+    if (this.options().model?.dataSource) return this.options().model?.dataSource;
+    if (this.serverPaging()) return { result: this.data(), count: this.totalCount() };
+    return this.data();
+  });
 
   protected readonly pageSettings = computed<PageSettingsModel>(() => {
     const fromModel = this.options().model?.pageSettings;
     if (fromModel) return fromModel;
     const pageSize = this.options().pageSize ?? 8;
     const rawSizes = this.options().pageSizes ?? [8, 12, 25];
-    if (rawSizes === false) return { pageSize };
-    const pageSizes = Array.from(new Set([...(Array.isArray(rawSizes) ? rawSizes : []), pageSize])).sort((a, b) => a - b);
-    return { pageSize, pageSizes };
+    const paging = rawSizes === false ? { pageSize } : {
+      pageSize,
+      pageSizes: Array.from(new Set([...(Array.isArray(rawSizes) ? rawSizes : []), pageSize])).sort((a, b) => a - b),
+    };
+    if (!this.serverPaging()) return paging;
+    return { ...paging, currentPage: this.page(), totalRecordsCount: this.totalCount() };
   });
 
   protected readonly frozen = computed(() => {
@@ -583,7 +618,7 @@ export class SfGridComponent {
     if (this.editSettings().allowEditing) items.push('Edit', 'Delete', 'Save', 'Cancel');
     if (this.pdfExport()) items.push('PdfExport');
     if (this.excelExport()) items.push('ExcelExport');
-    if (this.csvExport()) items.push('CsvExport');
+    if (this.csvExportEnabled()) items.push('CsvExport');
     return items;
   });
 
@@ -641,12 +676,15 @@ export class SfGridComponent {
   protected readonly toolbar = computed(() => {
     const fromModel = this.options().model?.toolbar;
     if (fromModel !== undefined) return fromModel;
-    const items: string[] = [];
+    const items: (string | { text: string; id: string; prefixIcon?: string })[] = [];
     if (this.options().search) items.push('Search');
     if (this.columnChooser()) items.push('ColumnChooser');
     if (this.excelExport()) items.push('ExcelExport');
-    if (this.csvExport()) items.push('CsvExport');
+    if (this.csvExportEnabled()) items.push('CsvExport');
     if (this.pdfExport()) items.push('PdfExport');
+    if (this.options().persistKey) {
+      items.push({ text: 'คืนค่าเริ่มต้น', id: `${this.gridId()}_resetview`, prefixIcon: 'e-icons e-refresh' });
+    }
     if (this.editSettings().allowAdding || this.editSettings().allowEditing || this.editSettings().allowDeleting) {
       items.push('Add', 'Edit', 'Delete', 'Update', 'Cancel');
     }
@@ -742,11 +780,135 @@ export class SfGridComponent {
       return;
     }
     if (itemId.endsWith('_csvexport')) {
+      if (this.options().csvExportExternal) {
+        this.csvExport.emit();
+        return;
+      }
       grid.csvExport({ fileName: `${fileName}.csv` });
       return;
     }
     if (itemId.endsWith('_pdfexport')) {
       grid.pdfExport({ fileName: `${fileName}.pdf` });
+      return;
+    }
+    if (itemId.endsWith('_resetview') || itemId.endsWith('_reset')) {
+      this.resetPersistedView();
+    }
+  }
+
+  protected onDataStateChange(args: {
+    skip?: number;
+    take?: number;
+    sorted?: { name?: string; direction?: string }[];
+    search?: { key?: string }[];
+    action?: { requestType?: string; searchString?: string };
+  }): void {
+    if (!this.serverPaging()) return;
+    const pageSize = args.take || this.options().pageSize || 8;
+    const page = Math.floor((args.skip ?? 0) / pageSize) + 1;
+    const sort = args.sorted?.[0];
+    const searching = args.action?.requestType === 'searching';
+    const search = searching
+      ? (args.search?.[0]?.key ?? args.action?.searchString ?? '')
+      : args.search?.[0]?.key;
+    this.stateChange.emit({
+      page,
+      pageSize,
+      sort: sort?.name,
+      sortDir: sort?.direction === 'descending' || sort?.direction === 'Descending' ? 'desc' : sort?.name ? 'asc' : undefined,
+      search,
+    });
+    this.savePersistedView();
+  }
+
+  protected onCreated(): void {
+    const grid = this.grid();
+    if (grid && this.serverPaging()) {
+      grid.dataStateChange.subscribe(
+        (args: {
+          skip?: number;
+          take?: number;
+          sorted?: { name?: string; direction?: string }[];
+          search?: { key?: string }[];
+          action?: { requestType?: string; searchString?: string };
+        }) => this.onDataStateChange(args),
+      );
+    }
+    this.restorePersistedView();
+  }
+
+  protected onActionComplete(args: { requestType?: string }): void {
+    const type = args.requestType ?? '';
+    if (['sorting', 'filtering', 'searching', 'columnstate', 'reorder'].includes(type)) {
+      this.savePersistedView();
+    }
+  }
+
+  private persistStorageKey(): string | null {
+    const key = this.options().persistKey?.trim();
+    return key ? `es-grid-${key}` : null;
+  }
+
+  private restorePersistedView(): void {
+    const storageKey = this.persistStorageKey();
+    const grid = this.grid();
+    if (!storageKey || !grid) return;
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as GridPersistState;
+      if (saved.hidden?.length) {
+        for (const column of grid.getColumns()) {
+          if (column.field) column.visible = !saved.hidden.includes(column.field);
+        }
+        grid.refreshColumns();
+      }
+      if (saved.sort?.field) grid.sortColumn(saved.sort.field, saved.sort.dir);
+      if (saved.search) grid.search(saved.search);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  private savePersistedView(): void {
+    const storageKey = this.persistStorageKey();
+    const grid = this.grid();
+    if (!storageKey || !grid) return;
+    const hidden = grid.getColumns().filter((column) => column.field && column.visible === false).map((column) => column.field as string);
+    const sorted = grid.sortSettings?.columns?.[0];
+    const state: GridPersistState = {
+      hidden,
+      sort: sorted?.field ? { field: sorted.field, dir: sorted.direction === 'Descending' ? 'Descending' : 'Ascending' } : undefined,
+      search: grid.searchSettings?.key || undefined,
+    };
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  private resetPersistedView(): void {
+    const storageKey = this.persistStorageKey();
+    const grid = this.grid();
+    if (storageKey) {
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {
+        /* ignore */
+      }
+    }
+    if (!grid) return;
+    grid.clearSorting();
+    grid.search('');
+    for (const column of grid.getColumns()) column.visible = true;
+    grid.refreshColumns();
+    if (this.serverPaging()) {
+      this.stateChange.emit({
+        page: 1,
+        pageSize: this.options().pageSize ?? 8,
+        search: '',
+      });
     }
   }
 }

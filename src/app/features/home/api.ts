@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { skipGlobalErrorToast } from '../../core/http-context';
 import { mockResponse } from '../../core/mock-api';
 import { HomeActivity, HomeChartPoint, HOME_SEED } from './data';
 
@@ -23,6 +24,6 @@ export class HomeApi {
     if (environment.useMockApi) {
       return mockResponse(HOME_SEED);
     }
-    return this.http.get<HomeSnapshot>(`${environment.apiUrl}/home`);
+    return this.http.get<HomeSnapshot>(`${environment.apiUrl}/home`, { context: skipGlobalErrorToast() });
   }
 }

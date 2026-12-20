@@ -136,34 +136,31 @@ export const RECORD_SEED: RecordRow[] = [
   },
 ];
 
+const DEFAULT_QUERY: ListQuery = { status: 'ทั้งหมด', page: 1, pageSize: 8 };
+
 @Injectable({ providedIn: 'root' })
 export class RecordsStore {
   private readonly api = inject(RecordsApi);
   private readonly rows = signal<RecordRow[]>([]);
-  readonly query = signal<ListQuery>({ status: 'ทั้งหมด' });
+  readonly query = signal<ListQuery>({ ...DEFAULT_QUERY });
   readonly loading = signal(false);
   readonly error = signal('');
   readonly loaded = signal(false);
+  readonly total = signal(0);
+  readonly statusCounts = signal<Record<string, number>>({ ทั้งหมด: 0 });
 
   readonly all = this.rows.asReadonly();
-
-  readonly filtered = computed(() => {
-    const q = this.query();
-    const status = q.status && q.status !== 'ทั้งหมด' ? q.status : '';
-    const search = (q.search ?? '').trim().toLowerCase();
-    return this.rows().filter((row) => {
-      if (status && row.status !== status) return false;
-      if (!search) return true;
-      return `${row.code} ${row.title} ${row.owner}`.toLowerCase().includes(search);
-    });
-  });
+  readonly filtered = this.rows.asReadonly();
+  readonly pageCount = computed(() => Math.max(1, Math.ceil(this.total() / (this.query().pageSize ?? 8))));
 
   load(): void {
     this.loading.set(true);
     this.error.set('');
-    this.api.list().subscribe({
-      next: (rows) => {
-        this.rows.set(rows);
+    this.api.list(this.query()).subscribe({
+      next: (page) => {
+        this.rows.set(page.items);
+        this.total.set(page.total);
+        this.statusCounts.set(page.statusCounts ?? { ทั้งหมด: page.total });
         this.loaded.set(true);
         this.loading.set(false);
       },
@@ -175,18 +172,54 @@ export class RecordsStore {
   }
 
   setStatus(status: string): void {
-    this.query.update((current) => ({ ...current, status }));
+    this.query.update((current) => ({ ...current, status, page: 1 }));
+    this.load();
+  }
+
+  setPage(page: number): void {
+    this.query.update((current) => ({ ...current, page }));
+    this.load();
+  }
+
+  applyGridState(state: { page: number; pageSize: number; sort?: string; sortDir?: ListQuery['sortDir']; search?: string }): void {
+    const current = this.query();
+    const nextSearch = state.search !== undefined ? state.search : current.search;
+    if (
+      current.page === state.page &&
+      current.pageSize === state.pageSize &&
+      current.sort === state.sort &&
+      current.sortDir === state.sortDir &&
+      (current.search ?? '') === (nextSearch ?? '')
+    ) {
+      return;
+    }
+    this.query.set({
+      ...current,
+      page: state.page,
+      pageSize: state.pageSize,
+      sort: state.sort,
+      sortDir: state.sortDir,
+      search: nextSearch,
+    });
+    this.load();
   }
 
   add(row: Omit<RecordRow, 'id'>): void {
-    this.rows.update((list) => [{ ...row, id: `r${Date.now()}` }, ...list]);
+    this.api.add({ ...row, id: `r${Date.now()}` });
+    this.query.update((current) => ({ ...current, page: 1 }));
+    this.load();
   }
 
   remove(id: string): void {
-    this.rows.update((list) => list.filter((row) => row.id !== id));
+    this.api.remove(id);
+    this.load();
   }
 
   byId(id: string): RecordRow | undefined {
     return this.rows().find((row) => row.id === id);
+  }
+
+  matching() {
+    return this.api.matching(this.query());
   }
 }

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { localeSignal, t } from '../../core/i18n';
+import { safeReturnUrl } from '../../core/return-url';
 import { AccessRole, SessionService } from '../../core/session';
 import { ThemeService } from '../../core/theme.service';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
@@ -115,6 +116,7 @@ export class LoginPage {
   protected readonly theme = inject(ThemeService);
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   protected readonly role = signal<AccessRole>('admin');
   protected readonly productName = environment.productName;
   protected readonly copy = computed(() => {
@@ -141,6 +143,7 @@ export class LoginPage {
   protected enter(event: Event): void {
     event.preventDefault();
     this.session.signInDemo(this.role());
-    void this.router.navigateByUrl('/home');
+    const returnUrl = safeReturnUrl(this.route.snapshot.queryParamMap.get('returnUrl'));
+    void this.router.navigateByUrl(returnUrl);
   }
 }

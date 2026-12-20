@@ -17,6 +17,7 @@ export {
   type SfGridColumn,
   type SfGridEditMode,
   type SfGridOptions,
+  type SfGridState,
 } from './sf-grid/sf-grid';
 export {
   SfPivotTableComponent,
