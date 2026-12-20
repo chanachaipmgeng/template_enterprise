@@ -15,6 +15,8 @@ describe('i18n', () => {
     setLocale('en');
     expect(t('loginTitle')).toBe('Sign in');
     expect(t('navSettings')).toBe('Settings');
+    expect(t('homeTitle')).toBe('Home');
+    expect(t('recordsTitle')).toBe('Records');
     expect(document.documentElement.lang).toBe('en');
   });
 });

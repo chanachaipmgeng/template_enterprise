@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ConfirmService } from '../../core/confirm.service';
 import { exportCsv } from '../../core/file-download';
 import { HasRoleDirective } from '../../core/has-role.directive';
+import { localeSignal, t } from '../../core/i18n';
 import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
 import { ViewportService } from '../../core/viewport.service';
@@ -9,8 +11,8 @@ import { SfDialogComponent } from '../../shared/sf/sf-dialog/sf-dialog';
 import { SfGridColumn, SfGridComponent, listGridOptions } from '../../shared/sf/sf-grid/sf-grid';
 import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
 import { statusToneMap } from '../../shared/ui/badge';
-import { ConfirmDialogComponent } from '../../shared/ui/confirm-dialog/confirm-dialog';
 import { DateThaiPipe } from '../../shared/ui/date-format';
+import { RelativeTimePipe } from '../../shared/ui/relative-time';
 import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { DetailDrawerComponent } from '../../shared/ui/detail-drawer/detail-drawer';
 import { FilterChipOption, FilterChipsComponent } from '../../shared/ui/filter-chips/filter-chips';
@@ -34,10 +36,10 @@ import { RecordRow, RecordsStore } from './data';
     SfTextboxComponent,
     SfButtonComponent,
     FormFieldComponent,
-    ConfirmDialogComponent,
     StatusBadgeComponent,
     DetailDrawerComponent,
     DateThaiPipe,
+    RelativeTimePipe,
     StaggerDirective,
     HasRoleDirective,
   ],
@@ -45,12 +47,12 @@ import { RecordRow, RecordsStore } from './data';
     <app-page-workspace asideMode="none">
       <div head>
         <app-page-head
-          title="รายการ"
-          description="ตารางพร้อมตัวกรอง รายละเอียด และฟอร์มสร้าง"
-          [crumbs]="[{ label: 'พื้นที่ทำงาน', route: '/home' }, { label: 'รายการ' }]"
+          [title]="copy().recordsTitle"
+          [description]="copy().recordsLead"
+          [crumbs]="[{ label: copy().workspace, route: '/home' }, { label: copy().recordsTitle }]"
         >
           <ng-container *appHasRole="editorRoles">
-            <app-sf-button content="สร้างรายการ" variant="success" [stateMotion]="true" (clicked)="openCreate()" />
+            <app-sf-button [content]="copy().recordsCreate" variant="success" [stateMotion]="true" (clicked)="openCreate()" />
           </ng-container>
         </app-page-head>
       </div>
@@ -62,9 +64,9 @@ import { RecordRow, RecordsStore } from './data';
           [loading]="store.loading()"
           [error]="store.error()"
           [empty]="store.loaded() && store.total() === 0"
-          emptyTitle="ไม่พบรายการ"
-          emptyDescription="ลองเปลี่ยนตัวกรอง หรือสร้างรายการใหม่"
-          [emptyAction]="canEdit() ? 'สร้างรายการ' : ''"
+          [emptyTitle]="copy().recordsEmptyTitle"
+          [emptyDescription]="copy().recordsEmptyLead"
+          [emptyAction]="canEdit() ? copy().recordsCreate : ''"
           skeleton="table"
           [skeletonCount]="6"
           (retry)="store.load()"
@@ -82,14 +84,14 @@ import { RecordRow, RecordsStore } from './data';
               }
             </div>
             <div class="record-pager">
-              <app-sf-button content="ก่อนหน้า" variant="outline" [disabled]="(store.query().page ?? 1) <= 1" (clicked)="store.setPage((store.query().page ?? 1) - 1)" />
-              <span class="fine">หน้า {{ store.query().page ?? 1 }} จาก {{ store.pageCount() }}</span>
-              <app-sf-button content="ถัดไป" variant="outline" [disabled]="(store.query().page ?? 1) >= store.pageCount()" (clicked)="store.setPage((store.query().page ?? 1) + 1)" />
+              <app-sf-button [content]="copy().recordsPrev" variant="outline" [disabled]="(store.query().page ?? 1) <= 1" (clicked)="store.setPage((store.query().page ?? 1) - 1)" />
+              <span class="fine">{{ copy().recordsPageOf }} {{ store.query().page ?? 1 }} / {{ store.pageCount() }}</span>
+              <app-sf-button [content]="copy().recordsNext" variant="outline" [disabled]="(store.query().page ?? 1) >= store.pageCount()" (clicked)="store.setPage((store.query().page ?? 1) + 1)" />
             </div>
           } @else {
             <app-sf-grid
               [data]="store.filtered()"
-              [columns]="columns"
+              [columns]="columns()"
               [options]="gridOptions"
               [totalCount]="store.total()"
               [page]="store.query().page ?? 1"
@@ -104,35 +106,35 @@ import { RecordRow, RecordsStore } from './data';
 
     <app-detail-drawer
       [open]="drawerOpen()"
-      [title]="selected()?.title || 'รายละเอียด'"
+      [title]="selected()?.title || copy().recordsDetailFallback"
       [subtitle]="drawerSubtitle()"
       [width]="viewport.isMobile() ? '100%' : '560px'"
       (closed)="drawerOpen.set(false)"
     >
       @if (selected(); as row) {
-        <p class="fine">อัปเดต {{ row.updatedOn | dateThai:true }}</p>
+        <p class="fine">{{ copy().recordsUpdated }} {{ row.updatedOn | dateThai:true }} · {{ row.updatedOn | relativeTime }}</p>
         <app-status-badge [label]="row.status" [value]="row.status" [toneMap]="toneMap" />
         <p>{{ row.description }}</p>
         <dl class="detail-grid">
-          <div><dt>ผู้รับผิดชอบ</dt><dd>{{ row.owner }}</dd></div>
-          <div><dt>ความคืบหน้า</dt><dd>{{ row.progress }}%</dd></div>
-          <div><dt>การใช้งาน</dt><dd>{{ row.active ? 'เปิดใช้งาน' : 'ปิดใช้งาน' }}</dd></div>
+          <div><dt>{{ copy().recordsOwner }}</dt><dd>{{ row.owner }}</dd></div>
+          <div><dt>{{ copy().recordsProgress }}</dt><dd>{{ row.progress }}%</dd></div>
+          <div><dt>{{ copy().recordsUsage }}</dt><dd>{{ row.active ? copy().recordsActiveOn : copy().recordsActiveOff }}</dd></div>
           <div>
-            <dt>เอกสาร</dt>
+            <dt>{{ copy().recordsDoc }}</dt>
             <dd>
               @if (row.docUrl) {
-                <a [href]="row.docUrl" target="_blank" rel="noopener noreferrer">เปิดเอกสาร</a>
+                <a [href]="row.docUrl" target="_blank" rel="noopener noreferrer">{{ copy().recordsDocOpen }}</a>
               } @else {
                 —
               }
             </dd>
           </div>
         </dl>
-        <h3>ประวัติ</h3>
+        <h3>{{ copy().recordsHistory }}</h3>
         <ul class="history">
           @for (item of row.history; track item.at + item.text) {
             <li>
-              <span class="fine">{{ item.at | dateThai:true }}</span>
+              <span class="fine">{{ item.at | dateThai:true }} · {{ item.at | relativeTime }}</span>
               <span>{{ item.text }}</span>
             </li>
           }
@@ -140,34 +142,25 @@ import { RecordRow, RecordsStore } from './data';
       }
       <div footer>
         <ng-container *appHasRole="editorRoles">
-          <app-sf-button content="ลบรายการ" variant="danger" cssClass="e-outline" [stateMotion]="true" (clicked)="confirmOpen.set(true)" />
+          <app-sf-button [content]="copy().recordsDelete" variant="danger" cssClass="e-outline" [stateMotion]="true" (clicked)="askRemove()" />
         </ng-container>
       </div>
     </app-detail-drawer>
 
-    <app-sf-dialog header="สร้างรายการ" width="520px" [visible]="createOpen()" (closed)="createOpen.set(false)">
-      <app-form-field label="ชื่อรายการ" hint="อย่างน้อย 2 ตัวอักษร" [required]="true" [error]="titleError()" controlId="record-title">
+    <app-sf-dialog [header]="copy().recordsCreate" width="520px" [visible]="createOpen()" (closed)="createOpen.set(false)">
+      <app-form-field [label]="copy().recordsTitleLabel" [hint]="copy().recordsTitleHint" [required]="true" [error]="titleError()" controlId="record-title">
         <app-sf-textbox
           [value]="draftTitle()"
-          placeholder="ชื่อรายการ"
+          [placeholder]="copy().recordsTitleLabel"
           (valueChange)="onTitleInput($event)"
           (blur)="titleTouched.set(true)"
         />
       </app-form-field>
       <div class="dialog-actions">
-        <app-sf-button content="ยกเลิก" [stateMotion]="true" (clicked)="createOpen.set(false)" />
-        <app-sf-button content="บันทึก" variant="primary" [stateMotion]="true" (clicked)="saveDraft()" />
+        <app-sf-button [content]="copy().recordsCancel" [stateMotion]="true" (clicked)="createOpen.set(false)" />
+        <app-sf-button [content]="copy().recordsSave" variant="primary" [stateMotion]="true" (clicked)="saveDraft()" />
       </div>
     </app-sf-dialog>
-
-    <app-confirm-dialog
-      [visible]="confirmOpen()"
-      title="ลบรายการ"
-      message="ต้องการลบรายการนี้หรือไม่"
-      confirmLabel="ลบ"
-      (cancelled)="confirmOpen.set(false)"
-      (confirmed)="removeSelected()"
-    />
   `,
   styles: `
     .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
@@ -210,34 +203,67 @@ export class RecordsPage implements OnInit {
   protected readonly viewport = inject(ViewportService);
   private readonly notice = inject(ShellNotice);
   private readonly session = inject(SessionService);
+  private readonly confirm = inject(ConfirmService);
   protected readonly toneMap = statusToneMap;
   protected readonly editorRoles = ['admin', 'lead'] as const;
   protected readonly drawerOpen = signal(false);
   protected readonly createOpen = signal(false);
-  protected readonly confirmOpen = signal(false);
   protected readonly selectedId = signal<string | null>(null);
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      workspace: t('workspace'),
+      recordsTitle: t('recordsTitle'),
+      recordsLead: t('recordsLead'),
+      recordsCreate: t('recordsCreate'),
+      recordsEmptyTitle: t('recordsEmptyTitle'),
+      recordsEmptyLead: t('recordsEmptyLead'),
+      recordsDelete: t('recordsDelete'),
+      recordsDetailFallback: t('recordsDetailFallback'),
+      recordsUpdated: t('recordsUpdated'),
+      recordsOwner: t('recordsOwner'),
+      recordsProgress: t('recordsProgress'),
+      recordsUsage: t('recordsUsage'),
+      recordsActiveOn: t('recordsActiveOn'),
+      recordsActiveOff: t('recordsActiveOff'),
+      recordsDoc: t('recordsDoc'),
+      recordsDocOpen: t('recordsDocOpen'),
+      recordsHistory: t('recordsHistory'),
+      recordsPrev: t('recordsPrev'),
+      recordsNext: t('recordsNext'),
+      recordsPageOf: t('recordsPageOf'),
+      recordsSave: t('recordsSave'),
+      recordsCancel: t('recordsCancel'),
+      recordsTitleLabel: t('recordsTitleLabel'),
+      recordsTitleHint: t('recordsTitleHint'),
+    };
+  });
   protected readonly draftTitle = signal('');
   protected readonly titleTouched = signal(false);
   protected readonly submitted = signal(false);
   protected readonly canEdit = computed(() => this.session.hasRole(this.editorRoles));
 
   protected readonly titleError = computed(() => {
+    localeSignal();
     if (!this.titleTouched() && !this.submitted()) return '';
     const title = this.draftTitle().trim();
-    if (!title) return 'กรอกชื่อรายการ';
-    if (title.length < 2) return 'ชื่อรายการอย่างน้อย 2 ตัวอักษร';
+    if (!title) return t('recordsTitleRequired');
+    if (title.length < 2) return t('recordsTitleMin');
     return '';
   });
 
-  protected readonly columns: SfGridColumn[] = [
-    { field: 'code', headerText: 'รหัส', width: 120, isPrimaryKey: true, cellType: 'code' },
-    { field: 'title', headerText: 'ชื่อรายการ', width: 260, cellType: 'title-sub', subtitleField: 'owner' },
-    { field: 'status', headerText: 'สถานะ', width: 120, cellType: 'badge', toneMap: statusToneMap },
-    { field: 'progress', headerText: 'ความคืบหน้า', width: 150, cellType: 'progress', suffix: '%' },
-    { field: 'updatedOn', headerText: 'อัปเดต', width: 140, cellType: 'datetime' },
-    { field: 'active', headerText: 'ใช้งาน', width: 110, cellType: 'boolean', trueLabel: 'เปิด', falseLabel: 'ปิด' },
-    { field: 'docUrl', headerText: 'เอกสาร', width: 120, cellType: 'link', linkLabel: 'เปิดเอกสาร' },
-  ];
+  protected readonly columns = computed<SfGridColumn[]>(() => {
+    localeSignal();
+    return [
+      { field: 'code', headerText: t('recordsColCode'), width: 120, isPrimaryKey: true, cellType: 'code' },
+      { field: 'title', headerText: t('recordsColTitle'), width: 260, cellType: 'title-sub', subtitleField: 'owner' },
+      { field: 'status', headerText: t('recordsColStatus'), width: 120, cellType: 'badge', toneMap: statusToneMap },
+      { field: 'progress', headerText: t('recordsColProgress'), width: 150, cellType: 'progress', suffix: '%' },
+      { field: 'updatedOn', headerText: t('recordsColUpdated'), width: 140, cellType: 'datetime' },
+      { field: 'active', headerText: t('recordsColActive'), width: 110, cellType: 'boolean', trueLabel: t('recordsOn'), falseLabel: t('recordsOff') },
+      { field: 'docUrl', headerText: t('recordsColDoc'), width: 120, cellType: 'link', linkLabel: t('recordsDocOpen') },
+    ];
+  });
 
   protected readonly gridOptions = listGridOptions({
     id: 'records-grid',
@@ -255,8 +281,9 @@ export class RecordsPage implements OnInit {
 
   protected readonly chips = computed<FilterChipOption[]>(() => {
     const counts = this.store.statusCounts();
+    localeSignal();
     return [
-      { id: 'ทั้งหมด', label: 'ทั้งหมด', count: counts['ทั้งหมด'] ?? this.store.total() },
+      { id: 'ทั้งหมด', label: t('recordsStatusAll'), count: counts['ทั้งหมด'] ?? this.store.total() },
       { id: 'ร่าง', label: 'ร่าง', count: counts['ร่าง'] ?? 0 },
       { id: 'กำลังทำ', label: 'กำลังทำ', count: counts['กำลังทำ'] ?? 0 },
       { id: 'รอตรวจ', label: 'รอตรวจ', count: counts['รอตรวจ'] ?? 0 },
@@ -320,15 +347,24 @@ export class RecordsPage implements OnInit {
       history: [{ at: new Date().toISOString(), text: 'สร้างรายการ' }],
     });
     this.createOpen.set(false);
-    this.notice.success('บันทึกรายการแล้ว');
+    this.notice.success(t('recordsSaved'));
+  }
+
+  protected async askRemove(): Promise<void> {
+    const ok = await this.confirm.ask({
+      title: t('recordsDelete'),
+      message: t('recordsDeleteAsk'),
+      confirmLabel: t('recordsDelete'),
+      cancelLabel: t('confirmCancel'),
+    });
+    if (ok) this.removeSelected();
   }
 
   protected removeSelected(): void {
     const id = this.selectedId();
     if (id) this.store.remove(id);
-    this.confirmOpen.set(false);
     this.drawerOpen.set(false);
-    this.notice.success('ลบรายการแล้ว');
+    this.notice.success(t('recordsDeleted'));
   }
 
   protected exportFilteredCsv(): void {
@@ -346,9 +382,9 @@ export class RecordsPage implements OnInit {
           ],
           'records',
         );
-        this.notice.success('ส่งออก CSV แล้ว');
+        this.notice.success(t('recordsExportOk'));
       },
-      error: () => this.notice.error('ส่งออก CSV ไม่สำเร็จ'),
+      error: () => this.notice.error(t('recordsExportFail')),
     });
   }
 }

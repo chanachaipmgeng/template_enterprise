@@ -13,6 +13,7 @@ export { CommandPaletteComponent } from './command-palette/command-palette';
 export { FlashMessagesComponent } from './flash-messages/flash-messages';
 export { FilterChipsComponent, type FilterChipOption } from './filter-chips/filter-chips';
 export { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog';
+export { ConfirmHostComponent } from './confirm-dialog/confirm-host';
 export { LoadingSkeletonComponent } from './loading-skeleton/loading-skeleton';
 export {
   KpiStatCardComponent,
@@ -25,6 +26,8 @@ export { PageWorkspaceComponent } from './page-workspace/page-workspace';
 export { WorkspaceAsidebarComponent, type AsideNavItem, type WorkspaceAsideMode } from './workspace-asidebar/workspace-asidebar';
 export { DetailDrawerComponent } from './detail-drawer/detail-drawer';
 export { DateThaiPipe, DateTimePipe, formatDateOnly, formatDateTime, formatThaiDate, parseDate } from './date-format';
+export { FileSizePipe, formatFileSize } from './file-size';
+export { RelativeTimePipe, formatRelativeTime } from './relative-time';
 export { EcosystemHubComponent, DEFAULT_ECOSYSTEM_NODES } from './ecosystem-hub/ecosystem-hub';
 export { PersonAvatarComponent, type PersonAvatarSize } from './person-avatar/person-avatar';
 export {

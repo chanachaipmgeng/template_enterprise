@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { t } from '../../core/i18n';
 import { ListQuery } from '../../core/list-query';
 import { RecordsApi } from './api';
 
@@ -165,7 +166,7 @@ export class RecordsStore {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('โหลดรายการไม่สำเร็จ');
+        this.error.set(t('recordsLoadError'));
         this.loading.set(false);
       },
     });

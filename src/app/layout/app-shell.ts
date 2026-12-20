@@ -26,11 +26,12 @@ import { ViewportService } from '../core/viewport.service';
 import { SfAppBarComponent } from '../shared/sf/sf-app-bar/sf-app-bar';
 import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
 import { CommandPaletteComponent } from '../shared/ui/command-palette/command-palette';
+import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
 
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent],
+  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent],
   template: `
     <a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
     <div class="shell" [class.is-collapsed]="collapsed()" [class.is-mobile]="viewport.isMobile()">
@@ -144,6 +145,7 @@ import { CommandPaletteComponent } from '../shared/ui/command-palette/command-pa
       </div>
     </div>
     <app-command-palette [open]="paletteOpen()" (closed)="paletteOpen.set(false)" />
+    <app-confirm-host />
     <ejs-toast #toast position="toastPosition" [showCloseButton]="true" />
   `,
   styles: `

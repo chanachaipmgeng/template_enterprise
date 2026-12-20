@@ -15,7 +15,7 @@ import { SfDialogComponent } from '../../sf/sf-dialog/sf-dialog';
     >
       <p>{{ message() }}</p>
       <div footer class="confirm-actions">
-        <app-sf-button content="ยกเลิก" [stateMotion]="true" (clicked)="cancelled.emit()" />
+        <app-sf-button [content]="cancelLabel()" [stateMotion]="true" (clicked)="cancelled.emit()" />
         <app-sf-button [content]="confirmLabel()" variant="primary" [stateMotion]="true" (clicked)="confirmed.emit()" />
       </div>
     </app-sf-dialog>
@@ -29,6 +29,7 @@ export class ConfirmDialogComponent {
   readonly title = input('ยืนยัน');
   readonly message = input('');
   readonly confirmLabel = input('ยืนยัน');
+  readonly cancelLabel = input('ยกเลิก');
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 }

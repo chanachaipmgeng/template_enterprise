@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { localeSignal, t } from '../../core/i18n';
 import { BentoSpotlightDirective } from '../../shared/motion/bento-spotlight.directive';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import { StaggerDirective } from '../../shared/motion/stagger.directive';
@@ -36,21 +37,21 @@ import { HomeStore } from './data';
     RouterLink,
   ],
   template: `
-    <app-page-workspace asideMode="split" asideTitle="สรุปวันนี้" persistKey="home" asideSubtitle="รายการที่ต้องติดตาม">
+    <app-page-workspace asideMode="split" [asideTitle]="copy().homeToday" persistKey="home" [asideSubtitle]="copy().homeTodayLead">
       <div head>
         <app-page-head
-          title="หน้าแรก"
-          description="ภาพรวมงานของทีมในพื้นที่เดียวกัน"
-          [crumbs]="[{ label: 'พื้นที่ทำงาน', route: '/home' }, { label: 'หน้าแรก' }]"
+          [title]="copy().homeTitle"
+          [description]="copy().homeLead"
+          [crumbs]="[{ label: copy().workspace, route: '/home' }, { label: copy().homeTitle }]"
         >
-          <app-live-pulse label="พร้อมใช้งาน" />
+          <app-live-pulse [label]="copy().homeReady" />
         </app-page-head>
       </div>
       <div kpi class="pw-kpi-grid-4" appStagger>
-        <app-kpi-stat title="กำลังทำ" [value]="store.openCount()" hint="รายการเปิดอยู่" accent="info" layout="icon-end" iconCss="e-icons e-edit" trendValue="+3" trendDirection="up" trendLabel="เทียบสัปดาห์ก่อน" [progress]="48" [sparklineData]="openSpark" [delay]="0" />
-        <app-kpi-stat title="เสร็จแล้ว" [value]="store.doneCount()" hint="ปิดในรอบนี้" accent="success" layout="icon-end" iconCss="e-icons e-check" badge="เป้า" badgeTone="success" trendValue="+6" trendDirection="up" [progress]="76" [sparklineData]="doneSpark" [delay]="45" />
-        <app-kpi-stat title="รอตรวจ" [value]="store.reviewCount()" hint="รอผู้ดูแล" accent="warning" layout="icon-start" iconCss="e-icons e-clock" trendValue="-1" trendDirection="down" [progress]="22" [sparklineData]="reviewSpark" sparklineType="Line" [delay]="90" />
-        <app-kpi-stat title="สมาชิก" [value]="store.teamCount()" hint="ในทีมตัวอย่าง" accent="violet" layout="stack" iconCss="e-icons e-people" trendValue="คงที่" trendDirection="flat" [sparklineData]="teamSpark" sparklineType="Column" [delay]="135" />
+        <app-kpi-stat [title]="copy().homeOpen" [value]="store.openCount()" [hint]="copy().homeOpenHint" accent="info" layout="icon-end" iconCss="e-icons e-edit" trendValue="+3" trendDirection="up" [trendLabel]="copy().homeVsLastWeek" [progress]="48" [sparklineData]="openSpark" [delay]="0" />
+        <app-kpi-stat [title]="copy().homeDone" [value]="store.doneCount()" [hint]="copy().homeDoneHint" accent="success" layout="icon-end" iconCss="e-icons e-check" [badge]="copy().homeTarget" badgeTone="success" trendValue="+6" trendDirection="up" [progress]="76" [sparklineData]="doneSpark" [delay]="45" />
+        <app-kpi-stat [title]="copy().homeReview" [value]="store.reviewCount()" [hint]="copy().homeReviewHint" accent="warning" layout="icon-start" iconCss="e-icons e-clock" trendValue="-1" trendDirection="down" [progress]="22" [sparklineData]="reviewSpark" sparklineType="Line" [delay]="90" />
+        <app-kpi-stat [title]="copy().homeTeam" [value]="store.teamCount()" [hint]="copy().homeTeamHint" accent="violet" layout="stack" iconCss="e-icons e-people" [trendValue]="copy().homeStable" trendDirection="flat" [sparklineData]="teamSpark" sparklineType="Column" [delay]="135" />
       </div>
       <div main>
         <app-page-status
@@ -62,11 +63,11 @@ import { HomeStore } from './data';
         >
           <div class="home-grid">
             <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
-              <app-sf-card class="home-card" title="ปริมาณรายการรายวัน" motion="none" appBentoSpotlight>
+              <app-sf-card class="home-card" [title]="copy().homeChart" motion="none" appBentoSpotlight>
                 <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
               </app-sf-card>
             </app-motion-wrapper>
-            <app-section-card title="กิจกรรมล่าสุด" subtitle="ข้อมูลจากชั้นบริการของเทมเพลต" badge="สด" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
+            <app-section-card [title]="copy().homeActivity" [subtitle]="copy().homeActivityLead" [badge]="copy().homeLive" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
               <ng-template #activityRow let-item>
                 <div class="activity-row">
                   <strong>{{ item.text }}</strong>
@@ -109,6 +110,32 @@ import { HomeStore } from './data';
 export class HomePage implements OnInit {
   protected readonly store = inject(HomeStore);
   protected readonly toneMap = statusToneMap;
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      workspace: t('workspace'),
+      homeTitle: t('homeTitle'),
+      homeLead: t('homeLead'),
+      homeToday: t('homeToday'),
+      homeTodayLead: t('homeTodayLead'),
+      homeReady: t('homeReady'),
+      homeOpen: t('homeOpen'),
+      homeOpenHint: t('homeOpenHint'),
+      homeDone: t('homeDone'),
+      homeDoneHint: t('homeDoneHint'),
+      homeReview: t('homeReview'),
+      homeReviewHint: t('homeReviewHint'),
+      homeTeam: t('homeTeam'),
+      homeTeamHint: t('homeTeamHint'),
+      homeChart: t('homeChart'),
+      homeActivity: t('homeActivity'),
+      homeActivityLead: t('homeActivityLead'),
+      homeLive: t('homeLive'),
+      homeVsLastWeek: t('homeVsLastWeek'),
+      homeTarget: t('homeTarget'),
+      homeStable: t('homeStable'),
+    };
+  });
   protected readonly openSpark = [6, 8, 7, 11, 9, 14, 18];
   protected readonly doneSpark = [20, 24, 22, 30, 28, 36, 42];
   protected readonly reviewSpark = [9, 8, 11, 7, 8, 6, 6];
@@ -116,10 +143,13 @@ export class HomePage implements OnInit {
   protected readonly activityItems = computed(() =>
     this.store.activities().map((item) => ({ id: item.id, text: item.title, tooltip: item.when })),
   );
-  protected readonly chartSeries = computed<SfChartSeriesConfig[]>(() => [
-    { type: 'Column', dataSource: this.store.chart(), xName: 'x', yName: 'opened', name: 'เปิดใหม่', fill: '#3154cc' },
-    { type: 'Spline', dataSource: this.store.chart(), xName: 'x', yName: 'closed', name: 'ปิดแล้ว', fill: '#14b8a6' },
-  ]);
+  protected readonly chartSeries = computed<SfChartSeriesConfig[]>(() => {
+    localeSignal();
+    return [
+      { type: 'Column', dataSource: this.store.chart(), xName: 'x', yName: 'opened', name: t('homeOpened'), fill: '#3154cc' },
+      { type: 'Spline', dataSource: this.store.chart(), xName: 'x', yName: 'closed', name: t('homeClosed'), fill: '#14b8a6' },
+    ];
+  });
 
   ngOnInit(): void {
     this.store.load();

@@ -1,0 +1,7 @@
+dist
+node_modules
+.angular
+coverage
+public/assets/themes
+src/app/core/syncfusion-license.generated.ts
+package-lock.json

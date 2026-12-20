@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { type ClickEventArgs } from '@syncfusion/ej2-navigations';
+import { FileSizePipe } from '../../../shared/ui/file-size';
 import { SectionCardComponent } from '../../../shared/ui/section-card/section-card';
 import { SfFileEntry, SfFileManagerComponent } from '../../../shared/sf/sf-file-manager/sf-file-manager';
 import { SfImageEditorComponent } from '../../../shared/sf/sf-image-editor/sf-image-editor';
@@ -46,7 +47,7 @@ interface Shot {
 @Component({
   selector: 'app-showcase-files-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SectionCardComponent, SfToolbarComponent, SfFileManagerComponent, SfImageEditorComponent],
+  imports: [SectionCardComponent, SfToolbarComponent, SfFileManagerComponent, SfImageEditorComponent, FileSizePipe],
   template: `
     <app-section-card
       title="ไฟล์แนบคำขอ R-204"
@@ -57,7 +58,7 @@ interface Shot {
       <div class="stack">
         <app-sf-toolbar [items]="toolbarItems" overflowMode="Scrollable" (clicked)="onToolbar($event)" />
         <p class="fine">
-          กำลังเปิด {{ shot().name }} · {{ shotReviewed() ? 'ตรวจแล้ว' : 'ยังไม่ตรวจ' }}
+          กำลังเปิด {{ shot().name }} · {{ shotSize() | fileSize }} · {{ shotReviewed() ? 'ตรวจแล้ว' : 'ยังไม่ตรวจ' }}
           แถบด้านบนเปิดรูปจำลองในตัวแก้ไข ไฟล์ชุดนี้อยู่บนเครื่อง
         </p>
         <div class="files-split">
@@ -99,6 +100,7 @@ export class ShowcaseFilesScreen {
   protected readonly reviewedIds = signal<ReadonlySet<string>>(new Set());
   protected readonly shot = computed(() => this.shots.find((item) => item.id === this.shotId()) ?? this.shots[0]);
   protected readonly shotReviewed = computed(() => this.reviewedIds().has(this.shotId()));
+  protected readonly shotSize = computed(() => this.files.find((file) => file.id === this.shotId())?.size ?? 0);
 
   protected onToolbar(args: ClickEventArgs): void {
     const id = args.item?.id;

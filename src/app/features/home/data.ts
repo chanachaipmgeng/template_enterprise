@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { t } from '../../core/i18n';
 import { HomeApi, HomeSnapshot } from './api';
 
 export interface HomeActivity {
@@ -61,7 +62,7 @@ export class HomeStore {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('โหลดภาพรวมไม่สำเร็จ');
+        this.error.set(t('homeLoadError'));
         this.loading.set(false);
       },
     });

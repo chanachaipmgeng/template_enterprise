@@ -50,6 +50,7 @@ const BOUND = [
         [cssClass]="pick('cssClass', cssClass())"
         [width]="pick('width', width())"
         (change)="onChange($event)"
+        (blur)="blur.emit()"
       />
     </app-motion-wrapper>
   `,
@@ -73,6 +74,7 @@ export class SfInputMaskComponent {
   readonly options = input<SfInputMaskOptions>({});
   readonly valueChange = output<string>();
   readonly maskedChange = output<string>();
+  readonly blur = output<void>();
 
   private readonly box = viewChild<MaskedTextBoxComponent>('box');
 

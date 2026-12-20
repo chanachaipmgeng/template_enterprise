@@ -1,12 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { localeSignal, t } from '../../core/i18n';
+import { ShellNotice } from '../../core/shell-notice';
+import { thaiNationalIdError, thaiPhoneError } from '../../core/thai-validators';
 import { MotionPref, PreferencesService } from '../../core/preferences';
 import { SessionService } from '../../core/session';
 import { SHELL_TEMPLATES, ThemeService } from '../../core/theme.service';
 import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
+import { SfInputMaskComponent } from '../../shared/sf/sf-input-mask/sf-input-mask';
 import { SfSwitchComponent } from '../../shared/sf/sf-switch/sf-switch';
 import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-messages';
+import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { SectionCardComponent } from '../../shared/ui/section-card/section-card';
@@ -19,8 +23,10 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
     PageHeadComponent,
     SectionCardComponent,
     SfButtonComponent,
+    SfInputMaskComponent,
     SfSwitchComponent,
     FlashMessagesComponent,
+    FormFieldComponent,
     StaggerDirective,
   ],
   template: `
@@ -41,6 +47,28 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
             <div><dt>{{ copy().name }}</dt><dd>{{ session.user()?.name }}</dd></div>
             <div><dt>{{ copy().role }}</dt><dd>{{ roleLabel() }}</dd></div>
           </dl>
+          <p class="fine">{{ copy().contactLead }}</p>
+          <app-form-field [label]="copy().phoneLabel" [hint]="copy().phoneHint" [error]="phoneError()" controlId="settings-phone">
+            <app-sf-input-mask
+              preset="thaiPhone"
+              [value]="phone()"
+              [placeholder]="copy().phoneLabel"
+              (valueChange)="phone.set($event)"
+              (blur)="phoneTouched.set(true)"
+            />
+          </app-form-field>
+          <app-form-field [label]="copy().nationalIdLabel" [hint]="copy().nationalIdHint" [error]="nationalIdError()" controlId="settings-id">
+            <app-sf-input-mask
+              preset="thaiId"
+              [value]="nationalId()"
+              [placeholder]="copy().nationalIdLabel"
+              (valueChange)="nationalId.set($event)"
+              (blur)="idTouched.set(true)"
+            />
+          </app-form-field>
+          <div class="row">
+            <app-sf-button [content]="copy().saveContact" variant="primary" [stateMotion]="true" (clicked)="saveContact()" />
+          </div>
         </app-section-card>
 
         <app-section-card [title]="copy().theme" [subtitle]="copy().themeLead" glowTone="primary">
@@ -132,7 +160,8 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
   `,
   styles: `
     .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4, 16px); }
-    .meta { display: grid; gap: 10px; margin: 0; }
+    .meta { display: grid; gap: 10px; margin: 0 0 12px; }
+    .fine { margin: 0 0 10px; }
     .meta dt { font-size: 12px; color: var(--muted); }
     .meta dd { margin: 2px 0 0; }
     .row { display: flex; gap: 8px; margin-top: 8px; }
@@ -183,6 +212,19 @@ export class SettingsPage {
   protected readonly theme = inject(ThemeService);
   protected readonly prefs = inject(PreferencesService);
   protected readonly session = inject(SessionService);
+  private readonly notice = inject(ShellNotice);
+  protected readonly phone = signal(readContact('phone'));
+  protected readonly nationalId = signal(readContact('nationalId'));
+  protected readonly phoneTouched = signal(false);
+  protected readonly idTouched = signal(false);
+  protected readonly phoneError = computed(() => {
+    localeSignal();
+    return this.phoneTouched() ? thaiPhoneError(this.phone(), t('phoneInvalid')) : '';
+  });
+  protected readonly nationalIdError = computed(() => {
+    localeSignal();
+    return this.idTouched() ? thaiNationalIdError(this.nationalId(), t('nationalIdInvalid')) : '';
+  });
   protected readonly templates = SHELL_TEMPLATES;
   protected readonly copy = computed(() => {
     localeSignal();
@@ -212,6 +254,12 @@ export class SettingsPage {
       notices: t('notices'),
       noticesLead: t('noticesLead'),
       showNotices: t('showNotices'),
+      contactLead: t('contactLead'),
+      phoneLabel: t('phoneLabel'),
+      phoneHint: t('phoneHint'),
+      nationalIdLabel: t('nationalIdLabel'),
+      nationalIdHint: t('nationalIdHint'),
+      saveContact: t('saveContact'),
     };
   });
   protected readonly motionOptions = computed(() => {
@@ -230,5 +278,34 @@ export class SettingsPage {
     if (role === 'lead') return t('roleLead');
     if (role === 'member') return t('roleMember');
     return '—';
+  }
+
+  protected saveContact(): void {
+    this.phoneTouched.set(true);
+    this.idTouched.set(true);
+    if (this.phoneError() || this.nationalIdError()) return;
+    writeContact({ phone: this.phone(), nationalId: this.nationalId() });
+    this.notice.success(t('contactSaved'));
+  }
+}
+
+const CONTACT_KEY = 'es-contact';
+
+function readContact(field: 'phone' | 'nationalId'): string {
+  try {
+    const raw = localStorage.getItem(CONTACT_KEY);
+    if (!raw) return '';
+    const parsed = JSON.parse(raw) as { phone?: string; nationalId?: string };
+    return parsed[field] ?? '';
+  } catch {
+    return '';
+  }
+}
+
+function writeContact(value: { phone: string; nationalId: string }): void {
+  try {
+    localStorage.setItem(CONTACT_KEY, JSON.stringify(value));
+  } catch {
+    /* ignore */
   }
 }

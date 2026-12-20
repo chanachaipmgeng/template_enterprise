@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, throwError } from 'rxjs';
+import { catchError, retry, throwError, timer } from 'rxjs';
 import { SKIP_GLOBAL_ERROR_TOAST } from './http-context';
 import { PreferencesService } from './preferences';
 import { safeReturnUrl } from './return-url';
@@ -24,6 +24,15 @@ export const httpInterceptor: HttpInterceptorFn = (req, next) => {
     : req;
 
   return next(authed).pipe(
+    retry({
+      count: 2,
+      delay: (error: unknown, retryCount: number) => {
+        if (!shouldRetryGet(req.method, error)) {
+          return throwError(() => error);
+        }
+        return timer(300 * retryCount);
+      },
+    }),
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
         if (error.status === 401) {
@@ -38,6 +47,11 @@ export const httpInterceptor: HttpInterceptorFn = (req, next) => {
     }),
   );
 };
+
+function shouldRetryGet(method: string, error: unknown): boolean {
+  if (method !== 'GET' || !(error instanceof HttpErrorResponse)) return false;
+  return error.status === 0 || error.status === 408 || error.status === 429 || error.status === 502 || error.status === 503 || error.status === 504;
+}
 
 function httpErrorText(error: HttpErrorResponse): string {
   if (error.status === 0) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้';

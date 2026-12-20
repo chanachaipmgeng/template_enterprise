@@ -43,4 +43,16 @@ describe('httpInterceptor', () => {
     httpMock.expectOne('/api/records').flush('nope', { status: 500, statusText: 'Server Error' });
     expect(errors).toEqual([]);
   });
+
+  it('retries a transient GET and then succeeds', async () => {
+    vi.useFakeTimers();
+    const received: unknown[] = [];
+    http.get('/api/home').subscribe({ next: (value) => received.push(value) });
+    httpMock.expectOne('/api/home').flush('busy', { status: 503, statusText: 'Unavailable' });
+    await vi.advanceTimersByTimeAsync(300);
+    httpMock.expectOne('/api/home').flush({ ok: true });
+    expect(received).toEqual([{ ok: true }]);
+    expect(errors).toEqual([]);
+    vi.useRealTimers();
+  });
 });

@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
+import { FormField, FormRoot, form, required } from '@angular/forms/signals';
+import { thaiNationalIdError, thaiPhoneError } from '../../../core/thai-validators';
 import { type MenuEventArgs } from '@syncfusion/ej2-angular-splitbuttons';
 import { SfAiMockService } from '../../../shared/sf/sf-ai-mock/sf-ai-mock';
 import { SfButtonComponent } from '../../../shared/sf/sf-button/sf-button';
@@ -57,6 +59,8 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
     SfSmartPasteComponent,
     SfButtonComponent,
     SfSplitButtonComponent,
+    FormField,
+    FormRoot,
   ],
   template: `
     <div class="page">
@@ -86,12 +90,22 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
                 (valueChange)="ownerId.set($event)"
               />
             </app-form-field>
-            <app-form-field label="โทรศัพท์" hint="รูปแบบ 0xx-xxx-xxxx">
+            <app-form-field label="โทรศัพท์" hint="รูปแบบ 0xx-xxx-xxxx" [error]="phoneError()">
               <app-sf-input-mask
                 preset="thaiPhone"
                 [value]="phone()"
                 placeholder="โทรศัพท์"
                 (valueChange)="phone.set($event)"
+                (blur)="phoneTouched.set(true)"
+              />
+            </app-form-field>
+            <app-form-field label="เลขบัตรประชาชน" hint="13 หลัก พร้อมหลักตรวจสอบ" [error]="nationalIdError()">
+              <app-sf-input-mask
+                preset="thaiId"
+                [value]="nationalId()"
+                placeholder="เลขบัตรประชาชน"
+                (valueChange)="nationalId.set($event)"
+                (blur)="idTouched.set(true)"
               />
             </app-form-field>
             <app-form-field label="จำนวนผู้เกี่ยวข้อง" [hint]="'คน ' + headcount()">
@@ -219,6 +233,21 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
         <p class="gap">{{ formBuilderGap }}</p>
         <p class="gap">{{ formRendererGap }}</p>
       </app-section-card>
+
+      <app-section-card title="ประเมิน Signal Forms" subtitle="ฟอร์มสั้นบน Angular 22 ยังไม่ย้ายฟอร์ม Syncfusion ทั้งหน้า">
+        <form class="form-grid" [formRoot]="evalForm" (submit)="onEvalSubmit($event)">
+          <app-form-field label="ผู้ติดต่อ" hint="ต้องกรอกก่อนส่ง" [required]="true" [error]="evalContactError()" controlId="eval-contact">
+            <input id="eval-contact" autocomplete="name" [formField]="evalForm.contact" />
+          </app-form-field>
+          <app-form-field label="โน้ต" hint="ไม่บังคับ" controlId="eval-note">
+            <input id="eval-note" autocomplete="off" [formField]="evalForm.note" />
+          </app-form-field>
+          <div class="actions span-2">
+            <button type="submit" class="eval-submit">ตรวจ Signal Forms</button>
+          </div>
+        </form>
+        <p class="fine">ผลประเมิน: {{ evalVerdict() }}</p>
+      </app-section-card>
     </div>
   `,
   styles: `
@@ -244,6 +273,27 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
     .fine { margin-top: 10px; }
     .gap { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    input[id^='eval-'] {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+    .eval-submit {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
     @media (max-width: 800px) {
       .form-grid { grid-template-columns: 1fr; }
       .span-2 { grid-column: auto; }
@@ -258,6 +308,21 @@ export class ShowcaseFormsScreen {
   protected readonly detail = signal('');
   protected readonly summary = signal('');
   protected readonly phone = signal('');
+  protected readonly nationalId = signal('');
+  protected readonly phoneTouched = signal(false);
+  protected readonly idTouched = signal(false);
+  protected readonly phoneError = computed(() => (this.phoneTouched() ? thaiPhoneError(this.phone()) : ''));
+  protected readonly nationalIdError = computed(() => (this.idTouched() ? thaiNationalIdError(this.nationalId()) : ''));
+  protected readonly evalModel = signal({ contact: '', note: '' });
+  protected readonly evalForm = form(this.evalModel, (path) => {
+    required(path.contact, { message: 'กรอกชื่อผู้ติดต่อก่อนตรวจ' });
+  });
+  protected readonly evalSubmitted = signal(false);
+  protected readonly evalVerdict = signal('ยังไม่ส่ง');
+  protected readonly evalContactError = computed(() => {
+    if (!this.evalSubmitted()) return '';
+    return this.evalForm.contact().errors()[0]?.message ?? '';
+  });
   protected readonly ownerId = signal(SHOWCASE_PEOPLE[0]!.id);
   protected readonly headcount = signal(1);
   protected readonly teamsPicked = signal<string[]>([SHOWCASE_PEOPLE[0]!.team]);
@@ -328,5 +393,11 @@ export class ShowcaseFormsScreen {
 
   protected onSendOption(event: MenuEventArgs): void {
     this.sendNote.set(event.item?.text ?? '');
+  }
+
+  protected onEvalSubmit(event: Event): void {
+    event.preventDefault();
+    this.evalSubmitted.set(true);
+    this.evalVerdict.set(this.evalForm().valid() ? 'Signal Forms พร้อมใช้กับฟอร์มสั้น' : 'ยังกรอกไม่ครบ');
   }
 }
