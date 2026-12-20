@@ -579,23 +579,22 @@ html.is-catalog-route-nav::view-transition-old(shell-main) {
   }
 }
 
-.login-cosmos {
-  min-height: 100%;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 24px 16px 40px;
-  position: relative;
-}
-
 .login-card {
-  width: min(440px, 100%);
+  width: 100%;
   border-radius: var(--radius-panel);
   background: var(--surface-glass-strong);
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-floating);
   padding: 28px 24px;
   backdrop-filter: var(--blur-glass);
+}
+
+.login-card .login-submit app-sf-button,
+.login-card .login-submit app-sf-button app-motion-wrapper,
+.login-card .login-submit app-sf-button .motion-wrap,
+.login-card .login-submit app-sf-button .e-btn {
+  display: flex;
+  width: 100%;
 }
 
 .empty-state {
