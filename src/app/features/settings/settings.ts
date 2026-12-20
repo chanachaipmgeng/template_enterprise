@@ -4,11 +4,11 @@ import { ShellNotice } from '../../core/shell-notice';
 import { thaiNationalIdError, thaiPhoneError } from '../../core/thai-validators';
 import { MotionPref, PreferencesService } from '../../core/preferences';
 import { SessionService } from '../../core/session';
-import { SHELL_TEMPLATES, ThemeService } from '../../core/theme.service';
 import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfInputMaskComponent } from '../../shared/sf/sf-input-mask/sf-input-mask';
 import { SfSwitchComponent } from '../../shared/sf/sf-switch/sf-switch';
+import { AppearancePanelComponent } from '../../shared/ui/appearance-panel/appearance-panel';
 import { FlashMessagesComponent } from '../../shared/ui/flash-messages/flash-messages';
 import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
@@ -27,6 +27,7 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
     SfSwitchComponent,
     FlashMessagesComponent,
     FormFieldComponent,
+    AppearancePanelComponent,
     StaggerDirective,
   ],
   template: `
@@ -71,31 +72,8 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
           </div>
         </app-section-card>
 
-        <app-section-card [title]="copy().theme" [subtitle]="copy().themeLead" glowTone="primary">
-          <div class="row">
-            <app-sf-button
-              [content]="theme.isDark() ? copy().useLight : copy().useDark"
-              variant="outline"
-              [stateMotion]="true"
-              (clicked)="theme.toggleTheme()"
-            />
-          </div>
-          <div class="swatches" role="list">
-            @for (item of templates; track item.id) {
-              <button
-                type="button"
-                class="swatch"
-                role="listitem"
-                [class.is-active]="theme.template() === item.id"
-                [attr.data-template]="item.id"
-                [attr.aria-pressed]="theme.template() === item.id"
-                (click)="theme.applyTemplate(item.id)"
-              >
-                <span class="swatch__chip" aria-hidden="true"></span>
-                <span>{{ item.label }}</span>
-              </button>
-            }
-          </div>
+        <app-section-card class="settings-appearance" [title]="copy().appearance" [subtitle]="copy().appearanceLead" glowTone="primary">
+          <app-appearance-panel group="settings" [showHead]="false" />
         </app-section-card>
 
         <app-section-card [title]="copy().density" [subtitle]="copy().densityLead" glowTone="primary">
@@ -167,49 +145,13 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
     .row { display: flex; gap: 8px; margin-top: 8px; }
     .wrap { flex-wrap: wrap; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-    .swatch {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 10px;
-      border-radius: var(--radius-sm, 10px);
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      transition: border-color 180ms var(--ease-nordic, ease), box-shadow 180ms var(--ease-nordic, ease), transform 180ms var(--ease-nordic, ease);
-    }
-    .swatch:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); }
-    .swatch.is-active {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
-    }
-    .swatch__chip {
-      width: 100%;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--swatch-a), var(--swatch-b));
-    }
-    .swatch[data-template='royal'] { --swatch-a: #3154cc; --swatch-b: #7c5cff; }
-    .swatch[data-template='ocean'] { --swatch-a: #0e7490; --swatch-b: #22d3ee; }
-    .swatch[data-template='forest'] { --swatch-a: #047857; --swatch-b: #34d399; }
-    .swatch[data-template='sunset'] { --swatch-a: #c2410c; --swatch-b: #fb7185; }
-    @media (prefers-reduced-motion: no-preference) {
-      :host-context(html:not([data-motion='reduce'])) .swatch:hover { transform: translateY(-1px); }
-    }
-    :host-context(html[data-motion='full']) .swatch:hover { transform: translateY(-1px); }
-    :host-context(html[data-motion='reduce']) .swatch:hover { transform: none; }
+    .settings-appearance { grid-column: 1 / -1; }
     @media (max-width: 900px) {
       .settings-grid { grid-template-columns: 1fr; }
-      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   `,
 })
 export class SettingsPage {
-  protected readonly theme = inject(ThemeService);
   protected readonly prefs = inject(PreferencesService);
   protected readonly session = inject(SessionService);
   private readonly notice = inject(ShellNotice);
@@ -225,7 +167,6 @@ export class SettingsPage {
     localeSignal();
     return this.idTouched() ? thaiNationalIdError(this.nationalId(), t('nationalIdInvalid')) : '';
   });
-  protected readonly templates = SHELL_TEMPLATES;
   protected readonly copy = computed(() => {
     localeSignal();
     return {
@@ -237,10 +178,8 @@ export class SettingsPage {
       profileLead: t('profileLead'),
       name: t('name'),
       role: t('role'),
-      theme: t('theme'),
-      themeLead: t('themeLead'),
-      useLight: t('useLight'),
-      useDark: t('useDark'),
+      appearance: t('appearance'),
+      appearanceLead: t('appearanceLead'),
       density: t('density'),
       densityLead: t('densityLead'),
       comfortable: t('comfortable'),

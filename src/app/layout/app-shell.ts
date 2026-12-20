@@ -16,6 +16,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 import { ToastComponent, ToastModule } from '@syncfusion/ej2-angular-notifications';
 import { environment } from '../../environments/environment';
+import { AppearanceService } from '../core/appearance';
 import { localeSignal, t } from '../core/i18n';
 import { navForRole } from '../core/navigation';
 import { PreferencesService } from '../core/preferences';
@@ -25,27 +26,33 @@ import { ThemeService } from '../core/theme.service';
 import { ViewportService } from '../core/viewport.service';
 import { SfAppBarComponent } from '../shared/sf/sf-app-bar/sf-app-bar';
 import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
+import { AppearancePanelComponent } from '../shared/ui/appearance-panel/appearance-panel';
 import { CommandPaletteComponent } from '../shared/ui/command-palette/command-palette';
 import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
 
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent],
+  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent],
   template: `
     <a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
-    <div class="shell" [class.is-collapsed]="collapsed()" [class.is-mobile]="viewport.isMobile()">
+    <div
+      class="shell"
+      [class.is-collapsed]="navCollapsed()"
+      [class.is-mobile]="viewport.isMobile()"
+      [attr.data-layout]="appearance.layout()"
+    >
       @if (viewport.isMobile() && mobileOpen()) {
         <button type="button" class="shell-backdrop" [attr.aria-label]="closeMenuLabel" (click)="mobileOpen.set(false)"></button>
       }
       <aside class="shell-nav" [class.is-open]="!viewport.isMobile() || mobileOpen()">
         <div class="shell-brand">
           <span class="shell-brand__mark">{{ productMark }}</span>
-          @if (!collapsed() || viewport.isMobile()) {
+          @if (!navCollapsed() || viewport.isMobile()) {
             <strong>{{ productName }}</strong>
           }
         </div>
-        <nav #sideNav class="shell-nav__list" aria-label="เมนูหลัก">
+        <nav #sideNav class="shell-nav__list" [attr.aria-label]="navMainLabel">
           <span
             class="shell-nav__indicator"
             aria-hidden="true"
@@ -55,7 +62,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
             [style.height.px]="navPill().height"
           ></span>
           @for (section of sections(); track section.id) {
-            @if (!collapsed() || viewport.isMobile()) {
+            @if (!navCollapsed() || viewport.isMobile()) {
               <p class="shell-nav__label">{{ section.label }}</p>
             }
             @for (item of section.items; track item.id) {
@@ -68,7 +75,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
                 (click)="mobileOpen.set(false)"
               >
                 <span [class]="item.iconCss" aria-hidden="true"></span>
-                @if (!collapsed() || viewport.isMobile()) {
+                @if (!navCollapsed() || viewport.isMobile()) {
                   <span>{{ item.text }}</span>
                 }
               </a>
@@ -76,7 +83,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
           }
         </nav>
         <div class="shell-nav__foot">
-          @if (!collapsed() || viewport.isMobile()) {
+          @if (!navCollapsed() || viewport.isMobile()) {
             <span>{{ session.user()?.name }}</span>
             <span class="fine">{{ roleLabel() }}</span>
           }
@@ -121,6 +128,16 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
               trailing
               variant="flat"
               cssClass="e-round e-small e-icon-btn"
+              iconCss="e-icons e-settings"
+              [ariaLabel]="appearanceOpenLabel"
+              [title]="appearanceOpenLabel"
+              [stateMotion]="true"
+              (clicked)="appearanceOpen.update((open) => !open)"
+            />
+            <app-sf-button
+              trailing
+              variant="flat"
+              cssClass="e-round e-small e-icon-btn"
               [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
               [ariaLabel]="toggleThemeLabel"
               [title]="toggleThemeLabel"
@@ -128,6 +145,18 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
               (clicked)="theme.toggleTheme()"
             />
           </app-sf-app-bar>
+          <nav class="shell-topnav" [attr.aria-label]="navMainLabel">
+            @for (item of flatItems(); track item.id) {
+              <a
+                [routerLink]="item.route"
+                [class.is-active]="isActive(item.route)"
+                [attr.aria-current]="isActive(item.route) ? 'page' : null"
+              >
+                <span [class]="item.iconCss" aria-hidden="true"></span>
+                <span>{{ item.text }}</span>
+              </a>
+            }
+          </nav>
         </header>
         <main
           id="shell-main"
@@ -145,6 +174,12 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       </div>
     </div>
     <app-command-palette [open]="paletteOpen()" (closed)="paletteOpen.set(false)" />
+    @if (appearanceOpen()) {
+      <button type="button" class="appearance-backdrop" [attr.aria-label]="closeLabel" (click)="appearanceOpen.set(false)"></button>
+      <div class="appearance-dock" role="dialog" aria-modal="true" [attr.aria-label]="appearanceOpenLabel">
+        <app-appearance-panel group="shell" />
+      </div>
+    }
     <app-confirm-host />
     <ejs-toast #toast position="toastPosition" [showCloseButton]="true" />
   `,
@@ -297,9 +332,10 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       position: sticky;
       top: 0;
       z-index: var(--z-sticky);
-      backdrop-filter: var(--blur-glass);
-      background: color-mix(in srgb, var(--paper) 82%, transparent);
-      border-bottom: 1px solid var(--line);
+      backdrop-filter: var(--header-blur, var(--blur-glass));
+      background: var(--header-bg, color-mix(in srgb, var(--paper) 82%, transparent));
+      border-bottom: 1px solid var(--header-border, var(--line));
+      color: var(--header-ink, var(--ink));
     }
     .shell-appbar-host { display: block; }
     .shell-search {
@@ -312,21 +348,21 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       border: 1px solid var(--line);
       border-radius: var(--radius-pill);
       background: color-mix(in srgb, var(--surface) 80%, transparent);
-      color: var(--muted);
+      color: var(--header-muted, var(--muted));
       font: inherit;
       cursor: pointer;
     }
     .shell-search kbd {
       margin-left: auto;
       font-size: 11px;
-      color: var(--muted);
+      color: var(--header-muted, var(--muted));
     }
     .shell-page {
       margin: 0 12px 0 4px;
       min-width: 0;
       font-size: 13px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--header-ink, var(--ink));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -345,7 +381,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       place-items: center;
       border-radius: 999px;
       background: color-mix(in srgb, var(--primary) 18%, transparent);
-      color: var(--ink);
+      color: var(--header-ink, var(--ink));
       font-size: 12px;
       font-weight: 700;
     }
@@ -355,7 +391,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--header-muted, var(--muted));
     }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
       color: var(--nav-ink);
@@ -388,7 +424,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       min-height: var(--shell-footer-height);
       padding: 8px var(--shell-main-pad);
       border-top: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      background: var(--footer-bg, color-mix(in srgb, var(--surface) 72%, transparent));
       backdrop-filter: var(--blur-soft);
       color: var(--muted);
       font-size: var(--text-xs, 12px);
@@ -443,6 +479,7 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
 })
 export class AppShell implements AfterViewInit {
   protected readonly theme = inject(ThemeService);
+  protected readonly appearance = inject(AppearanceService);
   protected readonly session = inject(SessionService);
   protected readonly viewport = inject(ViewportService);
   private readonly prefs = inject(PreferencesService);
@@ -453,9 +490,13 @@ export class AppShell implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly collapsed = signal(false);
+  protected readonly navCollapsed = computed(
+    () => !this.viewport.isMobile() && (this.collapsed() || this.appearance.layout() === 'rail'),
+  );
   protected readonly navPill = signal({ x: 0, y: 0, width: 0, height: 0, ready: false });
   protected readonly routeTick = signal(0);
   protected readonly paletteOpen = signal(false);
+  protected readonly appearanceOpen = signal(false);
   protected readonly supportsViewTransition =
     typeof document !== 'undefined' && typeof document.startViewTransition === 'function';
   private lastRouteIndex = -1;
@@ -478,6 +519,9 @@ export class AppShell implements AfterViewInit {
       cycleTemplate: t('cycleTemplate'),
       commandPalette: t('commandPalette'),
       commandHint: t('commandHint'),
+      appearanceOpen: t('appearanceOpen'),
+      close: t('close'),
+      navMain: t('navMain'),
     };
   });
   protected get skipLabel(): string { return this.copy().skipToContent; }
@@ -489,6 +533,9 @@ export class AppShell implements AfterViewInit {
   protected get cycleTemplateLabel(): string { return this.copy().cycleTemplate; }
   protected get commandLabel(): string { return this.copy().commandPalette; }
   protected get commandHint(): string { return this.copy().commandHint; }
+  protected get appearanceOpenLabel(): string { return this.copy().appearanceOpen; }
+  protected get closeLabel(): string { return this.copy().close; }
+  protected get navMainLabel(): string { return this.copy().navMain; }
   protected readonly pageTitle = computed(() => {
     localeSignal();
     const path = this.url().split('?')[0];
@@ -519,6 +566,7 @@ export class AppShell implements AfterViewInit {
     effect(() => {
       this.url();
       this.collapsed();
+      this.appearance.layout();
       this.viewport.isMobile();
       this.mobileOpen();
       this.syncRouteShift();
@@ -555,6 +603,9 @@ export class AppShell implements AfterViewInit {
     }
     if (event.key === 'Escape' && this.mobileOpen()) {
       this.mobileOpen.set(false);
+    }
+    if (event.key === 'Escape' && this.appearanceOpen()) {
+      this.appearanceOpen.set(false);
     }
   }
 
@@ -613,6 +664,12 @@ export class AppShell implements AfterViewInit {
   protected toggleNav(): void {
     if (this.viewport.isMobile()) {
       this.mobileOpen.update((open) => !open);
+      return;
+    }
+    if (this.appearance.layout() === 'top') {
+      return;
+    }
+    if (this.appearance.layout() === 'rail') {
       return;
     }
     this.collapsed.update((value) => !value);

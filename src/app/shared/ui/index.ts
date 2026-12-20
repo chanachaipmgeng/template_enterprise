@@ -28,6 +28,7 @@ export { DetailDrawerComponent } from './detail-drawer/detail-drawer';
 export { DateThaiPipe, DateTimePipe, formatDateOnly, formatDateTime, formatThaiDate, parseDate } from './date-format';
 export { FileSizePipe, formatFileSize } from './file-size';
 export { RelativeTimePipe, formatRelativeTime } from './relative-time';
+export { AppearancePanelComponent } from './appearance-panel/appearance-panel';
 export { EcosystemHubComponent, DEFAULT_ECOSYSTEM_NODES } from './ecosystem-hub/ecosystem-hub';
 export { PersonAvatarComponent, type PersonAvatarSize } from './person-avatar/person-avatar';
 export {

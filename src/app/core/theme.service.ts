@@ -3,14 +3,20 @@ import { Injectable, computed, signal } from '@angular/core';
 export type AppTheme = 'dark' | 'light';
 
 /** Accent templates — CSS lives in `src/styles/tokens/_semantic.scss`. */
-export type ShellTemplate = 'royal' | 'ocean' | 'forest' | 'sunset';
+export type ShellTemplate = 'royal' | 'ocean' | 'forest' | 'sunset' | 'slate' | 'berry';
 
 export const SHELL_TEMPLATES: readonly { id: ShellTemplate; label: string }[] = [
   { id: 'royal', label: 'รอยัล' },
   { id: 'ocean', label: 'โอเชียน' },
   { id: 'forest', label: 'ฟอเรสต์' },
   { id: 'sunset', label: 'ซันเซ็ต' },
+  { id: 'slate', label: 'สเลต' },
+  { id: 'berry', label: 'เบอร์รี' },
 ] as const;
+
+export function isShellTemplate(value: string | null | undefined): value is ShellTemplate {
+  return SHELL_TEMPLATES.some((item) => item.id === value);
+}
 
 const SF_THEME_VERSION = '2.4.0';
 const TEMPLATE_KEY = 'md-shell-template';
@@ -34,7 +40,7 @@ export class ThemeService {
     }
     const urlParams = new URLSearchParams(window.location.search);
     const qTheme = urlParams.get('theme') as AppTheme | null;
-    const qTemplate = urlParams.get('template') as ShellTemplate | null;
+    const qTemplate = urlParams.get('template');
     const saved =
       qTheme === 'light' || qTheme === 'dark'
         ? qTheme
@@ -45,11 +51,10 @@ export class ThemeService {
       this.applyTheme('dark');
     }
 
-    const savedTemplate =
-      qTemplate && SHELL_TEMPLATES.some((t) => t.id === qTemplate)
-        ? qTemplate
-        : (localStorage.getItem(TEMPLATE_KEY) as ShellTemplate | null);
-    if (savedTemplate && SHELL_TEMPLATES.some((t) => t.id === savedTemplate)) {
+    const savedTemplate = isShellTemplate(qTemplate)
+      ? qTemplate
+      : localStorage.getItem(TEMPLATE_KEY);
+    if (isShellTemplate(savedTemplate)) {
       this.applyTemplate(savedTemplate);
     } else {
       this.applyTemplate('royal');

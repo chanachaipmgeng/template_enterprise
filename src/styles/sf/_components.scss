@@ -22,9 +22,9 @@
   z-index: 100 !important;
   flex-wrap: nowrap !important;
   height: 56px;
-  background: var(--surface-glass-strong) !important;
-  color: var(--ink) !important;
-  border-bottom: 1px solid var(--border-glass);
+  background: var(--appbar-bg, var(--surface-glass-strong)) !important;
+  color: var(--header-ink, var(--ink)) !important;
+  border-bottom: 1px solid var(--header-border, var(--border-glass));
 }
 
 /* Legacy e-sidebar shell chrome — unused; app-shell uses <aside class="shell-nav"> + tokens. */

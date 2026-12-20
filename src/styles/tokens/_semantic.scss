@@ -66,6 +66,13 @@ html.e-dark-mode {
   --nav-pill: rgba(255, 255, 255, 0.16);
   --nav-brand-mark-bg: #fff;
   --nav-brand-mark-ink: var(--brand-1);
+  --header-bg: color-mix(in srgb, var(--paper) 82%, transparent);
+  --header-ink: var(--ink);
+  --header-muted: var(--muted);
+  --header-border: var(--line);
+  --header-blur: var(--blur-glass);
+  --appbar-bg: var(--surface-glass-strong);
+  --footer-bg: color-mix(in srgb, var(--surface) 72%, transparent);
 
   --atmosphere-a: color-mix(in srgb, var(--brand-2) 22%, transparent);
   --atmosphere-b: color-mix(in srgb, var(--ai-accent) 18%, transparent);
@@ -152,6 +159,13 @@ html.e-light-mode {
   --nav-pill: rgba(255, 255, 255, 0.16);
   --nav-brand-mark-bg: #fff;
   --nav-brand-mark-ink: var(--brand-1);
+  --header-bg: color-mix(in srgb, var(--paper) 82%, transparent);
+  --header-ink: var(--ink);
+  --header-muted: var(--muted);
+  --header-border: var(--line);
+  --header-blur: var(--blur-glass);
+  --appbar-bg: var(--surface-glass-strong);
+  --footer-bg: color-mix(in srgb, var(--surface) 72%, transparent);
 
   --atmosphere-a: color-mix(in srgb, var(--brand-2) 14%, transparent);
   --atmosphere-b: color-mix(in srgb, var(--ai-accent) 10%, transparent);
@@ -259,6 +273,56 @@ html.e-light-mode[data-shell-template='sunset'] {
   --ai-accent-rgb: 225, 29, 72;
   --nav-grad-from: #c2410c;
   --nav-grad-to: #f97316;
+}
+
+:root[data-shell-template='slate'],
+:root[data-shell-template='slate'].e-dark-mode {
+  --brand-0: #334155;
+  --brand-1: #475569;
+  --brand-2: #64748b;
+  --brand-3: #cbd5e1;
+  --brand-glow: #94a3b8;
+  --primary-rgb: 100, 116, 139;
+  --ai-accent-rgb: 148, 163, 184;
+  --nav-grad-from: #111827;
+  --nav-grad-to: #0b1220;
+}
+
+html.e-light-mode[data-shell-template='slate'] {
+  --brand-0: #1e293b;
+  --brand-1: #334155;
+  --brand-2: #475569;
+  --brand-3: #64748b;
+  --brand-glow: #64748b;
+  --primary-rgb: 71, 85, 105;
+  --ai-accent-rgb: 100, 116, 139;
+  --nav-grad-from: #334155;
+  --nav-grad-to: #64748b;
+}
+
+:root[data-shell-template='berry'],
+:root[data-shell-template='berry'].e-dark-mode {
+  --brand-0: #9d174d;
+  --brand-1: #be185d;
+  --brand-2: #db2777;
+  --brand-3: #f9a8d4;
+  --brand-glow: #e879f9;
+  --primary-rgb: 219, 39, 119;
+  --ai-accent-rgb: 232, 121, 249;
+  --nav-grad-from: #1c1018;
+  --nav-grad-to: #140c12;
+}
+
+html.e-light-mode[data-shell-template='berry'] {
+  --brand-0: #9d174d;
+  --brand-1: #be185d;
+  --brand-2: #be185d;
+  --brand-3: #db2777;
+  --brand-glow: #a21caf;
+  --primary-rgb: 190, 24, 93;
+  --ai-accent-rgb: 162, 28, 175;
+  --nav-grad-from: #9d174d;
+  --nav-grad-to: #db2777;
 }
 
 /* royal = default brand ladder; explicit for ThemeService clarity */

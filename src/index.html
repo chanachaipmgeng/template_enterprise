@@ -11,13 +11,27 @@
     (function () {
       try {
         var params = new URLSearchParams(window.location.search);
+        var root = document.documentElement;
         var qTheme = params.get('theme');
         var saved = (qTheme === 'light' || qTheme === 'dark') ? qTheme : localStorage.getItem('md-theme');
         var isDark = saved !== 'light';
         var link = document.getElementById('sf-theme-link');
         if (link) link.href = (isDark ? 'assets/themes/tailwind3-dark.css' : 'assets/themes/tailwind3.css') + '?v=2.4.0';
-        document.documentElement.classList.toggle('e-dark-mode', isDark);
-        document.documentElement.classList.toggle('e-light-mode', !isDark);
+        root.classList.toggle('e-dark-mode', isDark);
+        root.classList.toggle('e-light-mode', !isDark);
+        var templates = ['royal', 'ocean', 'forest', 'sunset', 'slate', 'berry'];
+        var qTemplate = params.get('template');
+        var template = templates.indexOf(qTemplate) >= 0 ? qTemplate : localStorage.getItem('md-shell-template');
+        root.dataset.shellTemplate = templates.indexOf(template) >= 0 ? template : 'royal';
+        function pick(key, allowed, fallback) {
+          var value = localStorage.getItem(key);
+          return allowed.indexOf(value) >= 0 ? value : fallback;
+        }
+        root.dataset.shellLayout = pick('es-layout', ['sidebar', 'rail', 'top', 'inset'], 'sidebar');
+        root.dataset.shellMode = pick('es-shell-mode', ['modern', 'classic', 'regular'], 'modern');
+        root.dataset.navTone = pick('es-nav-tone', ['auto', 'ink', 'paper', 'accent', 'slate', 'ocean', 'forest', 'wine'], 'auto');
+        root.dataset.paperTone = pick('es-paper-tone', ['auto', 'mist', 'slate', 'warm', 'cool', 'ink'], 'auto');
+        root.dataset.headerTone = pick('es-header-tone', ['auto', 'glass', 'solid', 'accent', 'ink', 'paper'], 'auto');
       } catch (e) {}
     })();
   </script>
