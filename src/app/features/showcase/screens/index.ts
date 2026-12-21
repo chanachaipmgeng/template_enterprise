@@ -15,3 +15,4 @@ export { ShowcaseAssistScreen } from './assist-screen';
 export { ShowcaseProfileScreen } from './profile-screen';
 export { ShowcaseSurfaceScreen } from './surface-screen';
 export { ShowcaseHeadersScreen } from './headers-screen';
+export { ShowcaseSearchScreen } from './search-screen';

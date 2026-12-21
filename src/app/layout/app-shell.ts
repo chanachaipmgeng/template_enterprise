@@ -21,6 +21,8 @@ import { environment } from '../../environments/environment';
 import { AppearanceService } from '../core/appearance';
 import { localeSignal, t } from '../core/i18n';
 import { COMING_SOON_ROUTE, navForRole } from '../core/navigation';
+import { activeNavIds, navGroupsForRole } from './nav-groups';
+import { NestedRail, type NestedRailLabels } from './nested-nav/nested-rail';
 import { PreferencesService } from '../core/preferences';
 import { safeReturnUrl } from '../core/return-url';
 import { SessionService } from '../core/session';
@@ -47,7 +49,7 @@ interface PillRect {
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent],
+  imports: [RouterOutlet, RouterLink, NestedRail, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent],
   template: `
     <a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
     <div
@@ -76,6 +78,26 @@ interface PillRect {
         [attr.inert]="navFolded() ? '' : null"
         (transitionend)="onNavTransitionEnd($event)"
       >
+        @if (nestedMode()) {
+          <app-nested-rail
+            [groups]="nestedGroups()"
+            [activeGroupId]="activeNav().groupId"
+            [browsedGroupId]="browsedGroupId()"
+            [collapsed]="navCollapsed()"
+            [labels]="railLabels()"
+            (browse)="browseGroup($event)"
+            (lockRequested)="lockSession()"
+            (signOutRequested)="logout()"
+            (toggleRequested)="toggleNav()"
+          >
+            <span class="shell-brand__mark">{{ productMark }}</span>
+          </app-nested-rail>
+        }
+        <div
+          class="shell-nav__panel"
+          id="nest-panel"
+          [attr.inert]="nestedMode() && navCollapsed() ? '' : null"
+        >
         <div class="shell-brand" [class.has-toggle]="showNavToggle()">
           <span class="shell-brand__mark">{{ productMark }}</span>
           <strong class="shell-brand__text">{{ productName }}</strong>
@@ -102,22 +124,46 @@ interface PillRect {
             [style.transform]="'translate3d(0, ' + navPill().y + 'px, 0)'"
             [style.height.px]="navPill().height"
           ></span>
-          @for (section of sections(); track section.id) {
-            <p class="shell-nav__label">{{ section.label }}</p>
-            @for (item of section.items; track item.id) {
-              <a
-                class="shell-nav__item"
-                [style.--i]="navOrder().get(item.id) ?? 0"
-                [routerLink]="item.route"
-                [queryParams]="item.queryParams"
-                [class.is-active]="isActive(item.route)"
-                [attr.aria-current]="isActive(item.route) ? 'page' : null"
-                [title]="item.text"
-                (click)="mobileOpen.set(false)"
-              >
-                <span [class]="item.iconCss" aria-hidden="true"></span>
-                <span class="shell-nav__text">{{ item.text }}</span>
-              </a>
+          @if (nestedMode()) {
+            @for (group of browsedList(); track group.id) {
+              <p class="shell-nav__label nest-swap">{{ group.text }}</p>
+              @for (item of group.items; track item.id; let i = $index) {
+                <a
+                  class="shell-nav__item nest-swap"
+                  [style.--i]="i"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  [class.is-active]="activeNav().itemId === item.id"
+                  [attr.aria-current]="activeNav().itemId === item.id ? 'page' : null"
+                  [title]="item.text"
+                >
+                  @if (item.iconCss) {
+                    <span [class]="item.iconCss" aria-hidden="true"></span>
+                  } @else {
+                    <span class="nest-dot" aria-hidden="true"></span>
+                  }
+                  <span class="shell-nav__text">{{ item.text }}</span>
+                </a>
+              }
+            }
+          } @else {
+            @for (section of sections(); track section.id) {
+              <p class="shell-nav__label">{{ section.label }}</p>
+              @for (item of section.items; track item.id) {
+                <a
+                  class="shell-nav__item"
+                  [style.--i]="navOrder().get(item.id) ?? 0"
+                  [routerLink]="item.route"
+                  [queryParams]="item.queryParams"
+                  [class.is-active]="isActive(item.route)"
+                  [attr.aria-current]="isActive(item.route) ? 'page' : null"
+                  [title]="item.text"
+                  (click)="mobileOpen.set(false)"
+                >
+                  <span [class]="item.iconCss" aria-hidden="true"></span>
+                  <span class="shell-nav__text">{{ item.text }}</span>
+                </a>
+              }
             }
           }
         </nav>
@@ -126,27 +172,30 @@ interface PillRect {
             <span>{{ session.user()?.name }}</span>
             <span class="fine">{{ roleLabel() }}</span>
           </div>
-          <app-sf-button
-            [content]="lockLabel"
-            variant="outline"
-            size="small"
-            [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
-            [iconCss]="navCollapsed() ? 'e-icons e-lock' : ''"
-            [ariaLabel]="lockLabel"
-            [title]="lockLabel + ' (Ctrl+Shift+L)'"
-            (clicked)="lockSession()"
-          />
-          <app-sf-button
-            [content]="signOutLabel"
-            variant="outline"
-            size="small"
-            [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
-            [iconCss]="navCollapsed() ? 'e-icons e-export' : ''"
-            [ariaLabel]="signOutLabel"
-            [title]="signOutLabel"
-            [stateMotion]="true"
-            (clicked)="logout()"
-          />
+          @if (!nestedMode()) {
+            <app-sf-button
+              [content]="lockLabel"
+              variant="outline"
+              size="small"
+              [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+              [iconCss]="navCollapsed() ? 'e-icons e-lock' : ''"
+              [ariaLabel]="lockLabel"
+              [title]="lockLabel + ' (Ctrl+Shift+L)'"
+              (clicked)="lockSession()"
+            />
+            <app-sf-button
+              [content]="signOutLabel"
+              variant="outline"
+              size="small"
+              [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+              [iconCss]="navCollapsed() ? 'e-icons e-export' : ''"
+              [ariaLabel]="signOutLabel"
+              [title]="signOutLabel"
+              [stateMotion]="true"
+              (clicked)="logout()"
+            />
+          }
+        </div>
         </div>
       </aside>
 
@@ -588,6 +637,106 @@ interface PillRect {
     }
     .shell-nav__foot .fine { opacity: 0.75; font-size: var(--text-xs); }
 
+    /* The panel wrapper is transparent to layout everywhere except the nested sidebar. */
+    .shell-nav__panel { display: contents; }
+    .nest-dot {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+    }
+    .nest-dot::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: currentColor;
+      opacity: 0.6;
+    }
+    /*
+     * Nested sidebar: layer 1 is the icon rail, layer 2 a fixed-width panel. The aside still animates its
+     * own width (rail + panel <-> rail), and the panel is clipped and faded, so collapsing feels like the
+     * other layouts.
+     */
+    .shell[data-layout='nested']:not(.is-mobile) {
+      --shell-nav-width: calc(var(--nest-rail) + var(--nest-panel));
+      --shell-nav-collapsed: var(--nest-rail);
+    }
+    .shell[data-layout='nested']:not(.is-mobile) .shell-nav {
+      flex-direction: row;
+      padding: 0;
+    }
+    .shell[data-layout='nested']:not(.is-mobile) .shell-nav__panel {
+      display: flex;
+      flex-direction: column;
+      flex: none;
+      width: var(--nest-panel);
+      min-width: 0;
+      height: 100%;
+      box-sizing: border-box;
+      padding: var(--space-4) var(--space-3);
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--dur-base) var(--ease-nordic) 160ms,
+        transform var(--dur-slow) var(--ease-nordic) 100ms,
+        visibility 0s linear 0s;
+    }
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-nav__panel {
+      opacity: 0;
+      transform: translateX(calc(var(--space-4) * -1));
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 140ms var(--ease-nordic),
+        transform var(--dur-base) var(--ease-nordic),
+        visibility 0s linear 160ms;
+    }
+    /* The whole panel fades as one, so its rows keep their open shape while the rail narrows. */
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-brand__text,
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-nav__text {
+      max-width: 180px;
+      margin-left: var(--space-2-5);
+      opacity: 1;
+      transition: none;
+    }
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-brand__text { margin-left: 0; }
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-nav__item { justify-content: flex-start; }
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-nav__label {
+      max-height: 24px;
+      margin: var(--space-2) var(--space-2) var(--space-1-5);
+      opacity: 0.75;
+      transition: none;
+    }
+    .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-nav__who {
+      max-height: none;
+      margin-bottom: 0;
+      opacity: 1;
+      transition: none;
+    }
+    /* The mark lives on the rail; only the copy inside the panel head is hidden. */
+    .shell[data-layout='nested']:not(.is-mobile) .shell-brand .shell-brand__mark { display: none; }
+    .shell[data-layout='nested']:not(.is-mobile) .shell-brand__text { margin-left: 0; }
+    .shell[data-layout='nested']:not(.is-mobile) .shell-brand { margin-bottom: var(--space-4); }
+    .shell[data-layout='nested']:not(.is-mobile) .shell-nav__who { max-height: none; }
+    /* Layer-2 links cross-fade in when the group changes (opacity only, so pill measuring stays exact). */
+    .nest-swap {
+      animation: nest-swap var(--dur-base) var(--ease-nordic) both;
+      animation-delay: min(calc(var(--i, 0) * 18ms), 240ms);
+    }
+    @keyframes nest-swap {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nest-swap { animation: none; }
+    }
+    :host-context(html[data-motion='reduce']) .nest-swap { animation: none; }
+    :host-context(html[data-motion='full']) .nest-swap {
+      animation: nest-swap var(--dur-base) var(--ease-nordic) both;
+      animation-delay: min(calc(var(--i, 0) * 18ms), 240ms);
+    }
     /*
      * Inset layout, Sylva style: the panel keeps its width and fades away (rows first, glass last)
      * while the body slides over it; a round dock fades in at the left edge.
@@ -951,10 +1100,37 @@ export class AppShell implements AfterViewInit {
   protected readonly topPill = signal<PillRect>({ x: 0, y: 0, width: 0, height: 0, ready: false });
   /** Rail and top layouts have no collapsible desktop nav, so the toggle only shows where it works. */
   protected readonly canToggleNav = computed(
-    () => this.viewport.isMobile() || this.appearance.layout() === 'sidebar' || this.appearance.layout() === 'inset',
+    () =>
+      this.viewport.isMobile() ||
+      this.appearance.layout() === 'sidebar' ||
+      this.appearance.layout() === 'inset' ||
+      this.appearance.layout() === 'nested',
   );
-  /** Collapse button in the sidebar head; the top bar keeps its menu button for the mobile drawer. */
-  protected readonly showNavToggle = computed(() => !this.viewport.isMobile() && this.canToggleNav());
+  /** Collapse button in the sidebar head; the nested layout keeps it on its icon rail, the top bar on its menu button. */
+  protected readonly showNavToggle = computed(
+    () => !this.viewport.isMobile() && this.canToggleNav() && !this.nestedMode(),
+  );
+  /** Two-layer sidebar (icon rail + link panel); phones fall back to the flat drawer. */
+  protected readonly nestedMode = computed(() => !this.viewport.isMobile() && this.appearance.layout() === 'nested');
+  protected readonly nestedGroups = computed(() => navGroupsForRole(this.session.role()));
+  protected readonly activeNav = computed(() => activeNavIds(this.url(), this.nestedGroups()));
+  /** Group opened by an icon click; cleared on navigation so layer 2 follows the page again. */
+  private readonly browsedOverride = signal<string | null>(null);
+  protected readonly browsedGroupId = computed(() => {
+    const groups = this.nestedGroups();
+    const wanted = this.browsedOverride() ?? this.activeNav().groupId;
+    return groups.some((group) => group.id === wanted) ? wanted : (groups[0]?.id ?? '');
+  });
+  protected readonly browsedList = computed(() => this.nestedGroups().filter((group) => group.id === this.browsedGroupId()));
+  protected readonly railLabels = computed<NestedRailLabels>(() => {
+    localeSignal();
+    return {
+      nav: t('navGroupsLabel'),
+      lock: this.copy().lockSession,
+      signOut: this.copy().signOut,
+      toggle: this.navCollapsed() ? this.copy().expandMenu : this.copy().collapseMenu,
+    };
+  });
   /** One-shot entrance choreography for the chrome (top bar, menu rows, dock); cleared after it plays. */
   protected readonly booting = signal(!prefersReducedMotion());
   protected readonly routeTick = signal(0);
@@ -1055,12 +1231,16 @@ export class AppShell implements AfterViewInit {
     }
     effect(() => {
       this.url();
+      untracked(() => this.browsedOverride.set(null));
       this.syncRouteShift();
       this.scheduleIndicators(true);
     });
     effect(() => {
       this.collapsed();
       this.appearance.layout();
+      // Only the nested layer 2 needs frame-by-frame tracking on a group swap; elsewhere it would
+      // switch the pill's glide off (is-tracking) on every route that crosses a group.
+      if (this.nestedMode()) this.browsedGroupId();
       this.viewport.isMobile();
       this.mobileOpen();
       this.trackIndicators();
@@ -1217,6 +1397,11 @@ export class AppShell implements AfterViewInit {
     liquid = false,
   ): void {
     const active = nav?.querySelector<HTMLElement>(selector);
+    if (nav && !active) {
+      // Nothing to point at (e.g. another nested group is open): hide the pill instead of leaving it stale.
+      if (target().ready) target.update((pill) => ({ ...pill, ready: false, stretch: false }));
+      return;
+    }
     if (!nav || !active) return;
     const navRect = nav.getBoundingClientRect();
     const rect = active.getBoundingClientRect();
@@ -1284,6 +1469,19 @@ export class AppShell implements AfterViewInit {
   protected focusMain(event: Event): void {
     event.preventDefault();
     document.getElementById('shell-main')?.focus();
+  }
+
+  /** Layer-1 icon: open that group in layer 2 (expanding the panel if folded); single-link groups just go there. */
+  protected browseGroup(groupId: string): void {
+    const group = this.nestedGroups().find((entry) => entry.id === groupId);
+    if (!group) return;
+    if (group.items.length === 1) {
+      const [only] = group.items;
+      void this.router.navigate([only.route], { queryParams: only.queryParams });
+      return;
+    }
+    this.browsedOverride.set(groupId);
+    if (this.navCollapsed()) this.prefs.setNavCollapsed(false);
   }
 
   protected toggleNav(): void {

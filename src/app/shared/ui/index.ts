@@ -76,3 +76,20 @@ export { HeaderCrumbActionsComponent } from './page-header/variants/header-crumb
 export { HeaderCrumbTabsComponent } from './page-header/variants/header-crumb-tabs';
 export { HeaderDateFiltersComponent } from './page-header/variants/header-date-filters';
 export { HeaderNavResetComponent } from './page-header/variants/header-nav-reset';
+export {
+  SEARCH_ALL_CHIP,
+  filterSearch,
+  groupSearch,
+  highlightParts,
+  pushHistory,
+  removeHistory,
+  type SearchGroupBlock,
+  type SearchItem,
+  type TextPart,
+} from './search/search-model';
+export { SearchPopupComponent, type SearchPopupContext } from './search/search-popup';
+export { SearchGroupedComponent } from './search/variants/search-grouped';
+export { SearchStatusComponent } from './search/variants/search-status';
+export { SearchHistoryComponent } from './search/variants/search-history';
+export { SearchContactsComponent, type SearchPerson } from './search/variants/search-contacts';
+export { SearchChipsComponent, type SearchChip } from './search/variants/search-chips';

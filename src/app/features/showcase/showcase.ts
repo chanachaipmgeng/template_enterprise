@@ -22,6 +22,7 @@ import {
   ShowcasePlanScreen,
   ShowcaseProfileScreen,
   ShowcaseScheduleScreen,
+  ShowcaseSearchScreen,
   ShowcaseSurfaceScreen,
   ShowcaseWorkspaceScreen,
 } from './screens';
@@ -49,6 +50,7 @@ import {
     ShowcaseProfileScreen,
     ShowcaseSurfaceScreen,
     ShowcaseHeadersScreen,
+    ShowcaseSearchScreen,
   ],
   template: `
     <app-page-workspace
@@ -115,6 +117,9 @@ import {
           }
           @case ('headers') {
             <app-showcase-headers-screen />
+          }
+          @case ('search') {
+            <app-showcase-search-screen />
           }
         }
       </div>

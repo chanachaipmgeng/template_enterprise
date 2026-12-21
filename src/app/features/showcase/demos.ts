@@ -30,6 +30,7 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'profile', label: 'โปรไฟล์', description: 'คนในทีม', icon: 'e-icons e-people' },
   { id: 'surface', label: 'ป้ายและข้อความ', description: 'สถานะ ชิป ข้อความ', icon: 'e-icons e-home' },
   { id: 'headers', label: 'ส่วนหัวหน้า', description: 'ส่วนหัว 13 แบบ แท็บ ตัวกรอง เส้นทาง และปุ่มลัด', icon: 'e-icons e-menu' },
+  { id: 'search', label: 'ช่องค้นหา', description: 'ช่องค้นหา 5 แบบ แยกหมวด ประวัติ รายชื่อ และชิปตัวกรอง', icon: 'e-icons e-search' },
 ];
 
 const DEMO_IDS = new Set(SHOWCASE_DEMOS.map((demo) => demo.id));

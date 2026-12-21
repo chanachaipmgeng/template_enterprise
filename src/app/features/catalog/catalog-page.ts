@@ -153,6 +153,11 @@ export class CatalogPage {
     return match?.[1] ? decodeURIComponent(match[1]) : '';
   });
   protected readonly onOverview = computed(() => this.activeId() === '');
+  /** `?group=` from the nested sidebar narrows the aside list to one group. */
+  protected readonly groupFilter = computed(() => {
+    const raw = new URLSearchParams((this.url() ?? '').split('#')[0].split('?')[1] ?? '').get('group');
+    return SF_CATALOG_GROUPS.some((group) => group.id === raw) ? raw : '';
+  });
 
   protected readonly filterChips = computed<SfChip[]>(() =>
     this.filters().map((filter) => ({ value: filter.id, text: `${filter.label} ${filter.count}` })),
@@ -172,7 +177,8 @@ export class CatalogPage {
   protected readonly visibleGroups = computed(() => {
     const query = this.query().trim().toLowerCase();
     const status = this.statusFilter();
-    return SF_CATALOG_GROUPS.map((group) => ({
+    const only = this.groupFilter();
+    return SF_CATALOG_GROUPS.filter((group) => !only || group.id === only).map((group) => ({
       id: group.id,
       label: group.label,
       items: SF_CATALOG.filter((item) => {

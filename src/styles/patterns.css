@@ -200,3 +200,222 @@
   min-width: 0;
   max-width: 20rem;
 }
+
+/* Search blocks (shared/ui/search) */
+@keyframes ui-search-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility ui-search-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--space-1));
+  z-index: var(--z-sticky);
+  display: grid;
+  max-height: min(26rem, 60vh);
+  overflow: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-floating);
+  overscroll-behavior: contain;
+  animation: ui-search-pop var(--dur-fast) var(--ease-nordic) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  html[data-motion='reduce'] & {
+    animation: none;
+  }
+}
+
+@utility ui-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@utility ui-search-foot {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border-glass);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+@utility ui-search-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@utility ui-search-group {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+}
+
+@utility ui-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+@utility ui-search-option {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &.is-active {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+}
+
+@utility ui-search-lead {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+@utility ui-search-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary-bright);
+}
+
+@utility ui-search-text {
+  display: grid;
+  min-width: 0;
+}
+
+@utility ui-search-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@utility ui-search-sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@utility ui-search-hit {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--primary) 26%, transparent);
+  color: inherit;
+  font-weight: 700;
+}
+
+@utility ui-search-empty-text {
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  color: var(--muted);
+}
+
+/* "No results" panel: icon badge, title, hint and an optional action. */
+@utility ui-search-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+@utility ui-search-empty-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary-bright);
+  font-size: var(--text-xl);
+}
+
+/* Small text-style button for "clear all" and similar. */
+@utility ui-search-link {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--primary-bright);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* Icon-only button at the end of a row (remove a recent search). */
+@utility ui-search-remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-end: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-bright);
+    outline-offset: 2px;
+  }
+}

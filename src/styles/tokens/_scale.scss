@@ -72,6 +72,11 @@
   --shell-nav-width: 244px;
   --shell-nav-collapsed: 80px;
   --shell-dock-w: 64px;
+  /* Nested sidebar: layer 1 is an icon rail, layer 2 a panel of links. */
+  --nest-rail: 72px;
+  --nest-panel: 232px;
+  --nest-row: 48px;
+  --nest-btn: 44px;
   --shell-main-pad: var(--space-4);
   --shell-main-pad-mobile: var(--space-3);
   --shell-aside-width: 300px;

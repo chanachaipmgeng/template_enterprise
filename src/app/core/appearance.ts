@@ -1,12 +1,12 @@
 import { Injectable, signal } from '@angular/core';
 
-export type ShellLayout = 'sidebar' | 'rail' | 'top' | 'inset';
+export type ShellLayout = 'sidebar' | 'rail' | 'top' | 'inset' | 'nested';
 export type ShellMode = 'modern' | 'classic' | 'regular';
 export type NavTone = 'auto' | 'ink' | 'paper' | 'accent' | 'slate' | 'ocean' | 'forest' | 'wine';
 export type PaperTone = 'auto' | 'mist' | 'slate' | 'warm' | 'cool' | 'ink';
 export type HeaderTone = 'auto' | 'glass' | 'solid' | 'accent' | 'ink' | 'paper';
 
-export const SHELL_LAYOUTS: readonly ShellLayout[] = ['sidebar', 'rail', 'top', 'inset'];
+export const SHELL_LAYOUTS: readonly ShellLayout[] = ['sidebar', 'rail', 'top', 'inset', 'nested'];
 export const SHELL_MODES: readonly ShellMode[] = ['modern', 'classic', 'regular'];
 export const NAV_TONES: readonly NavTone[] = ['auto', 'ink', 'paper', 'accent', 'slate', 'ocean', 'forest', 'wine'];
 export const PAPER_TONES: readonly PaperTone[] = ['auto', 'mist', 'slate', 'warm', 'cool', 'ink'];

@@ -13,7 +13,7 @@
 | พื้นที่ | หน้าที่ |
 | --- | --- |
 | `src/app/core` | session, guards, interceptor, i18n, notice, confirm, validators |
-| `src/app/layout` | เชลล์ เมนู toast และ confirm host |
+| `src/app/layout` | เชลล์ เมนู (รวมแถบข้าง 2 ชั้น `nested` และ `nav-groups.ts`) toast และ confirm host |
 | `src/app/features` | หน้า lazy ของผลิตภัณฑ์ |
 | `src/app/shared/sf` | ตัวห่อ Syncfusion |
 | `src/app/shared/ui` | ชิ้นส่วนหน้า เช่น form-field, page-status, confirm dialog |
@@ -29,6 +29,7 @@
 - ดาวน์โหลดไฟล์ผ่าน `file-download` และใส่ UTF-8 BOM เมื่อเป็น CSV
 - สไตล์ใช้ Tailwind 4 (ไม่มี preflight) กับโทเคนใน `src/styles/tokens` ใช้คลาส `ui-*` จาก `src/styles/patterns.css` ก่อนเขียน CSS ในคอมโพเนนต์ และใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:` (ตรวจด้วย `npm run check:styles`)
 - หน้าที่ต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา ใช้ส่วนหัวใน `src/app/shared/ui/page-header` (13 แบบ ดูที่ `/showcase/headers`) แทนการเขียนแถบเอง
+- ช่องค้นหาที่เปิดรายการผลลัพธ์ใต้ช่อง ใช้ `src/app/shared/ui/search` (5 แบบ ดูที่ `/showcase/search`) แทนการเขียนป๊อปอัปเอง
 - อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
 - ยังไม่เปิด PWA จนกว่าจะมีโฮสต์จริง
 - Signal Forms ใช้ได้กับฟอร์มสั้นบน Angular 22 แต่ฟอร์มหลักยังเป็น signals + `app-form-field`

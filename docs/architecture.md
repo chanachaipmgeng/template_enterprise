@@ -25,6 +25,19 @@ app-shell (auth)
 - 404 และ `/coming-soon` อยู่ในเชลล์ รายการเมนูที่ตั้ง `comingSoon: true` ใน `navigation.ts` จะพาไป `/coming-soon?feature=ชื่อเมนู`
 - ทั้งสี่หน้าใช้ `app-status-screen` ที่มี 3 เลย์เอาต์ (`simple`, `visual`, `highlights`) ดูตัวอย่างได้ด้วย `?layout=`
 
+## เลย์เอาต์เชลล์
+
+ผู้ใช้เลือกได้ที่แผงลักษณะหน้าจอ (`AppearanceService.layout`, คีย์ `es-layout`): `sidebar`, `rail`, `top`, `inset` และ `nested`
+
+`nested` คือแถบข้าง 2 ชั้นตามตัวอย่าง Nested Sidebar ของ Syncfusion UI Kit
+
+- ชั้น 1 `layout/nested-nav/nested-rail.ts` เป็นรางไอคอนกว้าง `--nest-rail` ไอคอนละกลุ่ม (พื้นที่ทำงาน, ชุดคอมโพเนนต์, จอตัวอย่าง, ตั้งค่าที่ปักไว้ล่าง) พร้อมปุ่มล็อก ออกจากระบบ และพับเมนู
+- ชั้น 2 เป็นรายการลิงก์จริงของกลุ่มที่เปิดอยู่ ใช้ `.shell-nav__list` เดิม ตัวเลื่อน (pill) จึงใช้ตัววัดเดิม
+- ข้อมูลกลุ่มมาจาก `layout/nav-groups.ts` (`navGroupsForRole`, `activeNavIds`) กลุ่มชุดคอมโพเนนต์ใช้ `/catalog?group=<id>` และหน้า catalog กรองรายการข้างตามพารามิเตอร์นี้
+- คลิกไอคอนแล้วชั้น 2 เปลี่ยนกลุ่ม ถ้าพับอยู่จะกางออก (กลุ่มที่มีลิงก์เดียวจะไปหน้านั้นทันที) เมื่อเปลี่ยนหน้า ชั้น 2 กลับไปตามหน้าปัจจุบัน
+- พับ/กางด้วยปุ่มบนราง `[` หรือ `Ctrl+B` ความกว้างพับเหลือเฉพาะราง บนจอมือถือใช้ลิ้นชักแบบแบนเหมือนเดิม
+- ความกว้างมาจากโทเคน `--nest-rail` และ `--nest-panel` ใน `src/styles/tokens/_scale.scss`
+
 ## เซสชันและสิทธิ์
 
 - บทบาท: `admin`, `lead`, `member`
@@ -54,6 +67,7 @@ app-shell (auth)
 
 - โครงหน้า: `PageWorkspace`, `PageHead`, `PageStatus`
 - ส่วนหัวที่มีแท็บ ตัวกรอง เส้นทาง และปุ่มลัด: 13 แบบใน `src/app/shared/ui/page-header` (ดูตัวอย่างที่ `/showcase/headers`)
+- ช่องค้นหาที่มีรายการผลลัพธ์: 5 แบบใน `src/app/shared/ui/search` ใช้ป๊อปอัป ARIA combobox ร่วมกัน (ดูตัวอย่างที่ `/showcase/search`)
 - ฟอร์มหลัก: signals คู่กับ `app-form-field`
 - ตาราง: `app-sf-grid` โหมดลูกข่ายเป็นค่าเริ่ม รายการจริงเปิด `serverPaging`
 - ยืนยันการทำลาย: `ConfirmService.ask()` ผ่าน host ในเชลล์

@@ -29,6 +29,26 @@ export type SidebarSection = {
   items: SidebarNavItem[];
 };
 
+/** One link on layer 2 of the nested sidebar. */
+export type NavLeaf = {
+  id: string;
+  text: string;
+  route: string;
+  queryParams?: Record<string, string>;
+  iconCss?: string;
+};
+
+/** One icon on layer 1 of the nested sidebar; its leaves fill layer 2. */
+export type NavGroup = {
+  id: string;
+  text: string;
+  iconCss: string;
+  /** Sits at the bottom of layer 1, apart from the main groups. */
+  pinned?: boolean;
+  roles?: readonly AccessRole[];
+  items: NavLeaf[];
+};
+
 export const COMING_SOON_ROUTE = '/coming-soon';
 
 export const NAV_SECTIONS: readonly SidebarSection[] = [

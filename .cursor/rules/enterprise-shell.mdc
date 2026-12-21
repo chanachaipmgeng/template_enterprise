@@ -10,7 +10,7 @@ Angular 22 standalone + signals + OnPush, Syncfusion ห่อที่ `app-sf-
 ## โครงสร้าง
 
 - `src/app/core` — session, guards, interceptor, i18n, notice, confirm, validators
-- `src/app/layout` — เชลล์ เมนู toast และ confirm host
+- `src/app/layout` — เชลล์ เมนู (รวมแถบข้าง 2 ชั้น `nested` และ `nav-groups.ts`) toast และ confirm host
 - `src/app/features` — หน้า home, records, catalog, showcase, settings
 - `src/app/shared/sf` — ตัวห่อ Syncfusion
 - `src/app/shared/ui` — ชิ้นส่วนหน้า เช่น form-field, page-status, confirm dialog
@@ -29,6 +29,7 @@ Angular 22 standalone + signals + OnPush, Syncfusion ห่อที่ `app-sf-
 - Signal Forms ใช้กับฟอร์มสั้นได้ ฟอร์มหลักยังเป็น signals + `app-form-field`
 - สไตล์ใช้ Tailwind 4 (ไม่มี preflight) กับโทเคนใน `src/styles/tokens` ใช้คลาส `ui-*` จาก `src/styles/patterns.css` ก่อนเขียน CSS ในคอมโพเนนต์ และใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:` (ตรวจด้วย `npm run check:styles`)
 - หน้าที่ต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา ใช้ส่วนหัวใน `src/app/shared/ui/page-header` (13 แบบ ดูที่ `/showcase/headers`) แทนการเขียนแถบเอง
+- ช่องค้นหาที่เปิดรายการผลลัพธ์ใต้ช่อง ใช้ `src/app/shared/ui/search` (5 แบบ ดูที่ `/showcase/search`) แทนการเขียนป๊อปอัปเอง
 - อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
 
 อ่านเพิ่มที่ `AGENTS.md` และ `docs/architecture.md`

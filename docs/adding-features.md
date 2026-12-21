@@ -72,6 +72,26 @@
 </app-page-workspace>
 ```
 
+## ช่องค้นหาแบบมีรายการผลลัพธ์ (search)
+
+ช่องค้นหาที่เปิดรายการผลลัพธ์ใต้ช่อง ใช้ `src/app/shared/ui/search` ดูทุกแบบที่ `/showcase/search` ส่วนช่องค้นหาในหัวตาราง (กรองรายการในหน้า) ยังใช้ `app-header-search`
+
+| ต้องการ | ใช้ |
+| --- | --- |
+| ผลลัพธ์แยกหมวด ไฮไลต์คำ รายการที่ใช้บ่อย | `app-search-grouped` |
+| แผงสถานะเมื่อไม่พบผลลัพธ์ | `app-search-status` |
+| ประวัติคำค้นล่าสุด (เก็บใน `localStorage` คีย์ `es-search-history-<scope>`) | `app-search-history` |
+| ค้นรายชื่อคน พร้อมอวาตาร์ | `app-search-contacts` |
+| ชิปตัวกรองชนิดผลลัพธ์ใต้ช่อง | `app-search-chips` |
+
+- ทุกแบบรับ `items` (`SearchItem`: `label`, `subtitle`, `group`, `iconCss` หรือ `personName`, `tags`) กรองเองด้วย `filterSearch` แล้วแจ้งผลทาง `(picked)`, `(submitted)`, `(searched)`
+- ใช้ป๊อปอัปเดียวกัน `app-search-popup` (ARIA combobox: โฟกัสอยู่ที่ช่อง ลูกศรเลื่อนแถว Enter เลือก Esc ปิด) ถ้าต้องการแบบใหม่ ให้ส่ง `options` ที่กรองแล้ว และใส่ `headerTpl`, `emptyTpl`, `footerTpl`, `actionTpl` ตามต้องการ
+- ตรรกะล้วน (`filterSearch`, `groupSearch`, `highlightParts`, `pushHistory`) อยู่ใน `search-model.ts` ไฮไลต์ใช้ส่วนข้อความ ไม่ใช้ `innerHTML`
+
+```html
+<app-search-grouped [items]="items" [suggestions]="frequent" (picked)="open($event)" />
+```
+
 ## ฟอร์ม
 
 - ใช้ `app-form-field` สำหรับป้าย คำใบ้ และข้อผิดพลาด
