@@ -12,6 +12,21 @@ export const NAV_TONES: readonly NavTone[] = ['auto', 'ink', 'paper', 'accent', 
 export const PAPER_TONES: readonly PaperTone[] = ['auto', 'mist', 'slate', 'warm', 'cool', 'ink'];
 export const HEADER_TONES: readonly HeaderTone[] = ['auto', 'glass', 'solid', 'accent', 'ink', 'paper'];
 
+/** What a fresh install gets, and what Restore defaults sets. Floating panels and a glass header let the aurora background show. */
+export const APPEARANCE_DEFAULTS: {
+  layout: ShellLayout;
+  mode: ShellMode;
+  navTone: NavTone;
+  paperTone: PaperTone;
+  headerTone: HeaderTone;
+} = {
+  layout: 'inset',
+  mode: 'modern',
+  navTone: 'auto',
+  paperTone: 'auto',
+  headerTone: 'glass',
+};
+
 const LAYOUT_KEY = 'es-layout';
 const MODE_KEY = 'es-shell-mode';
 const NAV_KEY = 'es-nav-tone';
@@ -20,11 +35,11 @@ const HEADER_KEY = 'es-header-tone';
 
 @Injectable({ providedIn: 'root' })
 export class AppearanceService {
-  readonly layout = signal<ShellLayout>(readChoice(LAYOUT_KEY, SHELL_LAYOUTS, 'sidebar'));
-  readonly mode = signal<ShellMode>(readChoice(MODE_KEY, SHELL_MODES, 'modern'));
-  readonly navTone = signal<NavTone>(readChoice(NAV_KEY, NAV_TONES, 'auto'));
-  readonly paperTone = signal<PaperTone>(readChoice(PAPER_KEY, PAPER_TONES, 'auto'));
-  readonly headerTone = signal<HeaderTone>(readChoice(HEADER_KEY, HEADER_TONES, 'auto'));
+  readonly layout = signal<ShellLayout>(readChoice(LAYOUT_KEY, SHELL_LAYOUTS, APPEARANCE_DEFAULTS.layout));
+  readonly mode = signal<ShellMode>(readChoice(MODE_KEY, SHELL_MODES, APPEARANCE_DEFAULTS.mode));
+  readonly navTone = signal<NavTone>(readChoice(NAV_KEY, NAV_TONES, APPEARANCE_DEFAULTS.navTone));
+  readonly paperTone = signal<PaperTone>(readChoice(PAPER_KEY, PAPER_TONES, APPEARANCE_DEFAULTS.paperTone));
+  readonly headerTone = signal<HeaderTone>(readChoice(HEADER_KEY, HEADER_TONES, APPEARANCE_DEFAULTS.headerTone));
 
   constructor() {
     this.applyAll();
@@ -61,11 +76,11 @@ export class AppearanceService {
   }
 
   reset(): void {
-    this.setLayout('sidebar');
-    this.setMode('modern');
-    this.setNavTone('auto');
-    this.setPaperTone('auto');
-    this.setHeaderTone('auto');
+    this.setLayout(APPEARANCE_DEFAULTS.layout);
+    this.setMode(APPEARANCE_DEFAULTS.mode);
+    this.setNavTone(APPEARANCE_DEFAULTS.navTone);
+    this.setPaperTone(APPEARANCE_DEFAULTS.paperTone);
+    this.setHeaderTone(APPEARANCE_DEFAULTS.headerTone);
   }
 
   private applyAll(): void {

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { AppearanceService } from './appearance';
+import { APPEARANCE_DEFAULTS, AppearanceService } from './appearance';
 
 describe('AppearanceService', () => {
   beforeEach(() => {
@@ -29,7 +29,21 @@ describe('AppearanceService', () => {
   it('falls back when stored values are unknown', () => {
     localStorage.setItem('es-layout', 'diagonal');
     const appearance = TestBed.inject(AppearanceService);
-    expect(appearance.layout()).toBe('sidebar');
+    expect(appearance.layout()).toBe('inset');
     expect(appearance.mode()).toBe('modern');
+    expect(appearance.headerTone()).toBe('glass');
+  });
+
+  it('restores the defaults on reset', () => {
+    localStorage.setItem('es-layout', 'top');
+    localStorage.setItem('es-header-tone', 'ink');
+    const appearance = TestBed.inject(AppearanceService);
+
+    appearance.reset();
+
+    expect(appearance.layout()).toBe(APPEARANCE_DEFAULTS.layout);
+    expect(appearance.headerTone()).toBe('glass');
+    expect(document.documentElement.dataset['shellLayout']).toBe('inset');
+    expect(document.documentElement.dataset['headerTone']).toBe('glass');
   });
 });

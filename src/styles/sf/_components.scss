@@ -15,6 +15,8 @@
   background: var(--card) !important;
   border: 1px solid var(--border-glass) !important;
   box-shadow: var(--shadow-card) !important;
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
   color: var(--ink);
 }
 

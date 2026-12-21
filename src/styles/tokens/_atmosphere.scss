@@ -14,13 +14,27 @@ body::after {
   z-index: 0;
 }
 
-/* Soft mesh wash (both modes) */
+/* Aurora wash (both modes): four large soft blobs that drift slowly. The layer is oversized so the
+   drift never shows an edge. Cards use --surface-glass, so this shows through them. */
 body::before {
+  inset: -14%;
   background:
-    radial-gradient(980px 520px at 8% -8%, var(--atmosphere-a), transparent 62%),
-    radial-gradient(820px 480px at 108% 4%, var(--atmosphere-b), transparent 58%),
-    radial-gradient(640px 420px at 72% 108%, var(--atmosphere-c), transparent 55%);
+    radial-gradient(48vmax 36vmax at 14% 6%, var(--atmosphere-a), transparent 64%),
+    radial-gradient(42vmax 34vmax at 90% 14%, var(--atmosphere-b), transparent 62%),
+    radial-gradient(46vmax 36vmax at 78% 96%, var(--atmosphere-c), transparent 62%),
+    radial-gradient(40vmax 32vmax at 10% 92%, var(--atmosphere-d), transparent 60%);
   opacity: 1;
+  animation: atmosphere-drift var(--atmosphere-drift, 46s) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes atmosphere-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2.5%, 2%, 0) scale(1.06);
+  }
 }
 
 /* Star dust (dark only; light sets --atmosphere-stars: 0) */
@@ -38,10 +52,17 @@ body::after {
   html:not([data-motion='full']) body::before,
   html:not([data-motion='full']) body::after {
     transition: none;
+    animation: none;
   }
 }
 
 html[data-motion='reduce'] body::before,
 html[data-motion='reduce'] body::after {
   transition: none;
+  animation: none;
+}
+
+/* Classic mode is flat: no drift. */
+html[data-shell-mode='classic'] body::before {
+  animation: none;
 }

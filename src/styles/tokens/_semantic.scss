@@ -24,7 +24,7 @@ html.e-dark-mode {
   --muted: #9aa7c2;
   --paper: #06070d;
   --surface: #0c0f1c;
-  --card: rgba(12, 15, 28, 0.86);
+  --card: rgba(12, 15, 28, 0.78);
   --card-hover: rgba(17, 21, 40, 0.96);
 
   --primary: var(--brand-2);
@@ -49,11 +49,11 @@ html.e-dark-mode {
 
   --line: color-mix(in srgb, var(--ai-accent) 14%, transparent);
   --line-bright: color-mix(in srgb, var(--ai-accent) 45%, transparent);
-  --surface-glass: rgba(11, 14, 26, 0.8);
+  --surface-glass: rgba(11, 14, 26, 0.68);
   --surface-glass-strong: rgba(13, 16, 30, 0.94);
   --surface-glass-hover: color-mix(in srgb, var(--ai-accent) 8%, transparent);
   --surface-track: rgba(255, 255, 255, 0.06);
-  --border-glass: rgba(148, 163, 255, 0.14);
+  --border-glass: rgba(148, 163, 255, 0.2);
   --border-glow: color-mix(in srgb, var(--ai-accent) 34%, transparent);
   --color-bg-subtle: rgba(17, 21, 38, 0.72);
   --color-border-subtle: rgba(148, 163, 255, 0.12);
@@ -77,6 +77,8 @@ html.e-dark-mode {
   --atmosphere-a: color-mix(in srgb, var(--brand-2) 22%, transparent);
   --atmosphere-b: color-mix(in srgb, var(--ai-accent) 18%, transparent);
   --atmosphere-c: color-mix(in srgb, var(--cyan) 12%, transparent);
+  --atmosphere-d: color-mix(in srgb, var(--coral) 9%, transparent);
+  --atmosphere-drift: 46s;
   --atmosphere-stars: 0.55;
   --spotlight-color: color-mix(in srgb, var(--ai-accent) 22%, transparent);
 
@@ -119,7 +121,7 @@ html.e-light-mode {
   --muted: #5d6e8c;
   --paper: #f3f6fd;
   --surface: #ffffff;
-  --card: rgba(255, 255, 255, 0.86);
+  --card: rgba(255, 255, 255, 0.7);
   --card-hover: rgba(255, 255, 255, 0.98);
 
   --primary: var(--brand-2);
@@ -141,11 +143,11 @@ html.e-light-mode {
 
   --line: color-mix(in srgb, var(--primary) 10%, transparent);
   --line-bright: color-mix(in srgb, var(--primary) 42%, transparent);
-  --surface-glass: rgba(255, 255, 255, 0.8);
+  --surface-glass: rgba(255, 255, 255, 0.64);
   --surface-glass-strong: rgba(255, 255, 255, 0.96);
   --surface-glass-hover: color-mix(in srgb, var(--primary) 4.5%, transparent);
   --surface-track: rgba(20, 43, 80, 0.06);
-  --border-glass: color-mix(in srgb, var(--primary) 10%, transparent);
+  --border-glass: color-mix(in srgb, var(--primary) 17%, transparent);
   --border-glow: color-mix(in srgb, var(--ai-accent) 22%, transparent);
   --blur-glass: blur(18px) saturate(155%);
   --color-bg-subtle: #f7f9fe;
@@ -167,14 +169,17 @@ html.e-light-mode {
   --appbar-bg: var(--surface-glass-strong);
   --footer-bg: color-mix(in srgb, var(--surface) 72%, transparent);
 
-  --atmosphere-a: color-mix(in srgb, var(--brand-2) 14%, transparent);
-  --atmosphere-b: color-mix(in srgb, var(--ai-accent) 10%, transparent);
-  --atmosphere-c: color-mix(in srgb, var(--cyan) 8%, transparent);
+  --atmosphere-a: color-mix(in srgb, var(--brand-2) 26%, transparent);
+  --atmosphere-b: color-mix(in srgb, var(--ai-accent) 21%, transparent);
+  --atmosphere-c: color-mix(in srgb, var(--cyan) 20%, transparent);
+  --atmosphere-d: color-mix(in srgb, var(--coral) 18%, transparent);
+  --atmosphere-drift: 46s;
   --atmosphere-stars: 0;
   --spotlight-color: color-mix(in srgb, var(--primary) 9%, transparent);
 
   --shadow-card:
-    0 10px 30px -12px color-mix(in srgb, var(--primary) 9%, transparent),
+    0 14px 34px -14px color-mix(in srgb, var(--primary) 18%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--primary) 8%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.94);
   --shadow-card-hover:
     0 14px 34px -12px color-mix(in srgb, var(--primary) 15%, transparent),

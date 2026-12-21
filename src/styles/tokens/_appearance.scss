@@ -213,7 +213,8 @@ html:root[data-nav-tone='wine'] {
 /* —— Header tones —— */
 html:root[data-header-tone='glass'] {
   --header-bg: color-mix(in srgb, var(--paper) 62%, transparent);
-  --appbar-bg: color-mix(in srgb, var(--surface) 55%, transparent);
+  --appbar-bg: color-mix(in srgb, var(--surface) 48%, transparent);
+  --footer-bg: color-mix(in srgb, var(--surface) 40%, transparent);
   --header-blur: var(--blur-glass);
   --header-ink: var(--ink);
   --header-muted: var(--muted);
@@ -453,7 +454,8 @@ html:root[data-header-tone='ink'] .shell-search {
 .shell[data-layout='inset'] {
   gap: 12px;
   padding: 12px;
-  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  /* Transparent so the aurora (body::before) shows around the panels. */
+  background: transparent;
 }
 
 .shell[data-layout='inset'] .shell-nav {
@@ -468,7 +470,9 @@ html:root[data-header-tone='ink'] .shell-search {
   border-radius: var(--radius-panel);
   border: 1px solid var(--line);
   overflow: hidden;
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  background: color-mix(in srgb, var(--surface) 24%, transparent);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
   box-shadow: var(--shadow-card);
 }
 

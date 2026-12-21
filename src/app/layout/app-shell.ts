@@ -1012,6 +1012,8 @@ interface PillRect {
       padding: var(--space-2) var(--shell-main-pad);
       border-top: 1px solid var(--line);
       background: var(--footer-bg, color-mix(in srgb, var(--surface) 72%, transparent));
+      -webkit-backdrop-filter: var(--header-blur, none);
+      backdrop-filter: var(--header-blur, none);
       backdrop-filter: var(--blur-soft);
       color: var(--muted);
       font-size: var(--text-xs, 12px);

@@ -67,14 +67,19 @@ export interface HeroBandMetric {
       justify-content: space-between;
       padding: var(--space-5) var(--space-5);
       border-radius: var(--radius-panel);
-      background: linear-gradient(
-        135deg,
-        var(--brand-1) 0%,
-        var(--brand-3) 58%,
-        var(--brand-2) 100%
-      );
+      border: 1px solid color-mix(in srgb, var(--on-primary) 22%, transparent);
+      background:
+        radial-gradient(60% 140% at 92% 0%, color-mix(in srgb, var(--on-primary) 20%, transparent), transparent 62%),
+        linear-gradient(
+          135deg,
+          var(--brand-1) 0%,
+          var(--brand-3) 58%,
+          var(--brand-2) 100%
+        );
       color: var(--on-primary);
-      box-shadow: var(--shadow-card);
+      box-shadow:
+        0 18px 38px -18px color-mix(in srgb, var(--brand-3) 60%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--on-primary) 30%, transparent);
       transition: background calc(var(--ui-dur) * 1.8) var(--ease-crisp, ease);
     }
     .hero-band__crumb { margin: 0 0 var(--space-1); opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }

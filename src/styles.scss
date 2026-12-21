@@ -133,25 +133,24 @@ body.e-light-mode .cosmic-border-beam::before {
   position: relative;
   border-radius: var(--radius-card);
   border: 1px solid var(--border-glass);
-  background: linear-gradient(
-    165deg,
-    color-mix(in srgb, var(--surface) 88%, var(--primary) 12%) 0%,
-    var(--surface) 100%
-  );
+  /* Glass with a soft glow from the card's accent so it reads against the aurora. */
+  background:
+    radial-gradient(120% 95% at 100% 0%, color-mix(in srgb, var(--kpi-accent, var(--primary)) 15%, transparent), transparent 62%),
+    linear-gradient(var(--surface-glass), var(--surface-glass));
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
   box-shadow: var(--shadow-card);
   overflow: hidden;
   transition:
-    border-color var(--dur-fast) var(--ease-crisp),
-    box-shadow var(--dur-fast) var(--ease-crisp);
+    border-color var(--ui-dur) var(--ui-ease),
+    box-shadow var(--ui-dur) var(--ui-ease),
+    transform var(--ui-dur) var(--ui-ease);
 }
 
 .bento-obsidian-panel:hover {
   border-color: var(--border-glow);
   box-shadow: var(--shadow-card-hover);
-}
-
-body.e-light-mode .bento-obsidian-panel {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--color-bg-subtle) 100%);
+  transform: translateY(-2px);
 }
 
 /* Sylva reveal: cards rise 30px from a slight tilt and settle with a soft back-ease. */
