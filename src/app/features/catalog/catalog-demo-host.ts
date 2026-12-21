@@ -2,6 +2,7 @@ import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal, type Type } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { CatalogDemoContext } from './catalog-demo.context';
 import { type CatalogDemoResolved } from './catalog-demo.resolver';
 import { CatalogDemoShell } from './catalog-demo-shell';
@@ -11,7 +12,7 @@ import { catalogEntryById } from './sf-catalog.registry';
   selector: 'app-catalog-demo-host',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CatalogDemoContext],
-  imports: [CatalogDemoShell, NgComponentOutlet, RouterLink],
+  imports: [CatalogDemoShell, NgComponentOutlet, RouterLink, PageHeadComponent],
   template: `
     @if (ctx.entry()) {
       <app-catalog-demo-shell>
@@ -25,8 +26,7 @@ import { catalogEntryById } from './sf-catalog.registry';
       </app-catalog-demo-shell>
     } @else {
       <section class="cat-unknown">
-        <h1>ไม่พบรายการนี้</h1>
-        <p>รหัสนี้ไม่มีในรีจิสทรีของแคตตาล็อก</p>
+        <app-page-head title="ไม่พบรายการนี้" description="รหัสนี้ไม่มีในรีจิสทรีของแคตตาล็อก" breadcrumb="Syncfusion" />
         <a routerLink="/catalog">กลับไปภาพรวม</a>
       </section>
     }
@@ -34,7 +34,6 @@ import { catalogEntryById } from './sf-catalog.registry';
   styles: `
     .cat-demo-note { margin: 0; color: var(--muted); }
     .cat-unknown { display: flex; flex-direction: column; gap: var(--space-2); }
-    .cat-unknown h1 { margin: 0; font-size: 24px; }
     .cat-unknown a { color: var(--primary-bright); }
   `,
 })

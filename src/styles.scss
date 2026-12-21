@@ -511,6 +511,22 @@ html[data-motion='reduce'] .liquid-indicator {
 }
 
 /*
+ * Browse-and-tweak screens (`<app-page-workspace fit>`, used by /showcase and /catalog) use a wider content
+ * column, and their routed host takes the height of the pane so the menu and the preview scroll on their own.
+ * Same thresholds as workspace-asidebar; below them the page flows and scrolls as usual.
+ */
+.shell-main:has(app-page-workspace[data-fit]) {
+  --content-max: 1680px;
+}
+
+@media (min-width: 1100px) and (min-height: 560px) {
+  .shell-main > :has(> app-page-workspace[data-fit]) {
+    display: block;
+    height: 100%;
+  }
+}
+
+/*
  * Page change, Sylva style and direction aware (--route-dir is +1 going down the menu, -1 going up):
  * the old page slips out 12px opposite to travel in 180ms, the new one glides in from 26px with expo-out.
  * Cards and KPIs run their own reveal on top.

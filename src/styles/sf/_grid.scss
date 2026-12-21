@@ -53,7 +53,8 @@
 }
 
 /* Body rows */
-.sf-grid-host .e-grid .e-content {
+.sf-grid-host .e-grid .e-content,
+.sf-grid-host .e-grid .e-gridcontent {
   background: transparent;
 }
 
@@ -136,6 +137,7 @@
 /* Toolbar and search */
 .sf-grid-host .e-grid .e-toolbar {
   background: transparent;
+  border: 0;
   border-bottom: 1px solid var(--border-glass);
 }
 

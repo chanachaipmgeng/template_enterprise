@@ -44,7 +44,7 @@ const PREVIEW_ROWS = 5;
             <p class="ui-header-sub">{{ c.description }}</p>
           </div>
 
-          <div class="pn-demo ui-glass-card">
+          <div class="pn-demo ui-panel">
             @if (c.id === 'rounded') {
               <app-pagination
                 [total]="roundedTotal"

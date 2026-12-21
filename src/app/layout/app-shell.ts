@@ -58,6 +58,7 @@ interface PillRect {
       [class.is-folded]="navFolded()"
       [class.is-booting]="booting()"
       [class.is-mobile]="viewport.isMobile()"
+      [class.is-inspecting]="appearance.inspectorOpen()"
       [attr.data-layout]="appearance.layout()"
     >
       @if (viewport.isMobile()) {
@@ -169,7 +170,7 @@ interface PillRect {
         </nav>
         <div class="shell-nav__foot" [class.is-floating]="floatingMode()">
           @if (floatingMode()) {
-            <button type="button" class="shell-foot-row" (click)="appearanceOpen.update((open) => !open)">
+            <button type="button" class="shell-foot-row" [attr.aria-expanded]="appearance.inspectorOpen()" (click)="appearance.toggleInspector()">
               <span class="e-icons e-settings" aria-hidden="true"></span>
               <span class="shell-foot-row__text">{{ appearanceOpenLabel }}</span>
             </button>
@@ -316,7 +317,7 @@ interface PillRect {
               [ariaLabel]="appearanceOpenLabel"
               [title]="appearanceOpenLabel"
               [stateMotion]="true"
-              (clicked)="appearanceOpen.update((open) => !open)"
+              (clicked)="appearance.toggleInspector()"
             />
             @if (!floatingMode()) {
               <app-sf-button
@@ -364,16 +365,26 @@ interface PillRect {
         >
           <router-outlet />
         </main>
-        <footer class="shell-footer">
-          <span class="shell-footer__brand">{{ productName }}</span>
-          <span class="shell-footer__meta">{{ footerMeta() }}</span>
-        </footer>
       </div>
     </div>
     <app-command-palette [open]="paletteOpen()" (closed)="paletteOpen.set(false)" />
-    @if (appearanceOpen()) {
-      <button type="button" class="appearance-backdrop" [attr.aria-label]="closeLabel" (click)="appearanceOpen.set(false)"></button>
-      <div class="appearance-dock" role="dialog" aria-modal="true" [attr.aria-label]="appearanceOpenLabel">
+    @if (inspectorMounted()) {
+      <button
+        type="button"
+        class="appearance-backdrop"
+        [class.is-open]="appearance.inspectorOpen()"
+        [attr.aria-label]="closeLabel"
+        [attr.tabindex]="appearance.inspectorOpen() ? 0 : -1"
+        (click)="appearance.toggleInspector(false)"
+      ></button>
+      <div
+        class="appearance-dock"
+        role="complementary"
+        [class.is-open]="appearance.inspectorOpen()"
+        [attr.aria-label]="appearanceOpenLabel"
+        [attr.aria-hidden]="appearance.inspectorOpen() ? null : 'true'"
+        [attr.inert]="appearance.inspectorOpen() ? null : ''"
+      >
         <app-appearance-panel group="shell" />
       </div>
     }
@@ -383,8 +394,9 @@ interface PillRect {
   styles: `
     :host {
       display: block;
-      height: 100dvh;
+      /* dvh last: the fallback is only for browsers without it, and 100vh would sit under a phone's address bar. */
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
     .skip-link {
@@ -1163,38 +1175,13 @@ interface PillRect {
       overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
+      /* Full-width scroll pane (so the scrollbar sits at the edge); content is centred by the inline padding. */
       padding: var(--shell-main-pad);
-      width: min(100%, var(--content-max) + var(--shell-main-pad) * 2);
-      margin-inline: auto;
+      padding-inline: max(var(--shell-main-pad), calc((100% - var(--content-max)) / 2));
       scrollbar-gutter: stable;
+      scrollbar-width: thin;
     }
     .shell-main:focus { outline: none; }
-    .shell-footer {
-      flex: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      min-height: var(--shell-footer-height);
-      padding: var(--space-2) var(--shell-main-pad);
-      border-top: 1px solid var(--line);
-      background: var(--footer-bg, color-mix(in srgb, var(--surface) 72%, transparent));
-      -webkit-backdrop-filter: var(--header-blur, none);
-      backdrop-filter: var(--header-blur, none);
-      backdrop-filter: var(--blur-soft);
-      color: var(--muted);
-      font-size: var(--text-xs, 12px);
-    }
-    .shell-footer__brand {
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .shell-footer__meta {
-      opacity: 0.85;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     .shell-backdrop {
       position: fixed;
       inset: 0;
@@ -1214,7 +1201,6 @@ interface PillRect {
       pointer-events: auto;
     }
     @media (max-width: 900px) {
-      .shell-main { width: 100%; }
       .shell-search { min-width: 0; }
       .shell-search kbd { display: none; }
       .shell-page, .shell-user__name { display: none; }
@@ -1238,8 +1224,6 @@ interface PillRect {
         width: min(var(--shell-nav-width), 86vw);
       }
       .shell-main { padding: var(--shell-main-pad-mobile); }
-      .shell-footer { padding-inline: var(--shell-main-pad-mobile); }
-      .shell-footer__meta { display: none; }
       .shell-search span:not(.e-icons) { display: none; }
       .shell-search { min-width: 36px; justify-content: center; padding: 0 var(--space-2-5); }
     }
@@ -1311,7 +1295,8 @@ export class AppShell implements AfterViewInit {
   protected readonly booting = signal(!prefersReducedMotion());
   protected readonly routeTick = signal(0);
   protected readonly paletteOpen = signal(false);
-  protected readonly appearanceOpen = signal(false);
+  /** Stays true after the first open so the inspector can animate out instead of being torn down. */
+  protected readonly inspectorMounted = signal(false);
   protected readonly supportsViewTransition =
     typeof document !== 'undefined' && typeof document.startViewTransition === 'function';
   protected readonly pillTracking = signal(false);
@@ -1389,12 +1374,6 @@ export class AppShell implements AfterViewInit {
     { initialValue: this.router.url },
   );
 
-  protected readonly footerMeta = computed(() => {
-    localeSignal();
-    const path = this.url().split('?')[0];
-    return path.startsWith('/catalog') ? t('catalogFooter') : t('footerMeta');
-  });
-
   constructor() {
     // The view transition snapshots before NavigationEnd, so the travel direction is set on start.
     this.router.events
@@ -1408,6 +1387,9 @@ export class AppShell implements AfterViewInit {
       const bootTimer = setTimeout(() => this.booting.set(false), 1300);
       this.destroyRef.onDestroy(() => clearTimeout(bootTimer));
     }
+    effect(() => {
+      if (this.appearance.inspectorOpen()) untracked(() => this.inspectorMounted.set(true));
+    });
     effect(() => {
       this.url();
       untracked(() => this.browsedOverride.set(null));
@@ -1476,8 +1458,8 @@ export class AppShell implements AfterViewInit {
     if (event.key === 'Escape' && this.mobileOpen()) {
       this.mobileOpen.set(false);
     }
-    if (event.key === 'Escape' && this.appearanceOpen()) {
-      this.appearanceOpen.set(false);
+    if (event.key === 'Escape' && this.appearance.inspectorOpen()) {
+      this.appearance.toggleInspector(false);
     }
     if (event.key === 'Escape' && this.userMenuOpen()) {
       this.userMenuOpen.set(false);

@@ -18,7 +18,7 @@ export interface RatingFeedbackResult {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RatingChoiceComponent, SfButtonComponent, SfTextAreaComponent],
   template: `
-    <section class="rf">
+    <section class="rf ui-panel">
       <div class="rf-live" aria-live="polite">
         @if (sent()) {
           <div class="rf-thanks ui-pop">
@@ -59,13 +59,7 @@ export interface RatingFeedbackResult {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .rf {
-      padding: var(--space-6);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-panel);
-      background: var(--surface-glass-strong);
-      text-align: center;
-    }
+    .rf { --panel-pad: var(--space-6); text-align: center; }
     .rf-form, .rf-thanks { display: grid; justify-items: center; gap: var(--space-3); }
     .rf-title { color: var(--ink); font-size: var(--text-lg); font-weight: 700; }
     .rf-desc { color: var(--muted); font-size: var(--text-md); }

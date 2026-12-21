@@ -9,7 +9,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
   imports: [SfButtonComponent, MotionWrapperComponent],
   template: `
     <app-motion-wrapper variant="fade-up">
-      <div class="empty" role="status">
+      <div class="empty ui-panel" role="status">
         <span class="empty__icon" [class]="iconClass()" aria-hidden="true"></span>
         <strong>{{ title() || copy().title }}</strong>
         @if (description()) {
@@ -28,13 +28,10 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       flex-direction: column;
       align-items: center;
       gap: var(--space-2, var(--space-2));
-      padding: var(--space-8) var(--space-5);
+      --panel-pad: var(--space-8) var(--space-5);
       text-align: center;
       color: var(--muted);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius-panel, 24px);
-      background: color-mix(in srgb, var(--surface) 72%, transparent);
-      box-shadow: var(--shadow-card);
+      border-style: dashed;
     }
     .empty__icon {
       width: 44px;
@@ -44,7 +41,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border-radius: var(--radius-md);
       background: color-mix(in srgb, var(--primary) 14%, transparent);
       color: var(--primary-bright, var(--primary));
-      font-size: 18px;
+      font-size: var(--text-lg);
     }
     .empty strong { color: var(--ink); font-size: var(--text-lg, 16px); }
     .empty p { margin: 0; max-width: 36ch; }

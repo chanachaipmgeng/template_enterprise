@@ -10,7 +10,13 @@
   overflow: hidden;
 }
 
+/*
+ * Every card is the same glass panel, so an app-sf-card beside an app-section-card reads as one family.
+ * KPI tiles (.kpi-stat) paint their own tinted glass in styles.scss.
+ */
+.e-card:not(.kpi-stat),
 .e-card.section-card {
+  justify-content: flex-start;
   border-radius: var(--radius-card) !important;
   background: var(--card) !important;
   border: 1px solid var(--border-glass) !important;
@@ -18,6 +24,39 @@
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
   color: var(--ink);
+}
+
+/* Header, title and body of an app-sf-card share the section-card rhythm: 16px padding, bold title, no rule. */
+.e-card:not(.section-card):not(.kpi-stat) .e-card-header {
+  padding: var(--space-4) var(--space-4) 0;
+  border: 0;
+  background: transparent;
+}
+
+.e-card:not(.section-card):not(.kpi-stat) .e-card-header .e-card-header-title {
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.e-card:not(.section-card):not(.kpi-stat) .e-card-header .e-card-sub-title {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.e-card:not(.section-card):not(.kpi-stat) .e-card-content {
+  padding: var(--space-3-5) var(--space-4) var(--space-4);
+  color: var(--ink);
+}
+
+.e-card:not(.section-card):not(.kpi-stat) .e-card-actions {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.e-card.e-card-horizontal:not(.section-card) .e-card-content {
+  padding-top: var(--space-4);
 }
 
 .e-card.section-card[data-variant='nested'] {

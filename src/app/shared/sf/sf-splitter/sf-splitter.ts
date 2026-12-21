@@ -42,7 +42,7 @@ export interface SfSplitterOptions extends Partial<SplitterModel> {
         [orientation]="resolvedOrientation()"
         [cssClass]="options().cssClass ?? ''"
         [enabled]="options().enabled ?? true"
-        [enableReversePanes]="options().enableReversePanes ?? true"
+        [enableReversePanes]="options().enableReversePanes ?? false"
         [enablePersistence]="options().enablePersistence ?? false"
         [enableHtmlSanitizer]="options().enableHtmlSanitizer ?? true"
         (resizeStart)="resizeStart.emit($event)"

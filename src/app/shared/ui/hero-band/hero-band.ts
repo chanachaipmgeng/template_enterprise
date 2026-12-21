@@ -118,7 +118,8 @@ export interface HeroBandMetric {
       letter-spacing: -0.02em;
     }
     :host-context(html[data-shell-layout='floating']) .fine { color: var(--muted); }
-    :host-context(html[data-shell-layout='floating']) .hero-band__crumb { opacity: 1; color: var(--muted); }
+    /* The floating header already shows "workspace / page", so the in-page crumb would repeat it. */
+    :host-context(html[data-shell-layout='floating']) .hero-band__crumb { display: none; }
     :host-context(html[data-shell-layout='floating']) .hero-band__badge {
       background: color-mix(in srgb, var(--primary) 16%, transparent);
       color: var(--ink);

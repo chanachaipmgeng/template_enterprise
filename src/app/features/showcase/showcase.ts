@@ -1,6 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { AppearanceService } from '../../core/appearance';
+import { ThemeService } from '../../core/theme.service';
+import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
+import { SfButtonGroupComponent, SfButtonGroupValue } from '../../shared/sf/sf-button-group/sf-button-group';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { AsideNavItem } from '../../shared/ui/workspace-asidebar/workspace-asidebar';
@@ -38,6 +42,8 @@ import {
   imports: [
     PageWorkspaceComponent,
     PageHeadComponent,
+    SfButtonComponent,
+    SfButtonGroupComponent,
     ShowcaseFormsScreen,
     ShowcaseIntakeScreen,
     ShowcaseGridScreen,
@@ -64,6 +70,7 @@ import {
   ],
   template: `
     <app-page-workspace
+      fit
       asideMode="left-nav"
       asideTitle="จอตัวอย่าง"
       asideSubtitle="หน้าจอที่ใช้จริง"
@@ -73,9 +80,26 @@ import {
       (activeNavChange)="openDemo($event)"
     >
       <div head>
-        <app-page-head title="จอตัวอย่าง" [description]="demoLabel()" breadcrumb="พื้นที่ทำงาน" />
+        <app-page-head title="จอตัวอย่าง" [description]="demoLabel()" breadcrumb="พื้นที่ทำงาน">
+          <app-sf-button-group
+            aria-label="โหมดสี"
+            [items]="themeItems"
+            [value]="theme.theme()"
+            (valueChange)="onTheme($event)"
+          />
+          <app-sf-button
+            [content]="appearance.inspectorOpen() ? 'ปิดแผงปรับแต่ง' : 'ปรับแต่งหน้าตา'"
+            variant="outline"
+            size="small"
+            iconCss="e-icons e-settings"
+            [stateMotion]="true"
+            (clicked)="appearance.toggleInspector()"
+          />
+        </app-page-head>
       </div>
-      <div main class="kit">
+      <div main>
+        @for (id of demoKey(); track id) {
+        <div class="kit ui-pop">
         @switch (demo()) {
           @case ('forms') {
             <app-showcase-forms-screen />
@@ -147,6 +171,8 @@ import {
             <app-showcase-grid-blocks-screen />
           }
         }
+        </div>
+        }
       </div>
     </app-page-workspace>
   `,
@@ -157,11 +183,25 @@ import {
 export class ShowcasePage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly theme = inject(ThemeService);
+  protected readonly appearance = inject(AppearanceService);
 
   protected readonly demo = signal(resolveShowcaseDemo(this.route.snapshot.paramMap.get('demo')));
+  /** One-item list so the screen wrapper is re-created (and replays its entrance) when the demo changes. */
+  protected readonly demoKey = computed(() => [this.demo()]);
   protected readonly demoNav: AsideNavItem[] = showcaseNavItems();
+  protected readonly themeItems = [
+    { value: 'light', text: 'สว่าง' },
+    { value: 'dark', text: 'มืด' },
+  ];
 
   constructor() {
+    // The main column scrolls on its own on desktop, so a new screen starts at the top instead of mid-way.
+    effect(() => {
+      this.demo();
+      untracked(() => this.host.nativeElement.querySelector('.ws-aside__main')?.scrollTo({ top: 0 }));
+    });
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const raw = params.get('demo');
       const id = resolveShowcaseDemo(raw);
@@ -175,6 +215,10 @@ export class ShowcasePage {
   protected openDemo(id: string): void {
     if (id === this.demo()) return;
     void this.router.navigate(['/showcase', id]);
+  }
+
+  protected onTheme(value: SfButtonGroupValue): void {
+    if (value === 'light' || value === 'dark') this.theme.applyTheme(value);
   }
 
   protected demoLabel(): string {

@@ -213,7 +213,7 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
       <app-section-card title="ส่งคำขอ" subtitle="วางข้อมูลผู้ติดต่อจากบันทึก แล้วตรวจก่อนส่ง">
         <label class="clip">
           <span class="choice-label">ข้อความจากบันทึก</span>
-          <textarea id="custom-clipboard" rows="3" [value]="clipboard()" (input)="onClipboard($event)"></textarea>
+          <textarea id="custom-clipboard" class="e-input" rows="3" [value]="clipboard()" (input)="onClipboard($event)"></textarea>
         </label>
         <app-sf-smart-paste
           [fields]="pasteFields"
@@ -237,13 +237,13 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
       <app-section-card title="ประเมิน Signal Forms" subtitle="ฟอร์มสั้นบน Angular 22 ยังไม่ย้ายฟอร์ม Syncfusion ทั้งหน้า">
         <form class="ui-grid-2" [formRoot]="evalForm" (submit)="onEvalSubmit($event)">
           <app-form-field label="ผู้ติดต่อ" hint="ต้องกรอกก่อนส่ง" [required]="true" [error]="evalContactError()" controlId="eval-contact">
-            <input id="eval-contact" autocomplete="name" [formField]="evalForm.contact" />
+            <input id="eval-contact" class="e-input" autocomplete="name" [formField]="evalForm.contact" />
           </app-form-field>
           <app-form-field label="โน้ต" hint="ไม่บังคับ" controlId="eval-note">
-            <input id="eval-note" autocomplete="off" [formField]="evalForm.note" />
+            <input id="eval-note" class="e-input" autocomplete="off" [formField]="evalForm.note" />
           </app-form-field>
           <div class="actions span-2">
-            <button type="submit" class="eval-submit">ตรวจ Signal Forms</button>
+            <button type="submit" class="e-btn e-primary">ตรวจ Signal Forms</button>
           </div>
         </form>
         <p class="fine">ผลประเมิน: {{ evalVerdict() }}</p>
@@ -259,40 +259,11 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
     .switch-line { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
     .voice { display: flex; flex-wrap: wrap; gap: var(--space-2-5); align-items: center; }
     .clip { display: flex; flex-direction: column; gap: var(--space-1-5); max-width: 480px; margin-bottom: var(--space-3); }
-    .clip textarea {
-      width: 100%;
-      box-sizing: border-box;
-      font: inherit;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-sm);
-      padding: var(--space-2) var(--space-2-5);
-    }
+    .clip textarea { width: 100%; box-sizing: border-box; }
     .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
     .fine { margin-top: var(--space-2-5); }
     .gap { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.45; }
-    input[id^='eval-'] {
-      width: 100%;
-      box-sizing: border-box;
-      min-height: 40px;
-      padding: var(--space-2) var(--space-2-5);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font: inherit;
-    }
-    .eval-submit {
-      min-height: 40px;
-      padding: var(--space-2) var(--space-3-5);
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--primary);
-      color: var(--on-primary);
-      font: inherit;
-      cursor: pointer;
-    }
+    input[id^='eval-'] { width: 100%; box-sizing: border-box; }
     @media (max-width: 800px) {
       .span-2 { grid-column: auto; }
     }

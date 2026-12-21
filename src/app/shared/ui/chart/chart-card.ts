@@ -15,7 +15,7 @@ import type { Delta } from './chart-model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SfButtonComponent, CountUpDirective],
   template: `
-    <section class="cc ui-rise" [attr.aria-label]="title()">
+    <section class="cc ui-panel ui-rise" [attr.aria-label]="title()">
       <header class="cc-head">
         <div class="cc-titles">
           <h3 class="cc-title">{{ title() }}</h3>
@@ -59,14 +59,7 @@ import type { Delta } from './chart-model';
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .cc {
-      display: grid;
-      gap: var(--space-3);
-      padding: var(--space-5) var(--space-6);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-panel);
-      background: var(--surface-glass-strong);
-    }
+    .cc { display: grid; gap: var(--space-3); }
     .cc-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
     .cc-titles { display: grid; gap: var(--space-0-5); min-width: 0; }
     .cc-title { margin: 0; color: var(--ink); font-size: var(--text-lg); font-weight: 700; }

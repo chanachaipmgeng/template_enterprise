@@ -7,7 +7,6 @@ html:root {
   --header-border: var(--line);
   --header-blur: var(--blur-glass);
   --appbar-bg: var(--surface-glass-strong);
-  --footer-bg: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 /* —— Modes —— */
@@ -214,7 +213,6 @@ html:root[data-nav-tone='wine'] {
 html:root[data-header-tone='glass'] {
   --header-bg: color-mix(in srgb, var(--paper) 62%, transparent);
   --appbar-bg: color-mix(in srgb, var(--surface) 48%, transparent);
-  --footer-bg: color-mix(in srgb, var(--surface) 40%, transparent);
   --header-blur: var(--blur-glass);
   --header-ink: var(--ink);
   --header-muted: var(--muted);
@@ -315,7 +313,8 @@ html:root[data-header-tone='ink'] .shell-search {
     box-shadow var(--dur-base) var(--ease-nordic),
     background-color var(--dur-base) var(--ease-nordic),
     opacity var(--dur-fast) var(--ease-nordic),
-    transform var(--dur-base) var(--ease-nordic);
+    transform var(--dur-base) var(--ease-nordic),
+    margin-right var(--ui-dur-layout) var(--ui-ease-layout);
 }
 
 /* Top nav stays in the layout flow but collapses to zero height, so switching layouts glides. */
@@ -507,7 +506,6 @@ html:root[data-shell-layout='floating']:is([data-header-tone='glass'], [data-hea
   --appbar-bg: transparent;
   --header-border: transparent;
   --header-blur: none;
-  --footer-bg: transparent;
 }
 
 .shell[data-layout='floating'] {
@@ -547,12 +545,6 @@ html:root[data-shell-layout='floating']:is([data-header-tone='glass'], [data-hea
   border: 0;
   box-shadow: none;
   border-radius: 0;
-}
-
-.shell[data-layout='floating'] .shell-footer {
-  border-top: 0;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 /* Header: breadcrumb on the left, avatar mark only on the right. */
@@ -698,12 +690,30 @@ html[data-motion='reduce'] .shell.is-booting * {
   animation: none !important;
 }
 
+/*
+ * Appearance inspector. On desktop (1100px and up) it docks at the right edge and the shell body makes
+ * room for it, so the page stays visible, undimmed and usable while you tweak. Below that it floats over
+ * a scrim. Both stay mounted after the first open and animate with transform and opacity only.
+ */
 .appearance-backdrop {
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-drawer) - 2);
   border: 0;
   background: color-mix(in srgb, #000 38%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--ui-dur-layout) var(--ui-ease-layout),
+    visibility 0s linear var(--ui-dur-layout);
+}
+
+.appearance-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--ui-dur-layout) var(--ui-ease-layout);
 }
 
 .appearance-dock {
@@ -714,47 +724,68 @@ html[data-motion='reduce'] .shell.is-booting * {
   width: min(420px, calc(100vw - 24px));
   max-height: calc(100dvh - 88px);
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   padding: 16px;
   border-radius: var(--radius-panel);
   border: 1px solid var(--border-glass);
   background: var(--surface-glass-strong);
   box-shadow: var(--shadow-floating);
   backdrop-filter: var(--blur-glass);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(24px);
+  transition:
+    transform var(--ui-dur-layout) var(--ui-ease-layout),
+    opacity var(--ui-dur-layout) var(--ui-ease-layout),
+    visibility 0s linear var(--ui-dur-layout);
 }
 
-@keyframes appearanceFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.appearance-dock.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    transform var(--ui-dur-layout) var(--ui-ease-layout),
+    opacity var(--ui-dur-layout) var(--ui-ease-layout);
 }
 
-@keyframes appearanceDockIn {
-  from {
+/* First open: the panel is inserted already open, so start it from the hidden pose. */
+@starting-style {
+  .appearance-dock.is-open {
     opacity: 0;
-    transform: translateX(16px);
+    transform: translateX(24px);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion='reduce']) .appearance-backdrop {
-    animation: appearanceFadeIn var(--dur-fast) var(--ease-nordic) both;
-  }
-  html:not([data-motion='reduce']) .appearance-dock {
-    animation: appearanceDockIn var(--dur-base) var(--ease-nordic) both;
+  .appearance-backdrop.is-open {
+    opacity: 0;
   }
 }
 
-html[data-motion='full'] .appearance-backdrop {
-  animation: appearanceFadeIn var(--dur-fast) var(--ease-nordic) both;
-}
+@media (min-width: 1100px) {
+  .appearance-backdrop {
+    display: none;
+  }
 
-html[data-motion='full'] .appearance-dock {
-  animation: appearanceDockIn var(--dur-base) var(--ease-nordic) both;
-}
+  .appearance-dock {
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: var(--inspector-w);
+    max-height: none;
+  }
 
+  /* The body gives up the dock's width, so content reflows beside the panel instead of hiding under it. */
+  .shell.is-inspecting .shell-body {
+    margin-right: calc(var(--inspector-w) + 24px);
+  }
+
+  .shell[data-layout='floating'].is-inspecting .shell-body {
+    margin-right: calc(var(--inspector-w) + 12px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion='full']) .shell,
   html:not([data-motion='full']) .shell-nav,
@@ -839,6 +870,7 @@ html[data-motion='reduce'] .appearance-dock {
     --ui-dur: 0ms;
     --ui-dur-press: 0ms;
     --ui-step: 0ms;
+    --ui-dur-layout: 0ms;
   }
 }
 
@@ -846,4 +878,5 @@ html[data-motion='reduce'] {
   --ui-dur: 0ms;
   --ui-dur-press: 0ms;
   --ui-step: 0ms;
+  --ui-dur-layout: 0ms;
 }

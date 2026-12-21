@@ -20,6 +20,7 @@ import {
   imports: [PageWorkspaceComponent, RouterOutlet, RouterLink, RouterLinkActive, CatalogRouteMotionDirective, SfTextboxComponent, SfChipsComponent],
   template: `
     <app-page-workspace
+      fit
       asideMode="left-nav"
       asideTitle="แคตตาล็อก"
       [asideSubtitle]="asideSubtitle"
@@ -67,7 +68,7 @@ import {
                     <span class="cat-dot" [attr.data-status]="item.status"></span>
                     <span class="cat-item__label">{{ item.label }}</span>
                     @if (item.preview) {
-                      <span class="cat-preview">Preview</span>
+                      <span class="ui-tag">Preview</span>
                     }
                   </a>
                 }
@@ -115,10 +116,6 @@ import {
     .cat-dot { width: 7px; height: 7px; border-radius: var(--radius-pill); flex: none; background: var(--muted); }
     .cat-dot[data-status='wrapped'] { background: var(--good); }
     .cat-dot[data-status='partial'] { background: var(--amber); }
-    .cat-preview {
-      flex: none; font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.04em;
-      color: #1a1400; background: var(--amber); border-radius: var(--radius-pill); padding: 1px var(--space-1);
-    }
     @media (max-width: 1099px) {
       .cat-menu { max-height: min(42vh, 360px); overflow: auto; }
     }

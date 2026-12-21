@@ -14,7 +14,7 @@ import { RatingStarsComponent } from '../rating-stars';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CountUpDirective, RatingBarsComponent, RatingStarsComponent],
   template: `
-    <section class="rsum" [attr.aria-label]="heading()">
+    <section class="rsum ui-panel" [attr.aria-label]="heading()">
       @if (heading()) {
         <h3 class="rsum-title">{{ heading() }}</h3>
       }
@@ -32,12 +32,6 @@ import { RatingStarsComponent } from '../rating-stars';
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .rsum {
-      padding: var(--space-5) var(--space-6);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-panel);
-      background: var(--surface-glass-strong);
-    }
     .rsum-title { margin: 0 0 var(--space-4); color: var(--ink); font-size: var(--text-lg); font-weight: 700; }
     .rsum-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-6); }
     .rsum-body--solo { grid-template-columns: 1fr; justify-items: center; text-align: center; }

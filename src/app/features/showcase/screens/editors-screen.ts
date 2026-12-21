@@ -181,7 +181,7 @@ const BLOCKS: readonly BlockModel[] = [
               [highlight]="true"
               (select)="onMention($event)"
             >
-              <textarea id="showcase-editors-assign" rows="4" placeholder="เช่น @มาลา ศรีสุข ช่วยส่งรูปหน้าปก"></textarea>
+              <textarea id="showcase-editors-assign" class="e-input" rows="4" placeholder="เช่น @มาลา ศรีสุข ช่วยส่งรูปหน้าปก"></textarea>
             </app-sf-mention>
             <p class="fine">กล่าวถึง: {{ mentioned() || 'ยังไม่เลือก' }}</p>
           </div>

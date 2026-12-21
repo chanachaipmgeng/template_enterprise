@@ -75,6 +75,8 @@ app-shell (auth)
 - บล็อกตาราง: `src/app/shared/ui/grid-blocks` มีโครงการ์ด เซลล์คน ปุ่มท้ายแถว ปุ่มสิทธิ์ แถบเลือกหลายแถว และบล็อกลูกค้าเป้าหมาย งานแจ้งซ่อม ใบแจ้งหนี้ ทรัพย์สิน ผลงานทีมขาย สิทธิ์การใช้งาน 6 แบบ ใช้ `app-sf-grid` ผิวกลางอยู่ที่ `src/styles/sf/_grid.scss` ดูที่ `/showcase/grid-blocks`
 - พื้นหลังและหน้า login: พื้นหลังแอปเป็นแสงออโรราเบลอ (`--atmosphere-a..d`, `--atmosphere-drift` ใน `_atmosphere.scss` และ `_semantic.scss`) ค่าเริ่มต้นของลักษณะเชลล์ (เลย์เอาต์ `inset` ส่วนหัวแบบ `glass`) อยู่ที่ `APPEARANCE_DEFAULTS` ใน `src/app/core/appearance.ts` และปุ่มคืนค่าเริ่มต้นตั้งตามนี้ เลย์เอาต์ `inset` โปร่งใสและแผงเนื้อหาเป็นกระจกฝ้า การ์ดใช้ `--surface-glass` หน้า login เป็นการ์ดกระจกกลางหน้าจอพร้อมตัวเลือกบทบาทและแอนิเมชันไล่เข้า
 - เลย์เอาต์เริ่มต้นคือ `floating` (แบบ Sylva overview) แถบข้างเป็นแผงกระจก ส่วนหัวไม่มีแถบ เนื้อหาวางบนพื้นหลังออโรราตรงๆ ท้ายแถบข้างมีแถวลักษณะหน้าจอ สวิตช์โหมดมืด และการ์ดผู้ใช้ (เมนูล็อกและออก) ส่วนหัวหน้าแบบ `app-page-head` เปลี่ยนเป็นหัวข้อทักทายใต้เส้นเน้นเมื่ออยู่ใน `floating` ค่าเริ่มต้นทั้งหมดอยู่ที่ `APPEARANCE_DEFAULTS` ใน `src/app/core/appearance.ts`
+- เชลล์ไม่มีท้ายหน้า (footer) พื้นที่เลื่อนคือ `.shell-main` เต็มความสูง หน้าที่เลือกดูและปรับแต่งไปพร้อมกัน (`/showcase`, `/catalog`) ใช้ `<app-page-workspace fit>` ให้เมนูกับเนื้อหาเลื่อนแยกกันเต็มความสูงบนเดสก์ท็อป (กว้าง ≥1100px สูง ≥560px) และให้แผงควบคุมที่ต้องอยู่ข้างตัวอย่างใช้ `position: sticky` กับ `--ws-pane-h` ส่วนแผงลักษณะหน้าจอ (`AppearanceService.inspectorOpen`) จอดชิดขวาแล้วดันเนื้อหาเข้ามา ไม่มีฉากมืดบนเดสก์ท็อป
+- การเคลื่อนไหวของเลย์เอาต์ (แผงข้าง แถบข้างพับ แผงปรับลักษณะ) ใช้โทเคน `--ui-dur-layout` กับ `--ui-ease-layout` ซึ่งโหมดลดการเคลื่อนไหวตั้งเป็น 0ms ให้เอง
 - ฟอร์มหลัก: signals คู่กับ `app-form-field`
 - ตาราง: `app-sf-grid` โหมดลูกข่ายเป็นค่าเริ่ม รายการจริงเปิด `serverPaging`
 - ยืนยันการทำลาย: `ConfirmService.ask()` ผ่าน host ในเชลล์
@@ -89,7 +91,7 @@ app-shell (auth)
   - ขนาดตัวอักษร มุมโค้ง และระยะใช้ชื่อเดียวกับโทเคน utility จึงได้ค่าชุดเดียวกัน (`text-sm`, `rounded-lg`, `leading-tight`)
   - สีของธีมใช้ได้เป็น `text-ink`, `bg-primary`, `border-line` และ `dark:` ตามคลาส `.e-dark-mode`
   - breakpoint ตรงกับ `--bp-*` (`sm` 640, `md` 900, `lg` 1100, `xl` 1280)
-- `src/styles/patterns.css` คลาสกลาง `ui-glass-card`, `ui-chip`, `ui-pill`, `ui-brand-mark`, `ui-eyebrow`, `ui-heading-1/2`, `ui-lead`, `ui-gradient-text`, `ui-stack`, `ui-cluster`, `ui-grid-2/3`, `ui-form-grid`, `ui-header-*` (บาร์ แถว กลุ่ม ชื่อ และช่องของส่วนหัวหน้า) อยู่ใน layer `utilities` จึงใช้ร่วมกับตัวปรับ `md:` `dark:` ได้ และ CSS ในคอมโพเนนต์ยังทับได้
+- `src/styles/patterns.css` คลาสกลาง `ui-glass-card`, `ui-panel`, `ui-tag`, `ui-chip`, `ui-pill`, `ui-brand-mark`, `ui-eyebrow`, `ui-heading-1/2`, `ui-lead`, `ui-gradient-text`, `ui-stack`, `ui-cluster`, `ui-grid-2/3`, `ui-form-grid`, `ui-header-*` (บาร์ แถว กลุ่ม ชื่อ และช่องของส่วนหัวหน้า) อยู่ใน layer `utilities` จึงใช้ร่วมกับตัวปรับ `md:` `dark:` ได้ และ CSS ในคอมโพเนนต์ยังทับได้
 - CSS ในคอมโพเนนต์เก็บเฉพาะส่วนที่ซับซ้อนหรือเฉพาะหน้า ค่าตัวเลขให้ใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)`
 - `npm run check:styles` กันสี hex ใหม่ใน `styles:` (ฐานเดิมอยู่ใน `scripts/style-hex-baseline.json`) และ `scripts/tokenize-styles.ps1` ใช้ปรับค่าตัวเลขเดิมเป็นโทเคนเป็นชุด
 

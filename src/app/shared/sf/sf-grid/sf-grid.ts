@@ -309,8 +309,8 @@ let nextGridId = 1;
                 <e-column
                   [field]="col.field ?? ''"
                   [headerText]="col.headerText"
-                  [width]="col.width ?? 'auto'"
-                  [minWidth]="col.minWidth ?? 60"
+                  [width]="widthOf(col)"
+                  [minWidth]="minWidthOf(col)"
                   [textAlign]="col.textAlign ?? 'Left'"
                   [format]="col.format!"
                   [type]="col.type!"
@@ -417,8 +417,10 @@ let nextGridId = 1;
       overflow: auto;
       border-radius: var(--radius-card);
       border: 1px solid var(--border-glass);
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: var(--card);
       box-shadow: var(--shadow-card);
+      -webkit-backdrop-filter: var(--blur-glass);
+      backdrop-filter: var(--blur-glass);
     }
     .sf-grid-host ::ng-deep .e-grid {
       border: 0;
@@ -717,6 +719,31 @@ export class SfGridComponent {
     }
     return items.length ? items : undefined;
   });
+
+  /**
+   * When every visible column has a fixed width the table stops short of the card and leaves a blank strip.
+   * One column (the title column, else the widest) then takes the free space and keeps its width as the minimum.
+   */
+  private readonly fillColumn = computed((): SfGridColumn | null => {
+    const visible = this.columns().filter((col) => col.visible !== false);
+    const widthOfCol = (col: SfGridColumn) => (typeof col.width === 'number' ? col.width : Number.parseFloat(String(col.width ?? '')));
+    if (!visible.length || visible.some((col) => !Number.isFinite(widthOfCol(col)))) return null;
+    // The first column may be frozen, so it never stretches.
+    const candidates = visible.slice(1).filter((col) => !col.isFrozen);
+    if (!candidates.length) return null;
+    const titled = candidates.find((col) => col.cellType === 'title-sub');
+    if (titled) return titled;
+    return candidates.reduce((widest, col) => (widthOfCol(col) > widthOfCol(widest) ? col : widest));
+  });
+
+  protected widthOf(col: SfGridColumn): number | string {
+    return col === this.fillColumn() ? 'auto' : (col.width ?? 'auto');
+  }
+
+  protected minWidthOf(col: SfGridColumn): number | string {
+    if (col === this.fillColumn()) return col.minWidth ?? col.width ?? 60;
+    return col.minWidth ?? 60;
+  }
 
   protected templateFor(col: SfGridColumn): TemplateRef<{ $implicit: object; column?: SfGridColumn }> | null {
     const key = col.templateKey ?? col.field;

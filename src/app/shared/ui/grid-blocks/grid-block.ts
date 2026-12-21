@@ -11,7 +11,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   selector: 'app-grid-block',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="gb ui-rise" [attr.aria-label]="title()">
+    <section class="gb ui-panel ui-rise" [attr.aria-label]="title()">
       <header class="gb-head">
         <div class="gb-titles">
           <h3 class="gb-title">{{ title() }}</h3>
@@ -28,14 +28,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .gb {
-      display: grid;
-      gap: var(--space-4);
-      padding: var(--space-5) var(--space-6);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-panel);
-      background: var(--surface-glass-strong);
-    }
+    .gb { display: grid; gap: var(--space-4); }
     .gb-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
     .gb-titles { display: grid; gap: var(--space-0-5); min-width: 0; }
     .gb-title { margin: 0; color: var(--ink); font-size: var(--text-lg); font-weight: 700; }

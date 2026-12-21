@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input, model, output } from '@angular/core';
 import {
   AsideNavItem,
   WorkspaceAsidebarComponent,
@@ -21,8 +21,7 @@ import {
         [asideTitle]="asideTitle()"
         [asideSubtitle]="asideSubtitle()"
         [asideWidth]="asideWidth()"
-        [chromeOffset]="chromeOffset()"
-        [lockViewport]="lockViewport()"
+        [fit]="fit()"
         [collapsible]="collapsible()"
         [defaultCollapsed]="defaultCollapsed()"
         [persistKey]="persistKey()"
@@ -50,7 +49,14 @@ import {
     .pw-kpi:has(> :only-child:empty),
     .pw-tabs:has(> :only-child:empty),
     .pw-notices:has(> :only-child:empty) { display: none; }
+    /* The routed page host gets height: 100% from styles.scss; short or narrow windows keep the flowing page. */
+    @media (min-width: 1100px) and (min-height: 560px) {
+      :host([data-fit]) { height: 100%; }
+      :host([data-fit]) .pw-shell { height: 100%; }
+      :host([data-fit]) app-workspace-asidebar { flex: 1 1 0; min-height: 0; }
+    }
   `,
+  host: { '[attr.data-fit]': 'fit() ? "" : null' },
 })
 export class PageWorkspaceComponent {
   /** `split` is the older name for a right-hand aside. */
@@ -58,8 +64,11 @@ export class PageWorkspaceComponent {
   readonly asideTitle = input('');
   readonly asideSubtitle = input('');
   readonly asideWidth = input<number | string>(280);
-  readonly chromeOffset = input('108px');
-  readonly lockViewport = input(false);
+  /**
+   * Fill the height of the page pane (desktop): the head stays put, the menu and the main column scroll on their
+   * own. For browse-and-tweak screens such as /showcase and /catalog; leave off for ordinary pages.
+   */
+  readonly fit = input(false, { transform: booleanAttribute });
   readonly collapsible = input(true);
   readonly defaultCollapsed = input(false);
   readonly persistKey = input('');

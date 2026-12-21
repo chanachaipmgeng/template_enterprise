@@ -41,8 +41,15 @@ export class AppearanceService {
   readonly paperTone = signal<PaperTone>(readChoice(PAPER_KEY, PAPER_TONES, APPEARANCE_DEFAULTS.paperTone));
   readonly headerTone = signal<HeaderTone>(readChoice(HEADER_KEY, HEADER_TONES, APPEARANCE_DEFAULTS.headerTone));
 
+  /** The appearance inspector: docked beside the page on desktop so a screen can be styled while it is on view. */
+  readonly inspectorOpen = signal(false);
+
   constructor() {
     this.applyAll();
+  }
+
+  toggleInspector(open = !this.inspectorOpen()): void {
+    this.inspectorOpen.set(open);
   }
 
   setLayout(layout: ShellLayout): void {

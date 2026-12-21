@@ -13,7 +13,7 @@ import { RatingStarsComponent } from '../rating-stars';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PersonAvatarComponent, RatingStarsComponent, SfButtonComponent],
   template: `
-    <article class="rv">
+    <article class="rv ui-panel">
       <header class="rv-head">
         <app-person-avatar [personId]="personId()" [name]="name()" [avatarUrl]="avatarUrl()" size="md" />
         <div class="rv-who">
@@ -70,10 +70,6 @@ import { RatingStarsComponent } from '../rating-stars';
     .rv {
       display: grid;
       gap: var(--space-3);
-      padding: var(--space-5);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-panel);
-      background: var(--surface-glass-strong);
     }
     .rv-head { display: flex; align-items: center; gap: var(--space-3); }
     .rv-who { display: grid; min-width: 0; flex: 1; }

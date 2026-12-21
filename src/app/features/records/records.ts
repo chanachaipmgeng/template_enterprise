@@ -75,7 +75,7 @@ import { RecordRow, RecordsStore } from './data';
           @if (viewport.isMobile()) {
             <div class="record-cards" appStagger>
               @for (row of store.filtered(); track row.id) {
-                <button type="button" class="record-card" (click)="openRecord(row)">
+                <button type="button" class="record-card ui-panel ui-motion ui-lift ui-press" (click)="openRecord(row)">
                   <span class="record-card__code">{{ row.code }}</span>
                   <strong>{{ row.title }}</strong>
                   <span class="fine">{{ row.owner }}</span>
@@ -175,25 +175,13 @@ import { RecordRow, RecordsStore } from './data';
       display: grid;
       gap: var(--space-1);
       width: 100%;
-      padding: var(--space-3-5);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-card, 18px);
-      background: var(--surface);
-      color: inherit;
-      text-align: left;
+      text-align: start;
       font: inherit;
       cursor: pointer;
-      transition: border-color 180ms var(--ease-nordic, ease), box-shadow 180ms var(--ease-nordic, ease), transform 180ms var(--ease-nordic, ease);
     }
     .record-card:hover,
-    .record-card:focus-visible {
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      :host-context(html:not([data-motion='reduce'])) .record-card:hover { transform: translateY(-1px); }
-    }
-    :host-context(html[data-motion='full']) .record-card:hover { transform: translateY(-1px); }
+    .record-card:focus-visible { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }
+    .record-card:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
     .record-card__code { font-size: var(--text-sm); color: var(--muted); }
     .record-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-3); }
   `,

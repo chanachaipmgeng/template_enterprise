@@ -16,7 +16,7 @@ export interface RatingCategory {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CountUpDirective, RatingBarsComponent, RatingStarsComponent],
   template: `
-    <section class="rcat" [attr.aria-label]="heading()">
+    <section class="rcat ui-panel" [attr.aria-label]="heading()">
       <div class="rcat-score">
         <span class="rcat-label">{{ heading() }}</span>
         <span class="rcat-number" [appCountUp]="scoreText()" [countUpDuration]="900">{{ scoreText() }}</span>
@@ -35,10 +35,6 @@ export interface RatingCategory {
       grid-template-columns: minmax(150px, 0.4fr) minmax(0, 1fr);
       align-items: center;
       gap: var(--space-6);
-      padding: var(--space-5) var(--space-6);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-panel);
-      background: var(--surface-glass-strong);
     }
     .rcat-score { display: grid; justify-items: center; gap: var(--space-1-5); text-align: center; }
     .rcat-label { color: var(--muted); font-size: var(--text-sm); font-weight: 600; }

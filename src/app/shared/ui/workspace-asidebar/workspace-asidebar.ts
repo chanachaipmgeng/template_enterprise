@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   effect,
   inject,
   input,
@@ -9,6 +10,7 @@ import {
   output,
   computed,
   signal,
+  viewChild,
 } from '@angular/core';
 import { TabScrollerDirective } from '../../motion/tab-scroller.directive';
 import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
@@ -41,10 +43,10 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       [class.ws-aside--left-nav]="resolvedMode() === 'left-nav'"
       [class.ws-aside--right]="resolvedMode() === 'right'"
       [class.ws-aside--none]="resolvedMode() === 'none'"
-      [class.is-locked]="lockViewport()"
+      [class.is-fit]="fit()"
       [class.is-collapsed]="resolvedMode() === 'right' && asideCollapsed()"
       [style.--ws-aside-w]="asideWidthCss()"
-      [style.--ws-chrome-offset]="chromeOffset()"
+      [style.--ws-pane-h]="paneHeight() ? paneHeight() + 'px' : null"
     >
       @if (resolvedMode() === 'left-nav') {
         <aside class="ws-subnav" [attr.aria-label]="asideTitle() || 'หมวดย่อย'">
@@ -87,7 +89,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
         </aside>
       }
 
-      <div class="ws-aside__main">
+      <div class="ws-aside__main" #mainPane>
         <ng-content select="[main]" />
         <ng-content />
       </div>
@@ -156,8 +158,8 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
     .ws-aside--right {
       grid-template-columns: minmax(0, 1fr) var(--ws-aside-w, 280px);
       transition:
-        grid-template-columns var(--dur-slow, 320ms) var(--ease-nordic, ease),
-        gap var(--dur-slow, 320ms) var(--ease-nordic, ease);
+        grid-template-columns var(--ui-dur-layout) var(--ui-ease-layout),
+        gap var(--ui-dur-layout) var(--ui-ease-layout);
     }
     .ws-aside--right.is-collapsed { grid-template-columns: minmax(0, 1fr) 0px; gap: 0; }
     .ws-aside--left-nav { grid-template-columns: var(--ws-aside-w, 224px) minmax(0, 1fr); }
@@ -176,10 +178,10 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       flex-direction: column;
       overflow: hidden;
       transition:
-        opacity var(--dur-base, 260ms) var(--ease-nordic, ease),
-        border-color var(--dur-base, 260ms) var(--ease-nordic, ease),
-        box-shadow var(--dur-base, 260ms) var(--ease-nordic, ease),
-        visibility var(--dur-slow, 320ms) linear;
+        opacity var(--ui-dur-layout) var(--ui-ease-layout),
+        border-color var(--ui-dur-layout) var(--ui-ease-layout),
+        box-shadow var(--ui-dur-layout) var(--ui-ease-layout),
+        visibility var(--ui-dur-layout) linear;
     }
     .ws-aside__panel.is-collapsed { opacity: 0; visibility: hidden; pointer-events: none; border-color: transparent; box-shadow: none; }
     .ws-aside__panel-head, .ws-subnav__head {
@@ -246,26 +248,64 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       .ws-aside--right .ws-aside__panel-head,
       .ws-aside--right .ws-aside__panel-body { min-width: calc(var(--ws-aside-w, 280px) - 2px); }
       /* Stick inside .shell-main (the page scrollport), not the document. */
-      .ws-aside--right:not(.is-locked) .ws-aside__panel:not(.is-collapsed),
-      .ws-aside--left-nav:not(.is-locked) .ws-subnav {
+      .ws-aside--right:not(.is-fit) .ws-aside__panel:not(.is-collapsed),
+      .ws-aside--left-nav:not(.is-fit) .ws-subnav {
         position: sticky;
         top: 0;
         align-self: start;
-        max-height: calc(
-          100dvh - var(--shell-chrome-top, 96px) - var(--shell-footer-height, 44px) - var(--shell-main-pad, 16px) * 2
-        );
+        max-height: calc(100dvh - var(--shell-chrome-top, 96px) - var(--shell-main-pad, 16px) * 2);
         overflow: auto;
         overscroll-behavior: contain;
       }
-      .ws-aside--left-nav:not(.is-locked) .ws-subnav__list {
+      .ws-aside--left-nav:not(.is-fit) .ws-subnav__list {
         flex: 1 1 auto;
         min-height: 0;
         overflow: auto;
       }
-      .ws-aside.is-locked {
-        height: calc(100dvh - var(--ws-chrome-offset, 148px));
-        max-height: calc(100dvh - var(--ws-chrome-offset, 148px));
+    }
+    /*
+     * Fit: the workspace takes exactly the height of the scroll pane (see app-page-workspace), the menu and
+     * the main column scroll on their own and the page itself never scrolls. Short or narrow windows fall
+     * back to the normal flowing page.
+     */
+    @media (min-width: 1100px) and (min-height: 560px) {
+      .ws-aside.is-fit {
+        height: 100%;
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+      }
+      /* The padding and negative margin keep card shadows inside the scrolling box, so they are not clipped. */
+      .ws-aside.is-fit .ws-aside__main {
+        min-height: 0;
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        padding: var(--space-1-5);
+        margin: calc(var(--space-1-5) * -1);
+      }
+      .ws-aside.is-fit .ws-subnav,
+      .ws-aside.is-fit .ws-aside__panel {
+        min-height: 0;
+        max-height: 100%;
         overflow: hidden;
+      }
+      .ws-aside.is-fit .ws-subnav__list {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow: hidden auto;
+        scrollbar-width: thin;
+      }
+      .ws-aside.is-fit .ws-subnav__extra {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden auto;
+        scrollbar-width: thin;
+      }
+      .ws-aside.is-fit .ws-aside__panel-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        scrollbar-width: thin;
       }
     }
     @media (max-width: 1099px) {
@@ -283,10 +323,10 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       .ws-aside--right .ws-aside__panel-body {
         max-height: 70vh;
         transition:
-          max-height var(--dur-slow, 320ms) var(--ease-nordic, ease),
-          padding var(--dur-slow, 320ms) var(--ease-nordic, ease),
-          opacity var(--dur-base, 260ms) var(--ease-nordic, ease),
-          visibility var(--dur-slow, 320ms) linear;
+          max-height var(--ui-dur-layout) var(--ui-ease-layout),
+          padding var(--ui-dur-layout) var(--ui-ease-layout),
+          opacity var(--ui-dur-layout) var(--ui-ease-layout),
+          visibility var(--ui-dur-layout) linear;
       }
       .ws-aside--right .ws-aside__panel:not(.is-mobile-expanded) .ws-aside__panel-body {
         max-height: 0;
@@ -308,8 +348,8 @@ export class WorkspaceAsidebarComponent {
   readonly asideTitle = input('');
   readonly asideSubtitle = input('');
   readonly asideWidth = input<number | string>(280);
-  readonly chromeOffset = input('108px');
-  readonly lockViewport = input(false);
+  /** Fill the height of the page pane and scroll the menu and main column separately (desktop only). */
+  readonly fit = input(false);
   readonly collapsible = input(true);
   readonly defaultCollapsed = input(false);
   readonly persistKey = input('');
@@ -318,6 +358,9 @@ export class WorkspaceAsidebarComponent {
   readonly asideCollapsed = model(false);
   readonly activeNavChange = output<string>();
 
+  /** Height of the scrolling main column in fit mode, exposed as `--ws-pane-h` so sticky side panels can size to it. */
+  protected readonly paneHeight = signal(0);
+  private readonly mainPane = viewChild<ElementRef<HTMLElement>>('mainPane');
   protected readonly mobileExpanded = signal(false);
   protected readonly resolvedMode = computed(() => (this.mode() === 'split' ? 'right' : this.mode()));
   protected readonly asideWidthCss = computed(() => {
@@ -329,6 +372,17 @@ export class WorkspaceAsidebarComponent {
   private readonly lastSavedByKey = new Map<string, boolean>();
 
   constructor() {
+    effect((onCleanup) => {
+      const pane = this.mainPane()?.nativeElement;
+      if (!pane || !this.fit() || typeof ResizeObserver === 'undefined') {
+        this.paneHeight.set(0);
+        return;
+      }
+      const observer = new ResizeObserver(() => this.paneHeight.set(pane.clientHeight));
+      observer.observe(pane);
+      onCleanup(() => observer.disconnect());
+    });
+
     effect(() => {
       const key = this.persistKey();
       const signature = `${key}|${this.defaultCollapsed()}`;

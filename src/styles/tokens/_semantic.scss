@@ -72,7 +72,6 @@ html.e-dark-mode {
   --header-border: var(--line);
   --header-blur: var(--blur-glass);
   --appbar-bg: var(--surface-glass-strong);
-  --footer-bg: color-mix(in srgb, var(--surface) 72%, transparent);
 
   --atmosphere-a: color-mix(in srgb, var(--brand-2) 22%, transparent);
   --atmosphere-b: color-mix(in srgb, var(--ai-accent) 18%, transparent);
@@ -167,7 +166,6 @@ html.e-light-mode {
   --header-border: var(--line);
   --header-blur: var(--blur-glass);
   --appbar-bg: var(--surface-glass-strong);
-  --footer-bg: color-mix(in srgb, var(--surface) 72%, transparent);
 
   --atmosphere-a: color-mix(in srgb, var(--brand-2) 26%, transparent);
   --atmosphere-b: color-mix(in srgb, var(--ai-accent) 21%, transparent);

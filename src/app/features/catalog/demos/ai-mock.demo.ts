@@ -34,7 +34,7 @@ const SUGGEST_SETTINGS: SfAiChatSettings = {
       <p>ยังไม่มีตัวห่อใน shared/sf ปุ่มด้านล่างเรียก <code>SfAiMockService</code> ซึ่งตอบจากข้อความสำเร็จรูป</p>
       <label>
         <span>ข้อความทดลอง</span>
-        <textarea rows="3" [value]="prompt()" (input)="onPrompt($event)"></textarea>
+        <textarea class="e-input" rows="3" [value]="prompt()" (input)="onPrompt($event)"></textarea>
       </label>
       <button type="button" class="e-btn e-primary" (click)="run()">ขอคำตอบจำลอง</button>
       @if (output()) {
@@ -48,13 +48,10 @@ const SUGGEST_SETTINGS: SfAiChatSettings = {
     h2, p { margin: 0; }
     p { color: var(--muted); }
     label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
-    textarea {
-      width: 100%; box-sizing: border-box; font: inherit; color: var(--ink);
-      background: var(--surface); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--space-2) var(--space-2-5);
-    }
+    textarea { width: 100%; box-sizing: border-box; }
     pre {
       margin: 0; white-space: pre-wrap; padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md);
-      background: var(--paper); color: var(--ink); font-size: var(--text-sm);
+      background: var(--surface-track); color: var(--ink); font-size: var(--text-sm);
     }
   `,
 })

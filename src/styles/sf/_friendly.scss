@@ -133,3 +133,25 @@ body.e-light-mode {
 .e-card {
   border-radius: var(--radius-card);
 }
+
+/*
+ * List view skin: transparent on the glass card, rows grow with their content (two-line templates no
+ * longer clip) and are separated by a hairline. Virtual lists keep Syncfusion's fixed row height.
+ */
+.e-listview:not(:has(.e-virtual-ul)) {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.e-listview:not(:has(.e-virtual-ul)) .e-list-item {
+  height: auto;
+  min-height: 44px;
+  padding-block: var(--space-2);
+  border-color: var(--border-glass);
+  line-height: var(--leading-snug);
+}
+
+.e-listview:not(:has(.e-virtual-ul)) .e-list-item:hover {
+  background: var(--surface-glass-hover);
+}

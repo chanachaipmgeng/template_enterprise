@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { AppearanceService } from '../../core/appearance';
 import { ThemeService } from '../../core/theme.service';
 import { SfSurfaceMotionDirective } from '../../shared/motion/sf-surface-motion';
 import { SfBadgeComponent, SfBadgeTone } from '../../shared/sf/sf-badge/sf-badge';
@@ -7,6 +8,7 @@ import { SfButtonGroupComponent, SfButtonGroupValue } from '../../shared/sf/sf-b
 import { SfCheckboxComponent } from '../../shared/sf/sf-checkbox/sf-checkbox';
 import { SfChip, SfChipsComponent } from '../../shared/sf/sf-chips/sf-chips';
 import { SfDropdownComponent } from '../../shared/sf/sf-dropdown/sf-dropdown';
+import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { CatalogDemoContext } from './catalog-demo.context';
 import {
   type CatalogStatus,
@@ -36,29 +38,35 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
     SfCheckboxComponent,
     SfChipsComponent,
     SfDropdownComponent,
+    PageHeadComponent,
   ],
   template: `
     @if (entry(); as item) {
       <article class="cat-frame">
-        <header class="cat-frame__head">
-          <div>
-            <p class="cat-frame__group">{{ groupLabel() }}</p>
-            <h1>{{ item.label }}</h1>
-            <p class="cat-frame__meta">
-              <app-sf-badge [text]="statusLabel[item.status]" [tone]="statusTone[item.status]" motion="none" />
-              @if (item.preview) {
-                <app-sf-badge text="Preview" tone="warning" motion="none" />
-              }
-              <code>{{ item.pkg }}</code>
-            </p>
-          </div>
+        <div class="cat-head">
+        <app-page-head [title]="item.label" [description]="groupLabel()" breadcrumb="Syncfusion">
           <app-sf-button-group
             aria-label="พรีวิวธีม"
             [items]="themeItems"
             [value]="theme.theme()"
             (valueChange)="onTheme($event)"
           />
-        </header>
+          <app-sf-button
+            [content]="appearance.inspectorOpen() ? 'ปิดแผงปรับแต่ง' : 'ปรับแต่งหน้าตา'"
+            variant="outline"
+            size="small"
+            iconCss="e-icons e-settings"
+            [stateMotion]="true"
+            (clicked)="appearance.toggleInspector()"
+          />
+        </app-page-head>
+        <p class="cat-frame__meta">
+          <app-sf-badge [text]="statusLabel[item.status]" [tone]="statusTone[item.status]" motion="none" />
+          @if (item.preview) {
+            <app-sf-badge text="Preview" tone="warning" motion="none" />
+          }
+          <code>{{ item.pkg }}</code>
+        </p>
 
         @if (!item.pkgVerified && item.pkgNote) {
           <p class="cat-note">{{ item.pkgNote }}</p>
@@ -68,13 +76,16 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
         } @else if (item.adHoc) {
           <p class="cat-path">ใช้แบบกระจัดกระจาย <code>{{ item.adHoc }}</code></p>
         }
+        </div>
 
-        <section class="cat-stage" appSfSurfaceMotion [attr.data-theme]="theme.theme()" aria-label="ตัวอย่างสด">
+        <section class="cat-stage ui-panel" appSfSurfaceMotion [attr.data-theme]="theme.theme()" aria-label="ตัวอย่างสด">
           <ng-content />
         </section>
 
+        <div class="cat-side">
+        <div class="cat-controls">
         @if (item.toggles.length) {
-          <section class="cat-panel" aria-label="ตัวเลือกฟีเจอร์">
+          <section class="cat-panel ui-panel" aria-label="ตัวเลือกฟีเจอร์">
             <h2>ฟีเจอร์ที่เปิดได้</h2>
             <p class="fine">
               @if (hasOptionToggles()) {
@@ -109,15 +120,16 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
             </div>
           </section>
         }
+        </div>
 
         @if (planned().length) {
-          <section class="cat-panel">
+          <section class="cat-planned cat-panel ui-panel">
             <h2>{{ item.toggles.length ? 'ฟีเจอร์ที่ยังไม่ผูกกับตัวห่อ' : 'ฟีเจอร์ในรีจิสทรี' }}</h2>
             <app-sf-chips [chips]="plannedChips()" selection="None" motion="none" />
           </section>
         }
 
-        <section class="cat-panel">
+        <section class="cat-usage cat-panel ui-panel">
           <div class="cat-snippet__bar">
             <h2>วิธีใช้</h2>
             <app-sf-button
@@ -133,70 +145,81 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
           }
           <pre class="cat-snippet"><code>{{ snippet() }}</code></pre>
         </section>
+        </div>
       </article>
     }
   `,
   styles: `
-    :host { display: block; min-width: 0; }
-    .cat-frame { display: flex; flex-direction: column; gap: var(--space-3-5); min-width: 0; }
-    .cat-frame__head { display: flex; justify-content: space-between; gap: var(--space-4); align-items: flex-start; }
-    .cat-frame__group { margin: 0 0 var(--space-1); font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-    h1 { margin: 0; font-size: var(--text-2xl); line-height: 1.15; }
+    :host { display: block; min-width: 0; container-type: inline-size; }
+    /*
+     * Controls stay in view while the preview scrolls (desktop fit pane; elsewhere the page flows normally).
+     * Narrow pane: head, then a controls strip that sticks to the top, then the preview, then usage.
+     * Wide pane: the preview takes the left column and a sticky side column holds controls and usage.
+     */
+    .cat-frame { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+    .cat-head, .cat-controls { display: flex; flex-direction: column; min-width: 0; }
+    .cat-head { gap: var(--space-2-5); }
+    .cat-controls { gap: var(--space-3); }
+    .cat-controls:empty { display: none; }
+    .cat-side { display: contents; }
+    .cat-controls { order: 1; }
+    .cat-stage { order: 2; }
+    .cat-planned { order: 3; }
+    .cat-usage { order: 4; }
+    @media (min-width: 1100px) and (min-height: 560px) {
+      .cat-controls {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        max-height: calc(var(--ws-pane-h, 100dvh) * 0.4);
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+      .cat-controls .fine { display: none; }
+    }
+    @container (min-width: 900px) {
+      .cat-frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; }
+      .cat-head { grid-column: 1 / -1; }
+      .cat-stage { grid-column: 1; grid-row: 2; }
+      .cat-side { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; grid-column: 2; grid-row: 2; }
+      .cat-controls { order: 0; }
+      .cat-planned, .cat-usage { order: 0; }
+      .cat-controls .fine { display: block; }
+    }
+    @media (min-width: 1100px) and (min-height: 560px) {
+      @container (min-width: 900px) {
+        .cat-side {
+          position: sticky;
+          top: 0;
+          max-height: calc(var(--ws-pane-h, 100dvh) - var(--space-3));
+          overflow: hidden auto;
+          overscroll-behavior: contain;
+          scrollbar-width: thin;
+        }
+        .cat-controls { position: static; max-height: none; overflow: visible; }
+      }
+    }
     h2 { margin: 0; font-size: var(--text-md); }
-    .cat-frame__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0; }
+    .cat-frame__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
     .cat-frame__meta code, .cat-path code, .cat-note code { font-size: var(--text-sm); }
-    .cat-status, .cat-preview {
-      display: inline-flex; align-items: center; border-radius: var(--radius-pill);
-      padding: var(--space-0-5) var(--space-2); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.02em;
-    }
-    .cat-status[data-status='wrapped'] { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
-    .cat-status[data-status='partial'] { color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); }
-    .cat-status[data-status='missing'] { color: var(--muted); background: var(--surface-track); }
-    .cat-preview { color: #1a1400; background: #ffe14a; }
-    .cat-theme { display: inline-flex; padding: var(--space-1); border-radius: var(--radius-pill); border: 1px solid var(--border-glass); background: var(--surface-track); }
-    .cat-theme button {
-      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-sm); font-weight: 700;
-      padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-pill); cursor: pointer;
-    }
-    .cat-theme button.is-active { background: var(--primary); color: var(--on-primary); }
     .cat-note, .cat-path { margin: 0; font-size: var(--text-sm); color: var(--muted); }
-    .cat-stage {
-      min-height: 160px; padding: var(--space-4); border-radius: var(--radius-card);
-      border: 1px solid var(--border-glass); background: color-mix(in srgb, var(--surface) 88%, transparent);
-      box-shadow: var(--shadow-card); overflow: auto;
-    }
-    .cat-stage[data-theme='light'] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 35%, transparent); }
-    .cat-panel {
-      display: flex; flex-direction: column; gap: var(--space-2-5); padding: var(--space-3-5);
-      border-radius: var(--radius-card); border: 1px solid var(--border-glass); background: var(--surface-glass);
-    }
+    .cat-stage { min-height: 160px; overflow: auto; }
+    .cat-stage[data-theme='light'] { box-shadow: var(--shadow-card), inset 0 0 0 1px color-mix(in srgb, var(--amber) 35%, transparent); }
+    .cat-panel { display: flex; flex-direction: column; gap: var(--space-2-5); }
     .cat-toggles { display: flex; flex-wrap: wrap; gap: var(--space-2-5) var(--space-3-5); }
-    .cat-check, .cat-field { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink); }
-    .cat-field { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
-    .cat-field select, .cat-check input { accent-color: var(--primary); }
-    .cat-field select {
-      min-width: 140px; font: inherit; color: var(--ink); background: var(--surface);
-      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: var(--space-1-5) var(--space-2);
-    }
-    .cat-chips { display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
-    .cat-chips li {
-      padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--muted);
-      border: 1px solid var(--border-glass); background: var(--surface-track);
-    }
+    .cat-field { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); font-size: var(--text-sm); color: var(--ink); }
     .cat-snippet__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
     .cat-snippet {
       margin: 0; padding: var(--space-3); overflow: auto; border-radius: var(--radius-md);
-      background: var(--paper); color: var(--ink); font-size: var(--text-sm); line-height: 1.5;
-    }
-    @media (max-width: 720px) {
-      .cat-frame__head { flex-direction: column; }
-      h1 { font-size: 22px; }
+      background: var(--surface-track); color: var(--ink); font-size: var(--text-sm); line-height: var(--leading-snug);
     }
   `,
 })
 export class CatalogDemoShell {
   protected readonly ctx = inject(CatalogDemoContext);
   protected readonly theme = inject(ThemeService);
+  protected readonly appearance = inject(AppearanceService);
   protected readonly statusLabel = STATUS_LABEL;
   protected readonly statusTone = STATUS_TONE;
   protected readonly themeItems = [

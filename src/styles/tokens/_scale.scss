@@ -73,6 +73,11 @@
   --ui-ease: var(--ease-crisp);
   /* Delay between siblings of ui-rise; each sibling sets --i to its index. */
   --ui-step: 60ms;
+  /* Layout motion (inspector dock, panel and aside reflow, fit panes). Reduced motion sets --ui-dur-layout to 0ms. */
+  --ui-dur-layout: var(--dur-slow);
+  --ui-ease-layout: var(--ease-sylva);
+  /* Width of the docked appearance inspector (desktop). */
+  --inspector-w: 380px;
 
   /* Layout */
   --shell-nav-width: 244px;
@@ -86,9 +91,8 @@
   --shell-main-pad: var(--space-4);
   --shell-main-pad-mobile: var(--space-3);
   --shell-aside-width: 300px;
-  /* App chrome outside the scrolling main pane (appbar + tabs + footer). */
+  /* App chrome outside the scrolling main pane (appbar + tabs). */
   --shell-chrome-top: 96px;
-  --shell-footer-height: 44px;
   --bp-sm: 640px;
   --bp-md: 900px;
   --bp-lg: 1100px;
