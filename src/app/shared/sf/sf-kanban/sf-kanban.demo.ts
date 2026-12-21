@@ -75,9 +75,9 @@ const CARDS: SfKanbanCard[] = [
     </ng-template>
   `,
   styles: `
-    .card { display: grid; gap: 4px; padding: 2px 0; }
-    .card p { margin: 0; color: var(--muted); font-size: 12px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .card { display: grid; gap: var(--space-1); padding: var(--space-0-5) 0; }
+    .card p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfKanbanCatalogDemo {

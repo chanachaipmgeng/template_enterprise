@@ -29,13 +29,13 @@ export interface BreadcrumbItem {
     .crumb ol {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--space-1-5);
       list-style: none;
       margin: 0;
       padding: 0;
       font-size: var(--text-sm, 12px);
     }
-    .crumb li { display: inline-flex; align-items: center; gap: 6px; }
+    .crumb li { display: inline-flex; align-items: center; gap: var(--space-1-5); }
     .crumb li:not(:last-child)::after { content: '/'; opacity: 0.7; }
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; }

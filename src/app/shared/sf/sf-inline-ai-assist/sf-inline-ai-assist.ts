@@ -85,22 +85,22 @@ const DEFAULT_COMMANDS: readonly SfInlineAiCommand[] = [
   `,
   styles: `
     :host { display: block; }
-    .sf-inline-ai { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .sf-inline-ai__gap { margin: 0; font-size: 12px; color: var(--muted); }
+    .sf-inline-ai { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+    .sf-inline-ai__gap { margin: 0; font-size: var(--text-sm); color: var(--muted); }
     .sf-inline-ai__popup {
       position: fixed; z-index: 20; width: min(360px, calc(100vw - 16px));
-      display: flex; flex-direction: column; gap: 8px; padding: 12px;
+      display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3);
       border-radius: var(--radius-sm); border: 1px solid var(--border-glass);
       background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink);
     }
-    .sf-inline-ai__commands { display: flex; flex-wrap: wrap; gap: 6px; }
-    .sf-inline-ai__prompt { display: flex; gap: 6px; }
+    .sf-inline-ai__commands { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
+    .sf-inline-ai__prompt { display: flex; gap: var(--space-1-5); }
     .sf-inline-ai__prompt input {
       flex: 1; min-width: 0; font: inherit; color: var(--ink); background: var(--paper);
-      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 6px 8px;
+      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: var(--space-1-5) var(--space-2);
     }
-    .sf-inline-ai__responses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow: auto; }
-    .sf-inline-ai__responses p { margin: 2px 0 0; font-size: 13px; }
+    .sf-inline-ai__responses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); max-height: 180px; overflow: auto; }
+    .sf-inline-ai__responses p { margin: var(--space-0-5) 0 0; font-size: var(--text-sm); }
     .sf-visually-hidden {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

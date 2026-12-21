@@ -95,15 +95,15 @@ const TAGS: readonly SfChip[] = [
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .surface { display: grid; gap: 14px; }
-    .strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .filters { margin-top: 12px; }
-    .stack { display: grid; gap: 10px; justify-items: start; }
-    .owner-row, .skel { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-    .owner-photo { width: 40px; height: 40px; border-radius: 999px; object-fit: cover; }
+    .surface { display: grid; gap: var(--space-3-5); }
+    .strip { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+    .filters { margin-top: var(--space-3); }
+    .stack { display: grid; gap: var(--space-2-5); justify-items: start; }
+    .owner-row, .skel { display: flex; align-items: center; gap: var(--space-2-5); margin-top: var(--space-3); }
+    .owner-photo { width: 40px; height: 40px; border-radius: var(--radius-pill); object-fit: cover; }
     .avatar-skel { width: 40px; flex: none; }
-    .skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; }
-    .fine { margin: 8px 0 0; }
+    .skel-copy { display: grid; gap: var(--space-2); flex: 1; min-width: 0; }
+    .fine { margin: var(--space-2) 0 0; }
   `,
 })
 export class ShowcaseSurfaceScreen {

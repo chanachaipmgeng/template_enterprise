@@ -48,13 +48,13 @@ export type SectionCardVariant = 'panel' | 'nested';
     .section-card-head {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--space-3);
       align-items: flex-start;
-      padding: 16px 16px 0;
+      padding: var(--space-4) var(--space-4) 0;
     }
-    .section-card-title { font-weight: 700; font-size: 16px; }
-    .section-card-actions { display: flex; gap: 8px; align-items: center; }
-    .section-card-body { padding: 14px 16px 16px; }
+    .section-card-title { font-weight: 700; font-size: var(--text-lg); }
+    .section-card-actions { display: flex; gap: var(--space-2); align-items: center; }
+    .section-card-body { padding: var(--space-3-5) var(--space-4) var(--space-4); }
   `,
 })
 export class SectionCardComponent {

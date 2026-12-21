@@ -58,7 +58,7 @@ import { SfTextAreaComponent, SfTextAreaOptions } from './sf-textarea';
   `,
   styles: `
     .field { max-width: 480px; }
-    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
     .row .field { flex: 1 1 200px; }
   `,
 })

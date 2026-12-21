@@ -138,55 +138,55 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .cat-frame { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .cat-frame__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-    .cat-frame__group { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-    h1 { margin: 0; font-size: 28px; line-height: 1.15; }
-    h2 { margin: 0; font-size: 14px; }
-    .cat-frame__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
-    .cat-frame__meta code, .cat-path code, .cat-note code { font-size: 12px; }
+    .cat-frame { display: flex; flex-direction: column; gap: var(--space-3-5); min-width: 0; }
+    .cat-frame__head { display: flex; justify-content: space-between; gap: var(--space-4); align-items: flex-start; }
+    .cat-frame__group { margin: 0 0 var(--space-1); font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 0; font-size: var(--text-2xl); line-height: 1.15; }
+    h2 { margin: 0; font-size: var(--text-md); }
+    .cat-frame__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0; }
+    .cat-frame__meta code, .cat-path code, .cat-note code { font-size: var(--text-sm); }
     .cat-status, .cat-preview {
-      display: inline-flex; align-items: center; border-radius: 999px;
-      padding: 2px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; border-radius: var(--radius-pill);
+      padding: var(--space-0-5) var(--space-2); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.02em;
     }
     .cat-status[data-status='wrapped'] { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
     .cat-status[data-status='partial'] { color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, transparent); }
     .cat-status[data-status='missing'] { color: var(--muted); background: var(--surface-track); }
     .cat-preview { color: #1a1400; background: #ffe14a; }
-    .cat-theme { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border-glass); background: var(--surface-track); }
+    .cat-theme { display: inline-flex; padding: var(--space-1); border-radius: var(--radius-pill); border: 1px solid var(--border-glass); background: var(--surface-track); }
     .cat-theme button {
-      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-sm); font-weight: 700;
+      padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-pill); cursor: pointer;
     }
-    .cat-theme button.is-active { background: var(--primary); color: #fff; }
-    .cat-note, .cat-path { margin: 0; font-size: 13px; color: var(--muted); }
+    .cat-theme button.is-active { background: var(--primary); color: var(--on-primary); }
+    .cat-note, .cat-path { margin: 0; font-size: var(--text-sm); color: var(--muted); }
     .cat-stage {
-      min-height: 160px; padding: 16px; border-radius: var(--radius-card);
+      min-height: 160px; padding: var(--space-4); border-radius: var(--radius-card);
       border: 1px solid var(--border-glass); background: color-mix(in srgb, var(--surface) 88%, transparent);
       box-shadow: var(--shadow-card); overflow: auto;
     }
     .cat-stage[data-theme='light'] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 35%, transparent); }
     .cat-panel {
-      display: flex; flex-direction: column; gap: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: var(--space-2-5); padding: var(--space-3-5);
       border-radius: var(--radius-card); border: 1px solid var(--border-glass); background: var(--surface-glass);
     }
-    .cat-toggles { display: flex; flex-wrap: wrap; gap: 10px 14px; }
-    .cat-check, .cat-field { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
-    .cat-field { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cat-toggles { display: flex; flex-wrap: wrap; gap: var(--space-2-5) var(--space-3-5); }
+    .cat-check, .cat-field { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink); }
+    .cat-field { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
     .cat-field select, .cat-check input { accent-color: var(--primary); }
     .cat-field select {
       min-width: 140px; font: inherit; color: var(--ink); background: var(--surface);
-      border: 1px solid var(--border-glass); border-radius: 10px; padding: 6px 8px;
+      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: var(--space-1-5) var(--space-2);
     }
-    .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .cat-chips { display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
     .cat-chips li {
-      padding: 4px 8px; border-radius: 999px; font-size: 12px; color: var(--muted);
+      padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--muted);
       border: 1px solid var(--border-glass); background: var(--surface-track);
     }
-    .cat-snippet__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cat-snippet__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
     .cat-snippet {
-      margin: 0; padding: 12px; overflow: auto; border-radius: 12px;
-      background: var(--paper); color: var(--ink); font-size: 12.5px; line-height: 1.5;
+      margin: 0; padding: var(--space-3); overflow: auto; border-radius: var(--radius-md);
+      background: var(--paper); color: var(--ink); font-size: var(--text-sm); line-height: 1.5;
     }
     @media (max-width: 720px) {
       .cat-frame__head { flex-direction: column; }

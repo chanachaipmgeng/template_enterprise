@@ -94,14 +94,14 @@ const RULES: SfFormRules = {
     </div>
   `,
   styles: `
-    .valid-demo { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+    .valid-demo { display: flex; flex-direction: column; gap: var(--space-3); max-width: 480px; }
     .valid-demo__note,
-    .valid-demo__status { margin: 0; color: var(--muted); font-size: 13px; }
+    .valid-demo__status { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     input {
       width: 100%; box-sizing: border-box; font: inherit; color: var(--ink);
-      background: var(--surface); border: 1px solid var(--border-glass); border-radius: 10px; padding: 8px 10px;
+      background: var(--surface); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-2-5);
     }
-    .valid-demo__actions { display: flex; gap: 8px; }
+    .valid-demo__actions { display: flex; gap: var(--space-2); }
   `,
 })
 export class SfFormValidatorDemo {

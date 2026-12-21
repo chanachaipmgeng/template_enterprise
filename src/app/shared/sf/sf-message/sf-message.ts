@@ -44,8 +44,8 @@ export interface SfMessageOptions {
   styles: `
     :host { display: block; }
     :host ::ng-deep .sf-msg--compact.e-message {
-      padding: 6px 12px;
-      font-size: 12.5px;
+      padding: var(--space-1-5) var(--space-3);
+      font-size: var(--text-sm);
     }
   `,
 })

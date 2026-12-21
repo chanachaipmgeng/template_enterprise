@@ -90,7 +90,7 @@ const ACTIVITY: Record<string, SfTimelineItem[]> = {
             />
           }
         </div>
-        <div class="people-grid">
+        <div class="ui-grid-3 people-grid">
           @for (person of people; track person.id) {
             <app-profile-card
               variant="card"
@@ -167,47 +167,47 @@ const ACTIVITY: Record<string, SfTimelineItem[]> = {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .directory { display: grid; gap: 14px; }
-    .avatar-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .directory { display: grid; gap: var(--space-3-5); }
+    .avatar-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .person-pick {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: var(--space-1-5);
       min-width: 96px;
-      padding: 8px;
+      padding: var(--space-2);
       border: 1px solid transparent;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       background: transparent;
       color: inherit;
       font: inherit;
       cursor: pointer;
     }
-    .person-pick span { font-size: 12px; text-align: center; }
+    .person-pick span { font-size: var(--text-sm); text-align: center; }
     .person-pick.is-on {
       border-color: var(--border-glass, #d7dbe7);
       background: var(--paper, transparent);
     }
-    .people-stack { display: grid; gap: 8px; margin-top: 12px; }
-    .people-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+    .people-stack { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+    .people-grid { margin: var(--space-3) 0; }
     .profile-split {
       display: grid;
       grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-      gap: 12px;
+      gap: var(--space-3);
       align-items: start;
     }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: var(--space-2-5); align-items: center; }
     .work-box {
       display: inline-flex;
       align-items: center;
       min-height: 32px;
-      padding: 0 12px;
+      padding: 0 var(--space-3);
       border: 1px solid var(--border-glass, #d7dbe7);
-      border-radius: 8px;
+      border-radius: var(--radius-xs);
     }
-    p { margin: 8px 0 0; }
+    p { margin: var(--space-2) 0 0; }
     @media (max-width: 800px) {
-      .people-grid, .profile-split { grid-template-columns: 1fr; }
+      .profile-split { grid-template-columns: 1fr; }
     }
   `,
 })

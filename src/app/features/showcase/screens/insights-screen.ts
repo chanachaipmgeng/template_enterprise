@@ -288,11 +288,11 @@ const LOAD_SERIES = loadSeries(40);
     </div>
   `,
   styles: `
-    :host { display: grid; gap: 14px; min-width: 0; }
-    .split, .mosaic { display: grid; gap: 14px; min-width: 0; align-items: start; }
+    :host { display: grid; gap: var(--space-3-5); min-width: 0; }
+    .split, .mosaic { display: grid; gap: var(--space-3-5); min-width: 0; align-items: start; }
     .split { grid-template-columns: 1.05fr 0.95fr; }
     .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .range-note, .gap { margin-top: 8px; }
+    .range-note, .gap { margin-top: var(--space-2); }
     @media (max-width: 980px) {
       .split, .mosaic { grid-template-columns: 1fr; }
     }

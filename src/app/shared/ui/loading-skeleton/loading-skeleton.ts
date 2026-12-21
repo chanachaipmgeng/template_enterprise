@@ -16,7 +16,7 @@ export type LoadingSkeletonVariant = 'line' | 'card' | 'table';
     </div>
   `,
   styles: `
-    .skel { display: flex; flex-direction: column; gap: 8px; }
+    .skel { display: flex; flex-direction: column; gap: var(--space-2); }
     .visually-hidden {
       position: absolute;
       width: 1px;

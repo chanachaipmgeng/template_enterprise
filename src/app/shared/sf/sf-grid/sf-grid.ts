@@ -425,31 +425,31 @@ let nextGridId = 1;
     }
     .sf-grid-host[data-density='compact'] ::ng-deep .e-grid .e-rowcell,
     .sf-grid-host[data-density='compact'] ::ng-deep .e-grid .e-headercell {
-      padding-top: 6px !important;
-      padding-bottom: 6px !important;
-      font-size: 12.5px;
+      padding-top: var(--space-1-5) !important;
+      padding-bottom: var(--space-1-5) !important;
+      font-size: var(--text-sm);
     }
     .sf-grid-host[data-density='comfortable'] ::ng-deep .e-grid .e-rowcell {
-      padding-top: 13px !important;
-      padding-bottom: 13px !important;
+      padding-top: var(--space-3) !important;
+      padding-bottom: var(--space-3) !important;
     }
-    .sf-grid-progress { display: flex; align-items: center; gap: 8px; min-width: 84px; }
-    .sf-grid-progress__val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 12.5px; min-width: 36px; text-align: right; }
+    .sf-grid-progress { display: flex; align-items: center; gap: var(--space-2); min-width: 84px; }
+    .sf-grid-progress__val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--text-sm); min-width: 36px; text-align: right; }
     .sf-grid-progress__track { flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--surface-track); overflow: hidden; }
     .sf-grid-progress__fill { display: block; height: 100%; border-radius: var(--radius-pill); }
     .sf-grid-metric { font-variant-numeric: tabular-nums; font-weight: 600; }
     .sf-grid-muted { color: var(--muted); }
-    .sf-grid-date { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+    .sf-grid-date { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
     .sf-grid-code {
       display: inline-block;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      padding: 2px 6px;
+      padding: var(--space-0-5) var(--space-1-5);
       border-radius: var(--radius-xs);
       font-family: ui-monospace, monospace;
-      font-size: 12px;
+      font-size: var(--text-sm);
       background: rgba(148, 163, 184, 0.14);
       color: var(--ink);
       text-decoration: none;
@@ -458,8 +458,8 @@ let nextGridId = 1;
     .sf-grid-ext-link {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 13px;
+      gap: var(--space-1);
+      font-size: var(--text-sm);
       font-weight: 500;
       color: var(--primary-bright);
       text-decoration: none;
@@ -467,17 +467,17 @@ let nextGridId = 1;
     .sf-grid-bool {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
+      gap: var(--space-1);
+      padding: var(--space-0-5) var(--space-2);
       border-radius: var(--radius-pill);
-      font-size: 12px;
+      font-size: var(--text-sm);
       font-weight: 600;
     }
     .sf-grid-bool.is-true { background: rgba(16, 185, 129, 0.14); color: var(--good); }
     .sf-grid-bool.is-false { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
     .sf-grid-title-sub { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .sf-grid-title-sub__main { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sf-grid-title-sub__sub { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sf-grid-title-sub__sub { font-size: var(--text-sm); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   `,
 })
 export class SfGridComponent {

@@ -61,11 +61,11 @@ let pasteSeq = 0;
   `,
   styles: `
     :host { display: block; }
-    .sf-smart-paste { display: flex; flex-direction: column; gap: 10px; max-width: 480px; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink); }
+    .sf-smart-paste { display: flex; flex-direction: column; gap: var(--space-2-5); max-width: 480px; }
+    label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--ink); }
     input {
       font: inherit; color: var(--ink); background: var(--surface);
-      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 8px 10px;
+      border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-2-5);
     }
   `,
 })

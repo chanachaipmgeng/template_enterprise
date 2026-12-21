@@ -54,7 +54,7 @@ const BOUND = [
   `,
   styles: `
     :host { display: block; width: 100%; }
-    .sf-count { margin: 4px 0 0; text-align: end; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .sf-count { margin: var(--space-1) 0 0; text-align: end; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
   `,
 })
 export class SfTextAreaComponent {

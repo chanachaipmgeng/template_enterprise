@@ -211,17 +211,17 @@ const DIAL: readonly SfSpeedDialItem[] = [
     </app-section-card>
   `,
   styles: `
-    :host { display: grid; gap: 14px; min-width: 0; }
-    .chrome { display: grid; gap: 8px; min-width: 0; }
+    :host { display: grid; gap: var(--space-3-5); min-width: 0; }
+    .chrome { display: grid; gap: var(--space-2); min-width: 0; }
     .mark {
       display: inline-grid;
       place-items: center;
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: var(--primary-bright, #3154cc);
-      color: #fff;
-      font-size: 12px;
+      border-radius: var(--radius-xs);
+      background: var(--primary-bright, var(--brand-2));
+      color: var(--on-primary);
+      font-size: var(--text-sm);
       font-weight: 700;
     }
     .frame {
@@ -230,16 +230,16 @@ const DIAL: readonly SfSpeedDialItem[] = [
       height: 640px;
       overflow: hidden;
       border: 1px solid var(--border-glass);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
     }
-    .tree-pad { padding: 8px 4px; }
+    .tree-pad { padding: var(--space-2) var(--space-1); }
     .pane {
       flex: 1;
       min-width: 0;
-      padding: 12px;
+      padding: var(--space-3);
       overflow: auto;
       display: grid;
-      gap: 12px;
+      gap: var(--space-3);
       align-content: start;
     }
   `,

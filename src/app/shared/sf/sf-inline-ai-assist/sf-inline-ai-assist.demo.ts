@@ -40,10 +40,10 @@ const SHORT_COMMANDS: readonly SfInlineAiCommand[] = [
     </div>
   `,
   styles: `
-    .inline-demo { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
-    .inline-demo__gap { margin: 0; color: var(--muted); font-size: 13px; }
+    .inline-demo { display: flex; flex-direction: column; gap: var(--space-2-5); max-width: 640px; }
+    .inline-demo__gap { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .inline-demo__target {
-      margin: 0; padding: 12px; border-radius: 12px;
+      margin: 0; padding: var(--space-3); border-radius: var(--radius-md);
       border: 1px dashed var(--border-glass); background: var(--paper);
     }
   `,

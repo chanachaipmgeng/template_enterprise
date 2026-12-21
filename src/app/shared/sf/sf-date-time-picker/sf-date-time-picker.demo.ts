@@ -65,7 +65,7 @@ import { SF_DATETIMEPICKER_MASK_PROVIDERS, SfDateTimePickerComponent } from './s
   `,
   styles: `
     .field { max-width: 280px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfDateTimePickerDemo {

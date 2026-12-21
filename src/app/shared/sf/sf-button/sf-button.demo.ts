@@ -51,8 +51,8 @@ const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: str
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ButtonCatalogDemo {

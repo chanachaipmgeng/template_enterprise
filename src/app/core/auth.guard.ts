@@ -6,7 +6,7 @@ import { SessionService } from './session';
 export const authGuard: CanMatchFn = (_route, segments, snapshot) => {
   const session = inject(SessionService);
   const router = inject(Router);
-  if (session.signedIn()) {
+  if (session.signedIn() && !session.locked()) {
     return true;
   }
   const path = `/${segments.map((segment) => segment.path).join('/')}`;
@@ -14,5 +14,5 @@ export const authGuard: CanMatchFn = (_route, segments, snapshot) => {
     .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(snapshot.queryParamMap.get(key) ?? '')}`)
     .join('&');
   const returnUrl = safeReturnUrl(query ? `${path}?${query}` : path);
-  return router.createUrlTree(['/login'], { queryParams: { returnUrl } });
+  return router.createUrlTree([session.locked() ? '/locked' : '/login'], { queryParams: { returnUrl } });
 };

@@ -56,7 +56,7 @@ const BOUND = [
   `,
   styles: `
     :host { display: inline-block; }
-    .sf-speech-fallback { font-size: 13px; }
+    .sf-speech-fallback { font-size: var(--text-sm); }
   `,
 })
 export class SfSpeechToTextComponent {

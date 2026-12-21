@@ -20,6 +20,7 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'board', label: 'กระดานงาน', description: 'ลากการ์ดตามสถานะ', icon: 'e-icons e-copy' },
   { id: 'schedule', label: 'ปฏิทิน', description: 'ปฏิทินและนัดหมาย', icon: 'e-icons e-clock' },
   { id: 'plan', label: 'แผนงาน', description: 'แกนต์ ต้นไม้งาน และผังส่งต่อ', icon: 'e-icons e-day' },
+  { id: 'orgchart', label: 'ผังองค์กร', description: 'ผังสายงานค้นหาและจัดทิศทางได้', icon: 'e-icons e-people' },
   { id: 'kpi', label: 'ตัวชี้วัด', description: 'แดชบอร์ดตัวเลขปฏิบัติการ', icon: 'e-icons e-chart' },
   { id: 'insights', label: 'วิเคราะห์', description: 'รายงานเจาะภาระงาน', icon: 'e-icons e-chart' },
   { id: 'workspace', label: 'พื้นที่ทำงาน', description: 'มินิแอปในคอลัมน์หลัก', icon: 'e-icons e-grid-view' },
@@ -28,6 +29,7 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'assist', label: 'ผู้ช่วย', description: 'แชททีมและผู้ช่วย', icon: 'e-icons e-comment-show' },
   { id: 'profile', label: 'โปรไฟล์', description: 'คนในทีม', icon: 'e-icons e-people' },
   { id: 'surface', label: 'ป้ายและข้อความ', description: 'สถานะ ชิป ข้อความ', icon: 'e-icons e-home' },
+  { id: 'headers', label: 'ส่วนหัวหน้า', description: 'ส่วนหัว 13 แบบ แท็บ ตัวกรอง เส้นทาง และปุ่มลัด', icon: 'e-icons e-menu' },
 ];
 
 const DEMO_IDS = new Set(SHOWCASE_DEMOS.map((demo) => demo.id));

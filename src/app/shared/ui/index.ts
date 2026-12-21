@@ -38,3 +38,41 @@ export {
   type ProfileCardVariant,
 } from './profile-card/profile-card';
 export { CountUpDirective } from '../motion/count-up';
+export { StatusScreenComponent, parseStatusLayout, STATUS_LAYOUTS, type StatusLayout } from './status-screen/status-screen';
+export {
+  DATE_RANGE_PRESETS,
+  activeFilterCount,
+  emptyFilters,
+  nextTabIndex,
+  overflowCount,
+  resolveRangePreset,
+  type DateRangePreset,
+  type HeaderAction,
+  type HeaderActionEvent,
+  type HeaderActionKind,
+  type HeaderDateRange,
+  type HeaderFilter,
+  type HeaderFilterValues,
+  type HeaderMenuItem,
+  type HeaderPerson,
+  type HeaderSelectOption,
+  type HeaderTab,
+} from './page-header/header-model';
+export { HeaderTabsComponent } from './page-header/header-tabs';
+export { HeaderActionsComponent } from './page-header/header-actions';
+export { HeaderSearchComponent } from './page-header/header-search';
+export { HeaderCrumbsComponent } from './page-header/header-crumbs';
+export { HeaderFilterBarComponent } from './page-header/header-filter-bar';
+export { HeaderTabsNavComponent } from './page-header/variants/header-tabs-nav';
+export { HeaderSectionComponent } from './page-header/variants/header-section';
+export { HeaderTabsSearchComponent } from './page-header/variants/header-tabs-search';
+export { HeaderTabsChoicesComponent } from './page-header/variants/header-tabs-choices';
+export { HeaderProfileTabsComponent } from './page-header/variants/header-profile-tabs';
+export { HeaderTabsRefineComponent } from './page-header/variants/header-tabs-refine';
+export { HeaderCrumbCollabComponent } from './page-header/variants/header-crumb-collab';
+export { HeaderCrumbStatusComponent } from './page-header/variants/header-crumb-status';
+export { HeaderCrumbFilterComponent } from './page-header/variants/header-crumb-filter';
+export { HeaderCrumbActionsComponent } from './page-header/variants/header-crumb-actions';
+export { HeaderCrumbTabsComponent } from './page-header/variants/header-crumb-tabs';
+export { HeaderDateFiltersComponent } from './page-header/variants/header-date-filters';
+export { HeaderNavResetComponent } from './page-header/variants/header-nav-reset';

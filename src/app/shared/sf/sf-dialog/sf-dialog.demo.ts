@@ -63,7 +63,7 @@ import { SfDialogComponent, type SfDialogOptions } from './sf-dialog';
   `,
   styles: `
     p { margin: 0; }
-    p + p { margin-top: 8px; }
+    p + p { margin-top: var(--space-2); }
   `,
 })
 export class DialogCatalogDemo {

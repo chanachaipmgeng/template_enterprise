@@ -14,9 +14,11 @@ import {
   ShowcaseFilesScreen,
   ShowcaseFormsScreen,
   ShowcaseGridScreen,
+  ShowcaseHeadersScreen,
   ShowcaseInsightsScreen,
   ShowcaseIntakeScreen,
   ShowcaseKpiScreen,
+  ShowcaseOrgChartScreen,
   ShowcasePlanScreen,
   ShowcaseProfileScreen,
   ShowcaseScheduleScreen,
@@ -37,6 +39,7 @@ import {
     ShowcaseBoardScreen,
     ShowcaseScheduleScreen,
     ShowcasePlanScreen,
+    ShowcaseOrgChartScreen,
     ShowcaseKpiScreen,
     ShowcaseInsightsScreen,
     ShowcaseWorkspaceScreen,
@@ -45,6 +48,7 @@ import {
     ShowcaseAssistScreen,
     ShowcaseProfileScreen,
     ShowcaseSurfaceScreen,
+    ShowcaseHeadersScreen,
   ],
   template: `
     <app-page-workspace
@@ -82,6 +86,9 @@ import {
           @case ('plan') {
             <app-showcase-plan-screen />
           }
+          @case ('orgchart') {
+            <app-showcase-orgchart-screen />
+          }
           @case ('kpi') {
             <app-showcase-kpi-screen />
           }
@@ -106,12 +113,15 @@ import {
           @case ('surface') {
             <app-showcase-surface-screen />
           }
+          @case ('headers') {
+            <app-showcase-headers-screen />
+          }
         }
       </div>
     </app-page-workspace>
   `,
   styles: `
-    .kit { display: grid; gap: 14px; min-width: 0; }
+    .kit { display: grid; gap: var(--space-3-5); min-width: 0; }
   `,
 })
 export class ShowcasePage {

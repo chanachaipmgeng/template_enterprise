@@ -77,7 +77,7 @@ const TYPE_LABEL: Record<string, string> = {
   `,
   styles: `
     .fine {
-      margin: 8px 0;
+      margin: var(--space-2) 0;
     }
   `,
 })

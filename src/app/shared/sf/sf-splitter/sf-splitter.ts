@@ -100,7 +100,7 @@ export interface SfSplitterOptions extends Partial<SplitterModel> {
       box-sizing: border-box;
       height: 100%;
       overflow: auto;
-      padding: 12px;
+      padding: var(--space-3);
     }
   `,
 })

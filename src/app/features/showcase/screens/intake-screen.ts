@@ -195,13 +195,13 @@ import { BOARD_ITEMS, SHOWCASE_PEOPLE, WIZARD_STEPS } from '../fixtures';
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .master-label { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
-    .fine { margin-top: 8px; }
-    .wizard { display: grid; gap: 12px; margin-top: 12px; }
-    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .master-label { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 600; }
+    .fine { margin-top: var(--space-2); }
+    .wizard { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
     .span-2 { grid-column: 1 / -1; }
-    .step-actions, .sig-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .sig-actions { margin-top: 8px; }
+    .step-actions, .sig-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+    .sig-actions { margin-top: var(--space-2); }
     @media (max-width: 800px) {
       .fields { grid-template-columns: 1fr; }
       .span-2 { grid-column: auto; }

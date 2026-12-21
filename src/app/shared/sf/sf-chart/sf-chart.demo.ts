@@ -97,7 +97,7 @@ const CANDLES = dailyCandles(24);
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2-5); }
   `,
 })
 export class SfChartCatalogDemo {

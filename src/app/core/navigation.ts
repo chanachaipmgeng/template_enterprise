@@ -16,6 +16,9 @@ export type SidebarNavItem = {
   iconCss: string;
   route: string;
   exact?: boolean;
+  /** Not built yet: the link opens `/coming-soon` labelled with this item. */
+  comingSoon?: boolean;
+  queryParams?: Record<string, string>;
   roles?: readonly AccessRole[];
   children?: SidebarSubItem[];
 };
@@ -25,6 +28,8 @@ export type SidebarSection = {
   label: string;
   items: SidebarNavItem[];
 };
+
+export const COMING_SOON_ROUTE = '/coming-soon';
 
 export const NAV_SECTIONS: readonly SidebarSection[] = [
   {
@@ -82,6 +87,11 @@ export function navForRole(role: AccessRole | null): SidebarSection[] {
     label: t('navWorkspace'),
     items: section.items
       .filter((item) => !item.roles || (role != null && item.roles.includes(role)))
-      .map((item) => ({ ...item, text: t(NAV_TEXT[item.id] ?? 'navHome') })),
+      .map((item) => {
+        const text = t(NAV_TEXT[item.id] ?? 'navHome');
+        return item.comingSoon
+          ? { ...item, text, route: COMING_SOON_ROUTE, queryParams: { feature: text } }
+          : { ...item, text };
+      }),
   })).filter((section) => section.items.length > 0);
 }

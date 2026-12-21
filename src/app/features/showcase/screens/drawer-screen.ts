@@ -112,21 +112,21 @@ import { BOARD_ITEMS } from '../fixtures';
     </app-sf-dialog>
   `,
   styles: `
-    .stack { display: grid; gap: 14px; min-width: 0; }
-    .request-list { display: grid; gap: 8px; margin-top: 12px; }
+    .stack { display: grid; gap: var(--space-3-5); min-width: 0; }
+    .request-list { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
     .request-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--space-3);
       align-items: center;
-      padding: 10px 12px;
+      padding: var(--space-2-5) var(--space-3);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
     }
     .request-row.is-on { box-shadow: inset 0 0 0 1px var(--color-sf-primary, var(--primary)); }
-    .request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .request-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .summary-title { margin: 0; font-weight: 700; }
-    .summary-note { margin: 8px 0 0; }
+    .summary-note { margin: var(--space-2) 0 0; }
     @media (max-width: 800px) {
       .request-row { flex-direction: column; align-items: stretch; }
     }

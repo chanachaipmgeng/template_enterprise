@@ -62,10 +62,10 @@ export interface HeroBandMetric {
     .hero-band {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-4, 16px);
+      gap: var(--space-4, var(--space-4));
       align-items: flex-end;
       justify-content: space-between;
-      padding: 18px 20px;
+      padding: var(--space-5) var(--space-5);
       border-radius: var(--radius-panel);
       background: linear-gradient(
         135deg,
@@ -73,13 +73,13 @@ export interface HeroBandMetric {
         var(--brand-3) 58%,
         var(--brand-2) 100%
       );
-      color: #fff;
+      color: var(--on-primary);
       box-shadow: var(--shadow-card);
       transition: background var(--dur-slow, 320ms) var(--ease-crisp, ease);
     }
-    .hero-band__crumb { margin: 0 0 4px; opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }
-    .hero-band__title-row { display: flex; align-items: center; gap: 8px; }
-    .hero-band__title { position: relative; padding-bottom: 5px; }
+    .hero-band__crumb { margin: 0 0 var(--space-1); opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }
+    .hero-band__title-row { display: flex; align-items: center; gap: var(--space-2); }
+    .hero-band__title { position: relative; padding-bottom: var(--space-1); }
     h1 { margin: 0; font-size: var(--text-2xl, 24px); line-height: var(--leading-tight, 1.2); }
     .hero-band__dot {
       width: 8px;
@@ -90,15 +90,15 @@ export interface HeroBandMetric {
     }
     .hero-band__badge {
       font-size: var(--text-sm, 12px);
-      padding: 2px 8px;
+      padding: var(--space-0-5) var(--space-2);
       border-radius: var(--radius-pill);
       background: color-mix(in srgb, #fff 16%, transparent);
     }
-    .fine { color: color-mix(in srgb, #fff 82%, transparent); }
-    .hero-band__metrics { display: flex; gap: 16px; }
+    .fine { color: color-mix(in srgb, var(--on-primary) 82%, transparent); }
+    .hero-band__metrics { display: flex; gap: var(--space-4); }
     .hero-band__metric { display: flex; flex-direction: column; min-width: 72px; }
-    .hero-band__metric strong { font-size: 28px; font-variant-numeric: tabular-nums; }
-    .hero-band__actions { display: flex; gap: 8px; align-items: center; }
+    .hero-band__metric strong { font-size: var(--text-2xl); font-variant-numeric: tabular-nums; }
+    .hero-band__actions { display: flex; gap: var(--space-2); align-items: center; }
   `,
 })
 export class HeroBandComponent {

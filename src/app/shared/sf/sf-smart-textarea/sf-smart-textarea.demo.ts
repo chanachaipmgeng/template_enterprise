@@ -49,8 +49,8 @@ import { SfSmartTextAreaComponent, type SfSmartTextAreaOptions } from './sf-smar
     </div>
   `,
   styles: `
-    .area-demo { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
-    .area-demo__note { margin: 0; color: var(--muted); font-size: 13px; }
+    .area-demo { display: flex; flex-direction: column; gap: var(--space-2-5); max-width: 640px; }
+    .area-demo__note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfSmartTextAreaDemo {

@@ -46,10 +46,10 @@ import { SfAppBarComponent } from './sf-app-bar';
       place-items: center;
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: var(--radius-xs);
       background: var(--primary-bright);
-      color: #fff;
-      font-size: 11px;
+      color: var(--on-primary);
+      font-size: var(--text-xs);
       font-weight: 700;
     }
   `,

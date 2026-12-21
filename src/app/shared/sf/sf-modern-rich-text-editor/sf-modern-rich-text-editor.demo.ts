@@ -33,7 +33,7 @@ import { SfModernRichTextEditorComponent } from './sf-modern-rich-text-editor';
   `,
   styles: `
     .fine {
-      margin: 8px 0 0;
+      margin: var(--space-2) 0 0;
     }
   `,
 })

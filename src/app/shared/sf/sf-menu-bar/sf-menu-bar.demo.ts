@@ -49,7 +49,7 @@ const ITEMS: SfMenuItem[] = [
   `,
   styles: `
     .vertical { max-width: 240px; }
-    .fine { margin: 8px 0 0; }
+    .fine { margin: var(--space-2) 0 0; }
   `,
 })
 export class SfMenuBarCatalogDemo {

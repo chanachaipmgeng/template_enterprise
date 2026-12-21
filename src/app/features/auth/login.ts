@@ -19,7 +19,7 @@ import { environment } from '../../../environments/environment';
     <div class="login-shell">
       <header class="login-bar">
         <div class="login-brand">
-          <span class="login-brand__mark" aria-hidden="true">{{ productMark }}</span>
+          <span class="ui-brand-mark" aria-hidden="true">{{ productMark }}</span>
           <span>
             <strong>{{ copy().productName }}</strong>
             <span class="fine">{{ copy().loginEyebrow }}</span>
@@ -29,7 +29,7 @@ import { environment } from '../../../environments/environment';
           <div class="login-lang" role="group" [attr.aria-label]="copy().language">
             <button
               type="button"
-              class="login-chip"
+              class="ui-chip"
               [class.is-active]="prefs.locale() === 'th'"
               [attr.aria-pressed]="prefs.locale() === 'th'"
               (click)="prefs.setLocale('th')"
@@ -38,7 +38,7 @@ import { environment } from '../../../environments/environment';
             </button>
             <button
               type="button"
-              class="login-chip"
+              class="ui-chip"
               [class.is-active]="prefs.locale() === 'en'"
               [attr.aria-pressed]="prefs.locale() === 'en'"
               (click)="prefs.setLocale('en')"
@@ -46,7 +46,7 @@ import { environment } from '../../../environments/environment';
               {{ copy().english }}
             </button>
           </div>
-          <button type="button" class="login-chip" (click)="theme.toggleTheme()">
+          <button type="button" class="ui-chip" (click)="theme.toggleTheme()">
             {{ theme.isDark() ? copy().lightMode : copy().darkMode }}
           </button>
         </div>
@@ -67,7 +67,7 @@ import { environment } from '../../../environments/environment';
         </section>
 
         <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [delay]="80">
-          <form class="login-card" aria-labelledby="login-title" (submit)="enter($event)">
+          <form class="login-card ui-glass-card" aria-labelledby="login-title" (submit)="enter($event)">
             <p class="login-kicker">{{ copy().loginEyebrow }}</p>
             <h2 id="login-title">{{ copy().loginTitle }}</h2>
             <p class="fine">{{ copy().loginLead }}</p>
@@ -120,96 +120,67 @@ import { environment } from '../../../environments/environment';
       min-height: 100dvh;
       display: grid;
       grid-template-rows: auto 1fr;
-      padding:
-        max(16px, env(safe-area-inset-top, 0px))
-        max(16px, env(safe-area-inset-right, 0px))
-        max(20px, env(safe-area-inset-bottom, 0px))
-        max(16px, env(safe-area-inset-left, 0px));
+      padding: max(var(--space-4), env(safe-area-inset-top, 0px))
+        max(var(--space-4), env(safe-area-inset-right, 0px))
+        max(var(--space-5), env(safe-area-inset-bottom, 0px))
+        max(var(--space-4), env(safe-area-inset-left, 0px));
     }
     .login-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
     }
     .login-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2-5);
     }
-    .login-brand strong { display: block; font-size: 15px; }
-    .login-brand__mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius-md);
-      background: linear-gradient(145deg, var(--primary), var(--ai-accent));
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary) 70%, transparent);
-    }
-    .login-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .login-lang { display: flex; gap: 6px; }
-    .login-chip {
-      min-height: 40px;
-      padding: 8px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-glass);
-      background: color-mix(in oklab, var(--surface-glass) 88%, transparent);
-      color: var(--ink);
-      font: inherit;
-      cursor: pointer;
-    }
-    .login-chip.is-active,
-    .login-chip:hover,
-    .login-chip:focus-visible {
-      border-color: color-mix(in oklab, var(--primary) 55%, var(--border-glass));
-      background: color-mix(in oklab, var(--primary) 14%, transparent);
-    }
-    .login-chip:focus-visible,
+    .login-brand strong { display: block; font-size: var(--text-md); }
+    .login-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+    .login-lang { display: flex; gap: var(--space-1-5); }
     .role-option:has(input:focus-visible) {
       outline: 2px solid var(--primary-bright);
       outline-offset: 2px;
     }
     .login-stage {
       display: grid;
-      gap: 20px;
+      gap: var(--space-5);
       align-items: center;
       width: min(1120px, 100%);
       margin-inline: auto;
     }
-    .login-hero { display: grid; gap: 10px; min-width: 0; }
+    .login-hero { display: grid; gap: var(--space-2-5); min-width: 0; }
     .login-kicker {
       margin: 0;
       color: var(--primary-bright);
-      font-size: 12px;
+      font-size: var(--text-sm);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     h1, h2 { margin: 0; letter-spacing: -0.03em; line-height: 1.2; }
     h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); max-width: 16ch; }
-    h2 { font-size: 1.7rem; margin-bottom: 6px; }
-    .login-hero__lead { margin: 0 0 8px; color: var(--muted); max-width: 42ch; line-height: 1.55; }
-    .login-card { display: flex; flex-direction: column; gap: 12px; }
-    .role-fieldset { margin: 8px 0 0; padding: 0; border: 0; }
+    h2 { font-size: 1.7rem; margin-bottom: var(--space-1-5); }
+    .login-hero__lead { margin: 0 0 var(--space-2); color: var(--muted); max-width: 42ch; line-height: 1.55; }
+    .login-card { display: flex; flex-direction: column; gap: var(--space-3); }
+    .role-fieldset { margin: var(--space-2) 0 0; padding: 0; border: 0; }
     .role-fieldset legend {
-      margin: 0 0 8px;
+      margin: 0 0 var(--space-2);
       padding: 0;
-      font-size: 13px;
+      font-size: var(--text-sm);
       font-weight: 700;
     }
-    .role-list { display: grid; gap: 8px; }
+    .role-list { display: grid; gap: var(--space-2); }
     .role-option {
       display: grid;
       grid-template-columns: 40px minmax(0, 1fr) auto;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2-5);
       min-height: 64px;
-      padding: 10px 12px;
+      padding: var(--space-2-5) var(--space-3);
       border-radius: var(--radius-nested);
       border: 1px solid var(--border-glass);
       background: color-mix(in oklab, var(--surface) 72%, transparent);
@@ -245,12 +216,12 @@ import { environment } from '../../../environments/environment';
       color: var(--primary-bright, var(--primary));
       font-weight: 700;
     }
-    .role-option__copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .role-option__copy span { color: var(--muted); font-size: 12px; }
-    .role-option__copy strong { color: var(--ink); font-size: 14px; }
+    .role-option__copy { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
+    .role-option__copy span { color: var(--muted); font-size: var(--text-sm); }
+    .role-option__copy strong { color: var(--ink); font-size: var(--text-md); }
     .role-option__state {
       color: var(--primary-bright);
-      font-size: 12px;
+      font-size: var(--text-sm);
       font-weight: 700;
       min-width: 4.5rem;
       text-align: end;
@@ -260,8 +231,8 @@ import { environment } from '../../../environments/environment';
       background: color-mix(in oklab, var(--primary) 12%, transparent);
       box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
     }
-    .login-submit { margin-top: 4px; }
-    .login-note { margin-top: 2px; }
+    .login-submit { margin-top: var(--space-1); }
+    .login-note { margin-top: var(--space-0-5); }
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -280,7 +251,7 @@ import { environment } from '../../../environments/environment';
       h1 { max-width: none; }
     }
     @media (pointer: coarse) {
-      .login-chip, .role-option { min-height: 48px; }
+      .role-option { min-height: 48px; }
     }
   `,
 })

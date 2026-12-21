@@ -20,8 +20,9 @@ import { ToastComponent, ToastModule } from '@syncfusion/ej2-angular-notificatio
 import { environment } from '../../environments/environment';
 import { AppearanceService } from '../core/appearance';
 import { localeSignal, t } from '../core/i18n';
-import { navForRole } from '../core/navigation';
+import { COMING_SOON_ROUTE, navForRole } from '../core/navigation';
 import { PreferencesService } from '../core/preferences';
+import { safeReturnUrl } from '../core/return-url';
 import { SessionService } from '../core/session';
 import { ShellNotice, shellNoticeCssClass, shellNoticeTitle } from '../core/shell-notice';
 import { ThemeService } from '../core/theme.service';
@@ -108,6 +109,7 @@ interface PillRect {
                 class="shell-nav__item"
                 [style.--i]="navOrder().get(item.id) ?? 0"
                 [routerLink]="item.route"
+                [queryParams]="item.queryParams"
                 [class.is-active]="isActive(item.route)"
                 [attr.aria-current]="isActive(item.route) ? 'page' : null"
                 [title]="item.text"
@@ -124,6 +126,16 @@ interface PillRect {
             <span>{{ session.user()?.name }}</span>
             <span class="fine">{{ roleLabel() }}</span>
           </div>
+          <app-sf-button
+            [content]="lockLabel"
+            variant="outline"
+            size="small"
+            [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+            [iconCss]="navCollapsed() ? 'e-icons e-lock' : ''"
+            [ariaLabel]="lockLabel"
+            [title]="lockLabel + ' (Ctrl+Shift+L)'"
+            (clicked)="lockSession()"
+          />
           <app-sf-button
             [content]="signOutLabel"
             variant="outline"
@@ -155,6 +167,7 @@ interface PillRect {
             <a
               class="shell-dock__btn"
               [routerLink]="item.route"
+              [queryParams]="item.queryParams"
               [class.is-active]="isActive(item.route)"
               [attr.aria-label]="item.text"
               [attr.aria-current]="isActive(item.route) ? 'page' : null"
@@ -167,6 +180,10 @@ interface PillRect {
           <button type="button" class="shell-dock__btn" [attr.aria-label]="toggleThemeLabel" (click)="theme.toggleTheme()">
             <span [class]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'" aria-hidden="true"></span>
             <span class="shell-dock__tip" aria-hidden="true">{{ toggleThemeLabel }}</span>
+          </button>
+          <button type="button" class="shell-dock__btn" [attr.aria-label]="lockLabel" (click)="lockSession()">
+            <span class="e-icons e-lock" aria-hidden="true"></span>
+            <span class="shell-dock__tip" aria-hidden="true">{{ lockLabel }} <kbd>Ctrl Shift L</kbd></span>
           </button>
           <button type="button" class="shell-dock__btn" [attr.aria-label]="signOutLabel" (click)="logout()">
             <span class="e-icons e-export" aria-hidden="true"></span>
@@ -245,6 +262,7 @@ interface PillRect {
             @for (item of flatItems(); track item.id) {
               <a
                 [routerLink]="item.route"
+                [queryParams]="item.queryParams"
                 [class.is-active]="isActive(item.route)"
                 [attr.aria-current]="isActive(item.route) ? 'page' : null"
               >
@@ -291,7 +309,7 @@ interface PillRect {
       left: 12px;
       top: -48px;
       z-index: 2000;
-      padding: 8px 12px;
+      padding: var(--space-2) var(--space-3);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--ink);
@@ -352,8 +370,8 @@ interface PillRect {
     .shell-brand {
       display: flex;
       align-items: center;
-      margin-bottom: 18px;
-      padding: 0 6px;
+      margin-bottom: var(--space-5);
+      padding: 0 var(--space-1-5);
       flex: none;
       white-space: nowrap;
     }
@@ -363,16 +381,16 @@ interface PillRect {
       box-sizing: content-box;
       height: 32px;
       align-items: flex-start;
-      padding-left: 6px;
-      padding-right: 40px;
+      padding-left: var(--space-1-5);
+      padding-right: var(--space-8);
       transition:
         height var(--dur-slow) var(--ease-nordic),
         padding var(--dur-slow) var(--ease-nordic);
     }
     .shell.is-collapsed .shell-brand.has-toggle {
       height: 68px;
-      padding-left: 12px;
-      padding-right: 12px;
+      padding-left: var(--space-3);
+      padding-right: var(--space-3);
       transition:
         height var(--dur-slow) var(--ease-nordic) 100ms,
         padding var(--dur-slow) var(--ease-nordic) 100ms;
@@ -388,7 +406,7 @@ interface PillRect {
       padding: 0;
       border: 0;
       border-radius: var(--radius-nested);
-      font-size: 12px;
+      font-size: var(--text-sm);
       color: var(--nav-ink-muted);
       background: color-mix(in srgb, var(--nav-ink) 8%, transparent);
       cursor: pointer;
@@ -425,7 +443,7 @@ interface PillRect {
       overflow: hidden;
       white-space: nowrap;
       max-width: 180px;
-      margin-left: 10px;
+      margin-left: var(--space-2-5);
       opacity: 1;
       transition:
         max-width var(--dur-slow) var(--ease-nordic),
@@ -455,7 +473,7 @@ interface PillRect {
       box-shadow: 0 6px 16px -8px color-mix(in srgb, #000 55%, transparent);
     }
     .shell-nav__label {
-      margin: 8px 8px 6px;
+      margin: var(--space-2) var(--space-2) var(--space-1-5);
       max-height: 24px;
       overflow: hidden;
       white-space: nowrap;
@@ -520,9 +538,9 @@ interface PillRect {
       white-space: nowrap;
       color: var(--nav-ink-muted);
       text-decoration: none;
-      padding: 9px 10px;
+      padding: var(--space-2) var(--space-2-5);
       border-radius: var(--radius-nested);
-      margin-bottom: 4px;
+      margin-bottom: var(--space-1);
       transition: color 220ms var(--ease-nordic), background-color 220ms var(--ease-nordic);
     }
     .shell-nav__item:hover {
@@ -624,9 +642,9 @@ interface PillRect {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      padding: 8px;
-      border-radius: 999px;
+      gap: var(--space-0-5);
+      padding: var(--space-2);
+      border-radius: var(--radius-pill);
       color: var(--nav-ink);
       background: linear-gradient(180deg, var(--nav-grad-from) 0%, var(--nav-grad-to) 100%);
       border: 1px solid color-mix(in srgb, var(--nav-ink) 10%, transparent);
@@ -660,7 +678,7 @@ interface PillRect {
       padding: 0;
       border: 0;
       border-radius: 50%;
-      font-size: 15px;
+      font-size: var(--text-md);
       color: var(--nav-ink-muted);
       background: transparent;
       text-decoration: none;
@@ -690,7 +708,7 @@ interface PillRect {
       flex: none;
       width: 26px;
       height: 1px;
-      margin: 4px 0;
+      margin: var(--space-1) 0;
       background: color-mix(in srgb, var(--nav-ink) 16%, transparent);
     }
     .shell-dock__tip {
@@ -698,8 +716,8 @@ interface PillRect {
       left: calc(100% + 14px);
       top: 50%;
       translate: 0 -50%;
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: var(--space-1-5) var(--space-2-5);
+      border-radius: var(--radius-sm);
       font-size: var(--text-xs);
       font-weight: 600;
       white-space: nowrap;
@@ -711,7 +729,7 @@ interface PillRect {
       opacity: 0;
       transition: opacity 180ms var(--ease-sylva);
     }
-    .shell-dock__tip kbd { margin-left: 4px; font: inherit; opacity: 0.6; }
+    .shell-dock__tip kbd { margin-left: var(--space-1); font: inherit; opacity: 0.6; }
     .shell-dock__btn:hover .shell-dock__tip,
     .shell-dock__btn:focus-visible .shell-dock__tip { opacity: 1; }
     .shell-body {
@@ -737,10 +755,10 @@ interface PillRect {
     .shell-search {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2-5);
       min-width: min(360px, 46vw);
       min-height: 36px;
-      padding: 0 12px;
+      padding: 0 var(--space-3);
       border: 1px solid var(--line);
       border-radius: var(--radius-pill);
       background: color-mix(in srgb, var(--surface) 80%, transparent);
@@ -762,13 +780,13 @@ interface PillRect {
     }
     .shell-search kbd {
       margin-left: auto;
-      font-size: 11px;
+      font-size: var(--text-xs);
       color: var(--header-muted, var(--muted));
     }
     .shell-page {
-      margin: 0 12px 0 4px;
+      margin: 0 var(--space-3) 0 var(--space-1);
       min-width: 0;
-      font-size: 13px;
+      font-size: var(--text-sm);
       font-weight: 600;
       color: var(--header-ink, var(--ink));
       white-space: nowrap;
@@ -778,8 +796,8 @@ interface PillRect {
     .shell-user {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-left: 8px;
+      gap: var(--space-2);
+      margin-left: var(--space-2);
       min-width: 0;
     }
     .shell-user__mark {
@@ -790,7 +808,7 @@ interface PillRect {
       border-radius: var(--radius-pill);
       background: color-mix(in srgb, var(--primary) 18%, transparent);
       color: var(--header-ink, var(--ink));
-      font-size: 12px;
+      font-size: var(--text-sm);
       font-weight: 700;
     }
     .shell-user__name {
@@ -798,7 +816,7 @@ interface PillRect {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 12px;
+      font-size: var(--text-sm);
       color: var(--header-muted, var(--muted));
     }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
@@ -816,7 +834,7 @@ interface PillRect {
     }
     .shell-nav__foot ::ng-deep .shell-logout.is-compact .e-btn-icon {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--text-md);
     }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn:hover {
       color: var(--nav-ink);
@@ -842,7 +860,7 @@ interface PillRect {
       justify-content: space-between;
       gap: var(--space-3);
       min-height: var(--shell-footer-height);
-      padding: 8px var(--shell-main-pad);
+      padding: var(--space-2) var(--shell-main-pad);
       border-top: 1px solid var(--line);
       background: var(--footer-bg, color-mix(in srgb, var(--surface) 72%, transparent));
       backdrop-filter: var(--blur-soft);
@@ -905,7 +923,7 @@ interface PillRect {
       .shell-footer { padding-inline: var(--shell-main-pad-mobile); }
       .shell-footer__meta { display: none; }
       .shell-search span:not(.e-icons) { display: none; }
-      .shell-search { min-width: 36px; justify-content: center; padding: 0 10px; }
+      .shell-search { min-width: 36px; justify-content: center; padding: 0 var(--space-2-5); }
     }
   `,
 })
@@ -968,6 +986,7 @@ export class AppShell implements AfterViewInit {
     return {
       skipToContent: t('skipToContent'),
       signOut: t('signOut'),
+      lockSession: t('lockSession'),
       openMenu: t('openMenu'),
       collapseMenu: t('collapseMenu'),
       expandMenu: t('expandMenu'),
@@ -983,6 +1002,7 @@ export class AppShell implements AfterViewInit {
   });
   protected get skipLabel(): string { return this.copy().skipToContent; }
   protected get signOutLabel(): string { return this.copy().signOut; }
+  protected get lockLabel(): string { return this.copy().lockSession; }
   protected get openMenuLabel(): string { return this.copy().openMenu; }
   protected get collapseMenuLabel(): string { return this.copy().collapseMenu; }
   protected get expandMenuLabel(): string { return this.copy().expandMenu; }
@@ -1000,6 +1020,7 @@ export class AppShell implements AfterViewInit {
     const item = this.flatItems().find((entry) => path === entry.route || path.startsWith(`${entry.route}/`));
     if (item) return item.text;
     if (path === '/forbidden') return t('forbiddenTitle');
+    if (path === COMING_SOON_ROUTE) return t('comingSoonTitle');
     return t('notFoundTitle');
   });
   protected readonly userMark = computed(() => (this.session.user()?.name ?? 'อ').slice(0, 1));
@@ -1082,6 +1103,11 @@ export class AppShell implements AfterViewInit {
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'b' && this.canToggleNav() && !this.isTypingTarget(event.target)) {
       event.preventDefault();
       this.toggleNav();
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && event.key.toLowerCase() === 'l' && !this.isTypingTarget(event.target)) {
+      event.preventDefault();
+      this.lockSession();
       return;
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -1279,8 +1305,14 @@ export class AppShell implements AfterViewInit {
     }
   }
 
+  protected lockSession(): void {
+    const returnUrl = safeReturnUrl(this.router.url);
+    this.session.lock();
+    void this.router.navigate(['/locked'], { queryParams: { returnUrl } });
+  }
+
   protected logout(): void {
     this.session.signOut();
-    void this.router.navigateByUrl('/login');
+    void this.router.navigateByUrl('/signed-out');
   }
 }

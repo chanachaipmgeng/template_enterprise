@@ -79,14 +79,14 @@ const FILTER_RULE: RuleModel = {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .page { display: grid; gap: 14px; min-width: 0; }
-    .fine { margin-top: 10px; }
+    .page { display: grid; gap: var(--space-3-5); min-width: 0; }
+    .fine { margin-top: var(--space-2-5); }
     .menu-target {
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: var(--space-2-5);
+      padding: var(--space-2-5) var(--space-3);
       border: 1px solid var(--border-glass);
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
     }
   `,
 })

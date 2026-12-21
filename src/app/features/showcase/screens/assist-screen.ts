@@ -82,20 +82,20 @@ const SUGGESTIONS = ['สรุปสถานะคำขอ R-204', 'ใคร
     .assist-split {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: var(--space-3-5);
       align-items: start;
     }
     .request-owner {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 13px;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2-5);
+      font-size: var(--text-sm);
     }
     .request-owner img {
       width: 28px;
       height: 28px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       object-fit: cover;
     }
     @media (max-width: 960px) {

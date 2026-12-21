@@ -91,13 +91,13 @@ import { HomeStore } from './data';
     </app-page-workspace>
   `,
   styles: `
-    .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-4, 16px); }
+    .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-4, var(--space-4)); }
     .home-card { min-width: 0; }
-    .activity-row { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+    .activity-row { display: flex; flex-direction: column; gap: var(--space-0-5); padding: var(--space-1) 0; }
     .today-row {
       display: grid;
-      gap: 4px;
-      padding: 10px 0;
+      gap: var(--space-1);
+      padding: var(--space-2-5) 0;
       border-bottom: 1px solid var(--line);
       color: inherit;
       text-decoration: none;

@@ -12,8 +12,10 @@ description: Add a lazy feature page to the enterprise-shell Angular template, i
 3. เพิ่มเมนูใน `src/app/core/navigation.ts` เมื่อผู้ใช้ต้องเปิดจากแถบข้าง
 4. ถ้าจำกัดบทบาท ใส่ `canActivate: [roleGuard([...])]` และ `roles` ในเมนู คู่กับ `*appHasRole` ที่ปุ่มในหน้า
 5. ใช้ `PageWorkspace`, `PageHead`, `PageStatus` ผูกโหลด ว่าง และผิดพลาด
-6. ข้อความที่สลับภาษาใส่คีย์ใน `src/app/core/i18n.ts` ทั้งไทยและอังกฤษ
-7. ตรวจด้วย `npm run lint`, `npm test -- --watch=false`, `npm run build` แล้วเปิดหน้าในเบราว์เซอร์
+6. ถ้าต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา เลือกส่วนหัวจาก `src/app/shared/ui/page-header` (13 แบบ ดูที่ `/showcase/headers` และหัวข้อ "ส่วนหัวหน้า" ใน `docs/adding-features.md`) แทนการเขียนแถบเอง
+7. สไตล์ใช้คลาส `ui-*` จาก `src/styles/patterns.css` และโทเคน `var(--space-*)`, `var(--text-*)`, `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:`
+8. ข้อความที่สลับภาษาใส่คีย์ใน `src/app/core/i18n.ts` ทั้งไทยและอังกฤษ
+9. ตรวจด้วย `npm run lint`, `npm run check:styles`, `npm test -- --watch=false`, `npm run build` แล้วเปิดหน้าในเบราว์เซอร์
 
 ## ตัวอย่างเส้นทาง
 

@@ -105,8 +105,8 @@ const AGGREGATES: AggregateRowModel[] = [
     </ng-template>
   `,
   styles: `
-    .sf-grid-demo-detail { padding: 8px 12px 12px 28px; }
-    .sf-grid-demo-detail p { margin: 0 0 4px; }
+    .sf-grid-demo-detail { padding: var(--space-2) var(--space-3) var(--space-3) 28px; }
+    .sf-grid-demo-detail p { margin: 0 0 var(--space-1); }
     .sf-grid-demo-detail span { color: var(--muted); }
   `,
 })

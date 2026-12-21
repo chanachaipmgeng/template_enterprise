@@ -67,10 +67,10 @@ const INITIAL = `# บันทึกประจำวัน
   `,
   styles: `
     .row {
-      margin-top: 10px;
+      margin-top: var(--space-2-5);
     }
     .fine {
-      margin: 8px 0 0;
+      margin: var(--space-2) 0 0;
     }
   `,
 })

@@ -58,12 +58,12 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
     </div>
   `,
   styles: `
-    .paste-demo { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
-    .paste-demo__clip { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-    .paste-demo__note { margin: 0; color: var(--muted); font-size: 13px; }
+    .paste-demo { display: flex; flex-direction: column; gap: var(--space-3); max-width: 520px; }
+    .paste-demo__clip { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
+    .paste-demo__note { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     textarea {
       width: 100%; box-sizing: border-box; font: inherit; color: var(--ink);
-      background: var(--surface); border: 1px solid var(--border-glass); border-radius: 10px; padding: 8px 10px;
+      background: var(--surface); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-2-5);
     }
   `,
 })

@@ -91,17 +91,17 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
     .kpi {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 14px 16px;
+      gap: var(--space-1-5);
+      padding: var(--space-3-5) var(--space-4);
       min-height: 124px;
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
     }
-    .kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2-5); }
     .kpi[data-layout='icon-start'] .kpi__top { flex-direction: row-reverse; justify-content: flex-end; }
-    .kpi__caption { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .kpi__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .kpi strong { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .kpi__caption { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
+    .kpi__chips { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
+    .kpi strong { font-size: var(--text-2xl); line-height: 1.1; font-variant-numeric: tabular-nums; }
     .kpi__icon {
       width: 36px;
       height: 36px;

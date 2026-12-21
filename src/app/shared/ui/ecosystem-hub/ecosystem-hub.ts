@@ -78,23 +78,23 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
   `,
   styles: `
     .eco { position: relative; }
-    h2 { margin: 0 0 6px; font-size: 22px; }
+    h2 { margin: 0 0 var(--space-1-5); font-size: 22px; }
     h2 span { color: var(--violet); }
-    .eco__stage { position: relative; min-height: 240px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+    .eco__stage { position: relative; min-height: 240px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); }
     svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .eco__nodes { display: flex; flex-direction: column; gap: 12px; z-index: 1; }
+    .eco__nodes { display: flex; flex-direction: column; gap: var(--space-3); z-index: 1; }
     .eco__node {
       text-align: left;
       border: 1px solid var(--border-glass);
       background: var(--surface-glass);
       color: var(--ink);
       border-radius: var(--radius-tile);
-      padding: 10px 12px;
+      padding: var(--space-2-5) var(--space-3);
       font: inherit;
       cursor: default;
     }
     .eco__node strong { display: block; }
-    .eco__node span { color: var(--muted); font-size: 12px; }
+    .eco__node span { color: var(--muted); font-size: var(--text-sm); }
     .eco__core {
       z-index: 1;
       width: 132px;
@@ -111,7 +111,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
       border: 1px solid var(--border-glow);
       box-shadow: 0 0 28px color-mix(in srgb, var(--ai-accent) 28%, transparent);
     }
-    .eco__core span { font-size: 11px; color: var(--muted); }
+    .eco__core span { font-size: var(--text-xs); color: var(--muted); }
     @media (max-width: 640px) {
       .eco__stage { grid-template-columns: 1fr; }
       svg { display: none; }

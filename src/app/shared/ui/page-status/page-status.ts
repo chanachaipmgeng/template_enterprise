@@ -25,7 +25,7 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
   styles: `
     /* The skeleton leaves out of flow while the content fades in, so the swap never stacks or pushes the layout. */
     :host { display: block; position: relative; min-width: 0; }
-    .status { padding: 8px 0; }
+    .status { padding: var(--space-2) 0; }
     .page-status__leave {
       position: absolute;
       inset: 0 0 auto 0;

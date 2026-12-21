@@ -27,6 +27,8 @@
 - ยืนยันการทำลายข้อมูลผ่าน `ConfirmService`
 - ตรวจเบอร์ไทยและเลขบัตรด้วย `thai-validators` แล้วส่งข้อความเข้า `app-form-field` หลังผู้ใช้โต้ตอบ
 - ดาวน์โหลดไฟล์ผ่าน `file-download` และใส่ UTF-8 BOM เมื่อเป็น CSV
+- สไตล์ใช้ Tailwind 4 (ไม่มี preflight) กับโทเคนใน `src/styles/tokens` ใช้คลาส `ui-*` จาก `src/styles/patterns.css` ก่อนเขียน CSS ในคอมโพเนนต์ และใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:` (ตรวจด้วย `npm run check:styles`)
+- หน้าที่ต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา ใช้ส่วนหัวใน `src/app/shared/ui/page-header` (13 แบบ ดูที่ `/showcase/headers`) แทนการเขียนแถบเอง
 - อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
 - ยังไม่เปิด PWA จนกว่าจะมีโฮสต์จริง
 - Signal Forms ใช้ได้กับฟอร์มสั้นบน Angular 22 แต่ฟอร์มหลักยังเป็น signals + `app-form-field`
@@ -35,6 +37,7 @@
 
 ```powershell
 npm run lint
+npm run check:styles
 npm test -- --watch=false
 npm run build
 ```

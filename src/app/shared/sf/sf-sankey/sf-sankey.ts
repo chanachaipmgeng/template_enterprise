@@ -44,8 +44,8 @@ export const SF_SANKEY_GAP = {
       min-height: 160px;
       display: grid;
       align-content: center;
-      gap: 6px;
-      padding: 16px;
+      gap: var(--space-1-5);
+      padding: var(--space-4);
       border: 1px dashed var(--border, rgba(148, 163, 184, 0.5));
       border-radius: var(--radius-sm);
     }

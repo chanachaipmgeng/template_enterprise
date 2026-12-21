@@ -38,7 +38,7 @@ const BOUND = ['mode', 'position', 'isSticky', 'colorMode', 'cssClass'] as const
     .sf-appbar__row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
       width: 100%;
       min-width: 0;
     }

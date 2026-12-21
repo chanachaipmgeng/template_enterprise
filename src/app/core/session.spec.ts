@@ -25,4 +25,44 @@ describe('SessionService', () => {
     expect(session.signedIn()).toBe(false);
     expect(session.role()).toBeNull();
   });
+
+  it('keeps the demo email on the signed-in user', () => {
+    const session = TestBed.inject(SessionService);
+    session.signInDemo('lead');
+    expect(session.user()?.email).toBe('lead@demo.local');
+  });
+
+  it('locks and unlocks only with the matching email', () => {
+    const session = TestBed.inject(SessionService);
+    session.signInDemo('admin');
+    session.lock();
+    expect(session.locked()).toBe(true);
+    expect(session.unlock('other@demo.local')).toBe(false);
+    expect(session.locked()).toBe(true);
+    expect(session.unlock('  ADMIN@demo.local ')).toBe(true);
+    expect(session.locked()).toBe(false);
+    expect(session.signedIn()).toBe(true);
+  });
+
+  it('keeps the lock after a reload and clears it on sign out', () => {
+    TestBed.inject(SessionService).signInDemo('member');
+    TestBed.inject(SessionService).lock();
+    expect(sessionStorage.getItem('es-locked')).not.toBeNull();
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const reloaded = TestBed.inject(SessionService);
+    expect(reloaded.signedIn()).toBe(true);
+    expect(reloaded.locked()).toBe(true);
+
+    reloaded.signOut();
+    expect(reloaded.locked()).toBe(false);
+    expect(sessionStorage.getItem('es-locked')).toBeNull();
+  });
+
+  it('does not report a lock without a session', () => {
+    const session = TestBed.inject(SessionService);
+    session.lock();
+    expect(session.locked()).toBe(false);
+  });
 });

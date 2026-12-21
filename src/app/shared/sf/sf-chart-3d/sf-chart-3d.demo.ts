@@ -66,7 +66,7 @@ const MONTHS = [
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `.row { display: flex; gap: 8px; margin-top: 10px; }`,
+  styles: `.row { display: flex; gap: var(--space-2); margin-top: var(--space-2-5); }`,
 })
 export class SfChart3DCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;

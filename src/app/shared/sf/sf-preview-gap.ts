@@ -15,9 +15,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     .sf-preview-gap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--space-2);
       margin: 0;
-      padding: 16px 18px;
+      padding: var(--space-4) var(--space-5);
       border: 1px solid var(--line);
       border-radius: var(--radius-nested, 14px);
       background: var(--card);
@@ -26,24 +26,24 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     .sf-preview-gap__chip {
       align-self: flex-start;
       margin: 0;
-      padding: 2px 8px;
+      padding: var(--space-0-5) var(--space-2);
       border-radius: var(--radius-pill, 999px);
       background: color-mix(in srgb, var(--amber) 18%, transparent);
       color: var(--amber);
-      font-size: 12px;
+      font-size: var(--text-sm);
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
     .sf-preview-gap__title {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--text-lg);
       font-weight: 700;
     }
     .sf-preview-gap__detail {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: var(--text-md);
       line-height: 1.5;
     }
   `,

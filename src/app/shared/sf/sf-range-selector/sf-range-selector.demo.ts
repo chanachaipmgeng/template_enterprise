@@ -60,7 +60,7 @@ const ROWS = dailyValues(90);
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `.fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }`,
+  styles: `.fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }`,
 })
 export class SfRangeSelectorCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;

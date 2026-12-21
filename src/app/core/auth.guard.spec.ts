@@ -29,4 +29,14 @@ describe('authGuard', () => {
     expect(result instanceof UrlTree).toBe(true);
     expect(router.serializeUrl(result as UrlTree)).toBe('/login?returnUrl=%2Frecords');
   });
+
+  it('sends a locked session to the unlock page with the original path', () => {
+    const session = TestBed.inject(SessionService);
+    session.signInDemo('admin');
+    session.lock();
+    const result = TestBed.runInInjectionContext(() =>
+      authGuard({} as never, [{ path: 'records' } as UrlSegment], { queryParamMap: convertToParamMap({}) } as never),
+    );
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/locked?returnUrl=%2Frecords');
+  });
 });

@@ -33,12 +33,13 @@ npm start
 npm run build
 npm test -- --watch=false
 npm run lint
+npm run check:styles
 npm run format
 npm run analyze
 npm run catalog-coverage
 ```
 
-`prestart` และ `prebuild` จะเขียนไฟล์ไลเซนส์จาก `.env` แล้วประกอบธีม Tailwind 3 ไปที่ `public/assets/themes/`
+`prestart` และ `prebuild` จะเขียนไฟล์ไลเซนส์จาก `.env` แล้วประกอบธีม Syncfusion ชุด tailwind3 ไปที่ `public/assets/themes/` (แยกจาก Tailwind 4 ที่ใช้เขียนสไตล์หน้า ดู `src/styles/tailwind.css`)
 
 เมื่อปิด `environment.useMockApi` ให้รัน `ng serve` คู่กับ `proxy.conf.json` ซึ่งชี้ `/api` ไปที่ `http://127.0.0.1:8080`
 
@@ -47,7 +48,8 @@ npm run catalog-coverage
 - `src/environments` — ค่าคอนฟิกต่อสภาพแวดล้อม และสวิตช์ข้อมูลจำลอง
 - `src/app/core` — ธีม, เซสชัน, สิทธิ์, เมนู, การแจ้งเตือน, ยืนยันการทำลาย, ตัวตรวจไทย, ตัวดัก HTTP, ค่ากำหนดหน้าจอ
 - `src/app/layout` — แถบข้าง 244/64, AppBar, แผงค้นหา, toast และ confirm host
-- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง ผิดพลาด ขนาดไฟล์ และเวลาสัมพันธ์
+- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง ผิดพลาด หน้าสถานะ (`status-screen`) ส่วนหัวหน้า 13 แบบ (`page-header`) ขนาดไฟล์ และเวลาสัมพันธ์
+- `src/styles` — โทเคนกลาง (`tokens/`), Tailwind 4 (`tailwind.css`) และคลาสกลาง `ui-*` (`patterns.css`)
 - `src/app/shared/motion` — spotlight, reveal, stagger, count-up
 - `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`
 - `src/app/features` — หน้า lazy: login, home, records, showcase, catalog, settings
@@ -69,7 +71,8 @@ npm run catalog-coverage
 2. โหลดด้วย `loadChildren` จาก `app.routes.ts` ใต้เชลล์ที่ต้องเข้าสู่ระบบ
 3. ถ้าหน้าจำกัดบทบาท ให้ใส่ `canActivate: [roleGuard(['admin', 'lead'])]` และเพิ่มรายการใน `src/app/core/navigation.ts`
 4. ดึงข้อมูลผ่านไฟล์ `api.ts` ของฟีเจอร์ เพื่อสลับข้อมูลจำลองกับ HTTP ได้จาก `useMockApi`
-5. ใช้ `PageWorkspace`, `PageHead`, และ `PageStatus` เป็นโครงหน้า แล้วผูกสถานะโหลด ว่าง และผิดพลาด
-6. รัน `npm run lint`, `npm test -- --watch=false`, และ `npm run build` ก่อนส่งงาน
+5. ใช้ `PageWorkspace`, `PageHead`, และ `PageStatus` เป็นโครงหน้า แล้วผูกสถานะโหลด ว่าง และผิดพลาด ถ้าต้องมีแท็บ ตัวกรอง หรือเส้นทางเหนือเนื้อหา ให้เลือกแบบจาก `shared/ui/page-header` (ดู `/showcase/headers`)
+6. จัดสไตล์ด้วยคลาส `ui-*` และโทเคน `var(--space-*)` / `var(--text-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:`
+7. รัน `npm run lint`, `npm run check:styles`, `npm test -- --watch=false`, และ `npm run build` ก่อนส่งงาน
 
 ขั้นตอนละเอียดอยู่ใน [docs/adding-features.md](docs/adding-features.md)

@@ -31,12 +31,12 @@ let nextFieldId = 1;
     </div>
   `,
   styles: `
-    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .field__label { font-size: 13px; font-weight: 600; color: var(--ink); }
-    .field__req { color: var(--bad, #f43f5e); margin-left: 2px; }
-    .field__error { font-size: 12px; color: var(--bad, #f43f5e); }
+    .field { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
+    .field__label { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+    .field__req { color: var(--bad, var(--bad)); margin-left: var(--space-0-5); }
+    .field__error { font-size: var(--text-sm); color: var(--bad, var(--bad)); }
     .field.is-invalid .field__control {
-      outline: 2px solid color-mix(in srgb, var(--bad, #f43f5e) 55%, transparent);
+      outline: 2px solid color-mix(in srgb, var(--bad, var(--bad)) 55%, transparent);
       outline-offset: 2px;
       border-radius: var(--radius-sm, 10px);
     }

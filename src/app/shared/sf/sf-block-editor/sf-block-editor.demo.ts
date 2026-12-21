@@ -165,13 +165,13 @@ const CORE_COMMANDS: readonly CommandItemModel[] = [
   `,
   styles: `
     .json {
-      margin: 10px 0 0;
+      margin: var(--space-2-5) 0 0;
       max-height: 180px;
       overflow: auto;
-      padding: 10px;
-      border-radius: 12px;
+      padding: var(--space-2-5);
+      border-radius: var(--radius-md);
       background: var(--paper, transparent);
-      font-size: 12px;
+      font-size: var(--text-sm);
     }
   `,
 })

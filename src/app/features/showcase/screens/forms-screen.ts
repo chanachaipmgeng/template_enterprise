@@ -71,7 +71,7 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
           badge="แบบร่าง"
           badgeTone="secondary"
         >
-          <div class="form-grid">
+          <div class="ui-grid-2">
             <app-form-field class="span-2" label="หัวข้อ" hint="อย่างน้อย 2 ตัวอักษร">
               <app-sf-textbox
                 [value]="title()"
@@ -175,7 +175,7 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
         </app-section-card>
 
         <app-section-card title="กำหนดการและป้าย" subtitle="วันครบกำหนด สีป้าย และโน้ตจากเสียง">
-          <div class="form-grid">
+          <div class="ui-grid-2">
             <app-form-field label="วันครบกำหนด">
               <app-sf-datepicker [value]="due()" placeholder="เลือกวัน" (valueChange)="due.set($event)" />
             </app-form-field>
@@ -235,7 +235,7 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
       </app-section-card>
 
       <app-section-card title="ประเมิน Signal Forms" subtitle="ฟอร์มสั้นบน Angular 22 ยังไม่ย้ายฟอร์ม Syncfusion ทั้งหน้า">
-        <form class="form-grid" [formRoot]="evalForm" (submit)="onEvalSubmit($event)">
+        <form class="ui-grid-2" [formRoot]="evalForm" (submit)="onEvalSubmit($event)">
           <app-form-field label="ผู้ติดต่อ" hint="ต้องกรอกก่อนส่ง" [required]="true" [error]="evalContactError()" controlId="eval-contact">
             <input id="eval-contact" autocomplete="name" [formField]="evalForm.contact" />
           </app-form-field>
@@ -252,14 +252,13 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .page { display: grid; gap: 14px; min-width: 0; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .page { display: grid; gap: var(--space-3-5); min-width: 0; }
     .span-2 { grid-column: 1 / -1; }
-    .choice-label { margin: 0; font-size: 13px; font-weight: 600; }
-    .checks { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
-    .switch-line { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
-    .voice { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .clip { display: flex; flex-direction: column; gap: 6px; max-width: 480px; margin-bottom: 12px; }
+    .choice-label { margin: 0; font-size: var(--text-sm); font-weight: 600; }
+    .checks { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; }
+    .switch-line { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+    .voice { display: flex; flex-wrap: wrap; gap: var(--space-2-5); align-items: center; }
+    .clip { display: flex; flex-direction: column; gap: var(--space-1-5); max-width: 480px; margin-bottom: var(--space-3); }
     .clip textarea {
       width: 100%;
       box-sizing: border-box;
@@ -267,18 +266,18 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border-glass);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      padding: var(--space-2) var(--space-2-5);
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
-    .fine { margin-top: 10px; }
-    .gap { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
+    .fine { margin-top: var(--space-2-5); }
+    .gap { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.45; }
     input[id^='eval-'] {
       width: 100%;
       box-sizing: border-box;
       min-height: 40px;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: var(--space-2) var(--space-2-5);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
@@ -286,16 +285,15 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
     }
     .eval-submit {
       min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: var(--space-2) var(--space-3-5);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--line);
       background: var(--primary);
-      color: #fff;
+      color: var(--on-primary);
       font: inherit;
       cursor: pointer;
     }
     @media (max-width: 800px) {
-      .form-grid { grid-template-columns: 1fr; }
       .span-2 { grid-column: auto; }
     }
   `,

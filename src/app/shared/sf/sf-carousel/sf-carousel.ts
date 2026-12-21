@@ -91,7 +91,7 @@ const BOUND = [
       display: grid;
       place-items: center;
       height: 100%;
-      padding: 16px;
+      padding: var(--space-4);
     }
   `,
 })

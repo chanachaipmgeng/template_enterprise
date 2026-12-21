@@ -60,8 +60,8 @@ export interface FilterChipOption {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 2px;
-      padding: 3px;
+      gap: var(--space-0-5);
+      padding: var(--space-1);
       border-radius: var(--radius-nested);
       background: var(--surface-track);
       border: 1px solid var(--border-glass);
@@ -92,19 +92,19 @@ export interface FilterChipOption {
       z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
+      gap: var(--space-1);
+      padding: var(--space-1-5) var(--space-3);
       border: 0;
       border-radius: var(--radius-pill);
       background: transparent;
       color: var(--muted);
       font: inherit;
-      font-size: 12px;
+      font-size: var(--text-sm);
       font-weight: 600;
       cursor: pointer;
       transition: color 220ms var(--ease-nordic);
     }
-    .chip-pill-btn.is-active { color: #fff; }
+    .chip-pill-btn.is-active { color: var(--on-primary); }
   `,
 })
 export class FilterChipsComponent implements AfterViewInit, OnDestroy {

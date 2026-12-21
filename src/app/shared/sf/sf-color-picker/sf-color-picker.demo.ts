@@ -58,9 +58,9 @@ const PRESETS: { [key: string]: string[] } = {
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; align-items: center; gap: 12px; }
-    .swatch { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-glass); }
-    .fine { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+    .row { display: flex; align-items: center; gap: var(--space-3); }
+    .swatch { width: 28px; height: 28px; border-radius: var(--radius-xs); border: 1px solid var(--border-glass); }
+    .fine { font-variant-numeric: tabular-nums; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfColorPickerDemo {

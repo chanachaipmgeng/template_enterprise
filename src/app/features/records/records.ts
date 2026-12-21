@@ -115,7 +115,7 @@ import { RecordRow, RecordsStore } from './data';
         <p class="fine">{{ copy().recordsUpdated }} {{ row.updatedOn | dateThai:true }} · {{ row.updatedOn | relativeTime }}</p>
         <app-status-badge [label]="row.status" [value]="row.status" [toneMap]="toneMap" />
         <p>{{ row.description }}</p>
-        <dl class="detail-grid">
+        <dl class="ui-grid-2 detail-grid">
           <div><dt>{{ copy().recordsOwner }}</dt><dd>{{ row.owner }}</dd></div>
           <div><dt>{{ copy().recordsProgress }}</dt><dd>{{ row.progress }}%</dd></div>
           <div><dt>{{ copy().recordsUsage }}</dt><dd>{{ row.active ? copy().recordsActiveOn : copy().recordsActiveOff }}</dd></div>
@@ -163,19 +163,19 @@ import { RecordRow, RecordsStore } from './data';
     </app-sf-dialog>
   `,
   styles: `
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; }
-    .detail-grid dt { font-size: 12px; color: var(--muted); }
-    .detail-grid dd { margin: 2px 0 0; }
-    h3 { margin: 8px 0 0; font-size: 14px; }
-    .history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .history li { display: flex; flex-direction: column; gap: 2px; }
-    .record-cards { display: flex; flex-direction: column; gap: 10px; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
+    .detail-grid { margin: var(--space-2) 0 0; }
+    .detail-grid dt { font-size: var(--text-sm); color: var(--muted); }
+    .detail-grid dd { margin: var(--space-0-5) 0 0; }
+    h3 { margin: var(--space-2) 0 0; font-size: var(--text-md); }
+    .history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+    .history li { display: flex; flex-direction: column; gap: var(--space-0-5); }
+    .record-cards { display: flex; flex-direction: column; gap: var(--space-2-5); }
     .record-card {
       display: grid;
-      gap: 4px;
+      gap: var(--space-1);
       width: 100%;
-      padding: 14px;
+      padding: var(--space-3-5);
       border: 1px solid var(--line);
       border-radius: var(--radius-card, 18px);
       background: var(--surface);
@@ -194,8 +194,8 @@ import { RecordRow, RecordsStore } from './data';
       :host-context(html:not([data-motion='reduce'])) .record-card:hover { transform: translateY(-1px); }
     }
     :host-context(html[data-motion='full']) .record-card:hover { transform: translateY(-1px); }
-    .record-card__code { font-size: 12px; color: var(--muted); }
-    .record-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    .record-card__code { font-size: var(--text-sm); color: var(--muted); }
+    .record-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-3); }
   `,
 })
 export class RecordsPage implements OnInit {

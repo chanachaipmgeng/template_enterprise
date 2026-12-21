@@ -63,8 +63,8 @@ const ITEMS: readonly SfSpeedDialItem[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .sd-item { padding: 0 8px; font-size: 12px; white-space: nowrap; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .sd-item { padding: 0 var(--space-2); font-size: var(--text-sm); white-space: nowrap; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SpeedDialCatalogDemo {

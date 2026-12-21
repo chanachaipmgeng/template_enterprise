@@ -75,11 +75,11 @@ const ANGULAR_TO_SF: { readonly [key: string]: string } = {
   `,
   styles: `
     :host { display: block; width: 100%; min-width: 0; }
-    form { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    form { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
     :host ::ng-deep .fine.sf-field-error {
       margin: 0;
       color: var(--bad);
-      font-size: 13px;
+      font-size: var(--text-sm);
       line-height: 1.45;
     }
   `,

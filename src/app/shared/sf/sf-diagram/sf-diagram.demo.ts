@@ -76,8 +76,8 @@ const SYMBOLS: NodeModel[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2-5); }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfDiagramCatalogDemo {

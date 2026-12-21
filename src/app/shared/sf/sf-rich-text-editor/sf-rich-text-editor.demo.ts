@@ -61,7 +61,7 @@ const INITIAL = '<p>สรุปงานที่เปิดอยู่ พ�
   `,
   styles: `
     .fine {
-      margin: 8px 0 0;
+      margin: var(--space-2) 0 0;
     }
   `,
 })

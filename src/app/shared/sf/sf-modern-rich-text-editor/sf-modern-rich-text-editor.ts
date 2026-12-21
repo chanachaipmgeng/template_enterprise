@@ -56,8 +56,8 @@ export interface SfModernRichTextEditorOptions {
     .sf-modern-gap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 14px;
+      gap: var(--space-2);
+      padding: var(--space-3-5);
       border-radius: var(--radius-sm);
       border: 1px dashed var(--border-glass, #d7dbe7);
       background: var(--surface, transparent);
@@ -65,8 +65,8 @@ export interface SfModernRichTextEditorOptions {
     .sf-modern-gap__chip {
       align-self: flex-start;
       border-radius: var(--radius-pill);
-      padding: 2px 8px;
-      font-size: 11px;
+      padding: var(--space-0-5) var(--space-2);
+      font-size: var(--text-xs);
       font-weight: 700;
       color: #1a1400;
       background: #ffe14a;
@@ -77,19 +77,19 @@ export interface SfModernRichTextEditorOptions {
     }
     .sf-modern-gap__gap {
       margin: 0;
-      font-size: 12.5px;
+      font-size: var(--text-sm);
       color: var(--muted, #5c6578);
     }
     dl {
       display: grid;
-      gap: 6px;
+      gap: var(--space-1-5);
       margin: 0;
     }
     dl div {
       display: grid;
       grid-template-columns: 96px minmax(0, 1fr);
-      gap: 8px;
-      font-size: 13px;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
     }
     dt {
       margin: 0;

@@ -32,7 +32,7 @@ import { SfSwitchComponent, SfSwitchOptions } from './sf-switch';
     </app-catalog-variants>
   `,
   styles: `
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfSwitchDemo {

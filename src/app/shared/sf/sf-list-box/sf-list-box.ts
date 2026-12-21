@@ -73,7 +73,7 @@ let listBoxSeq = 0;
     .sf-list-box--dual {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: var(--space-2);
     }
     .sf-list-box--dual > ejs-listbox {
       flex: 1 1 0;

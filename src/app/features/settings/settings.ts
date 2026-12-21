@@ -42,7 +42,7 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
       <div notices>
         <app-flash-messages [message]="copy().settingsSaved" tone="info" />
       </div>
-      <div main class="settings-grid" appStagger>
+      <div main class="ui-grid-2 settings-grid" appStagger>
         <app-section-card [title]="copy().profile" [subtitle]="copy().profileLead" glowTone="primary">
           <dl class="meta">
             <div><dt>{{ copy().name }}</dt><dd>{{ session.user()?.name }}</dd></div>
@@ -137,18 +137,15 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
     </app-page-workspace>
   `,
   styles: `
-    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4, 16px); }
-    .meta { display: grid; gap: 10px; margin: 0 0 12px; }
-    .fine { margin: 0 0 10px; }
-    .meta dt { font-size: 12px; color: var(--muted); }
-    .meta dd { margin: 2px 0 0; }
-    .row { display: flex; gap: 8px; margin-top: 8px; }
+    .settings-grid { --ui-gap: var(--space-4); }
+    .meta { display: grid; gap: var(--space-2-5); margin: 0 0 var(--space-3); }
+    .fine { margin: 0 0 var(--space-2-5); }
+    .meta dt { font-size: var(--text-sm); color: var(--muted); }
+    .meta dd { margin: var(--space-0-5) 0 0; }
+    .row { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
     .wrap { flex-wrap: wrap; }
-    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
     .settings-appearance { grid-column: 1 / -1; }
-    @media (max-width: 900px) {
-      .settings-grid { grid-template-columns: 1fr; }
-    }
   `,
 })
 export class SettingsPage {

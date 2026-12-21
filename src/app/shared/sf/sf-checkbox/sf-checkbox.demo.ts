@@ -68,9 +68,9 @@ const MIXED: readonly SfCheckboxItem[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .stack { display: flex; flex-direction: column; gap: 12px; }
-    .row { display: flex; flex-wrap: wrap; gap: 16px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .stack { display: flex; flex-direction: column; gap: var(--space-3); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfCheckboxDemo {

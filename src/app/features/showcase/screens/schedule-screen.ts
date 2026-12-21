@@ -54,22 +54,22 @@ const SCHEDULE_VIEWS: readonly SfScheduleView[] = ['Day', 'Week', 'Month'];
     </div>
   `,
   styles: `
-    .stack { display: grid; gap: 14px; min-width: 0; }
+    .stack { display: grid; gap: var(--space-3-5); min-width: 0; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--space-2);
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: var(--space-3);
     }
     .schedule-layout {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
-      gap: 12px;
+      gap: var(--space-3);
       align-items: start;
     }
-    .day-label { margin-top: 8px; }
+    .day-label { margin-top: var(--space-2); }
     @media (max-width: 800px) {
       .schedule-layout { grid-template-columns: 1fr; }
     }

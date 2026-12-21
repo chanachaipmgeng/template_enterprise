@@ -33,8 +33,8 @@ export interface SfCheckboxItem {
   `,
   styles: `
     :host { display: block; }
-    .sf-choice-group { display: flex; flex-direction: column; gap: 8px; }
-    .sf-choice-group[data-orient='horizontal'] { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+    .sf-choice-group { display: flex; flex-direction: column; gap: var(--space-2); }
+    .sf-choice-group[data-orient='horizontal'] { flex-direction: row; flex-wrap: wrap; gap: var(--space-4); }
   `,
 })
 export class SfCheckboxGroupComponent {

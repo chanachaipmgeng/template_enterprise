@@ -81,7 +81,7 @@ const CHOSEN = [
   styles: `
     .wide { max-width: 640px; }
     .field { max-width: 360px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfListBoxCatalogDemo {

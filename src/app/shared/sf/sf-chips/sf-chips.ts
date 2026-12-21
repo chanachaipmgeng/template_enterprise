@@ -131,11 +131,14 @@ export class SfChipsComponent {
   }
 
   protected onChipClick(): void {
-    const list = this.list();
-    if (!list || this.resolvedSelection() === 'None') return;
-    const next = readKeys(list, this.sourceChips());
-    if (sameKeys(next, this.value())) return;
-    this.value.set(next);
+    // In Angular the host click listener runs before ChipList applies the selection, so read it afterwards.
+    setTimeout(() => {
+      const list = this.list();
+      if (!this.alive || !list || this.resolvedSelection() === 'None') return;
+      const next = readKeys(list, this.sourceChips());
+      if (sameKeys(next, this.value())) return;
+      this.value.set(next);
+    });
   }
 
   protected onDeleted(args: ChipDeletedEventArgs): void {

@@ -54,13 +54,13 @@ import { SfFileUploadComponent, SfFileUploadOptions } from './sf-file-upload';
   `,
   styles: `
     .drop {
-      margin-bottom: 8px;
-      padding: 16px;
+      margin-bottom: var(--space-2);
+      padding: var(--space-4);
       border: 1px dashed var(--border-glass);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       text-align: center;
     }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfFileUploadDemo {

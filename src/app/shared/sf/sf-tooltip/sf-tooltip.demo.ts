@@ -57,8 +57,8 @@ const OPENS = ['Auto', 'Hover', 'Click', 'Focus', 'Custom'] as const;
     </ng-template>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .slot { padding: 8px 72px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .slot { padding: var(--space-2) 72px; }
   `,
 })
 export class TooltipCatalogDemo {

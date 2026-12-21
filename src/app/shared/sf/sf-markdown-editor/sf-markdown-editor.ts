@@ -92,34 +92,34 @@ export const SF_MARKDOWN_TOOLBAR = [
     }
     .sf-md {
       display: grid;
-      gap: 12px;
+      gap: var(--space-3);
     }
     .sf-md--split {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     }
     .sf-md__preview {
       min-height: 280px;
-      padding: 12px;
+      padding: var(--space-3);
       overflow: auto;
       border: 1px solid var(--border-glass, #d7dbe7);
       border-radius: var(--radius-sm);
       background: var(--surface, transparent);
     }
     .sf-md__label {
-      margin: 0 0 8px;
-      font-size: 12px;
+      margin: 0 0 var(--space-2);
+      font-size: var(--text-sm);
       font-weight: 700;
       color: var(--muted, #5c6578);
     }
     :host ::ng-deep .sf-md__html :is(h1, h2, h3) {
-      margin: 0 0 8px;
+      margin: 0 0 var(--space-2);
     }
     :host ::ng-deep .sf-md__html p {
-      margin: 0 0 8px;
+      margin: 0 0 var(--space-2);
     }
     :host ::ng-deep .sf-md__html ul,
     :host ::ng-deep .sf-md__html ol {
-      margin: 0 0 8px;
+      margin: 0 0 var(--space-2);
       padding-left: 1.2rem;
     }
     :host ::ng-deep .sf-md__html table {
@@ -129,7 +129,7 @@ export const SF_MARKDOWN_TOOLBAR = [
     :host ::ng-deep .sf-md__html td,
     :host ::ng-deep .sf-md__html th {
       border: 1px solid var(--border-glass, #d7dbe7);
-      padding: 4px 8px;
+      padding: var(--space-1) var(--space-2);
     }
     @media (max-width: 800px) {
       .sf-md--split {

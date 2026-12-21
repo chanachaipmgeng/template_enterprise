@@ -122,8 +122,8 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 16px 24px;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-6);
       border-color: var(--line);
     }
     .detail-drawer__head { border-bottom: 1px solid var(--line); }
@@ -131,29 +131,29 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
     .detail-drawer__titles { min-width: 0; flex: 1; }
     .detail-drawer__titles h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--text-lg);
       line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .detail-drawer__titles p {
-      margin: 4px 0 0;
-      font-size: 12px;
+      margin: var(--space-1) 0 0;
+      font-size: var(--text-sm);
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .detail-drawer__actions { display: flex; align-items: center; gap: 8px; }
+    .detail-drawer__actions { display: flex; align-items: center; gap: var(--space-2); }
     .detail-drawer__body {
       flex: 1;
       min-height: 0;
       overflow: auto;
-      padding: 20px 24px;
+      padding: var(--space-5) var(--space-6);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--space-2-5);
     }
   `,
 })

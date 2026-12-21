@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     .cat-variants {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--space-4);
       min-width: 0;
     }
     .cat-variants[data-layout='row'] {

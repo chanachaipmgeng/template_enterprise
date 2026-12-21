@@ -70,6 +70,7 @@ html:root[data-shell-mode='regular'] body::after {
 
 html:root[data-shell-mode='classic'] .shell-surface,
 html:root[data-shell-mode='classic'] .login-card,
+html:root[data-shell-mode='classic'] .ui-glass-card,
 html:root[data-shell-mode='classic'] .bento-obsidian-panel {
   backdrop-filter: none;
 }

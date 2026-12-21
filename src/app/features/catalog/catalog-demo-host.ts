@@ -33,7 +33,7 @@ import { catalogEntryById } from './sf-catalog.registry';
   `,
   styles: `
     .cat-demo-note { margin: 0; color: var(--muted); }
-    .cat-unknown { display: flex; flex-direction: column; gap: 8px; }
+    .cat-unknown { display: flex; flex-direction: column; gap: var(--space-2); }
     .cat-unknown h1 { margin: 0; font-size: 24px; }
     .cat-unknown a { color: var(--primary-bright); }
   `,

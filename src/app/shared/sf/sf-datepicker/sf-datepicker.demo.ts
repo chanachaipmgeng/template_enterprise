@@ -60,7 +60,7 @@ import { SF_DATEPICKER_MASK_PROVIDERS, SfDatepickerComponent } from './sf-datepi
   `,
   styles: `
     .field { max-width: 280px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfDatepickerDemo {

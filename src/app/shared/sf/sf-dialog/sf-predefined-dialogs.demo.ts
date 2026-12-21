@@ -22,7 +22,7 @@ import { SfDialogService, type SfPredefinedDialogOptions } from './sf-dialog.ser
     <p class="fine">{{ result() }}</p>
   `,
   styles: `
-    .fine { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2-5) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class PredefinedDialogsCatalogDemo {

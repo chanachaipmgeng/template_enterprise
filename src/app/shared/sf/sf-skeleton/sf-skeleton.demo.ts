@@ -28,7 +28,7 @@ import { SfSkeletonComponent } from './sf-skeleton';
     </app-catalog-variants>
   `,
   styles: `
-    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: var(--space-3); }
     .shape { width: 48px; }
   `,
 })

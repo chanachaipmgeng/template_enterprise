@@ -43,18 +43,18 @@ const SUGGEST_SETTINGS: SfAiChatSettings = {
     </div>
   `,
   styles: `
-    .ai-mock { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
-    .ai-mock__kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
+    .ai-mock { display: flex; flex-direction: column; gap: var(--space-2); max-width: 640px; }
+    .ai-mock__kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
     h2, p { margin: 0; }
     p { color: var(--muted); }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+    label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
     textarea {
       width: 100%; box-sizing: border-box; font: inherit; color: var(--ink);
-      background: var(--surface); border: 1px solid var(--border-glass); border-radius: 12px; padding: 8px 10px;
+      background: var(--surface); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--space-2) var(--space-2-5);
     }
     pre {
-      margin: 0; white-space: pre-wrap; padding: 10px 12px; border-radius: 12px;
-      background: var(--paper); color: var(--ink); font-size: 13px;
+      margin: 0; white-space: pre-wrap; padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md);
+      background: var(--paper); color: var(--ink); font-size: var(--text-sm);
     }
   `,
 })

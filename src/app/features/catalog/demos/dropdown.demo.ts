@@ -19,7 +19,7 @@ const ITEMS = [
   `,
   styles: `
     .field { max-width: 280px; }
-    .fine { margin: 8px 0 0; }
+    .fine { margin: var(--space-2) 0 0; }
   `,
 })
 export class DropdownCatalogDemo {

@@ -60,12 +60,12 @@ const SHORT_ITEMS: SfMenuItem[] = [
   `,
   styles: `
     .surface {
-      padding: 28px 16px;
+      padding: 28px var(--space-4);
       border: 1px dashed var(--border-glass);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       text-align: center;
     }
-    .fine { margin: 8px 0 0; }
+    .fine { margin: var(--space-2) 0 0; }
   `,
 })
 export class SfContextMenuCatalogDemo {

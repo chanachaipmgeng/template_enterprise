@@ -39,6 +39,39 @@
 
 หน้าธุรกิจเรียกตัวห่อ แคตตาล็อกและ showcase เท่านั้นที่ประเมินของใหม่โดยตรงได้
 
+## ส่วนหัวหน้า (page headers)
+
+หน้าที่ต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา ให้เลือกแบบจาก `src/app/shared/ui/page-header` แทนการเขียนแถบเอง ดูทุกแบบพร้อมตัวอย่างโค้ดที่ `/showcase/headers`
+
+| ต้องการ | ใช้ |
+| --- | --- |
+| ชื่อ ปุ่ม และแท็บ | `app-header-tabs-nav`, `app-header-section`, `app-header-profile-tabs` |
+| แท็บ ค้นหา ตัวกรอง ชิป | `app-header-tabs-search`, `app-header-tabs-choices`, `app-header-tabs-refine` |
+| เส้นทางหน้า | `app-header-crumb-collab`, `app-header-crumb-status`, `app-header-crumb-filter`, `app-header-crumb-actions`, `app-header-crumb-tabs` |
+| ช่วงวันที่หรือตัวกรองแบบเลือก | `app-header-date-filters`, `app-header-nav-reset` |
+
+- ส่วนหัวไม่เรียกบริการเอง: รับข้อมูลทาง input (`tabs`, `crumbs`, `actions`, `filters`) และแจ้งผลทาง output (`(action)`, `(searched)`, `(filtersReset)`) หรือโมเดลสองทาง (`[(tab)]`, `[(search)]`, `[(choice)]`, `[(range)]`)
+- ปุ่มนิยามด้วย `HeaderAction` (`kind: 'button' | 'split' | 'menu'`) และทุกปุ่มส่งเหตุการณ์ผ่าน `(action)` เป็น `{ id, itemId? }`
+- ปุ่มไอคอนล้วนต้องใส่ `ariaLabel`
+- ชิ้นส่วนย่อย (`app-header-tabs`, `app-header-actions`, `app-header-search`, `app-header-crumbs`, `app-header-filter-bar`) ใช้ประกอบแบบใหม่ได้ ส่วนตรรกะล้วนอยู่ใน `header-model.ts` (`nextTabIndex`, `resolveRangePreset`, `activeFilterCount`)
+- วางไว้ในช่อง `head` ของ `PageWorkspace` แทน `app-page-head` หรือวางเหนือ `app-sf-grid` ได้ตรง ๆ
+
+```html
+<app-page-workspace>
+  <div head>
+    <app-header-tabs-search
+      [tabs]="tabs"
+      [(tab)]="tab"
+      [(search)]="query"
+      [actions]="[filter]"
+      (searched)="reload($event)"
+      (action)="onAction($event)"
+    />
+  </div>
+  <div main><!-- grid --></div>
+</app-page-workspace>
+```
+
 ## ฟอร์ม
 
 - ใช้ `app-form-field` สำหรับป้าย คำใบ้ และข้อผิดพลาด

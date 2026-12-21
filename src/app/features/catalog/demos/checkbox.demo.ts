@@ -16,7 +16,7 @@ import { CatalogDemoContext } from '../catalog-demo.context';
     <p class="fine">เลือกอยู่: {{ checked() ? 'ใช่' : 'ไม่' }}</p>
   `,
   styles: `
-    .fine { margin: 8px 0 0; }
+    .fine { margin: var(--space-2) 0 0; }
   `,
 })
 export class CheckboxCatalogDemo {

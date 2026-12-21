@@ -6,15 +6,24 @@ Enterprise Shell เป็นเทมเพลตฝั่งหน้าเว
 
 ```
 login (guest)
-  └─ app-shell (auth)
-       ├─ home
-       ├─ records
-       ├─ catalog
-       ├─ showcase
-       └─ settings (admin, lead)
+signed-out (guest)
+locked (เซสชันที่ถูกล็อก)
+app-shell (auth)
+  ├─ home
+  ├─ records
+  ├─ catalog
+  ├─ showcase
+  ├─ coming-soon
+  ├─ settings (admin, lead)
+  └─ ** (404)
 ```
 
 `authGuard` ส่งผู้ใช้ที่ยังไม่เข้าสู่ระบบไป `/login` พร้อม `returnUrl` ที่ผ่าน `safeReturnUrl` `guestGuard` กันผู้ที่เข้าสู่ระบบแล้วไม่ให้กลับหน้าเข้าสู่ระบบ
+
+- `/signed-out` อยู่นอกเชลล์ นับถอยหลัง 5 วินาทีแล้วไป `/login` ปุ่มออกจากระบบในเชลล์พามาหน้านี้ ส่วน 401 จาก interceptor ยังไป `/login` ตรง ๆ
+- `/locked` อยู่นอกเชลล์ ใช้ `lockedGuard` ผู้ใช้กดล็อกเซสชัน (ปุ่มที่เมนู หรือ Ctrl+Shift+L) แล้วกรอกอีเมลของบัญชีเดิมเพื่อปลดล็อก สถานะล็อกเก็บใน `sessionStorage` คีย์ `es-locked` และ `authGuard` ส่งเซสชันที่ล็อกมาหน้านี้
+- 404 และ `/coming-soon` อยู่ในเชลล์ รายการเมนูที่ตั้ง `comingSoon: true` ใน `navigation.ts` จะพาไป `/coming-soon?feature=ชื่อเมนู`
+- ทั้งสี่หน้าใช้ `app-status-screen` ที่มี 3 เลย์เอาต์ (`simple`, `visual`, `highlights`) ดูตัวอย่างได้ด้วย `?layout=`
 
 ## เซสชันและสิทธิ์
 
@@ -44,10 +53,24 @@ login (guest)
 ## ส่วนติดต่อผู้ใช้
 
 - โครงหน้า: `PageWorkspace`, `PageHead`, `PageStatus`
+- ส่วนหัวที่มีแท็บ ตัวกรอง เส้นทาง และปุ่มลัด: 13 แบบใน `src/app/shared/ui/page-header` (ดูตัวอย่างที่ `/showcase/headers`)
 - ฟอร์มหลัก: signals คู่กับ `app-form-field`
 - ตาราง: `app-sf-grid` โหมดลูกข่ายเป็นค่าเริ่ม รายการจริงเปิด `serverPaging`
 - ยืนยันการทำลาย: `ConfirmService.ask()` ผ่าน host ในเชลล์
 - ข้อความสองภาษา: `t()` และ `localeSignal()` ใน `src/app/core/i18n.ts`
+
+## สไตล์
+
+ลำดับสไตล์ใน `angular.json`: ฟอนต์, `tokens/index.scss`, `tailwind.css`, `styles.scss`, `sf/index.scss`
+
+- `src/styles/tokens/` โทเคนกลาง (สี ขนาดตัวอักษร ระยะ มุมโค้ง จังหวะเคลื่อนไหว) เพิ่มโทเคนที่นี่ก่อนใช้ค่าใหม่
+- `src/styles/tailwind.css` ใช้ Tailwind 4 แบบไม่มี preflight เพื่อไม่ชน Syncfusion
+  - ขนาดตัวอักษร มุมโค้ง และระยะใช้ชื่อเดียวกับโทเคน utility จึงได้ค่าชุดเดียวกัน (`text-sm`, `rounded-lg`, `leading-tight`)
+  - สีของธีมใช้ได้เป็น `text-ink`, `bg-primary`, `border-line` และ `dark:` ตามคลาส `.e-dark-mode`
+  - breakpoint ตรงกับ `--bp-*` (`sm` 640, `md` 900, `lg` 1100, `xl` 1280)
+- `src/styles/patterns.css` คลาสกลาง `ui-glass-card`, `ui-chip`, `ui-pill`, `ui-brand-mark`, `ui-eyebrow`, `ui-heading-1/2`, `ui-lead`, `ui-gradient-text`, `ui-stack`, `ui-cluster`, `ui-grid-2/3`, `ui-form-grid`, `ui-header-*` (บาร์ แถว กลุ่ม ชื่อ และช่องของส่วนหัวหน้า) อยู่ใน layer `utilities` จึงใช้ร่วมกับตัวปรับ `md:` `dark:` ได้ และ CSS ในคอมโพเนนต์ยังทับได้
+- CSS ในคอมโพเนนต์เก็บเฉพาะส่วนที่ซับซ้อนหรือเฉพาะหน้า ค่าตัวเลขให้ใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)`
+- `npm run check:styles` กันสี hex ใหม่ใน `styles:` (ฐานเดิมอยู่ใน `scripts/style-hex-baseline.json`) และ `scripts/tokenize-styles.ps1` ใช้ปรับค่าตัวเลขเดิมเป็นโทเคนเป็นชุด
 
 ## สิ่งที่ตั้งใจยังไม่ใส่
 

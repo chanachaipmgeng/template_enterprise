@@ -13,7 +13,7 @@ import { SfTextboxComponent } from '../../../shared/sf/sf-textbox/sf-textbox';
   `,
   styles: `
     .field { max-width: 320px; }
-    .fine { margin: 8px 0 0; }
+    .fine { margin: var(--space-2) 0 0; }
   `,
 })
 export class TextboxCatalogDemo {

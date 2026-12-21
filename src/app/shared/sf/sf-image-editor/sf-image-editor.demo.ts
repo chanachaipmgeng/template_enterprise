@@ -52,11 +52,11 @@ import { SfImageEditorComponent } from './sf-image-editor';
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: var(--space-2);
+      margin-top: var(--space-2-5);
     }
     .fine {
-      margin: 8px 0 0;
+      margin: var(--space-2) 0 0;
     }
   `,
 })

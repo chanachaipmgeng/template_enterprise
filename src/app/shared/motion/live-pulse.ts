@@ -16,21 +16,21 @@ export type LivePulseTone = 'success' | 'primary' | 'warning' | 'danger' | 'info
   `,
   styles: `
     :host { display: inline-flex; align-items: center; }
-    .live-pulse { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink); }
-    .live-pulse__dot { position: relative; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--pulse-color, #10b981); }
+    .live-pulse { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+    .live-pulse__dot { position: relative; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--pulse-color, var(--good)); }
     .live-pulse__dot::after {
       content: '';
       position: absolute;
       inset: -3px;
       border-radius: var(--radius-pill);
-      background: var(--pulse-color, #10b981);
+      background: var(--pulse-color, var(--good));
       opacity: 0.45;
       animation: liveSonar 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     .live-pulse[data-tone='primary'] { --pulse-color: var(--primary-bright, #3b60dc); }
-    .live-pulse[data-tone='success'] { --pulse-color: #10b981; }
-    .live-pulse[data-tone='warning'] { --pulse-color: #f59e0b; }
-    .live-pulse[data-tone='danger'] { --pulse-color: #f43f5e; }
+    .live-pulse[data-tone='success'] { --pulse-color: var(--good); }
+    .live-pulse[data-tone='warning'] { --pulse-color: var(--copper); }
+    .live-pulse[data-tone='danger'] { --pulse-color: var(--bad); }
     .live-pulse[data-tone='info'] { --pulse-color: #38bdf8; }
     @keyframes liveSonar {
       0% { transform: scale(0.8); opacity: 0.55; }

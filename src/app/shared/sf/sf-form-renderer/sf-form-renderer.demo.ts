@@ -25,8 +25,8 @@ const SCHEMA: SfFormSchema = {
     </div>
   `,
   styles: `
-    .preview-demo { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
-    .preview-demo__note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .preview-demo { display: flex; flex-direction: column; gap: var(--space-3); max-width: 720px; }
+    .preview-demo__note { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }
   `,
 })
 export class SfFormRendererDemo {

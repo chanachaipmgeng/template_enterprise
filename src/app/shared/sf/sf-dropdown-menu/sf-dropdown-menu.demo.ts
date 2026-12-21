@@ -56,8 +56,8 @@ const ITEMS: readonly SfMenuItem[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .dd-item { display: inline-flex; align-items: center; gap: 8px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .dd-item { display: inline-flex; align-items: center; gap: var(--space-2); }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class DropdownMenuCatalogDemo {

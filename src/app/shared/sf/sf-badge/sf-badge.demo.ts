@@ -37,14 +37,14 @@ const TONES: readonly { tone: SfBadgeTone; text: string }[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .target {
       display: inline-flex;
       align-items: center;
       min-height: 32px;
-      padding: 0 12px;
+      padding: 0 var(--space-3);
       border: 1px solid var(--border-glass);
-      border-radius: 8px;
+      border-radius: var(--radius-xs);
     }
   `,
 })

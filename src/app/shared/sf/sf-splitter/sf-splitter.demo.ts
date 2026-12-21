@@ -57,8 +57,8 @@ const TITLES = ['รายการ', 'รายละเอียด', 'ซ้�
     </ng-template>
   `,
   styles: `
-    p { margin: 8px 0 0; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    p { margin: var(--space-2) 0 0; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SplitterCatalogDemo {

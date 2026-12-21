@@ -71,8 +71,8 @@ const TREE_OPTIONS: SfTreeGridOptions = {
     </app-section-card>
   `,
   styles: `
-    :host { display: grid; gap: 14px; min-width: 0; }
-    .handoff { margin-top: 8px; }
+    :host { display: grid; gap: var(--space-3-5); min-width: 0; }
+    .handoff { margin-top: var(--space-2); }
   `,
 })
 export class ShowcasePlanScreen {

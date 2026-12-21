@@ -22,8 +22,8 @@ import { KANBAN_CARDS, KANBAN_COLUMNS } from '../fixtures';
     </div>
   `,
   styles: `
-    .stack { display: grid; gap: 14px; min-width: 0; }
-    .board { position: relative; margin-top: 12px; }
+    .stack { display: grid; gap: var(--space-3-5); min-width: 0; }
+    .board { position: relative; margin-top: var(--space-3); }
     .fab-layer {
       position: absolute;
       right: 0;

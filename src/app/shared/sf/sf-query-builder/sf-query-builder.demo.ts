@@ -91,10 +91,10 @@ const GRID_OPTIONS: SfGridOptions = { paging: false, sorting: true, height: 280,
     </app-catalog-variants>
   `,
   styles: `
-    .qb-demo { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .qb-demo { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
     .qb-demo__note,
     .qb-demo__export,
-    .qb-demo__count { margin: 0; color: var(--muted); font-size: 13px; }
+    .qb-demo__count { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .qb-demo__export { font-family: ui-monospace, Consolas, monospace; word-break: break-word; }
   `,
 })

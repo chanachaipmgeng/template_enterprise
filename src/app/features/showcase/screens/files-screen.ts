@@ -70,11 +70,11 @@ interface Shot {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .stack { display: grid; gap: 12px; }
+    .stack { display: grid; gap: var(--space-3); }
     .files-split {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: 12px;
+      gap: var(--space-3);
       align-items: start;
     }
     @media (max-width: 960px) {

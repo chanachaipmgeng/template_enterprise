@@ -92,9 +92,9 @@ const VIRTUAL_STATUSES: StatusRow[] = Array.from({ length: 80 }, (_, index) => {
   `,
   styles: `
     .field { max-width: 360px; }
-    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
     .row .field { flex: 1 1 200px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfComboBoxCatalogDemo {

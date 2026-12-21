@@ -77,9 +77,9 @@ const VIRTUAL_ITEMS: SfListItem[] = Array.from({ length: 48 }, (_, index) => ({
     </ng-template>
   `,
   styles: `
-    .item { display: flex; flex-direction: column; gap: 2px; }
+    .item { display: flex; flex-direction: column; gap: var(--space-0-5); }
     .item small { color: var(--muted); }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ListViewCatalogDemo {

@@ -16,7 +16,8 @@ description: Add or update a thin Syncfusion wrapper under src/app/shared/sf, in
 5. ลงทะเบียนใน `src/app/features/catalog/sf-catalog.registry.ts`
 6. ใส่ข้อความไทยใน `src/app/core/syncfusion-th.ts`
 7. ถ้าเป็น Preview ให้กันด้วย `SF_PREVIEW_ENABLED` และเรนเดอร์ที่ `/catalog` เท่านั้น
-8. รัน `npm run catalog-coverage`, lint, test, build
+8. สไตล์ในตัวห่อใช้โทเคน `var(--space-*)` / `var(--text-*)` / `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่
+9. รัน `npm run catalog-coverage`, lint, `npm run check:styles`, test, build
 
 ## ข้อจำกัดรุ่น
 

@@ -60,7 +60,7 @@ import { SfSliderComponent, SfSliderOptions } from './sf-slider';
   `,
   styles: `
     .track { max-width: 420px; }
-    .fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfSliderDemo {

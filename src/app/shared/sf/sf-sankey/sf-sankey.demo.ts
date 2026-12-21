@@ -38,7 +38,7 @@ const LINKS: SfSankeyLink[] = [
     />
     <p class="fine">{{ gap.package }} {{ gap.checkedVersion }} · {{ nodes.length }} โหนด · {{ links.length }} เส้น</p>
   `,
-  styles: `.fine { margin: 8px 0 0; color: var(--muted); font-size: 13px; }`,
+  styles: `.fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }`,
 })
 export class SfSankeyCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;

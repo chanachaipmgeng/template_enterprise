@@ -1,0 +1,47 @@
+/*
+ * Tailwind 4 entry. Preflight is left out on purpose so Syncfusion keeps its own reset.
+ * Scales that already live in tokens/_scale.scss (--text-*, --radius-*, --leading-*, --font-*)
+ * share Tailwind's variable names, so utilities read the same values the components use.
+ * Only names that do not exist in tokens are declared here.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './patterns.css';
+
+/* Dark mode follows the shell class, not the OS setting. */
+@custom-variant dark (&:where(.e-dark-mode, .e-dark-mode *));
+
+@theme {
+  --spacing: 4px;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1100px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-bright: var(--primary-bright);
+  --color-royal: var(--brand-2);
+  --color-accent: var(--ai-accent);
+  --color-teal: var(--teal);
+  --color-violet: var(--violet);
+  --color-coral: var(--coral);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-glass: var(--surface-glass);
+  --color-line: var(--border-glass);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+
+  --text-base: var(--text-md);
+}
+
+@import './patterns.css';

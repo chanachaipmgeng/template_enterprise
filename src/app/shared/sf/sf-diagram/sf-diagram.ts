@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, viewChild } from '@angular/core';
 import {
   ConnectorModel,
   DataSourceModel,
@@ -70,6 +70,8 @@ const BOUND = [
             [nodeDefaults]="nodeDefaults()"
             [connectorDefaults]="connectorDefaults()"
             [dataSourceSettings]="resolvedData()"
+            (created)="ready.emit()"
+            (scrollChange)="zoomChange.emit(diagramRef()?.scrollSettings?.currentZoom ?? 1)"
           />
           @if (showOverview()) {
             <ejs-overview class="sf-diagram__overview" [sourceID]="diagramId" width="180px" height="120px" />
@@ -88,7 +90,7 @@ const BOUND = [
 })
 export class SfDiagramComponent {
   protected readonly theme = inject(ThemeService);
-  private readonly diagramRef = viewChild<DiagramComponent>('diagram');
+  protected readonly diagramRef = viewChild<DiagramComponent>('diagram');
   protected readonly diagramId = `sf-diagram-${nextDiagramId++}`;
 
   readonly nodes = input<readonly NodeModel[]>([]);
@@ -109,6 +111,10 @@ export class SfDiagramComponent {
   /** The diagram measures itself, so the entrance motion stays off. */
   readonly motion = input<MotionInput>('none');
   readonly options = input<Partial<DiagramModel>>({});
+  /** Fires once the diagram has rendered and run its first layout. */
+  readonly ready = output<void>();
+  /** Fires on pan or zoom with the current zoom factor (1 = 100%). */
+  readonly zoomChange = output<number>();
 
   protected readonly background = computed(() => this.options().backgroundColor ?? 'transparent');
   protected readonly resolvedNodes = computed(() => [...(this.options().nodes ?? this.nodes())]);
@@ -161,6 +167,12 @@ export class SfDiagramComponent {
       if (!data || !diagram || diagram.isDestroyed) return;
       diagram.loadDiagram(data);
     });
+  }
+
+  /** The live Syncfusion diagram, for callers that drive layout, zoom or icons directly. */
+  instance(): DiagramComponent | undefined {
+    const diagram = this.diagramRef();
+    return diagram && !diagram.isDestroyed ? diagram : undefined;
   }
 
   save(): string {

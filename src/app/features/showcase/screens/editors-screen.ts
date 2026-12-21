@@ -211,18 +211,18 @@ const BLOCKS: readonly BlockModel[] = [
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .notes { display: grid; gap: 14px; }
-    .stack { display: grid; gap: 10px; }
+    .notes { display: grid; gap: var(--space-3-5); }
+    .stack { display: grid; gap: var(--space-2-5); }
     .editor-pair {
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 14px;
+      gap: var(--space-3-5);
       align-items: start;
     }
     .note-target {
       margin: 0;
-      padding: 12px;
-      border-radius: 12px;
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
       border: 1px dashed var(--border-glass, #d7dbe7);
       background: var(--paper, transparent);
     }
@@ -232,8 +232,8 @@ const BLOCKS: readonly BlockModel[] = [
       min-height: 96px;
       resize: vertical;
       font: inherit;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: var(--space-2) var(--space-2-5);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-glass, #d7dbe7);
       background: var(--paper, transparent);
       color: inherit;

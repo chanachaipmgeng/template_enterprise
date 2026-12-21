@@ -9,6 +9,7 @@ description: Verify enterprise-shell changes with lint, unit tests, production b
 
 ```powershell
 npm run lint
+npm run check:styles
 npm test -- --watch=false
 npm run build
 ```
@@ -22,9 +23,10 @@ npm run build
 3. ถ้าแตะรายการ ให้ค้นหา เรียง แบ่งหน้า ส่งออก และลบผ่านกล่องยืนยัน
 4. ถ้าแตะฟอร์ม ให้ตรวจว่าข้อผิดพลาดโผล่หลังออกจากช่องหรือหลังส่ง
 5. ถ้าแตะภาษา ให้สลับไทย/อังกฤษที่หน้าตั้งค่า แล้วเปิดหน้าแรกกับรายการ
+6. ถ้าแตะสไตล์หรือส่วนหัวหน้า ให้ดูทั้งโหมดสว่างและมืด และความกว้างมือถือ (ไม่มีแถบเลื่อนแนวนอน) โดยเปิด `/showcase/headers`
 
 ## เกณฑ์ผ่าน
 
-- lint, test, build ผ่าน
+- lint, check:styles, test, build ผ่าน
 - โฟลว์หลักของงานใช้ได้จริงในเบราว์เซอร์
 - ไม่มีคีย์ Syncfusion หรือ `.env` ในไฟล์ที่จะคอมมิต

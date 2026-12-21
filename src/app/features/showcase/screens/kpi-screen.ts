@@ -236,20 +236,20 @@ const SPARK_BAND: SfSparklineRangeBand = { start: 24, end: 36, color: '#94a3b8',
     </app-section-card>
   `,
   styles: `
-    :host { display: grid; gap: 14px; min-width: 0; }
+    :host { display: grid; gap: var(--space-3-5); min-width: 0; }
     .sparks {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
+      gap: var(--space-3);
+      margin-top: var(--space-2-5);
     }
-    .board-note { margin-bottom: 8px; }
+    .board-note { margin-bottom: var(--space-2); }
     .gauge-board { min-height: 640px; min-width: 0; }
     .gauge-board ::ng-deep app-motion-wrapper,
     .gauge-board ::ng-deep .motion-wrap { height: auto; }
-    .gauge { min-width: 0; padding: 4px 8px 8px; }
-    .meters { display: grid; gap: 10px; }
-    .meter { display: grid; gap: 4px; }
+    .gauge { min-width: 0; padding: var(--space-1) var(--space-2) var(--space-2); }
+    .meters { display: grid; gap: var(--space-2-5); }
+    .meter { display: grid; gap: var(--space-1); }
     @media (max-width: 720px) {
       .sparks { grid-template-columns: 1fr; }
     }

@@ -64,7 +64,7 @@ export interface CommandItem {
     .palette {
       width: min(560px, calc(100vw - 32px));
       margin: 12vh auto auto;
-      padding: 16px;
+      padding: var(--space-4);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-panel, 24px);
       background: var(--surface);
@@ -114,11 +114,11 @@ export interface CommandItem {
         background: color-mix(in srgb, #020617 0%, transparent);
       }
     }
-    h2 { margin: 0 0 12px; font-size: 16px; }
+    h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
     .palette__query {
       width: 100%;
       min-height: 40px;
-      padding: 8px 12px;
+      padding: var(--space-2) var(--space-3);
       border-radius: var(--radius-sm, 10px);
       border: 1px solid var(--line);
       background: var(--paper);
@@ -127,7 +127,7 @@ export interface CommandItem {
     }
     .palette__list {
       list-style: none;
-      margin: 12px 0 0;
+      margin: var(--space-3) 0 0;
       padding: 0;
       max-height: 360px;
       overflow: auto;
@@ -136,8 +136,8 @@ export interface CommandItem {
       width: 100%;
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
+      gap: var(--space-3);
+      padding: var(--space-2-5) var(--space-3);
       border: 0;
       border-radius: var(--radius-sm, 10px);
       background: transparent;
@@ -150,8 +150,8 @@ export interface CommandItem {
     .palette__list button:hover {
       background: color-mix(in srgb, var(--primary) 12%, transparent);
     }
-    .palette__list span { color: var(--muted); font-size: 12px; }
-    .palette__empty { padding: 16px 8px; color: var(--muted); }
+    .palette__list span { color: var(--muted); font-size: var(--text-sm); }
+    .palette__empty { padding: var(--space-4) var(--space-2); color: var(--muted); }
   `,
 })
 export class CommandPaletteComponent {

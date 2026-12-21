@@ -66,7 +66,7 @@ const ITEMS = [
     </ng-template>
   `,
   styles: `
-    .dot { font-size: 11px; }
+    .dot { font-size: var(--text-xs); }
   `,
 })
 export class TimelineCatalogDemo {

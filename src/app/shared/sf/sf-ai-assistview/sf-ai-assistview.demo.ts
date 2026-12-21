@@ -60,7 +60,7 @@ const ATTACHMENTS = {
     </app-catalog-variants>
   `,
   styles: `
-    .assist-demo__note { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .assist-demo__note { margin: 0 0 var(--space-2-5); color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfAiAssistViewDemo {

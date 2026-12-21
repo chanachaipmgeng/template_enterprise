@@ -53,8 +53,8 @@ const ITEMS: readonly { severity: SfToastSeverity; label: string; css: string; c
     <p class="fine">{{ note() || 'หัวข้อภาษาไทยมาจาก locale ของ toast' }}</p>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .fine { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .fine { margin: var(--space-2-5) 0 0; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ToastCatalogDemo {

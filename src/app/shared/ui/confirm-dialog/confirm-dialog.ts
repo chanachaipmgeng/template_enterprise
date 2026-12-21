@@ -21,7 +21,7 @@ import { SfDialogComponent } from '../../sf/sf-dialog/sf-dialog';
     </app-sf-dialog>
   `,
   styles: `
-    .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
   `,
 })
 export class ConfirmDialogComponent {

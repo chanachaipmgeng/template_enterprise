@@ -68,11 +68,11 @@ import { SfSidebarComponent } from './sf-sidebar';
       height: 240px;
       overflow: hidden;
       border: 1px solid var(--border-glass);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
     }
-    .nav { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+    .nav { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
     .nav p { margin: 0; }
-    .main { flex: 1; padding: 12px; }
+    .main { flex: 1; padding: var(--space-3); }
   `,
 })
 export class SfSidebarCatalogDemo {
