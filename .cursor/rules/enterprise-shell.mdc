@@ -32,6 +32,10 @@ Angular 22 standalone + signals + OnPush, Syncfusion ห่อที่ `app-sf-
 - ช่องค้นหาที่เปิดรายการผลลัพธ์ใต้ช่อง ใช้ `src/app/shared/ui/search` (5 แบบ ดูที่ `/showcase/search`) แทนการเขียนป๊อปอัปเอง
 - ตัวควบคุมการแบ่งหน้าที่ต้องการเลขหน้า จำนวนต่อหน้า และสรุป ใช้ `src/app/shared/ui/pagination` (`app-pagination` ดูที่ `/showcase/pagination`) ส่วนตาราง Syncfusion ยังใช้ตัวแบ่งหน้าของ `app-sf-grid`
 - ดาวคะแนน สรุปคะแนน การ์ดรีวิว และแบบสอบถามความพึงพอใจ ใช้ `src/app/shared/ui/rating` (6 แบบ ดูที่ `/showcase/reviews`) แทนการเขียนเอง และไม่ใช้ `app-sf-rating`
+- กราฟที่ต้องมีการ์ด ตัวเลขหลัก ตัวกรอง และคำอธิบายสี ใช้บล็อกใน `src/app/shared/ui/chart` (7 แบบ ดูที่ `/showcase/chart-blocks`) ซึ่งวาดด้วย `app-sf-chart` ซ่อนชุดข้อมูลด้วยการตัดออกจาก `series` ไม่ตั้ง `visible: false`
+- ปฏิทินที่ต้องมีรายการของวัน งานที่ต้องทำ หรือไทม์ไลน์ ใช้บล็อกใน `src/app/shared/ui/calendar` (4 แบบ ดูที่ `/showcase/calendar-blocks`) ซึ่งใช้ `app-sf-calendar` เป็นตารางเดือน
+- ตารางข้อมูลที่ต้องมีเลือกหลายแถว ตัวกรองสถานะ สรุปยอด แก้ไขและลบ จัดอันดับ หรือเมทริกซ์สิทธิ์ ใช้บล็อกใน `src/app/shared/ui/grid-blocks` (6 แบบ ดูที่ `/showcase/grid-blocks`) ซึ่งใช้ `app-sf-grid` ผิวและการไล่แถวเข้าอยู่ใน `src/styles/sf/_grid.scss` ส่วนบล็อกตั้ง `motion: 'none'` ให้ตัวห่อเอง
+- ตัวเลขตัวชี้วัดใช้ `appCountUp` (รับค่าที่จัดรูปแล้ว เช่น `92%` `฿1,279.00`) การ์ดหรือแถวที่ไล่เข้าทีละใบใช้ `ui-rise` กับ `[style.--i]` และบล็อกที่เล่นแอนิเมชันตอนแสดงครั้งแรกให้ห่อด้วย `@defer (on viewport)`
 - motion ของคอมโพเนนต์ใช้คลาส `ui-motion` `ui-lift` `ui-press` `ui-pop` และโทเคน `--ui-dur` `--ui-ease` `--ui-dur-press` แทนการเขียนค่า `transition:` เอง โหมดลดการเคลื่อนไหวตั้ง `--ui-dur` เป็น 0ms ให้เองจึงไม่ต้องเพิ่มรายการยกเว้น
 - อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
 

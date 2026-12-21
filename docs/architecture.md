@@ -70,6 +70,9 @@ app-shell (auth)
 - ช่องค้นหาที่มีรายการผลลัพธ์: 5 แบบใน `src/app/shared/ui/search` ใช้ป๊อปอัป ARIA combobox ร่วมกัน (ดูตัวอย่างที่ `/showcase/search`)
 - การแบ่งหน้า: `app-pagination` ใน `src/app/shared/ui/pagination` เลือกหน้าด้วยวงกลมที่เลื่อนตาม (ใช้ `appLiquidIndicator`) พร้อมจำนวนต่อหน้าและสรุป (ดูตัวอย่างที่ `/showcase/pagination`)
 - คะแนนและรีวิว: `src/app/shared/ui/rating` มีดาว ตัวเลือกหน้าตา/เลข แท่งคะแนน ปุ่มถูกใจ และบล็อกประกอบ 4 แบบ (สรุป การ์ดรีวิว แบบสอบถาม คะแนนตามหมวด) ดูที่ `/showcase/reviews`
+- บล็อกกราฟ: `src/app/shared/ui/chart` มีการ์ด คำอธิบายสีที่กดซ่อนชุดข้อมูล สวิตช์ช่วงเวลา และบล็อกกราฟแท่ง เส้น พื้นที่ไล่สี จุดกระจาย 7 แบบ วาดด้วย `app-sf-chart` ดูที่ `/showcase/chart-blocks`
+- บล็อกปฏิทิน: `src/app/shared/ui/calendar` มีการ์ด ตารางเดือนพร้อมจุดบอกวันที่มีรายการ รายการของวัน และบล็อกดูด่วน รายการประชุม งานที่ต้องทำ ไทม์ไลน์การลา 4 แบบ ใช้ `app-sf-calendar` ดูที่ `/showcase/calendar-blocks`
+- บล็อกตาราง: `src/app/shared/ui/grid-blocks` มีโครงการ์ด เซลล์คน ปุ่มท้ายแถว ปุ่มสิทธิ์ แถบเลือกหลายแถว และบล็อกลูกค้าเป้าหมาย งานแจ้งซ่อม ใบแจ้งหนี้ ทรัพย์สิน ผลงานทีมขาย สิทธิ์การใช้งาน 6 แบบ ใช้ `app-sf-grid` ผิวกลางอยู่ที่ `src/styles/sf/_grid.scss` ดูที่ `/showcase/grid-blocks`
 - ฟอร์มหลัก: signals คู่กับ `app-form-field`
 - ตาราง: `app-sf-grid` โหมดลูกข่ายเป็นค่าเริ่ม รายการจริงเปิด `serverPaging`
 - ยืนยันการทำลาย: `ConfirmService.ask()` ผ่าน host ในเชลล์

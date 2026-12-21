@@ -48,6 +48,28 @@
   animation: ui-pop var(--ui-dur) var(--ui-ease) both;
 }
 
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Entrance for cards and list rows that arrive one after another. Give each sibling its index
+ * with style="--i: n" (or [style.--i]="n"); the delay is n * --ui-step, capped at 8 steps.
+ * Reduced motion zeroes --ui-dur and --ui-step, so nothing waits or hides.
+ */
+@utility ui-rise {
+  animation: ui-rise calc(var(--ui-dur) * 3) var(--ui-ease) both;
+  animation-delay: calc(min(var(--i, 0), 8) * var(--ui-step));
+}
+
 /* Surfaces */
 @utility ui-glass-card {
   transition-property: background-color, border-color, color, box-shadow, opacity, transform;

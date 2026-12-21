@@ -34,6 +34,9 @@ Do not register editing, export, or other heavy services on the wrapper by defau
 - Canvas and SVG controls (charts, gauges, maps, diagram) read `ThemeService.sfTheme()` so they repaint when the shell switches light and dark.
 - Add Thai strings for every new package in `src/app/core/syncfusion-th.ts`. Do not hard-code locale text inside the wrapper.
 
+## Grid rows
+
+`app-sf-grid` is skinned centrally in `src/styles/sf/_grid.scss`. Rows rise in one by one and progress bars grow when the grid is drawn; paging or sorting redraws them. Virtual and infinite scroll turn this off. `selectionChange` emits every selected record, and `clearSelection()` resets it. Cell templates receive the row as `$implicit` and the column as `column`.
 ## Preview components
 
 Modern Rich Text Editor, Form Builder, and Form Renderer are Preview. Put them behind `SF_PREVIEW_ENABLED` from `sf-preview.ts`. The token defaults to `false`. The `/catalog` route provides `true`, which is the only place a preview control should render. Do not import a preview wrapper from a business screen.

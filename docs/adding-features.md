@@ -122,6 +122,53 @@
 - ตรรกะล้วน (`starFills`, `averageOf`, `breakdownOf`, `scoreTone`) อยู่ใน `rating-model.ts`
 - แท่งขยายครั้งเดียวตอนแสดงครั้งแรก ระยะเวลาอิงตัวแปร `--ui-dur` จึงหยุดเองเมื่อผู้ใช้ลดการเคลื่อนไหว
 
+## บล็อกกราฟ (chart blocks)
+
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/chart` ดูครบ 7 แบบที่ `/showcase/chart-blocks` กราฟวาดด้วย `app-sf-chart` ห่อด้วยการ์ดของเรา
+
+```html
+<app-chart-revenue-bar title="รายได้" [rows]="rows" currentLabel="สัปดาห์นี้" previousLabel="สัปดาห์ก่อน" />
+<app-chart-dual-axis title="รายได้กับกำไร" barLabel="รายได้" lineLabel="กำไร" [filters]="years" [rows]="rowsByYear" />
+```
+
+- โครง: `app-chart-card` (หัวข้อ ตัวเลขหลัก ป้ายเปลี่ยนแปลง ช่องตัวกรองกับปุ่มเมนู) `app-chart-legend` (กดซ่อนชุดข้อมูล ผูก `[(hidden)]`) `app-chart-segmented` (สวิตช์ช่วงเวลา)
+- บล็อก: `app-chart-revenue-bar` `app-chart-expense-split` (แท่งซ้อนกับโดนัท) `app-chart-activity-bar` `app-chart-dual-axis` `app-chart-trend-line` `app-chart-area-gradient` `app-chart-scatter-cluster`
+- แต่ละบล็อกรับข้อมูลทาง `input` และประกาศ `providers` ของชนิดกราฟที่ใช้เอง (`SF_CHART_STACK_PROVIDERS`, `SF_CHART_PIE_PROVIDERS`, `SF_CHART_SCATTER_PROVIDERS`) ถ้าสร้างบล็อกใหม่ที่ใช้ชนิดอื่น ให้เพิ่ม providers ในบล็อกนั้น
+- ซ่อนชุดข้อมูลด้วยการตัดออกจากรายการ `series` แทนการตั้ง `visible: false` เพราะ Syncfusion เกิดข้อผิดพลาดเมื่อสลับ `visible` บนกราฟแท่งซ้อน
+- `app-sf-chart` รับ `animation`, `yAxisName`, `border` ต่อชุดข้อมูล และ `options.axes` สำหรับแกนรอง (`opposedPosition: true`) การวาดเข้าปิดเองเมื่อผู้ใช้ลดการเคลื่อนไหว
+- สีของกราฟมาจาก `chartPalette(isDark)` ในตัวห่อ ส่วนจุดสีในคำอธิบายใช้สีชุดเดียวกัน
+- ตรรกะล้วน (`deltaOf`, `formatMoney`, `formatCompact`, `shareOf`) อยู่ใน `chart-model.ts`
+
+## บล็อกปฏิทิน (calendar blocks)
+
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/calendar` ดูครบ 4 แบบที่ `/showcase/calendar-blocks` ตารางเดือนใช้ `app-sf-calendar` และแต่งผิวใน `src/styles/sf/_calendar.scss`
+
+```html
+<app-calendar-quick-view title="ตารางนัดหมาย" [events]="events" [(selected)]="day" />
+<app-calendar-todo-list title="งานของฉัน" [(tasks)]="tasks" (taskAdd)="onAdd($event)" />
+```
+
+- บล็อก: `app-calendar-quick-view` (ตารางนัดพร้อมผู้ร่วมประชุม) `app-calendar-meeting-list` (เวลา ความยาว ป้ายออนไลน์ ปุ่มเข้าร่วม) `app-calendar-todo-list` (ติ๊กงาน ขีดฆ่า แถบความคืบหน้า เพิ่มงาน) `app-calendar-leave-timeline` (ไทม์ไลน์การลาแยกเดือนและสถานะ)
+- โครง: `app-calendar-card` (หัวข้อกับสองคอลัมน์ที่พับเป็นคอลัมน์เดียวเมื่อแคบ) `app-calendar-panel` (ตารางเดือนพร้อมจุดบอกวันที่มีรายการ ส่งเซ็ตจาก `eventDays`) `app-calendar-day-list` (หัวข้อวัน จำนวนรายการ ข้อความว่าง)
+- วันที่มีรายการได้คลาส `cal-has-event` จาก `renderDayCell` ตารางจะสร้างใหม่เมื่อเซ็ตวันที่เปลี่ยน เพราะ Syncfusion อ่านเซลล์ตอนวาดเท่านั้น
+- แถวรายการใช้ `ui-rise` กับ `[style.--i]="index"` เพื่อไล่เข้าทีละแถว เมื่อเปลี่ยนวัน แถวใหม่จึงเล่นอีกครั้ง
+- ข้อความอยู่ในคีย์ `cal*` ของ `i18n.ts` ตรรกะล้วน (`eventsOn`, `eventDays`, `groupByMonth`, `taskProgress`) อยู่ใน `calendar-model.ts`
+
+## บล็อกตาราง (grid blocks)
+
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/grid-blocks` ดูครบ 6 แบบที่ `/showcase/grid-blocks` ทุกบล็อกใช้ `app-sf-grid` และรับข้อมูลทาง `input`
+
+```html
+<app-grid-leads title="ลูกค้าเป้าหมาย" [rows]="leads" [bulkActions]="actions" (bulk)="onBulk($event)" />
+<app-grid-invoices title="ใบแจ้งหนี้" [rows]="invoices" (action)="onInvoice($event)" />
+```
+
+- บล็อก: `app-grid-leads` (ติ๊กหลายแถว แถบทำพร้อมกัน) `app-grid-tickets` (ชิปกรองสถานะ) `app-grid-invoices` (การ์ดสรุปยอดนับขึ้น ยอดรวมท้ายตาราง ปุ่มดูและพิมพ์) `app-grid-assets` (แก้ไขในฟอร์มเล็ก ลบผ่าน `ConfirmService`) `app-grid-sales-performance` (อันดับ แถบเทียบเป้า คะแนนสีตามระดับ) `app-grid-permissions` (จัดกลุ่มตามหมวด ปุ่มสิทธิ์ต่อบทบาท)
+- ชิ้นส่วนร่วม: `app-grid-block` (การ์ด ช่อง `[blockSummary]` `[blockToolbar]`) `app-grid-person` `app-grid-row-actions` `app-grid-check-cell` `app-grid-selection-bar`
+- ผิวตารางทุกหน้ามาจาก `src/styles/sf/_grid.scss` แถวไล่เข้าทีละแถวและแถบความคืบหน้ายืดออกเอง ปิดเมื่อลดการเคลื่อนไหว แถวไม่เล่นซ้ำเมื่อเลือกหรือชี้ ปิดได้ด้วย `options.motion: 'none'` เฉพาะการเข้าของตัวตาราง
+- `app-sf-grid` มี output `selectionChange` (ทุกแถวที่เลือก รวมเลือกทั้งหมด) และเมธอด `clearSelection()` และส่ง `column` ให้แม่แบบเซลล์ จึงใช้แม่แบบเดียวกับหลายคอลัมน์ที่ตั้ง `templateKey` ซ้ำกันได้
+- ใช้ `code` เป็นฟิลด์รหัสที่แสดง ไม่ใช้ `id`
+- ข้อความอยู่ในคีย์ `grid*` ของ `i18n.ts` ตรรกะล้วน (`invoiceTotals`, `withRank`, `permissionRows`, `togglePermission`) อยู่ใน `grid-model.ts`
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง
@@ -132,9 +179,14 @@
 | ยกการ์ดหรือพื้นผิวเล็กน้อยเมื่อ hover | `ui-motion ui-lift` |
 | ย่อเล็กน้อยตอนกด (ปุ่ม ชิป แท็บ) | `ui-motion ui-press` |
 | แผง เมนู ข้อความที่โผล่ขึ้นมา | `ui-pop` |
+| การ์ดหรือแถวรายการที่ไล่เข้าทีละใบ | `ui-rise` กับ `[style.--i]="index"` |
+| ตัวเลขตัวชี้วัดที่นับขึ้น | `appCountUp` |
 
 - ระยะเวลามาจาก `--ui-dur`, `--ui-dur-press` และ `--ui-ease` ใน `src/styles/tokens/_scale.scss` ใน `styles:` ของคอมโพเนนต์ให้ใช้ `transition: color var(--ui-dur) var(--ui-ease)` หรือ `calc(var(--ui-dur) * 1.5)` เมื่อต้องการช้ากว่า
 - โหมดลดการเคลื่อนไหว (`data-motion='reduce'` หรือ `prefers-reduced-motion` ที่ไม่ได้บังคับ `full`) ตั้ง `--ui-dur` เป็น 0ms ที่ `tokens/_appearance.scss` จึงไม่ต้องเขียนข้อยกเว้นเอง
+- `ui-rise` หน่วงตามลำดับด้วย `--i * --ui-step` (ไม่เกิน 8 ขั้น) โหมดลดการเคลื่อนไหวตั้ง `--ui-step` เป็น 0ms เช่นกัน
+- `appCountUp` อ่านค่าที่จัดรูปแล้ว เช่น `1,472` `92%` `4.8` `฿1,279.00` และคงรูปเดิมระหว่างนับ ข้อความที่ไม่ใช่ตัวเลขเดียว เช่น `2026-12` จะแสดงทันที เมื่อค่าเปลี่ยนจะนับต่อจากค่าเดิม
+- กราฟ ตัวเลข และการ์ดที่เล่นแอนิเมชันตอนแสดงครั้งแรก ให้ห่อด้วย `@defer (on viewport)` พร้อม `@placeholder` ที่กำหนดความสูง เพื่อให้เริ่มเล่นเมื่อเลื่อนมาถึง ไม่เล่นจบตอนยังอยู่นอกจอ
 - ตัวห่อ Syncfusion ได้ motion จาก `src/styles/sf/_friendly.scss` อยู่แล้ว
 - องค์ประกอบที่ห่อด้วย `app-motion-wrapper` มีแอนิเมชันเข้าฉากที่ค้าง `transform` ไว้ อย่าใส่ `ui-lift` กับตัวใน wrapper นั้น
 

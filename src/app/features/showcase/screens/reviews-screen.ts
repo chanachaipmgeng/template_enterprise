@@ -90,12 +90,15 @@ const LONG_REVIEW =
           </div>
 
           <div class="rv-demo" [class.rv-demo--center]="c.id === 'thumbs'">
+            <!-- A block starts when it scrolls into view, so its rise and count-up are seen. -->
+            @defer (on viewport) {
             @switch (c.id) {
               @case ('summary') {
-                <app-rating-summary [counts]="counts" />
+                <app-rating-summary class="ui-rise" [counts]="counts" />
               }
               @case ('review') {
                 <app-rating-review
+                  class="ui-rise"
                   name="สมชาย ใจดี"
                   personId="reviewer-1"
                   joined="เป็นสมาชิกตั้งแต่ปี 2565"
@@ -112,6 +115,7 @@ const LONG_REVIEW =
               @case ('emoji') {
                 <app-rating-feedback
                   #emojiFeedback
+                  class="ui-rise"
                   kind="emoji"
                   title="วันนี้เป็นอย่างไรบ้าง"
                   description="บอกความรู้สึกของคุณต่อบริการของเรา"
@@ -122,6 +126,7 @@ const LONG_REVIEW =
               @case ('number') {
                 <app-rating-feedback
                   #numberFeedback
+                  class="ui-rise"
                   kind="number"
                   title="คุณจะแนะนำเราให้เพื่อนแค่ไหน"
                   description="1 คือไม่แนะนำ 5 คือแนะนำแน่นอน"
@@ -131,7 +136,7 @@ const LONG_REVIEW =
                 <button type="button" class="rv-reset" (click)="numberFeedback.reset()">ตอบอีกครั้ง</button>
               }
               @case ('categories') {
-                <app-rating-categories [score]="4.6" [reviewCount]="1280" [categories]="categories" />
+                <app-rating-categories class="ui-rise" [score]="4.6" [reviewCount]="1280" [categories]="categories" />
               }
               @case ('thumbs') {
                 <div class="rv-row">
@@ -142,6 +147,9 @@ const LONG_REVIEW =
                   </div>
                 </div>
               }
+            }
+            } @placeholder {
+              <div class="rv-hold"></div>
             }
           </div>
 
@@ -174,6 +182,7 @@ const LONG_REVIEW =
     .rv-demo { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
     .rv-demo > * { width: 100%; max-width: 640px; }
     .rv-demo--center > * { max-width: none; width: auto; }
+    .rv-hold { min-height: 220px; }
     .rv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-8, 40px); }
     .rv-inline { display: grid; justify-items: center; gap: var(--space-2); }
     .rv-ask { color: var(--muted); font-size: var(--text-md); }

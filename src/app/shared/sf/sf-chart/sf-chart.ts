@@ -13,6 +13,7 @@ import {
 import {
   AccumulationChartComponent,
   AccumulationChartModule,
+  AnimationModel,
   AreaSeriesService,
   AxisModel,
   CategoryService,
@@ -32,6 +33,7 @@ import {
   ZoomSettingsModel,
 } from '@syncfusion/ej2-angular-charts';
 import { ThemeService } from '../../../core/theme.service';
+import { prefersReducedMotion } from '../../motion/count-up';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import {
   CHART_FONT,
@@ -100,6 +102,12 @@ export interface SfChartSeriesConfig {
   explodeOffset?: string;
   startAngle?: number;
   endAngle?: number;
+  /** Draw-in animation. Defaults to on, and off when the user asked for reduced motion. */
+  animation?: AnimationModel;
+  /** Name of a secondary y axis declared in `options.axes`, for dual-axis charts. */
+  yAxisName?: string;
+  /** Outline of area and column series, for example `{ width: 2.5, color }` for the line on top of an area. */
+  border?: { width?: number; color?: string };
 }
 
 /** Wrapper options. ChartModel fields pass through; `legend` stays the shorthand for `legendSettings`. */
@@ -125,6 +133,7 @@ const CARTESIAN_BOUND = [
   'palettes',
   'primaryXAxis',
   'primaryYAxis',
+  'axes',
   'chartArea',
   'legendSettings',
   'tooltip',
@@ -187,6 +196,7 @@ const CARTESIAN_BOUND = [
                     [opacity]="series.opacity ?? 1"
                     [pointColorMapping]="series.pointColorMapping ?? ''"
                     [visible]="series.visible ?? true"
+                    [animation]="series.animation ?? seriesAnimation"
                   />
                 }
               </e-accumulation-series-collection>
@@ -206,6 +216,7 @@ const CARTESIAN_BOUND = [
               [titleStyle]="titleStyle"
               [primaryXAxis]="resolvedXAxis()"
               [primaryYAxis]="resolvedYAxis()"
+              [axes]="resolvedAxes()"
               [chartArea]="chartArea"
               [legendSettings]="resolvedLegend()"
               [tooltip]="resolvedTooltip()"
@@ -237,6 +248,9 @@ const CARTESIAN_BOUND = [
                     [size]="series.size ?? ''"
                     [pointColorMapping]="series.pointColorMapping ?? ''"
                     [visible]="series.visible ?? true"
+                    [animation]="series.animation ?? seriesAnimation"
+                    [yAxisName]="series.yAxisName ?? null"
+                    [border]="series.border ?? noBorder"
                   />
                 }
               </e-series-collection>
@@ -278,6 +292,9 @@ export class SfChartComponent implements AfterViewInit, OnDestroy {
   protected readonly chartArea = { border: { width: 0 } };
   protected readonly titleStyle = { fontFamily: CHART_FONT, size: '14px', fontWeight: '600' };
   protected readonly hiddenLabel = { visible: false };
+  protected readonly noBorder = { width: 0 };
+  /** Draw-in follows the user's motion preference, read once when the chart is created. */
+  protected readonly seriesAnimation: AnimationModel = { enable: !prefersReducedMotion() };
   protected readonly palettes = computed(() => chartPalette(this.theme.isDark()));
 
   constructor() {
@@ -361,6 +378,10 @@ export class SfChartComponent implements AfterViewInit, OnDestroy {
   );
   protected readonly resolvedYAxis = computed(() =>
     decorateChartAxis(this.options().primaryYAxis ?? this.primaryYAxis(), this.theme.isDark(), 'y'),
+  );
+  /** Extra axes, for example a secondary y axis (`opposedPosition: true`) that a series reaches with `yAxisName`. */
+  protected readonly resolvedAxes = computed(() =>
+    (this.options().axes ?? []).map((axis) => decorateChartAxis(axis, this.theme.isDark(), 'y')),
   );
   protected readonly refreshKey = computed(() =>
     this.resolvedSeries()

@@ -255,7 +255,7 @@ let nextGridId = 1;
       [refreshKey]="motionRefreshKey()"
       [loading]="options().loading ?? false"
     >
-      <div class="sf-grid-host" [attr.data-density]="density()">
+      <div class="sf-grid-host" [attr.data-density]="density()" [attr.data-rows-motion]="rowsMotion() ? '' : null">
         @for (stamp of [structureKey()]; track stamp) {
           <ejs-grid
             #gridRef
@@ -286,7 +286,8 @@ let nextGridId = 1;
             [gridLines]="gridLines()"
             [cssClass]="surfaceClass()"
             (toolbarClick)="onToolbarClick($event)"
-            (rowSelected)="rowSelected.emit($event)"
+            (rowSelected)="onRowSelected($event)"
+            (rowDeselected)="emitSelection()"
             (created)="onCreated()"
             (actionComplete)="onActionComplete($event)"
           >
@@ -322,7 +323,7 @@ let nextGridId = 1;
                 @if (col.cellType || templateFor(col)) {
                   <ng-template #template let-row>
                     @if (templateFor(col); as tpl) {
-                      <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row }" />
+                      <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row, column: col }" />
                     } @else {
                       @switch (col.cellType) {
                         @case ('badge') {
@@ -436,7 +437,14 @@ let nextGridId = 1;
     .sf-grid-progress { display: flex; align-items: center; gap: var(--space-2); min-width: 84px; }
     .sf-grid-progress__val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--text-sm); min-width: 36px; text-align: right; }
     .sf-grid-progress__track { flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--surface-track); overflow: hidden; }
-    .sf-grid-progress__fill { display: block; height: 100%; border-radius: var(--radius-pill); }
+    .sf-grid-progress__fill {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transform-origin: left center;
+      animation: sf-grid-fill calc(var(--ui-dur) * 4) var(--ui-ease) backwards;
+    }
+    @keyframes sf-grid-fill { from { transform: scaleX(0); } }
     .sf-grid-metric { font-variant-numeric: tabular-nums; font-weight: 600; }
     .sf-grid-muted { color: var(--muted); }
     .sf-grid-date { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
@@ -450,7 +458,7 @@ let nextGridId = 1;
       border-radius: var(--radius-xs);
       font-family: ui-monospace, monospace;
       font-size: var(--text-sm);
-      background: rgba(148, 163, 184, 0.14);
+      background: color-mix(in srgb, var(--muted) 16%, transparent);
       color: var(--ink);
       text-decoration: none;
     }
@@ -473,8 +481,8 @@ let nextGridId = 1;
       font-size: var(--text-sm);
       font-weight: 600;
     }
-    .sf-grid-bool.is-true { background: rgba(16, 185, 129, 0.14); color: var(--good); }
-    .sf-grid-bool.is-false { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+    .sf-grid-bool.is-true { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+    .sf-grid-bool.is-false { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
     .sf-grid-title-sub { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .sf-grid-title-sub__main { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sf-grid-title-sub__sub { font-size: var(--text-sm); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -487,7 +495,11 @@ export class SfGridComponent {
 
   readonly data = input<object[]>([]);
   readonly columns = input<readonly SfGridColumn[]>([]);
-  readonly cellTemplates = input<Readonly<Record<string, TemplateRef<{ $implicit: object }>>>>({});
+  /**
+   * Custom cells keyed by `templateKey ?? field`. The context has the row as `$implicit` and the
+   * column as `column`, so one template can serve several columns that share a `templateKey`.
+   */
+  readonly cellTemplates = input<Readonly<Record<string, TemplateRef<{ $implicit: object; column?: SfGridColumn }>>>>({});
   readonly detailTemplate = input<TemplateRef<{ $implicit: object }> | null>(null);
   readonly rowTemplate = input<TemplateRef<{ $implicit: object }> | null>(null);
   readonly aggregates = input<readonly AggregateRowModel[]>([]);
@@ -497,6 +509,8 @@ export class SfGridComponent {
   /** Eases the selected row. Does not move cells — color and the leading bar only. */
   readonly stateMotion = input(false);
   readonly rowSelected = output<RowSelectEventArgs>();
+  /** Every selected record after a row is selected or deselected, including select all. */
+  readonly selectionChange = output<object[]>();
   readonly cellAction = output<{ column: SfGridColumn; row: object }>();
   readonly stateChange = output<SfGridState>();
   readonly csvExport = output<void>();
@@ -531,6 +545,8 @@ export class SfGridComponent {
   protected readonly csvExportEnabled = computed(() => this.options().csvExport ?? false);
   protected readonly pdfExport = computed(() => this.options().model?.allowPdfExport ?? this.options().pdfExport ?? false);
   protected readonly density = computed(() => this.options().density ?? 'default');
+  /** Rows rise in when drawn. Off for virtual and infinite scroll, which redraw rows while scrolling. */
+  protected readonly rowsMotion = computed(() => !this.virtual() && !this.infinite());
   protected readonly grouping = computed(() => this.options().model?.allowGrouping ?? this.options().grouping ?? false);
   protected readonly virtual = computed(() => this.options().model?.enableVirtualization ?? this.options().virtualScroll ?? false);
   protected readonly infinite = computed(() => {
@@ -702,7 +718,7 @@ export class SfGridComponent {
     return items.length ? items : undefined;
   });
 
-  protected templateFor(col: SfGridColumn): TemplateRef<{ $implicit: object }> | null {
+  protected templateFor(col: SfGridColumn): TemplateRef<{ $implicit: object; column?: SfGridColumn }> | null {
     const key = col.templateKey ?? col.field;
     if (!key) return null;
     return this.cellTemplates()[key] ?? null;
@@ -774,6 +790,31 @@ export class SfGridComponent {
     if (pct >= 85) return 'linear-gradient(90deg, #059669, #10b981)';
     if (pct >= 60) return 'linear-gradient(90deg, #d97706, #f59e0b)';
     return 'linear-gradient(90deg, #e11d48, #fb7185)';
+  }
+
+  /** Clears the row selection. */
+  clearSelection(): void {
+    this.grid()?.clearSelection();
+    this.selectionChange.emit([]);
+  }
+
+  protected onRowSelected(event: RowSelectEventArgs): void {
+    this.rowSelected.emit(event);
+    this.emitSelection();
+  }
+
+  protected emitSelection(): void {
+    queueMicrotask(() => {
+      const grid = this.grid();
+      if (!grid || grid.isDestroyed) return;
+      let records = grid.getSelectedRecords() as object[];
+      if (!records.length) {
+        // Without a primary key column the grid cannot keep records across pages; fall back to the current page.
+        const view = grid.getCurrentViewRecords() as object[];
+        records = grid.getSelectedRowIndexes().map((index) => view[index]).filter((row): row is object => !!row);
+      }
+      this.selectionChange.emit([...records]);
+    });
   }
 
   protected onCellAction(event: Event, column: SfGridColumn, row: object): void {

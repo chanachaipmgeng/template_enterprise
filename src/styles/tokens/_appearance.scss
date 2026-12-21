@@ -695,10 +695,12 @@ html[data-motion='reduce'] .appearance-dock {
   html:not([data-motion='full']) {
     --ui-dur: 0ms;
     --ui-dur-press: 0ms;
+    --ui-step: 0ms;
   }
 }
 
 html[data-motion='reduce'] {
   --ui-dur: 0ms;
   --ui-dur-press: 0ms;
+  --ui-step: 0ms;
 }

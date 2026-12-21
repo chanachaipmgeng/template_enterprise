@@ -71,6 +71,8 @@
   --ui-dur: var(--dur-fast);
   --ui-dur-press: var(--dur-instant);
   --ui-ease: var(--ease-crisp);
+  /* Delay between siblings of ui-rise; each sibling sets --i to its index. */
+  --ui-step: 60ms;
 
   /* Layout */
   --shell-nav-width: 244px;

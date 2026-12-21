@@ -33,6 +33,9 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'search', label: 'ช่องค้นหา', description: 'ช่องค้นหา 5 แบบ แยกหมวด ประวัติ รายชื่อ และชิปตัวกรอง', icon: 'e-icons e-search' },
   { id: 'pagination', label: 'การแบ่งหน้า', description: 'แบ่งหน้าแบบเลือกหน้าด้วยวงกลม พร้อมจำนวนต่อหน้าและสรุป', icon: 'e-icons e-chevron-right' },
   { id: 'reviews', label: 'คะแนนและรีวิว', description: 'บล็อกคะแนน 6 แบบ สรุปดาว การ์ดรีวิว แบบสอบถามหน้าตาและตัวเลข คะแนนตามหมวด และถูกใจ', icon: 'e-icons e-favorite' },
+  { id: 'chart-blocks', label: 'บล็อกกราฟ', description: 'กราฟ 7 แบบ แท่ง เส้น พื้นที่ และจุดกระจาย พร้อมตัวเลขหลัก ตัวกรอง และคำอธิบายสี', icon: 'e-icons e-chart' },
+  { id: 'calendar-blocks', label: 'บล็อกปฏิทิน', description: 'ปฏิทิน 4 แบบ ดูด่วน รายการประชุม งานที่ต้องทำ และไทม์ไลน์การลา พร้อมจุดบอกวันที่มีรายการ', icon: 'e-icons e-day' },
+  { id: 'grid-blocks', label: 'บล็อกตาราง', description: 'ตาราง 6 แบบ เลือกหลายแถว ตัวกรองสถานะ สรุปยอด แก้ไขและลบ จัดอันดับ และสิทธิ์การใช้งาน พร้อมแถวที่ไล่เข้าทีละแถว', icon: 'e-icons e-grid-view' },
 ];
 
 const DEMO_IDS = new Set(SHOWCASE_DEMOS.map((demo) => demo.id));

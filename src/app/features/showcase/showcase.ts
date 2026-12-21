@@ -9,6 +9,9 @@ import './embeds';
 import {
   ShowcaseAssistScreen,
   ShowcaseBoardScreen,
+  ShowcaseCalendarBlocksScreen,
+  ShowcaseChartBlocksScreen,
+  ShowcaseGridBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
   ShowcaseFilesScreen,
@@ -55,6 +58,9 @@ import {
     ShowcaseSearchScreen,
     ShowcasePaginationScreen,
     ShowcaseReviewsScreen,
+    ShowcaseChartBlocksScreen,
+    ShowcaseCalendarBlocksScreen,
+    ShowcaseGridBlocksScreen,
   ],
   template: `
     <app-page-workspace
@@ -130,6 +136,15 @@ import {
           }
           @case ('reviews') {
             <app-showcase-reviews-screen />
+          }
+          @case ('chart-blocks') {
+            <app-showcase-chart-blocks-screen />
+          }
+          @case ('calendar-blocks') {
+            <app-showcase-calendar-blocks-screen />
+          }
+          @case ('grid-blocks') {
+            <app-showcase-grid-blocks-screen />
           }
         }
       </div>

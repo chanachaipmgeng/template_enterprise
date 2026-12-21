@@ -18,3 +18,6 @@ export { ShowcaseHeadersScreen } from './headers-screen';
 export { ShowcaseSearchScreen } from './search-screen';
 export { ShowcasePaginationScreen } from './pagination-screen';
 export { ShowcaseReviewsScreen } from './reviews-screen';
+export { ShowcaseChartBlocksScreen } from './chart-blocks-screen';
+export { ShowcaseCalendarBlocksScreen } from './calendar-blocks-screen';
+export { ShowcaseGridBlocksScreen } from './grid-blocks-screen';

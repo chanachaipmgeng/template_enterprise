@@ -112,6 +112,55 @@ export { RatingSummaryComponent } from './rating/variants/rating-summary';
 export { RatingReviewComponent } from './rating/variants/rating-review';
 export { RatingFeedbackComponent, type RatingFeedbackResult } from './rating/variants/rating-feedback';
 export { RatingCategoriesComponent, type RatingCategory } from './rating/variants/rating-categories';
+export { ChartCardComponent } from './chart/chart-card';
+export { ChartLegendComponent, type ChartLegendItem, type ChartLegendPosition } from './chart/chart-legend';
+export { ChartSegmentedComponent, type ChartSegment } from './chart/chart-segmented';
+export { ChartRevenueBarComponent, type ChartRevenueRow } from './chart/variants/chart-revenue-bar';
+export { ChartExpenseSplitComponent, type ChartExpenseCategory } from './chart/variants/chart-expense-split';
+export { ChartActivityBarComponent, type ChartActivityRow } from './chart/variants/chart-activity-bar';
+export { ChartDualAxisComponent, type ChartDualRow } from './chart/variants/chart-dual-axis';
+export { ChartTrendLineComponent, type ChartTrendPoint } from './chart/variants/chart-trend-line';
+export { ChartAreaGradientComponent, type ChartMetric } from './chart/variants/chart-area-gradient';
+export { ChartScatterClusterComponent, type ChartCluster } from './chart/variants/chart-scatter-cluster';
+export { CalendarCardComponent } from './calendar/calendar-card';
+export { CalendarPanelComponent } from './calendar/calendar-panel';
+export { CalendarDayListComponent } from './calendar/calendar-day-list';
+export { CalendarQuickViewComponent } from './calendar/variants/calendar-quick-view';
+export { CalendarMeetingListComponent } from './calendar/variants/calendar-meeting-list';
+export { CalendarTodoListComponent } from './calendar/variants/calendar-todo-list';
+export { CalendarLeaveTimelineComponent } from './calendar/variants/calendar-leave-timeline';
+export {
+  dayKey,
+  dayLabel,
+  eventDays,
+  eventsOn,
+  formatDuration,
+  formatRange,
+  groupByMonth,
+  minutesBetween,
+  monthLabel,
+  sameDay,
+  shortDate,
+  startOfDay,
+  taskProgress,
+  type CalendarEvent,
+  type CalendarLeave,
+  type CalendarMonthGroup,
+  type CalendarPerson,
+  type CalendarTask,
+  type LeaveStatus,
+} from './calendar/calendar-model';
+export {
+  deltaOf,
+  formatCompact,
+  formatMoney,
+  niceMax,
+  seriesTotal,
+  shareOf,
+  type ChartOption,
+  type Delta,
+  type DeltaDirection,
+} from './chart/chart-model';
 export {
   averageOf,
   breakdownOf,
@@ -123,3 +172,38 @@ export {
   type RatingBreakdownRow,
   type RatingTone,
 } from './rating/rating-model';
+
+export {
+  GridBlockComponent,
+} from './grid-blocks/grid-block';
+export { GridPersonComponent } from './grid-blocks/grid-person';
+export { GridRowActionsComponent, type GridRowAction } from './grid-blocks/grid-row-actions';
+export { GridCheckCellComponent } from './grid-blocks/grid-check-cell';
+export { GridSelectionBarComponent, type GridBarAction } from './grid-blocks/grid-selection-bar';
+export { GridLeadsComponent, type GridLeadsBulk } from './grid-blocks/variants/grid-leads';
+export { GridTicketsComponent } from './grid-blocks/variants/grid-tickets';
+export { GridInvoicesComponent, type GridInvoiceAction } from './grid-blocks/variants/grid-invoices';
+export { GridAssetsComponent, type GridAssetChange } from './grid-blocks/variants/grid-assets';
+export { GridSalesPerformanceComponent } from './grid-blocks/variants/grid-sales-performance';
+export { GridPermissionsComponent, type GridPermissionChange } from './grid-blocks/variants/grid-permissions';
+export {
+  grantedCount,
+  invoiceTotals,
+  percentOfTarget,
+  permissionRows,
+  repScoreTone,
+  roleField,
+  togglePermission,
+  withRank,
+  type GridAsset,
+  type GridInvoice,
+  type GridLead,
+  type GridPermissionGroup,
+  type GridPermissionItem,
+  type GridPermissionRow,
+  type GridRankedRep,
+  type GridRep,
+  type GridRole,
+  type GridScoreTone,
+  type GridTicket,
+} from './grid-blocks/grid-model';
