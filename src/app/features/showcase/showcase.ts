@@ -16,6 +16,9 @@ import {
   ShowcaseCalendarBlocksScreen,
   ShowcaseChartBlocksScreen,
   ShowcaseGridBlocksScreen,
+  ShowcaseStatBlocksScreen,
+  ShowcaseNotificationBlocksScreen,
+  ShowcaseFilterBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
   ShowcaseFilesScreen,
@@ -67,6 +70,9 @@ import {
     ShowcaseChartBlocksScreen,
     ShowcaseCalendarBlocksScreen,
     ShowcaseGridBlocksScreen,
+    ShowcaseStatBlocksScreen,
+    ShowcaseNotificationBlocksScreen,
+    ShowcaseFilterBlocksScreen,
   ],
   template: `
     <app-page-workspace
@@ -169,6 +175,15 @@ import {
           }
           @case ('grid-blocks') {
             <app-showcase-grid-blocks-screen />
+          }
+          @case ('stat-blocks') {
+            <app-showcase-stat-blocks-screen />
+          }
+          @case ('notification-blocks') {
+            <app-showcase-notification-blocks-screen />
+          }
+          @case ('filter-blocks') {
+            <app-showcase-filter-blocks-screen />
           }
         }
         </div>

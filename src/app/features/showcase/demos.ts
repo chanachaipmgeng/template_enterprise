@@ -36,6 +36,9 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'chart-blocks', label: 'บล็อกกราฟ', description: 'กราฟ 7 แบบ แท่ง เส้น พื้นที่ และจุดกระจาย พร้อมตัวเลขหลัก ตัวกรอง และคำอธิบายสี', icon: 'e-icons e-chart' },
   { id: 'calendar-blocks', label: 'บล็อกปฏิทิน', description: 'ปฏิทิน 4 แบบ ดูด่วน รายการประชุม งานที่ต้องทำ และไทม์ไลน์การลา พร้อมจุดบอกวันที่มีรายการ', icon: 'e-icons e-day' },
   { id: 'grid-blocks', label: 'บล็อกตาราง', description: 'ตาราง 6 แบบ เลือกหลายแถว ตัวกรองสถานะ สรุปยอด แก้ไขและลบ จัดอันดับ และสิทธิ์การใช้งาน พร้อมแถวที่ไล่เข้าทีละแถว', icon: 'e-icons e-grid-view' },
+  { id: 'stat-blocks', label: 'บล็อกสถิติ', description: 'การ์ดตัวเลขสถิติ 12 แบบ เทียบช่วงก่อน ไอคอน เส้นแนวโน้ม และความคืบหน้าเป้าหมาย', icon: 'e-icons e-chart' },
+  { id: 'notification-blocks', label: 'บล็อกแจ้งเตือน', description: 'การแจ้งเตือน 10 แบบ แผง แถบข้าง การ์ดยืนยัน โปรโมต และแจ้งข้อผิดพลาด', icon: 'e-icons e-description' },
+  { id: 'filter-blocks', label: 'บล็อกตัวกรอง', description: 'แผงตัวกรอง 8 แบบ รายการเลือก เงื่อนไขขั้นสูง แบ่งกลุ่ม แท็บ ช่องติ๊ก ค้นหา ชิป และส่วนพับเก็บ', icon: 'e-icons e-filter' },
 ];
 
 const DEMO_IDS = new Set(SHOWCASE_DEMOS.map((demo) => demo.id));

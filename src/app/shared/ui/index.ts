@@ -172,6 +172,95 @@ export {
   type RatingBreakdownRow,
   type RatingTone,
 } from './rating/rating-model';
+export { StatCardComponent } from './stat/stat-card';
+export { StatChangeComponent } from './stat/stat-change';
+export { StatGridComponent } from './stat/stat-grid';
+export { StatSparkComponent } from './stat/variants/stat-spark';
+export { StatGoalComponent } from './stat/variants/stat-goal';
+export {
+  STAT_ACCENT_PALETTE,
+  STAT_ACCENT_VAR,
+  changeOf,
+  changeTone,
+  formatChange,
+  goalPercent,
+  trimNumber,
+  type StatAccent,
+  type StatChange,
+  type StatChangePlacement,
+  type StatIconPosition,
+  type StatTone,
+} from './stat/stat-model';
+
+export { FilterFieldsComponent, type FilterFieldChange } from './filter/filter-fields';
+export { FilterFrameComponent } from './filter/filter-frame';
+export { FilterAccordionComponent } from './filter/filter-accordion';
+export { filterState } from './filter/filter-state';
+export { FilterPanelBasicComponent } from './filter/variants/filter-panel-basic';
+export {
+  FilterPanelConditionsComponent,
+  type FilterConditionField,
+  type FilterConditionRules,
+} from './filter/variants/filter-panel-conditions';
+export { FilterPanelGroupedComponent } from './filter/variants/filter-panel-grouped';
+export { FilterPanelTabsComponent, type FilterTabDef } from './filter/variants/filter-panel-tabs';
+export { FilterPanelChecksComponent } from './filter/variants/filter-panel-checks';
+export { FilterPanelSearchComponent } from './filter/variants/filter-panel-search';
+export { FilterPanelChipsComponent } from './filter/variants/filter-panel-chips';
+export { FilterPanelAccordionComponent } from './filter/variants/filter-panel-accordion';
+export {
+  activeCount as filterActiveCount,
+  emptyValues as filterEmptyValues,
+  summarize as summarizeFilter,
+  type FilterCondition,
+  type FilterFieldDef,
+  type FilterKind,
+  type FilterOption,
+  type FilterSection,
+  type FilterValue,
+  type FilterValues,
+} from './filter/filter-model';
+
+export { NotificationGlyphComponent, TONE_GLYPH } from './notification/notification-glyph';
+export { NotificationItemComponent, type NotificationActionEvent } from './notification/notification-item';
+export { NotificationListComponent } from './notification/notification-list';
+export { NotificationTabsComponent, type NotificationTab } from './notification/notification-tabs';
+export { NotificationPanelComponent } from './notification/notification-panel';
+export { NotificationBellComponent } from './notification/notification-bell';
+export { NotificationToastComponent } from './notification/notification-toast';
+export { notificationState } from './notification/notification-state';
+export { NotificationPanelTabsComponent } from './notification/variants/notification-panel-tabs';
+export { NotificationPanelProgressComponent } from './notification/variants/notification-panel-progress';
+export { NotificationPanelChipsComponent } from './notification/variants/notification-panel-chips';
+export { NotificationSidebarTabsComponent } from './notification/variants/notification-sidebar-tabs';
+export { NotificationSidebarTransactionsComponent } from './notification/variants/notification-sidebar-transactions';
+export { NotificationToastActionsComponent } from './notification/variants/notification-toast-actions';
+export { NotificationToastPromoComponent } from './notification/variants/notification-toast-promo';
+export { NotificationMessageUndoComponent } from './notification/variants/notification-message-undo';
+export { NotificationSimpleComponent } from './notification/variants/notification-simple';
+export { NotificationAlertErrorComponent } from './notification/variants/notification-alert-error';
+export {
+  ALL_TAB,
+  ARCHIVE_TAG,
+  addItem,
+  countByTab,
+  dayHeading,
+  filterItems,
+  groupByDay,
+  isUnread,
+  markAllRead,
+  markRead,
+  removeItem,
+  resolveItem,
+  unreadCount,
+  uploadPercent,
+  type NotificationAction,
+  type NotificationDayGroup,
+  type NotificationFilter,
+  type NotificationGlyphName,
+  type NotificationItem,
+  type NotificationTone,
+} from './notification/notification-model';
 
 export {
   GridBlockComponent,

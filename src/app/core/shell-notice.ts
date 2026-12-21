@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { NotificationCenter } from './notification-center';
 
 export type ShellNoticeType = 'info' | 'success' | 'warning' | 'error';
 
@@ -12,6 +13,7 @@ export type ShellNoticeHandler = (payload: ShellNoticePayload) => void;
 
 @Injectable({ providedIn: 'root' })
 export class ShellNotice {
+  private readonly center = inject(NotificationCenter);
   private handler: ShellNoticeHandler | null = null;
 
   bind(handler: ShellNoticeHandler): void {
@@ -19,6 +21,8 @@ export class ShellNotice {
   }
 
   show(text: string, type: ShellNoticeType = 'info', title?: string): void {
+    // Every notice is also kept in the bell panel, so a toast that was missed can be read later.
+    this.center.add({ title: shellNoticeTitle(type, title), text, tone: type });
     this.handler?.({ text, type, title });
   }
 

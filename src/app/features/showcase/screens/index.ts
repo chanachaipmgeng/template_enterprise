@@ -21,3 +21,6 @@ export { ShowcaseReviewsScreen } from './reviews-screen';
 export { ShowcaseChartBlocksScreen } from './chart-blocks-screen';
 export { ShowcaseCalendarBlocksScreen } from './calendar-blocks-screen';
 export { ShowcaseGridBlocksScreen } from './grid-blocks-screen';
+export { ShowcaseStatBlocksScreen } from './stat-blocks-screen';
+export { ShowcaseNotificationBlocksScreen } from './notification-blocks-screen';
+export { ShowcaseFilterBlocksScreen } from './filter-blocks-screen';

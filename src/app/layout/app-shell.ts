@@ -35,6 +35,10 @@ import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
 import { AppearancePanelComponent } from '../shared/ui/appearance-panel/appearance-panel';
 import { CommandPaletteComponent } from '../shared/ui/command-palette/command-palette';
 import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
+import { NotificationBellComponent } from '../shared/ui/notification/notification-bell';
+import { NotificationPanelTabsComponent } from '../shared/ui/notification/variants/notification-panel-tabs';
+import { NotificationCenter } from '../core/notification-center';
+import type { NotificationActionEvent } from '../shared/ui/notification/notification-item';
 
 interface PillRect {
   x: number;
@@ -49,7 +53,7 @@ interface PillRect {
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, NestedRail, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent],
+  imports: [RouterOutlet, RouterLink, NestedRail, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent, NotificationBellComponent, NotificationPanelTabsComponent],
   template: `
     <a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
     <div
@@ -295,6 +299,7 @@ interface PillRect {
               <span>{{ commandLabel }}</span>
               <kbd>{{ commandHint }}</kbd>
             </button>
+            <app-notification-bell #bell trailing [count]="center.unread()" [expanded]="notifOpen()" (pressed)="toggleNotifications()" />
             <div class="shell-user" [attr.title]="session.user()?.name">
               <span class="shell-user__mark" aria-hidden="true">{{ userMark() }}</span>
               <span class="shell-user__name">{{ session.user()?.name }}</span>
@@ -368,6 +373,19 @@ interface PillRect {
       </div>
     </div>
     <app-command-palette [open]="paletteOpen()" (closed)="paletteOpen.set(false)" />
+    @if (notifOpen()) {
+      <button type="button" class="notif-backdrop" tabindex="-1" aria-hidden="true" (click)="closeNotifications(false)"></button>
+      <div class="notif-pop">
+        <app-notification-panel-tabs
+          [items]="center.items()"
+          footer=""
+          (opened)="center.markRead($event.id)"
+          (action)="onNoticeAction($event)"
+          (markAll)="center.markAll()"
+          (closed)="closeNotifications()"
+        />
+      </div>
+    }
     @if (inspectorMounted()) {
       <button
         type="button"
@@ -995,6 +1013,26 @@ interface PillRect {
       margin-left: var(--space-2);
       min-width: 0;
     }
+    /* Notification panel: a popover under the bell; a transparent layer behind it closes it on outside click. */
+    .notif-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-nav);
+      border: 0;
+      background: transparent;
+      cursor: default;
+    }
+    .notif-pop {
+      position: fixed;
+      z-index: calc(var(--z-nav) + 1);
+      top: 64px;
+      inset-inline-end: var(--space-4);
+      width: min(420px, calc(100vw - var(--space-4)));
+      max-height: calc(100dvh - 80px);
+    }
+    @media (max-width: 640px) {
+      .notif-pop { top: 56px; inset-inline: var(--space-2); width: auto; }
+    }
     .shell-user__mark {
       width: 28px;
       height: 28px;
@@ -1237,6 +1275,9 @@ export class AppShell implements AfterViewInit {
   private readonly prefs = inject(PreferencesService);
   private readonly router = inject(Router);
   private readonly notice = inject(ShellNotice);
+  protected readonly center = inject(NotificationCenter);
+  private readonly bell = viewChild('bell', { read: ElementRef });
+  protected readonly notifOpen = signal(false);
   private readonly toast = viewChild<ToastComponent>('toast');
   private readonly sideNav = viewChild<ElementRef<HTMLElement>>('sideNav');
   private readonly topNav = viewChild<ElementRef<HTMLElement>>('topNav');
@@ -1464,6 +1505,28 @@ export class AppShell implements AfterViewInit {
     if (event.key === 'Escape' && this.userMenuOpen()) {
       this.userMenuOpen.set(false);
     }
+    if (event.key === 'Escape' && this.notifOpen()) {
+      this.closeNotifications();
+    }
+  }
+
+  protected toggleNotifications(): void {
+    if (this.notifOpen()) this.closeNotifications();
+    else {
+      this.notifOpen.set(true);
+      // Keyboard users land on the selected tab; Esc or the close button brings them back to the bell.
+      setTimeout(() => document.querySelector<HTMLElement>('.notif-pop [role="tab"][aria-selected="true"]')?.focus(), 0);
+    }
+  }
+
+  /** Closes the panel. Focus goes back to the bell unless the user clicked somewhere else. */
+  protected closeNotifications(restoreFocus = true): void {
+    this.notifOpen.set(false);
+    if (restoreFocus) this.bell()?.nativeElement.querySelector('button')?.focus();
+  }
+
+  protected onNoticeAction(event: NotificationActionEvent): void {
+    this.center.resolve(event.item.id, event.action.label);
   }
 
   @HostListener('document:click', ['$event'])

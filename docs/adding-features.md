@@ -169,6 +169,23 @@
 - `app-sf-grid` มี output `selectionChange` (ทุกแถวที่เลือก รวมเลือกทั้งหมด) และเมธอด `clearSelection()` และส่ง `column` ให้แม่แบบเซลล์ จึงใช้แม่แบบเดียวกับหลายคอลัมน์ที่ตั้ง `templateKey` ซ้ำกันได้
 - ใช้ `code` เป็นฟิลด์รหัสที่แสดง ไม่ใช้ `id`
 - ข้อความอยู่ในคีย์ `grid*` ของ `i18n.ts` ตรรกะล้วน (`invoiceTotals`, `withRank`, `permissionRows`, `togglePermission`) อยู่ใน `grid-model.ts`
+
+### บล็อกสถิติ
+
+การ์ดตัวเลขอยู่ใน `src/app/shared/ui/stat` ดูครบ 12 แบบที่ `/showcase/stat-blocks` ใช้ `changeOf(ปัจจุบัน, ก่อนหน้า)` สร้างค่าเปลี่ยนแปลง แล้วส่งเข้า `[change]` ของ `app-stat-card` ตัวเลขที่ลดลงเป็นข่าวดี เช่น ค่าใช้จ่าย ตั้ง `invertTone`
+
+### บล็อกแจ้งเตือน
+
+อยู่ใน `src/app/shared/ui/notification` ดูครบ 10 แบบที่ `/showcase/notification-blocks` แผงและแถบข้างรับรายการ `NotificationItem[]` ทาง `input` และส่งเหตุการณ์ออกทาง `output` จะเพิ่มการแจ้งเตือนจากโค้ดให้ใช้ `ShellNotice` (ขึ้นโทสต์และเก็บเข้ากระดิ่ง) หรือ `NotificationCenter.add()` (เก็บเข้ากระดิ่งอย่างเดียว)
+
+### บล็อกตัวกรอง
+
+อยู่ใน `src/app/shared/ui/filter` ดูครบ 8 แบบที่ `/showcase/filter-blocks` ทุกแบบประกอบจากช่องกรอง `app-filter-fields` ที่ถูกนิยามด้วย `FilterFieldDef` (ชนิด `select` `tags` `checks` `radio` `switch` `range` `date` `search`) แล้วใส่ในกรอบ `app-filter-frame` บล็อกเก็บค่าร่างเอง แก้ได้จนกดใช้ตัวกรอง แล้วส่งออกทาง `applied` เป็น `FilterValues` (คีย์คือ `id` ของช่อง) ใช้ `summarizeFilter(fields, values)` ทำข้อความสรุป ส่วนบล็อกที่ไม่มีปุ่มท้ายแผง (`app-filter-panel-accordion`) ส่งค่าทันทีทาง `changed` ตัวเลขผลลัพธ์ของ `app-filter-panel-chips` ให้หน้าที่เรียกคำนวณแล้วส่งเข้า `[resultCount]`
+
+```html
+<app-filter-panel-basic [fields]="fields" (applied)="onApply($event)" (closed)="close()" />
+<app-filter-panel-chips [fields]="jobFields" [resultCount]="count()" (changed)="recount($event)" (applied)="onApply($event)" />
+```
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง
