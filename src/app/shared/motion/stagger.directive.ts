@@ -9,7 +9,7 @@ export class StaggerDirective implements AfterViewInit {
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly staggerStep = input<number>(50);
+  readonly staggerStep = input<number>(60);
   readonly staggerMax = input<number>(350);
 
   ngAfterViewInit(): void {

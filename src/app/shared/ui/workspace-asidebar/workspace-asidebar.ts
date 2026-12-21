@@ -153,7 +153,12 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       min-width: 0;
       align-items: start;
     }
-    .ws-aside--right { grid-template-columns: minmax(0, 1fr) var(--ws-aside-w, 280px); }
+    .ws-aside--right {
+      grid-template-columns: minmax(0, 1fr) var(--ws-aside-w, 280px);
+      transition:
+        grid-template-columns var(--dur-slow, 320ms) var(--ease-nordic, ease),
+        gap var(--dur-slow, 320ms) var(--ease-nordic, ease);
+    }
     .ws-aside--right.is-collapsed { grid-template-columns: minmax(0, 1fr) 0px; gap: 0; }
     .ws-aside--left-nav { grid-template-columns: var(--ws-aside-w, 224px) minmax(0, 1fr); }
     .ws-aside--none { grid-template-columns: minmax(0, 1fr); }
@@ -166,8 +171,17 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       background: var(--surface-glass);
       box-shadow: var(--shadow-card);
     }
-    .ws-aside__panel { display: flex; flex-direction: column; overflow: hidden; }
-    .ws-aside__panel.is-collapsed { opacity: 0; pointer-events: none; border-width: 0; box-shadow: none; }
+    .ws-aside__panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition:
+        opacity var(--dur-base, 260ms) var(--ease-nordic, ease),
+        border-color var(--dur-base, 260ms) var(--ease-nordic, ease),
+        box-shadow var(--dur-base, 260ms) var(--ease-nordic, ease),
+        visibility var(--dur-slow, 320ms) linear;
+    }
+    .ws-aside__panel.is-collapsed { opacity: 0; visibility: hidden; pointer-events: none; border-color: transparent; box-shadow: none; }
     .ws-aside__panel-head, .ws-subnav__head {
       display: flex;
       align-items: center;
@@ -222,6 +236,9 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
     .ws-aside__mobile-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .ws-aside__mobile-pill { font-size: 12px; font-weight: 600; color: var(--primary-bright); }
     @media (min-width: 1100px) {
+      /* Keep the content at full width while the column narrows, so text does not reflow mid-slide. */
+      .ws-aside--right .ws-aside__panel-head,
+      .ws-aside--right .ws-aside__panel-body { min-width: calc(var(--ws-aside-w, 280px) - 2px); }
       /* Stick inside .shell-main (the page scrollport), not the document. */
       .ws-aside--right:not(.is-locked) .ws-aside__panel:not(.is-collapsed),
       .ws-aside--left-nav:not(.is-locked) .ws-subnav {
@@ -249,8 +266,29 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       .ws-aside--right, .ws-aside--left-nav { grid-template-columns: minmax(0, 1fr) !important; }
       .ws-aside--right .ws-aside__expand-tab, .ws-aside--right .ws-aside__panel-head { display: none; }
       .ws-aside--right .ws-aside__mobile-bar { display: flex; }
-      .ws-aside--right .ws-aside__panel.is-collapsed { opacity: 1; pointer-events: auto; border-width: 1px; }
-      .ws-aside--right .ws-aside__panel:not(.is-mobile-expanded) .ws-aside__panel-body { display: none; }
+      .ws-aside--right .ws-aside__panel.is-collapsed {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        border-color: var(--border-glass);
+        box-shadow: var(--shadow-card);
+      }
+      /* Expand in place: height and fade together rather than popping in. */
+      .ws-aside--right .ws-aside__panel-body {
+        max-height: 70vh;
+        transition:
+          max-height var(--dur-slow, 320ms) var(--ease-nordic, ease),
+          padding var(--dur-slow, 320ms) var(--ease-nordic, ease),
+          opacity var(--dur-base, 260ms) var(--ease-nordic, ease),
+          visibility var(--dur-slow, 320ms) linear;
+      }
+      .ws-aside--right .ws-aside__panel:not(.is-mobile-expanded) .ws-aside__panel-body {
+        max-height: 0;
+        padding-block: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+      }
       .ws-subnav__list { flex-direction: row; overflow-x: auto; }
       .ws-subnav__item { width: auto; flex: none; }
       .ws-subnav__desc { display: none; }

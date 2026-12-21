@@ -27,7 +27,10 @@ export interface HeroBandMetric {
         }
         <div class="hero-band__title-row">
           <span class="hero-band__dot" aria-hidden="true"></span>
-          <h1>{{ title() }}</h1>
+          <div class="hero-band__title">
+            <h1>{{ title() }}</h1>
+            <span class="hero-band__line" aria-hidden="true"></span>
+          </div>
           @if (badge()) {
             <span class="hero-band__badge">{{ badge() }}</span>
           }
@@ -76,6 +79,7 @@ export interface HeroBandMetric {
     }
     .hero-band__crumb { margin: 0 0 4px; opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }
     .hero-band__title-row { display: flex; align-items: center; gap: 8px; }
+    .hero-band__title { position: relative; padding-bottom: 5px; }
     h1 { margin: 0; font-size: var(--text-2xl, 24px); line-height: var(--leading-tight, 1.2); }
     .hero-band__dot {
       width: 8px;

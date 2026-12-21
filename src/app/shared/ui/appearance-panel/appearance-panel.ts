@@ -14,12 +14,13 @@ import {
 } from '../../../core/appearance';
 import { localeSignal, t } from '../../../core/i18n';
 import { SHELL_TEMPLATES, ThemeService, type ShellTemplate } from '../../../core/theme.service';
+import { LiquidIndicatorDirective } from '../../motion/liquid-indicator.directive';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 
 @Component({
   selector: 'app-appearance-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfButtonComponent],
+  imports: [SfButtonComponent, LiquidIndicatorDirective],
   template: `
     <div class="appearance-panel">
       @if (showHead()) {
@@ -70,7 +71,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       <section>
         <h3>{{ copy().modeTitle }}</h3>
         <p class="fine">{{ copy().modeLead }}</p>
-        <div class="choice-row" role="radiogroup" [attr.aria-label]="copy().modeTitle">
+        <div class="choice-row choice-row--liquid" appLiquidIndicator=".choice.is-active" role="radiogroup" [attr.aria-label]="copy().modeTitle">
           @for (item of modes(); track item.id) {
             <label class="choice" [class.is-active]="appearance.mode() === item.id">
               <input
@@ -90,7 +91,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       <section>
         <h3>{{ copy().layoutTitle }}</h3>
         <p class="fine">{{ copy().layoutLead }}</p>
-        <div class="choice-row" role="radiogroup" [attr.aria-label]="copy().layoutTitle">
+        <div class="choice-row choice-row--liquid" appLiquidIndicator=".choice.is-active" role="radiogroup" [attr.aria-label]="copy().layoutTitle">
           @for (item of layouts(); track item.id) {
             <label class="choice" [class.is-active]="appearance.layout() === item.id">
               <input
@@ -201,6 +202,24 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border-color: color-mix(in srgb, var(--primary) 42%, var(--line));
       box-shadow: var(--shadow-card);
     }
+    /* Segmented rows: the liquid indicator carries the active surface, labels stay transparent on top of it. */
+    .choice-row--liquid {
+      gap: 2px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius-sm) + 4px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+    }
+    .choice-row--liquid .choice {
+      position: relative;
+      z-index: 1;
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      transition: color 250ms var(--ease-sylva);
+    }
+    .choice-row--liquid .choice:hover { border-color: transparent; box-shadow: none; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+    .choice-row--liquid .choice.is-active { border-color: transparent; box-shadow: none; background: transparent; color: var(--primary-bright, var(--primary)); }
     .choice:has(input:focus-visible), .tone:focus-visible, .swatch:focus-visible {
       outline: 2px solid var(--primary-bright);
       outline-offset: 2px;

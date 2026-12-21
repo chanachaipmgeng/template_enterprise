@@ -10,7 +10,7 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
   imports: [LoadingSkeletonComponent, EmptyStateComponent, ErrorStateComponent],
   template: `
     @if (loading()) {
-      <div class="status" aria-busy="true" aria-live="polite">
+      <div class="status" aria-busy="true" aria-live="polite" animate.leave="page-status__leave">
         <span class="visually-hidden">{{ copy().loading }}</span>
         <app-loading-skeleton [variant]="skeleton()" [count]="skeletonCount()" />
       </div>
@@ -19,11 +19,28 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
     } @else if (empty()) {
       <app-empty-state [title]="emptyTitle() || copy().emptyTitle" [description]="emptyDescription()" [actionLabel]="emptyAction()" (action)="emptyActionClick.emit()" />
     } @else {
-      <ng-content />
+      <div class="page-status__fade"><ng-content /></div>
     }
   `,
   styles: `
+    /* The skeleton leaves out of flow while the content fades in, so the swap never stacks or pushes the layout. */
+    :host { display: block; position: relative; min-width: 0; }
     .status { padding: 8px 0; }
+    .page-status__leave {
+      position: absolute;
+      inset: 0 0 auto 0;
+      pointer-events: none;
+      animation: pageStatusOut var(--dur-fast, 180ms) var(--ease-nordic, ease) both;
+    }
+    .page-status__fade { min-width: 0; animation: pageStatusIn var(--dur-base, 260ms) var(--ease-nordic, ease) backwards; }
+    @keyframes pageStatusOut { to { opacity: 0; } }
+    @keyframes pageStatusIn { from { opacity: 0; } to { opacity: 1; } }
+    :host-context(html[data-motion='reduce']) .page-status__leave,
+    :host-context(html[data-motion='reduce']) .page-status__fade { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      :host-context(html:not([data-motion='full'])) .page-status__leave,
+      :host-context(html:not([data-motion='full'])) .page-status__fade { animation: none; }
+    }
     .visually-hidden {
       position: absolute;
       width: 1px;

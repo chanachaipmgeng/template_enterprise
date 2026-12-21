@@ -7,12 +7,15 @@ export type MotionPref = 'system' | 'reduce' | 'full';
 const DENSITY_KEY = 'es-density';
 const NOTICE_KEY = 'es-notices';
 const MOTION_KEY = 'es-motion';
+const NAV_COLLAPSED_KEY = 'es-nav-collapsed';
 
 @Injectable({ providedIn: 'root' })
 export class PreferencesService {
   readonly density = signal<Density>(readDensity());
   readonly noticesEnabled = signal(readNotices());
   readonly motion = signal<MotionPref>(readMotion());
+  /** Desktop sidebar collapsed to the icon rail; remembered across visits. */
+  readonly navCollapsed = signal(readNavCollapsed());
   readonly locale = localeSignal;
 
   constructor() {
@@ -50,6 +53,15 @@ export class PreferencesService {
     }
   }
 
+  setNavCollapsed(collapsed: boolean): void {
+    this.navCollapsed.set(collapsed);
+    try {
+      localStorage.setItem(NAV_COLLAPSED_KEY, collapsed ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
+  }
+
   setLocale(locale: Locale): void {
     setLocale(locale);
   }
@@ -73,6 +85,15 @@ function readDensity(): Density {
 function readNotices(): boolean {
   if (typeof localStorage === 'undefined') return true;
   return localStorage.getItem(NOTICE_KEY) !== '0';
+}
+
+function readNavCollapsed(): boolean {
+  if (typeof localStorage === 'undefined') return false;
+  try {
+    return localStorage.getItem(NAV_COLLAPSED_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 function readMotion(): MotionPref {

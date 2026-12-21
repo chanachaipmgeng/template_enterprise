@@ -53,10 +53,18 @@
   --dur-base: 260ms;
   --dur-slow: 320ms;
   --dur-deliberate: 460ms;
+  /* Sylva-style motion: soft spring, back-ease reveals, long in-out slides. */
+  --ease-sylva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring-soft: cubic-bezier(0.32, 1.24, 0.5, 1);
+  --ease-back-soft: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-inout-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-flow: 700ms;
+  --dur-reveal: 850ms;
 
   /* Layout */
   --shell-nav-width: 244px;
-  --shell-nav-collapsed: 64px;
+  --shell-nav-collapsed: 80px;
+  --shell-dock-w: 64px;
   --shell-main-pad: var(--space-4);
   --shell-main-pad-mobile: var(--space-3);
   --shell-aside-width: 300px;

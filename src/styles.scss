@@ -157,37 +157,46 @@ body.e-light-mode .bento-obsidian-panel {
   background: linear-gradient(180deg, var(--surface) 0%, var(--color-bg-subtle) 100%);
 }
 
+/* Sylva reveal: cards rise 30px from a slight tilt and settle with a soft back-ease. */
 @keyframes mwFadeUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(var(--mw-rise, 30px)) scale(0.97) rotate(var(--mw-tilt, 0deg));
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1) rotate(0deg);
   }
 }
 
 @keyframes mwScaleGlass {
   from {
     opacity: 0;
-    transform: scale(0.976) translateY(8px);
+    transform: translateY(calc(var(--mw-rise, 30px) * 0.7)) scale(0.97) rotate(calc(var(--mw-tilt, 0deg) * 0.6));
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0) scale(1) rotate(0deg);
   }
 }
 
 @keyframes mwSlideIn {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.motion-stagger-item:nth-child(odd) { --mw-tilt: -1.6deg; }
+.motion-stagger-item:nth-child(even) { --mw-tilt: 1.6deg; }
+
+@media (max-width: 760px) {
+  :root { --mw-rise: 12px; }
+  .motion-stagger-item { --mw-tilt: 0deg !important; }
 }
 
 @keyframes mwRefreshPulse {
@@ -242,15 +251,15 @@ app-section-card > app-motion-wrapper {
 
 .motion-wrap.is-revealed[data-motion-variant='fade-up'],
 .motion-wrap.is-revealed[data-motion-variant='cascade'] {
-  animation: mwFadeUp var(--mw-dur, 320ms) var(--ease-nordic) var(--mw-delay, 0ms) both;
+  animation: mwFadeUp var(--mw-dur, 850ms) var(--ease-back-soft) var(--mw-delay, 0ms) both;
 }
 
 .motion-wrap.is-revealed[data-motion-variant='scale-glass'] {
-  animation: mwScaleGlass var(--mw-dur, 340ms) var(--ease-nordic) var(--mw-delay, 0ms) both;
+  animation: mwScaleGlass var(--mw-dur, 750ms) var(--ease-back-soft) var(--mw-delay, 0ms) both;
 }
 
 .motion-wrap.is-revealed[data-motion-variant='slide-in'] {
-  animation: mwSlideIn var(--mw-dur, 260ms) var(--ease-nordic) var(--mw-delay, 0ms) both;
+  animation: mwSlideIn var(--mw-dur, 600ms) var(--ease-out-expo) var(--mw-delay, 0ms) both;
 }
 
 .motion-wrap.is-settled {
@@ -379,8 +388,110 @@ app-section-card > app-motion-wrapper {
 }
 
 .motion-stagger-item {
-  animation: pageFadeSoft var(--dur-base) var(--ease-crisp) both;
+  animation: staggerRise var(--dur-reveal, 850ms) var(--ease-back-soft) both;
   animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* The item's own motion-wrapper already animates it, so a second rise would stack and double the delay. */
+.motion-stagger-item:has(> app-motion-wrapper),
+.motion-stagger-item:has(> .motion-wrap) {
+  animation: none;
+}
+
+@keyframes staggerRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mw-rise, 30px)) scale(0.97) rotate(var(--mw-tilt, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sliding highlight created by LiquidIndicatorDirective: trailing edge follows the leading edge. */
+.has-liquid-indicator {
+  position: relative;
+}
+
+.liquid-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.liquid-indicator.is-ready {
+  opacity: 1;
+  transition:
+    transform 550ms var(--ease-inout-soft),
+    width 550ms var(--ease-inout-soft),
+    height 550ms var(--ease-inout-soft),
+    opacity 160ms ease;
+}
+
+.liquid-indicator.is-ready.is-stretch {
+  transition:
+    transform 360ms var(--ease-sylva),
+    width 360ms var(--ease-sylva),
+    height 360ms var(--ease-sylva),
+    opacity 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .liquid-indicator {
+    transition: none !important;
+  }
+}
+
+html[data-motion='reduce'] .liquid-indicator {
+  transition: none !important;
+}
+
+/* KPI meters and the title underline draw in from the left, like Sylva's scaleX reveals. */
+.kpi__meter {
+  transform-origin: left center;
+  animation: drawX 900ms var(--ease-out-expo) 300ms both;
+}
+
+.hero-band__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--ai-accent, currentColor);
+  opacity: 0.85;
+  transform-origin: left center;
+  animation: drawX 700ms var(--ease-inout-soft) 320ms both;
+}
+
+@keyframes drawX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Phones: shorter rise, no tilt, quicker settle (Sylva does the same). */
+@media (max-width: 760px) {
+  .motion-wrap.is-revealed[data-motion-variant='fade-up'],
+  .motion-wrap.is-revealed[data-motion-variant='cascade'] {
+    animation-duration: 600ms;
+  }
+
+  .motion-stagger-item {
+    animation-duration: 600ms;
+  }
 }
 
 @keyframes pageFadeSoft {
@@ -400,17 +511,102 @@ app-section-card > app-motion-wrapper {
   view-transition-name: shell-main;
 }
 
+/*
+ * Page change, Sylva style and direction aware (--route-dir is +1 going down the menu, -1 going up):
+ * the old page slips out 12px opposite to travel in 180ms, the new one glides in from 26px with expo-out.
+ * Cards and KPIs run their own reveal on top.
+ */
 ::view-transition-group(shell-main) {
-  animation-duration: 320ms;
-  animation-timing-function: var(--ease-nordic, cubic-bezier(0.22, 1, 0.36, 1));
+  animation-duration: var(--dur-flow, 700ms);
+  animation-timing-function: var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 ::view-transition-old(shell-main) {
-  animation: routeLeave 180ms var(--ease-crisp, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: routeLeaveDir 180ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(shell-main) {
-  animation: routeEnter 320ms var(--ease-nordic, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: routeEnterDir var(--dur-flow, 700ms) var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) 90ms both;
+}
+
+@keyframes routeLeaveDir {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-12px * var(--route-dir, 1)));
+  }
+}
+
+@keyframes routeEnterDir {
+  from {
+    opacity: 0;
+    transform: translateX(calc(26px * var(--route-dir, 1)));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Two names so the fallback below restarts when the class alternates. */
+@keyframes routeSettleA {
+  from {
+    opacity: 0;
+    transform: translateX(calc(26px * var(--route-dir, 1)));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes routeSettleB {
+  from {
+    opacity: 0;
+    transform: translateX(calc(26px * var(--route-dir, 1)));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  ::view-transition-group(shell-main) {
+    animation-duration: 400ms;
+  }
+
+  ::view-transition-old(shell-main) {
+    animation-duration: 140ms;
+  }
+
+  ::view-transition-new(shell-main) {
+    animation: routeEnterUp 400ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) 60ms both;
+  }
+
+  .shell-main.route-swap,
+  .shell-main.route-swap-alt {
+    animation-duration: 400ms;
+  }
+}
+
+@keyframes routeEnterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes routeLeave {
@@ -554,11 +750,11 @@ html.is-catalog-route-nav::view-transition-old(shell-main) {
 }
 
 .shell-main.route-swap {
-  animation: routeEnter 320ms var(--ease-nordic, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: routeSettleA var(--dur-base, 260ms) var(--ease-nordic, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .shell-main.route-swap-alt {
-  animation: routeEnter 320ms var(--ease-nordic, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: routeSettleB var(--dur-base, 260ms) var(--ease-nordic, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .pw-kpi-grid-4 {
@@ -614,6 +810,8 @@ html.is-catalog-route-nav::view-transition-old(shell-main) {
     .motion-wrap.is-revealed,
     .motion-wrap.is-refreshing,
     .motion-wrap__shimmer-bar::before,
+    .kpi__meter,
+    .hero-band__line,
     .motion-stagger-item,
     .page-enter,
     .shell-main.route-swap,
@@ -681,6 +879,8 @@ html[data-motion='reduce'] body::before,
 html[data-motion='reduce'] body::after,
 html[data-motion='reduce'] .cosmic-border-beam::before,
 html[data-motion='reduce'] .motion-wrap,
+html[data-motion='reduce'] .kpi__meter,
+html[data-motion='reduce'] .hero-band__line,
 html[data-motion='reduce'] .motion-stagger-item,
 html[data-motion='reduce'] .page-enter,
 html[data-motion='reduce'] .shell-main.route-swap,

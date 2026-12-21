@@ -29,6 +29,14 @@ export interface MotionWrapperOptions {
 
 export type MotionInput = MotionWrapperOptions | MotionVariant | boolean | null | undefined;
 
+/** Sylva pacing: cards take their time, slide-ins stay brisk. */
+function defaultDuration(variant: MotionVariant): number {
+  if (variant === 'fade-up' || variant === 'cascade') return 850;
+  if (variant === 'scale-glass') return 750;
+  if (variant === 'slide-in') return 600;
+  return 320;
+}
+
 export function resolveMotionOptions(
   raw: MotionInput,
   defaultVariant: MotionVariant = 'fade-up',
@@ -39,7 +47,7 @@ export function resolveMotionOptions(
       delay: 0,
       duration: 0,
       stagger: false,
-      staggerStep: 45,
+      staggerStep: 60,
       glowTone: 'none',
       interactive: false,
       disabled: true,
@@ -49,9 +57,9 @@ export function resolveMotionOptions(
     return {
       variant: defaultVariant,
       delay: 0,
-      duration: 320,
+      duration: defaultDuration(defaultVariant),
       stagger: defaultVariant === 'cascade',
-      staggerStep: 45,
+      staggerStep: 60,
       glowTone: 'none',
       interactive: false,
       disabled: false,
@@ -61,9 +69,9 @@ export function resolveMotionOptions(
     return {
       variant: raw,
       delay: 0,
-      duration: 320,
+      duration: defaultDuration(raw),
       stagger: raw === 'cascade',
-      staggerStep: 45,
+      staggerStep: 60,
       glowTone: 'none',
       interactive: false,
       disabled: false,
@@ -73,9 +81,9 @@ export function resolveMotionOptions(
   return {
     variant,
     delay: Math.max(0, raw.delay ?? 0),
-    duration: Math.max(120, raw.duration ?? 320),
+    duration: Math.max(120, raw.duration ?? defaultDuration(variant)),
     stagger: raw.stagger ?? variant === 'cascade',
-    staggerStep: Math.max(20, raw.staggerStep ?? 45),
+    staggerStep: Math.max(20, raw.staggerStep ?? 60),
     glowTone: raw.glowTone ?? 'none',
     interactive: raw.interactive ?? false,
     disabled: Boolean(raw.disabled || variant === 'none'),
@@ -212,6 +220,18 @@ export class MotionWrapperComponent implements AfterViewInit {
         this.settled.set(true);
       }, totalMs);
     };
+
+    this.destroyRef.onDestroy(() => {
+      if (this.settleTimer) clearTimeout(this.settleTimer);
+    });
+
+    // Already on screen: reveal in this tick so the card never sits hidden for a frame
+    // (which also shows up as an empty card inside a route view transition).
+    const rect = node.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0) {
+      startReveal();
+      return;
+    }
 
     if (typeof IntersectionObserver === 'undefined') {
       requestAnimationFrame(startReveal);

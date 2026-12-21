@@ -316,25 +316,85 @@ html:root[data-header-tone='ink'] .shell-search {
     transform var(--dur-base) var(--ease-nordic);
 }
 
+/* Top nav stays in the layout flow but collapses to zero height, so switching layouts glides. */
 .shell-topnav {
-  display: none;
+  position: relative;
+  display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;
-  overflow-x: auto;
-  padding: 4px 10px 10px;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   scrollbar-width: thin;
+  transition:
+    max-height var(--dur-base) var(--ease-nordic),
+    padding var(--dur-base) var(--ease-nordic),
+    opacity var(--dur-base) var(--ease-nordic),
+    visibility var(--dur-base) linear;
 }
 
 .shell[data-layout='top'] .shell-topnav {
-  display: flex;
+  max-height: 64px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 10px 10px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
+.shell-topnav__indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--header-ink) 18%, transparent);
+  border-radius: var(--radius-nested);
+  background: color-mix(in srgb, var(--header-ink) 12%, transparent);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.shell-topnav__indicator.is-ready {
+  opacity: 1;
+  transition:
+    transform 520ms var(--ease-spring-soft),
+    width 520ms var(--ease-spring-soft),
+    height 220ms var(--ease-nordic),
+    opacity 160ms ease;
+}
+
+.shell-topnav__indicator.is-ready.is-stretch {
+  transition:
+    transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 220ms var(--ease-nordic),
+    opacity 160ms ease;
+}
+
+.shell-topnav__indicator.is-ready.is-tracking {
+  transition: opacity 160ms ease;
+}
+
+/* Side nav collapses to zero width in top layout instead of disappearing. */
 .shell:not(.is-mobile)[data-layout='top'] .shell-nav {
-  display: none;
+  width: 0;
+  flex-basis: 0;
+  padding-inline: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  border-right-width: 0;
 }
 
 .shell-topnav a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -357,11 +417,9 @@ html:root[data-header-tone='ink'] .shell-search {
   background: color-mix(in srgb, var(--header-ink) 10%, transparent);
 }
 
+/* The sliding indicator carries the active surface. */
 .shell-topnav a.is-active {
   color: var(--header-ink);
-  border-color: color-mix(in srgb, var(--header-ink) 18%, transparent);
-  background: color-mix(in srgb, var(--header-ink) 12%, transparent);
-  box-shadow: var(--shadow-card);
 }
 
 .shell-topnav a:focus-visible {
@@ -431,6 +489,71 @@ html:root[data-header-tone='ink'] .shell-search {
   }
 }
 
+/* First paint of the shell: top bar items drop in, menu rows and the dock glide from the left (Sylva boot). */
+@keyframes shellBootDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shellBootSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shellBootDock {
+  from {
+    opacity: 0;
+    transform: translate(-36px, -50%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+.shell.is-booting .shell-appbar > * {
+  animation: shellBootDrop 600ms var(--ease-out-expo) both;
+}
+
+.shell.is-booting .shell-appbar > :nth-child(1) { animation-delay: 120ms; }
+.shell.is-booting .shell-appbar > :nth-child(2) { animation-delay: 170ms; }
+.shell.is-booting .shell-appbar > :nth-child(3) { animation-delay: 220ms; }
+.shell.is-booting .shell-appbar > :nth-child(4) { animation-delay: 270ms; }
+.shell.is-booting .shell-appbar > :nth-child(5) { animation-delay: 320ms; }
+.shell.is-booting .shell-appbar > :nth-child(n + 6) { animation-delay: 370ms; }
+
+.shell.is-booting .shell-brand,
+.shell.is-booting .shell-nav__label,
+.shell.is-booting .shell-nav__item {
+  animation: shellBootSlide 600ms var(--ease-out-expo) calc(80ms + var(--i, 0) * 30ms) both;
+}
+
+.shell.is-booting .shell-dock.is-visible {
+  animation: shellBootDock 900ms var(--ease-out-expo) 100ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .shell.is-booting * {
+    animation: none !important;
+  }
+}
+
+html[data-motion='reduce'] .shell.is-booting * {
+  animation: none !important;
+}
+
 .appearance-backdrop {
   position: fixed;
   inset: 0;
@@ -493,16 +616,73 @@ html[data-motion='full'] .appearance-dock {
   html:not([data-motion='full']) .shell-nav,
   html:not([data-motion='full']) .shell-body,
   html:not([data-motion='full']) .shell-chrome,
-  html:not([data-motion='full']) .shell-topnav a {
+  html:not([data-motion='full']) .shell-topnav,
+  html:not([data-motion='full']) .shell-topnav a,
+  html:not([data-motion='full']) .shell-topnav__indicator,
+  html:not([data-motion='full']) .shell-brand,
+  html:not([data-motion='full']) .shell-nav__toggle,
+  html:not([data-motion='full']) .shell-nav__toggle .e-icons,
+  html:not([data-motion='full']) .shell-brand__text,
+  html:not([data-motion='full']) .shell-nav__text,
+  html:not([data-motion='full']) .shell-nav__label,
+  html:not([data-motion='full']) .shell-nav__who,
+  html:not([data-motion='full']) .shell-backdrop,
+  html:not([data-motion='full']) .ws-aside--right,
+  html:not([data-motion='full']) .ws-aside__panel,
+  html:not([data-motion='full']) .ws-aside__panel-body,
+  html:not([data-motion='full']) .page-status__fade {
     transition: none;
   }
+}
+
+/* Component-level shell motion (dock fold, pill, rows) carries higher specificity, so these win with !important. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) .shell-nav,
+  html:not([data-motion='full']) .shell-nav__item,
+  html:not([data-motion='full']) .shell-nav__label,
+  html:not([data-motion='full']) .shell-nav__foot,
+  html:not([data-motion='full']) .shell-nav__indicator,
+  html:not([data-motion='full']) .shell-brand,
+  html:not([data-motion='full']) .shell-body,
+  html:not([data-motion='full']) .shell-dock,
+  html:not([data-motion='full']) .shell-dock__btn,
+  html:not([data-motion='full']) .shell-dock__tip {
+    transition: none !important;
+  }
+}
+
+html[data-motion='reduce'] .shell-nav,
+html[data-motion='reduce'] .shell-nav__item,
+html[data-motion='reduce'] .shell-nav__label,
+html[data-motion='reduce'] .shell-nav__foot,
+html[data-motion='reduce'] .shell-nav__indicator,
+html[data-motion='reduce'] .shell-brand,
+html[data-motion='reduce'] .shell-body,
+html[data-motion='reduce'] .shell-dock,
+html[data-motion='reduce'] .shell-dock__btn,
+html[data-motion='reduce'] .shell-dock__tip {
+  transition: none !important;
 }
 
 html[data-motion='reduce'] .shell,
 html[data-motion='reduce'] .shell-nav,
 html[data-motion='reduce'] .shell-body,
 html[data-motion='reduce'] .shell-chrome,
+html[data-motion='reduce'] .shell-topnav,
 html[data-motion='reduce'] .shell-topnav a,
+html[data-motion='reduce'] .shell-topnav__indicator,
+html[data-motion='reduce'] .shell-brand,
+html[data-motion='reduce'] .shell-nav__toggle,
+html[data-motion='reduce'] .shell-nav__toggle .e-icons,
+html[data-motion='reduce'] .shell-brand__text,
+html[data-motion='reduce'] .shell-nav__text,
+html[data-motion='reduce'] .shell-nav__label,
+html[data-motion='reduce'] .shell-nav__who,
+html[data-motion='reduce'] .shell-backdrop,
+html[data-motion='reduce'] .ws-aside--right,
+html[data-motion='reduce'] .ws-aside__panel,
+html[data-motion='reduce'] .ws-aside__panel-body,
+html[data-motion='reduce'] .page-status__fade,
 html[data-motion='reduce'] .appearance-backdrop,
 html[data-motion='reduce'] .appearance-dock {
   animation: none;

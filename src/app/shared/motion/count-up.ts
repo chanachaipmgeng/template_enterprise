@@ -19,7 +19,7 @@ export class CountUpDirective implements OnInit, OnChanges, OnDestroy {
   private timer = 0;
 
   readonly appCountUp = input<string | number>('');
-  readonly countUpDuration = input<number>(720);
+  readonly countUpDuration = input<number>(1100);
 
   ngOnInit(): void {
     this.restart();

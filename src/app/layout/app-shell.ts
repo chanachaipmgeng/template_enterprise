@@ -9,10 +9,12 @@ import {
   effect,
   inject,
   signal,
+  untracked,
   viewChild,
+  type WritableSignal,
 } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 import { ToastComponent, ToastModule } from '@syncfusion/ej2-angular-notifications';
 import { environment } from '../../environments/environment';
@@ -25,10 +27,21 @@ import { ShellNotice, shellNoticeCssClass, shellNoticeTitle } from '../core/shel
 import { ThemeService } from '../core/theme.service';
 import { ViewportService } from '../core/viewport.service';
 import { SfAppBarComponent } from '../shared/sf/sf-app-bar/sf-app-bar';
+import { prefersReducedMotion } from '../shared/motion/count-up';
 import { SfButtonComponent } from '../shared/sf/sf-button/sf-button';
 import { AppearancePanelComponent } from '../shared/ui/appearance-panel/appearance-panel';
 import { CommandPaletteComponent } from '../shared/ui/command-palette/command-palette';
 import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
+
+interface PillRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  ready: boolean;
+  /** First half of a liquid move: the leading edge races ahead while the trailing edge waits. */
+  stretch?: boolean;
+}
 
 @Component({
   selector: 'app-shell',
@@ -39,17 +52,43 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
     <div
       class="shell"
       [class.is-collapsed]="navCollapsed()"
+      [class.is-folded]="navFolded()"
+      [class.is-booting]="booting()"
       [class.is-mobile]="viewport.isMobile()"
       [attr.data-layout]="appearance.layout()"
     >
-      @if (viewport.isMobile() && mobileOpen()) {
-        <button type="button" class="shell-backdrop" [attr.aria-label]="closeMenuLabel" (click)="mobileOpen.set(false)"></button>
+      @if (viewport.isMobile()) {
+        <button
+          type="button"
+          class="shell-backdrop"
+          [class.is-visible]="mobileOpen()"
+          [attr.aria-label]="closeMenuLabel"
+          [attr.aria-hidden]="mobileOpen() ? null : 'true'"
+          [attr.tabindex]="mobileOpen() ? 0 : -1"
+          (click)="mobileOpen.set(false)"
+        ></button>
       }
-      <aside class="shell-nav" [class.is-open]="!viewport.isMobile() || mobileOpen()">
-        <div class="shell-brand">
+      <aside
+        class="shell-nav"
+        [class.is-open]="!viewport.isMobile() || mobileOpen()"
+        [attr.aria-hidden]="(viewport.isMobile() && !mobileOpen()) || navFolded() ? 'true' : null"
+        [attr.inert]="navFolded() ? '' : null"
+        (transitionend)="onNavTransitionEnd($event)"
+      >
+        <div class="shell-brand" [class.has-toggle]="showNavToggle()">
           <span class="shell-brand__mark">{{ productMark }}</span>
-          @if (!navCollapsed() || viewport.isMobile()) {
-            <strong>{{ productName }}</strong>
+          <strong class="shell-brand__text">{{ productName }}</strong>
+          @if (showNavToggle()) {
+            <button
+              type="button"
+              class="shell-nav__toggle"
+              [attr.aria-label]="navCollapsed() ? expandMenuLabel : collapseMenuLabel"
+              [attr.aria-expanded]="!navCollapsed()"
+              [title]="(navCollapsed() ? expandMenuLabel : collapseMenuLabel) + ' ( [ / Ctrl+B )'"
+              (click)="toggleNav()"
+            >
+              <span class="e-icons e-chevron-left" aria-hidden="true"></span>
+            </button>
           }
         </div>
         <nav #sideNav class="shell-nav__list" [attr.aria-label]="navMainLabel">
@@ -57,17 +96,17 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
             class="shell-nav__indicator"
             aria-hidden="true"
             [class.is-ready]="navPill().ready"
-            [style.transform]="'translate3d(' + navPill().x + 'px, ' + navPill().y + 'px, 0)'"
-            [style.width.px]="navPill().width"
+            [class.is-tracking]="pillTracking()"
+            [class.is-stretch]="navPill().stretch"
+            [style.transform]="'translate3d(0, ' + navPill().y + 'px, 0)'"
             [style.height.px]="navPill().height"
           ></span>
           @for (section of sections(); track section.id) {
-            @if (!navCollapsed() || viewport.isMobile()) {
-              <p class="shell-nav__label">{{ section.label }}</p>
-            }
+            <p class="shell-nav__label">{{ section.label }}</p>
             @for (item of section.items; track item.id) {
               <a
                 class="shell-nav__item"
+                [style.--i]="navOrder().get(item.id) ?? 0"
                 [routerLink]="item.route"
                 [class.is-active]="isActive(item.route)"
                 [attr.aria-current]="isActive(item.route) ? 'page' : null"
@@ -75,35 +114,82 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
                 (click)="mobileOpen.set(false)"
               >
                 <span [class]="item.iconCss" aria-hidden="true"></span>
-                @if (!navCollapsed() || viewport.isMobile()) {
-                  <span>{{ item.text }}</span>
-                }
+                <span class="shell-nav__text">{{ item.text }}</span>
               </a>
             }
           }
         </nav>
         <div class="shell-nav__foot">
-          @if (!navCollapsed() || viewport.isMobile()) {
+          <div class="shell-nav__who">
             <span>{{ session.user()?.name }}</span>
             <span class="fine">{{ roleLabel() }}</span>
-          }
-          <app-sf-button [content]="signOutLabel" variant="outline" size="small" cssClass="shell-logout" [stateMotion]="true" (clicked)="logout()" />
+          </div>
+          <app-sf-button
+            [content]="signOutLabel"
+            variant="outline"
+            size="small"
+            [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+            [iconCss]="navCollapsed() ? 'e-icons e-export' : ''"
+            [ariaLabel]="signOutLabel"
+            [title]="signOutLabel"
+            [stateMotion]="true"
+            (clicked)="logout()"
+          />
         </div>
       </aside>
+
+      @if (dockMode()) {
+        <nav
+          class="shell-dock"
+          [class.is-visible]="navFolded()"
+          [attr.aria-label]="navMainLabel"
+          [attr.aria-hidden]="navFolded() ? null : 'true'"
+          [attr.inert]="navFolded() ? null : ''"
+        >
+          <button type="button" class="shell-dock__btn shell-dock__expand" aria-expanded="false" [attr.aria-label]="expandMenuLabel" (click)="toggleNav()">
+            <span class="e-icons e-chevron-right" aria-hidden="true"></span>
+            <span class="shell-dock__tip" aria-hidden="true">{{ expandMenuLabel }} <kbd>Ctrl B</kbd></span>
+          </button>
+          <span class="shell-dock__sep" aria-hidden="true"></span>
+          @for (item of flatItems(); track item.id) {
+            <a
+              class="shell-dock__btn"
+              [routerLink]="item.route"
+              [class.is-active]="isActive(item.route)"
+              [attr.aria-label]="item.text"
+              [attr.aria-current]="isActive(item.route) ? 'page' : null"
+            >
+              <span [class]="item.iconCss" aria-hidden="true"></span>
+              <span class="shell-dock__tip" aria-hidden="true">{{ item.text }}</span>
+            </a>
+          }
+          <span class="shell-dock__sep" aria-hidden="true"></span>
+          <button type="button" class="shell-dock__btn" [attr.aria-label]="toggleThemeLabel" (click)="theme.toggleTheme()">
+            <span [class]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'" aria-hidden="true"></span>
+            <span class="shell-dock__tip" aria-hidden="true">{{ toggleThemeLabel }}</span>
+          </button>
+          <button type="button" class="shell-dock__btn" [attr.aria-label]="signOutLabel" (click)="logout()">
+            <span class="e-icons e-export" aria-hidden="true"></span>
+            <span class="shell-dock__tip" aria-hidden="true">{{ signOutLabel }}</span>
+          </button>
+        </nav>
+      }
 
       <div class="shell-body">
         <header class="shell-chrome">
           <app-sf-app-bar class="shell-appbar-host" cssClass="shell-appbar" colorMode="Inherit" motion="none">
-            <app-sf-button
-              leading
-              variant="flat"
-              cssClass="e-round e-small e-icon-btn"
-              iconCss="e-icons e-menu"
-              [ariaLabel]="viewport.isMobile() ? openMenuLabel : collapseMenuLabel"
-              [title]="viewport.isMobile() ? openMenuLabel : collapseMenuLabel"
-              [stateMotion]="true"
-              (clicked)="toggleNav()"
-            />
+            @if (viewport.isMobile()) {
+              <app-sf-button
+                leading
+                variant="flat"
+                cssClass="e-round e-small e-icon-btn"
+                iconCss="e-icons e-menu"
+                [ariaLabel]="openMenuLabel"
+                [title]="openMenuLabel"
+                [stateMotion]="true"
+                (clicked)="toggleNav()"
+              />
+            }
             <p class="shell-page">{{ pageTitle() }}</p>
             <button type="button" class="shell-search" [attr.aria-label]="commandLabel" (click)="paletteOpen.set(true)">
               <span class="e-icons e-search" aria-hidden="true"></span>
@@ -145,7 +231,17 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
               (clicked)="theme.toggleTheme()"
             />
           </app-sf-app-bar>
-          <nav class="shell-topnav" [attr.aria-label]="navMainLabel">
+          <nav #topNav class="shell-topnav" [attr.aria-label]="navMainLabel" [attr.aria-hidden]="appearance.layout() === 'top' ? null : 'true'">
+            <span
+              class="shell-topnav__indicator"
+              aria-hidden="true"
+              [class.is-ready]="topPill().ready"
+              [class.is-tracking]="pillTracking()"
+              [class.is-stretch]="topPill().stretch"
+              [style.transform]="'translate3d(' + topPill().x + 'px, ' + topPill().y + 'px, 0)'"
+              [style.width.px]="topPill().width"
+              [style.height.px]="topPill().height"
+            ></span>
             @for (item of flatItems(); track item.id) {
               <a
                 [routerLink]="item.route"
@@ -223,23 +319,128 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       color: var(--nav-ink);
       background: linear-gradient(180deg, var(--nav-grad-from) 0%, var(--nav-grad-to) 100%);
       border-right: 1px solid color-mix(in srgb, var(--nav-ink) 8%, transparent);
+      overflow: hidden;
+      /* Expanding: the rail widens first, the labels fade in after (see .shell-nav__text). */
       transition:
-        width var(--dur-base) var(--ease-crisp),
-        flex-basis var(--dur-base) var(--ease-crisp),
-        transform 280ms var(--ease-nordic),
+        width var(--dur-slow) var(--ease-nordic),
+        flex-basis var(--dur-slow) var(--ease-nordic),
+        padding var(--dur-slow) var(--ease-nordic),
+        transform var(--dur-slow) var(--ease-nordic),
+        opacity var(--dur-base) var(--ease-nordic),
+        visibility var(--dur-base) linear,
+        border-radius var(--dur-base) var(--ease-nordic),
+        border-color var(--dur-base) var(--ease-nordic),
+        box-shadow var(--dur-base) var(--ease-nordic),
         background var(--dur-slow) var(--ease-crisp);
     }
     .shell.is-collapsed .shell-nav {
       width: var(--shell-nav-collapsed);
       flex-basis: var(--shell-nav-collapsed);
+      /* Collapsing: labels fade out first, then the rail narrows. */
+      transition:
+        width var(--dur-slow) var(--ease-nordic) 100ms,
+        flex-basis var(--dur-slow) var(--ease-nordic) 100ms,
+        padding var(--dur-slow) var(--ease-nordic) 100ms,
+        transform var(--dur-slow) var(--ease-nordic),
+        opacity var(--dur-base) var(--ease-nordic),
+        visibility var(--dur-base) linear,
+        border-radius var(--dur-base) var(--ease-nordic),
+        border-color var(--dur-base) var(--ease-nordic),
+        box-shadow var(--dur-base) var(--ease-nordic),
+        background var(--dur-slow) var(--ease-crisp);
     }
     .shell-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
       margin-bottom: 18px;
       padding: 0 6px;
       flex: none;
+      white-space: nowrap;
+    }
+    /* Head with the collapse button: a row when open, mark over button when the rail is 80px wide. */
+    .shell-brand.has-toggle {
+      position: relative;
+      box-sizing: content-box;
+      height: 32px;
+      align-items: flex-start;
+      padding-left: 6px;
+      padding-right: 40px;
+      transition:
+        height var(--dur-slow) var(--ease-nordic),
+        padding var(--dur-slow) var(--ease-nordic);
+    }
+    .shell.is-collapsed .shell-brand.has-toggle {
+      height: 68px;
+      padding-left: 12px;
+      padding-right: 12px;
+      transition:
+        height var(--dur-slow) var(--ease-nordic) 100ms,
+        padding var(--dur-slow) var(--ease-nordic) 100ms;
+    }
+    .shell-nav__toggle {
+      position: absolute;
+      top: 2px;
+      left: calc(100% - 34px);
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-nested);
+      font-size: 12px;
+      color: var(--nav-ink-muted);
+      background: color-mix(in srgb, var(--nav-ink) 8%, transparent);
+      cursor: pointer;
+      transition:
+        top var(--dur-slow) var(--ease-nordic),
+        left var(--dur-slow) var(--ease-nordic),
+        color 180ms var(--ease-nordic),
+        background-color 180ms var(--ease-nordic);
+    }
+    .shell-nav__toggle .e-icons {
+      transition: transform var(--dur-slow) var(--ease-nordic);
+    }
+    .shell.is-collapsed .shell-nav__toggle {
+      top: 40px;
+      left: calc(50% - 14px);
+      transition:
+        top var(--dur-slow) var(--ease-nordic) 100ms,
+        left var(--dur-slow) var(--ease-nordic) 100ms,
+        color 180ms var(--ease-nordic),
+        background-color 180ms var(--ease-nordic);
+    }
+    .shell.is-collapsed .shell-nav__toggle .e-icons { transform: rotate(180deg); }
+    .shell-nav__toggle:hover {
+      color: var(--nav-ink);
+      background: color-mix(in srgb, var(--nav-ink) 16%, transparent);
+    }
+    .shell-nav__toggle:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--nav-ink) 72%, transparent);
+      outline-offset: 2px;
+    }
+    .shell-brand__text,
+    .shell-nav__text {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 180px;
+      margin-left: 10px;
+      opacity: 1;
+      transition:
+        max-width var(--dur-slow) var(--ease-nordic),
+        margin-left var(--dur-slow) var(--ease-nordic),
+        opacity var(--dur-base) var(--ease-nordic) 160ms;
+    }
+    .shell.is-collapsed .shell-brand__text,
+    .shell.is-collapsed .shell-nav__text {
+      max-width: 0;
+      margin-left: 0;
+      opacity: 0;
+      transition:
+        max-width var(--dur-base) var(--ease-nordic) 140ms,
+        margin-left var(--dur-base) var(--ease-nordic) 140ms,
+        opacity 140ms var(--ease-nordic);
     }
     .shell-brand__mark {
       width: 32px;
@@ -255,9 +456,25 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
     }
     .shell-nav__label {
       margin: 8px 8px 6px;
+      max-height: 24px;
+      overflow: hidden;
+      white-space: nowrap;
       font-size: var(--text-xs);
       letter-spacing: var(--tracking-label);
       opacity: 0.75;
+      transition:
+        max-height var(--dur-base) var(--ease-nordic),
+        margin var(--dur-base) var(--ease-nordic),
+        opacity var(--dur-base) var(--ease-nordic) 160ms;
+    }
+    .shell.is-collapsed .shell-nav__label {
+      max-height: 0;
+      margin-block: 0;
+      opacity: 0;
+      transition:
+        max-height var(--dur-base) var(--ease-nordic) 140ms,
+        margin var(--dur-base) var(--ease-nordic) 140ms,
+        opacity 140ms var(--ease-nordic);
     }
     .shell-nav__list {
       position: relative;
@@ -272,26 +489,35 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       position: absolute;
       left: 0;
       top: 0;
+      /* Width follows the rail through CSS, so collapse and expand carry the pill with no JS lag. */
+      width: 100%;
       border-radius: var(--radius-nested);
       background: var(--nav-pill);
       pointer-events: none;
       opacity: 0;
       z-index: 0;
     }
+    /* Liquid move: the pill's leading edge races ahead, then the trailing edge flows after it. */
     .shell-nav__indicator.is-ready {
       opacity: 1;
       transition:
-        transform 320ms var(--ease-nordic),
-        width 320ms var(--ease-nordic),
-        height 220ms var(--ease-nordic),
+        transform 520ms var(--ease-spring-soft),
+        height 520ms var(--ease-spring-soft),
         opacity 160ms ease;
     }
+    .shell-nav__indicator.is-ready.is-stretch {
+      transition:
+        transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
+        height 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
+        opacity 160ms ease;
+    }
+    .shell-nav__indicator.is-ready.is-tracking { transition: opacity 160ms ease; }
     .shell-nav__item {
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
-      gap: 10px;
+      white-space: nowrap;
       color: var(--nav-ink-muted);
       text-decoration: none;
       padding: 9px 10px;
@@ -321,7 +547,173 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       padding: var(--space-2) var(--space-1) 0;
       border-top: 1px solid color-mix(in srgb, var(--nav-ink) 12%, transparent);
     }
+    .shell-nav__who {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      max-height: 64px;
+      overflow: hidden;
+      white-space: nowrap;
+      transition:
+        max-height var(--dur-base) var(--ease-nordic),
+        margin var(--dur-base) var(--ease-nordic),
+        opacity var(--dur-base) var(--ease-nordic) 160ms;
+    }
+    .shell.is-collapsed .shell-nav__who {
+      max-height: 0;
+      margin-bottom: calc(var(--space-2) * -1);
+      opacity: 0;
+      transition:
+        max-height var(--dur-base) var(--ease-nordic) 140ms,
+        margin var(--dur-base) var(--ease-nordic) 140ms,
+        opacity 140ms var(--ease-nordic);
+    }
     .shell-nav__foot .fine { opacity: 0.75; font-size: var(--text-xs); }
+
+    /*
+     * Inset layout, Sylva style: the panel keeps its width and fades away (rows first, glass last)
+     * while the body slides over it; a round dock fades in at the left edge.
+     */
+    .shell[data-layout='inset']:not(.is-mobile) .shell-body { position: relative; z-index: 1; }
+    .shell[data-layout='inset']:not(.is-mobile) .shell-nav {
+      transition:
+        margin-right var(--dur-flow) var(--ease-inout-soft),
+        transform 600ms var(--ease-sylva),
+        opacity 360ms var(--ease-sylva) 80ms,
+        visibility 0s linear 0s;
+    }
+    .shell[data-layout='inset']:not(.is-mobile) .shell-nav__item,
+    .shell[data-layout='inset']:not(.is-mobile) .shell-nav__label,
+    .shell[data-layout='inset']:not(.is-mobile) .shell-brand,
+    .shell[data-layout='inset']:not(.is-mobile) .shell-nav__foot {
+      transition:
+        opacity 320ms var(--ease-sylva) calc(140ms + var(--i, 0) * 24ms),
+        color 220ms var(--ease-nordic),
+        background-color 220ms var(--ease-nordic);
+    }
+    .shell-nav__foot { --i: 8; }
+    .shell.is-folded .shell-nav {
+      margin-right: calc(var(--shell-dock-w) - var(--shell-nav-width));
+      opacity: 0;
+      transform: translateX(-18px);
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        margin-right var(--dur-flow) var(--ease-inout-soft),
+        transform 600ms var(--ease-sylva) 120ms,
+        opacity 380ms var(--ease-sylva) 240ms,
+        visibility 0s linear 620ms;
+    }
+    .shell.is-folded .shell-nav__item,
+    .shell.is-folded .shell-nav__label,
+    .shell.is-folded .shell-brand,
+    .shell.is-folded .shell-nav__foot {
+      opacity: 0;
+      transition:
+        opacity 220ms var(--ease-sylva) calc(var(--i, 0) * 18ms),
+        color 220ms var(--ease-nordic),
+        background-color 220ms var(--ease-nordic);
+    }
+    .shell-dock {
+      position: absolute;
+      z-index: 2;
+      left: 12px;
+      top: 50%;
+      width: var(--shell-dock-w);
+      max-height: calc(100% - 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px;
+      border-radius: 999px;
+      color: var(--nav-ink);
+      background: linear-gradient(180deg, var(--nav-grad-from) 0%, var(--nav-grad-to) 100%);
+      border: 1px solid color-mix(in srgb, var(--nav-ink) 10%, transparent);
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-36px, -50%);
+      transition:
+        transform 900ms var(--ease-out-expo),
+        opacity 260ms var(--ease-sylva),
+        visibility 0s linear 900ms;
+    }
+    .shell-dock.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(0, -50%);
+      transition:
+        transform 900ms var(--ease-out-expo) 260ms,
+        opacity 500ms var(--ease-sylva) 260ms,
+        visibility 0s linear 0s;
+    }
+    .shell-dock__btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      font-size: 15px;
+      color: var(--nav-ink-muted);
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-sylva), color 180ms var(--ease-sylva);
+    }
+    .shell-dock__btn:hover,
+    .shell-dock__btn:focus-visible {
+      color: var(--nav-ink);
+      background: color-mix(in srgb, var(--nav-ink) 12%, transparent);
+    }
+    .shell-dock__btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--nav-ink) 72%, transparent); outline-offset: 1px; }
+    .shell-dock__btn.is-active { color: var(--nav-ink); background: var(--nav-pill); }
+    .shell-dock__btn.is-active::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: var(--primary-bright, currentColor);
+      box-shadow: 0 0 0 1.5px var(--nav-grad-to);
+    }
+    .shell-dock__sep {
+      flex: none;
+      width: 26px;
+      height: 1px;
+      margin: 4px 0;
+      background: color-mix(in srgb, var(--nav-ink) 16%, transparent);
+    }
+    .shell-dock__tip {
+      position: absolute;
+      left: calc(100% + 14px);
+      top: 50%;
+      translate: 0 -50%;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms var(--ease-sylva);
+    }
+    .shell-dock__tip kbd { margin-left: 4px; font: inherit; opacity: 0.6; }
+    .shell-dock__btn:hover .shell-dock__tip,
+    .shell-dock__btn:focus-visible .shell-dock__tip { opacity: 1; }
     .shell-body {
       flex: 1;
       min-width: 0;
@@ -414,6 +806,18 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       border-color: color-mix(in srgb, var(--nav-ink) 55%, transparent);
       background: transparent;
     }
+    /* Rail width has no room for the label, so the button shrinks to its icon. */
+    .shell.is-collapsed .shell-nav__foot app-sf-button { display: block; }
+    .shell-nav__foot ::ng-deep .shell-logout.is-compact.e-btn {
+      width: 100%;
+      min-width: 0;
+      padding-inline: 0;
+      font-size: 0;
+    }
+    .shell-nav__foot ::ng-deep .shell-logout.is-compact .e-btn-icon {
+      margin: 0;
+      font-size: 14px;
+    }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn:hover {
       color: var(--nav-ink);
       background: color-mix(in srgb, var(--nav-ink) 12%, transparent);
@@ -461,6 +865,17 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
       border: 0;
       background: color-mix(in srgb, #000 45%, transparent);
       z-index: calc(var(--z-nav) - 10);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity var(--dur-slow) var(--ease-nordic),
+        visibility var(--dur-slow) linear;
+    }
+    .shell-backdrop.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
     @media (max-width: 900px) {
       .shell-main { width: 100%; }
@@ -480,8 +895,9 @@ import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
         height: 100dvh;
         max-height: 100dvh;
         box-shadow: var(--shadow-floating);
+        visibility: hidden;
       }
-      .shell-nav.is-open { transform: none; }
+      .shell-nav.is-open { transform: none; visibility: visible; }
       .shell.is-collapsed .shell-nav {
         width: min(var(--shell-nav-width), 86vw);
       }
@@ -503,24 +919,48 @@ export class AppShell implements AfterViewInit {
   private readonly notice = inject(ShellNotice);
   private readonly toast = viewChild<ToastComponent>('toast');
   private readonly sideNav = viewChild<ElementRef<HTMLElement>>('sideNav');
+  private readonly topNav = viewChild<ElementRef<HTMLElement>>('topNav');
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly collapsed = signal(false);
+  protected readonly collapsed = this.prefs.navCollapsed;
+  /** Inset layout folds into a floating dock (Sylva) instead of narrowing to a rail. */
+  protected readonly dockMode = computed(() => !this.viewport.isMobile() && this.appearance.layout() === 'inset');
+  protected readonly navFolded = computed(() => this.dockMode() && this.collapsed());
   protected readonly navCollapsed = computed(
-    () => !this.viewport.isMobile() && (this.collapsed() || this.appearance.layout() === 'rail'),
+    () => !this.viewport.isMobile() && !this.dockMode() && (this.collapsed() || this.appearance.layout() === 'rail'),
   );
-  protected readonly navPill = signal({ x: 0, y: 0, width: 0, height: 0, ready: false });
+  protected readonly navPill = signal<PillRect>({ x: 0, y: 0, width: 0, height: 0, ready: false });
+  protected readonly topPill = signal<PillRect>({ x: 0, y: 0, width: 0, height: 0, ready: false });
+  /** Rail and top layouts have no collapsible desktop nav, so the toggle only shows where it works. */
+  protected readonly canToggleNav = computed(
+    () => this.viewport.isMobile() || this.appearance.layout() === 'sidebar' || this.appearance.layout() === 'inset',
+  );
+  /** Collapse button in the sidebar head; the top bar keeps its menu button for the mobile drawer. */
+  protected readonly showNavToggle = computed(() => !this.viewport.isMobile() && this.canToggleNav());
+  /** One-shot entrance choreography for the chrome (top bar, menu rows, dock); cleared after it plays. */
+  protected readonly booting = signal(!prefersReducedMotion());
   protected readonly routeTick = signal(0);
   protected readonly paletteOpen = signal(false);
   protected readonly appearanceOpen = signal(false);
   protected readonly supportsViewTransition =
     typeof document !== 'undefined' && typeof document.startViewTransition === 'function';
+  protected readonly pillTracking = signal(false);
+  private pillTrackUntil = 0;
+  private pillTrackLoop = false;
+  private liquidNext = false;
+  private readonly liquidPending = new Map<
+    WritableSignal<PillRect>,
+    { timer: ReturnType<typeof setTimeout>; final: PillRect }
+  >();
+  private lastPath: string | null = null;
   private lastRouteIndex = -1;
   private resizeObserver?: ResizeObserver;
   protected readonly mobileOpen = signal(false);
   protected readonly toastPosition = { X: 'Right', Y: 'Bottom' };
   protected readonly sections = computed(() => navForRole(this.session.role()));
   protected readonly flatItems = computed(() => this.sections().flatMap((section) => section.items));
+  /** Row order drives the staggered fade when the inset sidebar folds into the dock. */
+  protected readonly navOrder = computed(() => new Map(this.flatItems().map((item, index) => [item.id, index])));
   protected readonly productName = environment.productName;
   protected readonly productMark = environment.productMark;
   protected readonly copy = computed(() => {
@@ -530,6 +970,7 @@ export class AppShell implements AfterViewInit {
       signOut: t('signOut'),
       openMenu: t('openMenu'),
       collapseMenu: t('collapseMenu'),
+      expandMenu: t('expandMenu'),
       closeMenu: t('closeMenu'),
       toggleTheme: t('toggleTheme'),
       cycleTemplate: t('cycleTemplate'),
@@ -544,6 +985,7 @@ export class AppShell implements AfterViewInit {
   protected get signOutLabel(): string { return this.copy().signOut; }
   protected get openMenuLabel(): string { return this.copy().openMenu; }
   protected get collapseMenuLabel(): string { return this.copy().collapseMenu; }
+  protected get expandMenuLabel(): string { return this.copy().expandMenu; }
   protected get closeMenuLabel(): string { return this.copy().closeMenu; }
   protected get toggleThemeLabel(): string { return this.copy().toggleTheme; }
   protected get cycleTemplateLabel(): string { return this.copy().cycleTemplate; }
@@ -578,15 +1020,29 @@ export class AppShell implements AfterViewInit {
   });
 
   constructor() {
+    // The view transition snapshots before NavigationEnd, so the travel direction is set on start.
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationStart => event instanceof NavigationStart),
+        takeUntilDestroyed(),
+      )
+      .subscribe((event) => this.setRouteDirection(event.url));
     this.prefs.density();
+    if (this.booting()) {
+      const bootTimer = setTimeout(() => this.booting.set(false), 1300);
+      this.destroyRef.onDestroy(() => clearTimeout(bootTimer));
+    }
     effect(() => {
       this.url();
+      this.syncRouteShift();
+      this.scheduleIndicators(true);
+    });
+    effect(() => {
       this.collapsed();
       this.appearance.layout();
       this.viewport.isMobile();
       this.mobileOpen();
-      this.syncRouteShift();
-      this.scheduleIndicators();
+      this.trackIndicators();
     });
     this.theme.applyTheme(this.theme.theme());
     this.notice.bind((payload) => {
@@ -607,12 +1063,27 @@ export class AppShell implements AfterViewInit {
       this.resizeObserver = new ResizeObserver(() => this.scheduleIndicators());
       const nav = this.sideNav()?.nativeElement;
       if (nav) this.resizeObserver.observe(nav);
+      const top = this.topNav()?.nativeElement;
+      if (top) this.resizeObserver.observe(top);
     }
-    this.destroyRef.onDestroy(() => this.resizeObserver?.disconnect());
+    this.destroyRef.onDestroy(() => {
+      this.resizeObserver?.disconnect();
+      this.liquidPending.forEach((entry) => clearTimeout(entry.timer));
+    });
   }
 
   @HostListener('document:keydown', ['$event'])
   protected onKey(event: KeyboardEvent): void {
+    if (event.key === '[' && !event.ctrlKey && !event.metaKey && !event.altKey && this.canToggleNav() && !this.isTypingTarget(event.target)) {
+      event.preventDefault();
+      this.toggleNav();
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'b' && this.canToggleNav() && !this.isTypingTarget(event.target)) {
+      event.preventDefault();
+      this.toggleNav();
+      return;
+    }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       this.paletteOpen.update((open) => !open);
@@ -625,6 +1096,12 @@ export class AppShell implements AfterViewInit {
     }
   }
 
+  private isTypingTarget(target: EventTarget | null): boolean {
+    const el = target as HTMLElement | null;
+    const tag = el?.tagName?.toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(el?.isContentEditable);
+  }
+
   protected roleLabel(): string {
     localeSignal();
     const role = this.session.role();
@@ -634,8 +1111,22 @@ export class AppShell implements AfterViewInit {
     return '';
   }
 
+  private setRouteDirection(url: string): void {
+    const path = url.split('?')[0].split('#')[0];
+    const index = this.flatItems().findIndex((item) => path === item.route || path.startsWith(`${item.route}/`));
+    if (this.lastRouteIndex >= 0 && index >= 0 && index !== this.lastRouteIndex) {
+      document.documentElement.style.setProperty('--route-dir', index > this.lastRouteIndex ? '1' : '-1');
+    }
+  }
+
   private syncRouteShift(): void {
     const path = this.url().split('?')[0];
+    // `scrollPositionRestoration` only moves the window; the page scrolls inside `.shell-main`, which persists across routes.
+    if (this.lastPath !== null && this.lastPath !== path) {
+      const main = document.getElementById('shell-main');
+      if (main) main.scrollTop = 0;
+    }
+    this.lastPath = path;
     const index = this.flatItems().findIndex((item) => path === item.route || path.startsWith(`${item.route}/`));
     if (this.lastRouteIndex >= 0 && index >= 0 && index !== this.lastRouteIndex) {
       const shift = index > this.lastRouteIndex ? 16 : -16;
@@ -647,24 +1138,116 @@ export class AppShell implements AfterViewInit {
     if (index >= 0) this.lastRouteIndex = index;
   }
 
-  private scheduleIndicators(): void {
+  /**
+   * Follows the active item frame by frame while the sidebar or layout is moving, so the pill rides along
+   * with the nav instead of trailing it. Route changes keep the pill's own glide.
+   */
+  private trackIndicators(): void {
     if (typeof requestAnimationFrame === 'undefined') return;
+    // Collapse runs ~100ms delay + 320ms width, so follow it through to the end.
+    this.pillTrackUntil = performance.now() + 560;
+    if (this.pillTrackLoop) return;
+    this.pillTrackLoop = true;
+    // Written from the loop (not read in an effect) so finishing never re-triggers the tracking effect.
+    untracked(() => this.pillTracking.set(true));
+    const step = () => {
+      this.measureNavPill();
+      if (performance.now() < this.pillTrackUntil) {
+        requestAnimationFrame(step);
+        return;
+      }
+      this.pillTrackLoop = false;
+      this.pillTracking.set(false);
+      this.measureNavPill();
+    };
+    requestAnimationFrame(step);
+  }
+
+  private scheduleIndicators(liquid = false): void {
+    if (typeof requestAnimationFrame === 'undefined') return;
+    if (liquid) this.liquidNext = true;
     requestAnimationFrame(() => this.measureNavPill());
   }
 
+  /** Re-measure once the sidebar width or layout finishes moving so the pill lands on the final geometry. */
+  protected onNavTransitionEnd(event: TransitionEvent): void {
+    if (event.target !== event.currentTarget) return;
+    if (event.propertyName === 'width' || event.propertyName === 'padding-left') this.scheduleIndicators();
+  }
+
   private measureNavPill(): void {
-    const nav = this.sideNav()?.nativeElement;
-    const active = nav?.querySelector<HTMLElement>('.shell-nav__item.is-active');
+    const liquid = this.liquidNext && !this.pillTrackLoop;
+    this.liquidNext = false;
+    this.measurePill(this.sideNav()?.nativeElement, '.shell-nav__item.is-active', this.navPill, liquid);
+    if (this.appearance.layout() === 'top') {
+      this.measurePill(this.topNav()?.nativeElement, 'a.is-active', this.topPill, liquid);
+    }
+  }
+
+  private measurePill(
+    nav: HTMLElement | undefined,
+    selector: string,
+    target: WritableSignal<PillRect>,
+    liquid = false,
+  ): void {
+    const active = nav?.querySelector<HTMLElement>(selector);
     if (!nav || !active) return;
     const navRect = nav.getBoundingClientRect();
     const rect = active.getBoundingClientRect();
-    this.navPill.set({
-      x: Math.round(rect.left - navRect.left),
+    if (rect.width === 0 || rect.height === 0) return;
+    const next = {
+      x: Math.round(rect.left - navRect.left + nav.scrollLeft),
       y: Math.round(rect.top - navRect.top + nav.scrollTop),
       width: Math.round(rect.width),
       height: Math.round(rect.height),
       ready: true,
-    });
+    };
+    const pending = this.liquidPending.get(target);
+    if (pending) {
+      // Mid-flight: ignore re-measures that agree with where the pill is heading; a real layout change wins.
+      if (this.samePill(pending.final, next)) return;
+      clearTimeout(pending.timer);
+      this.liquidPending.delete(target);
+    }
+    const prev = target();
+    if (this.samePill(prev, next) && prev.ready && !prev.stretch) return;
+    if (liquid && prev.ready && !this.reducedMotion() && !this.samePill(prev, next)) {
+      this.flowPill(target, prev, next);
+      return;
+    }
+    target.set(next);
+  }
+
+  /** Two beats like water: stretch toward the new item, then let the tail catch up. */
+  private flowPill(target: WritableSignal<PillRect>, prev: PillRect, next: PillRect): void {
+    const vertical = target === this.navPill;
+    const start = Math.min(vertical ? prev.y : prev.x, vertical ? next.y : next.x);
+    const end = Math.max(
+      vertical ? prev.y + prev.height : prev.x + prev.width,
+      vertical ? next.y + next.height : next.x + next.width,
+    );
+    const span = end - start;
+    target.set(
+      vertical
+        ? { ...next, y: start, height: span, stretch: true }
+        : { ...next, x: start, width: span, stretch: true },
+    );
+    const timer = setTimeout(() => {
+      this.liquidPending.delete(target);
+      target.set({ ...next, stretch: false });
+    }, 150);
+    this.liquidPending.set(target, { timer, final: next });
+  }
+
+  private samePill(a: PillRect, b: PillRect): boolean {
+    return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+  }
+
+  private reducedMotion(): boolean {
+    const mode = document.documentElement.dataset['motion'];
+    if (mode === 'reduce') return true;
+    if (mode === 'full') return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   protected isActive(route: string): boolean {
@@ -688,7 +1271,12 @@ export class AppShell implements AfterViewInit {
     if (this.appearance.layout() === 'rail') {
       return;
     }
-    this.collapsed.update((value) => !value);
+    this.prefs.setNavCollapsed(!this.collapsed());
+    if (this.dockMode()) {
+      // The control that was clicked goes inert, so hand focus to its counterpart.
+      const target = this.collapsed() ? '.shell-dock__expand' : '.shell-nav__toggle';
+      setTimeout(() => document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true }), 80);
+    }
   }
 
   protected logout(): void {
