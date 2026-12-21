@@ -319,6 +319,7 @@ export class AppearancePanelComponent {
       rail: t('layoutRail'),
       top: t('layoutTop'),
       inset: t('layoutInset'),
+      floating: t('layoutFloating'),
       nested: t('layoutNested'),
     };
     return SHELL_LAYOUTS.map((id) => ({ id, label: labels[id] }));

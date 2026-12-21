@@ -167,7 +167,38 @@ interface PillRect {
             }
           }
         </nav>
-        <div class="shell-nav__foot">
+        <div class="shell-nav__foot" [class.is-floating]="floatingMode()">
+          @if (floatingMode()) {
+            <button type="button" class="shell-foot-row" (click)="appearanceOpen.update((open) => !open)">
+              <span class="e-icons e-settings" aria-hidden="true"></span>
+              <span class="shell-foot-row__text">{{ appearanceOpenLabel }}</span>
+            </button>
+            <button type="button" class="shell-foot-row" role="switch" [attr.aria-checked]="theme.isDark()" [attr.aria-label]="toggleThemeLabel" (click)="theme.toggleTheme()">
+              <span [class]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'" aria-hidden="true"></span>
+              <span class="shell-foot-row__text">{{ copy().darkMode }}</span>
+              <span class="shell-switch" [class.is-on]="theme.isDark()" aria-hidden="true"><span class="shell-switch__knob"></span></span>
+            </button>
+            <div class="shell-usercard">
+              @if (userMenuOpen()) {
+                <div class="shell-usermenu ui-pop" role="menu" [attr.aria-label]="copy().userMenu">
+                  <button type="button" role="menuitem" class="shell-usermenu__item" (click)="userMenuOpen.set(false); lockSession()">
+                    <span class="e-icons e-lock" aria-hidden="true"></span>{{ lockLabel }}
+                  </button>
+                  <button type="button" role="menuitem" class="shell-usermenu__item" (click)="userMenuOpen.set(false); logout()">
+                    <span class="e-icons e-export" aria-hidden="true"></span>{{ signOutLabel }}
+                  </button>
+                </div>
+              }
+              <button type="button" class="shell-usercard__btn ui-press" aria-haspopup="menu" [attr.aria-expanded]="userMenuOpen()" [attr.aria-label]="copy().userMenu" (click)="userMenuOpen.update((open) => !open)">
+                <span class="shell-usercard__mark" aria-hidden="true">{{ userMark() }}</span>
+                <span class="shell-usercard__who">
+                  <strong>{{ session.user()?.name }}</strong>
+                  <span class="fine">{{ roleLabel() }}</span>
+                </span>
+                <span class="e-icons e-chevron-up shell-usercard__chev" aria-hidden="true"></span>
+              </button>
+            </div>
+          } @else {
           <div class="shell-nav__who">
             <span>{{ session.user()?.name }}</span>
             <span class="fine">{{ roleLabel() }}</span>
@@ -194,6 +225,7 @@ interface PillRect {
               [stateMotion]="true"
               (clicked)="logout()"
             />
+          }
           }
         </div>
         </div>
@@ -256,7 +288,7 @@ interface PillRect {
                 (clicked)="toggleNav()"
               />
             }
-            <p class="shell-page">{{ pageTitle() }}</p>
+            <p class="shell-page"><span class="shell-page__root">{{ copy().workspace }}</span>{{ pageTitle() }}</p>
             <button type="button" class="shell-search" [attr.aria-label]="commandLabel" (click)="paletteOpen.set(true)">
               <span class="e-icons e-search" aria-hidden="true"></span>
               <span>{{ commandLabel }}</span>
@@ -286,16 +318,18 @@ interface PillRect {
               [stateMotion]="true"
               (clicked)="appearanceOpen.update((open) => !open)"
             />
-            <app-sf-button
-              trailing
-              variant="flat"
-              cssClass="e-round e-small e-icon-btn"
-              [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
-              [ariaLabel]="toggleThemeLabel"
-              [title]="toggleThemeLabel"
-              [stateMotion]="true"
-              (clicked)="theme.toggleTheme()"
-            />
+            @if (!floatingMode()) {
+              <app-sf-button
+                trailing
+                variant="flat"
+                cssClass="e-round e-small e-icon-btn"
+                [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
+                [ariaLabel]="toggleThemeLabel"
+                [title]="toggleThemeLabel"
+                [stateMotion]="true"
+                (clicked)="theme.toggleTheme()"
+              />
+            }
           </app-sf-app-bar>
           <nav #topNav class="shell-topnav" [attr.aria-label]="navMainLabel" [attr.aria-hidden]="appearance.layout() === 'top' ? null : 'true'">
             <span
@@ -741,18 +775,18 @@ interface PillRect {
      * Inset layout, Sylva style: the panel keeps its width and fades away (rows first, glass last)
      * while the body slides over it; a round dock fades in at the left edge.
      */
-    .shell[data-layout='inset']:not(.is-mobile) .shell-body { position: relative; z-index: 1; }
-    .shell[data-layout='inset']:not(.is-mobile) .shell-nav {
+    .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-body { position: relative; z-index: 1; }
+    .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav {
       transition:
         margin-right var(--dur-flow) var(--ease-inout-soft),
         transform 600ms var(--ease-sylva),
         opacity 360ms var(--ease-sylva) 80ms,
         visibility 0s linear 0s;
     }
-    .shell[data-layout='inset']:not(.is-mobile) .shell-nav__item,
-    .shell[data-layout='inset']:not(.is-mobile) .shell-nav__label,
-    .shell[data-layout='inset']:not(.is-mobile) .shell-brand,
-    .shell[data-layout='inset']:not(.is-mobile) .shell-nav__foot {
+    .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav__item,
+    .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav__label,
+    .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-brand,
+    .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav__foot {
       transition:
         opacity 320ms var(--ease-sylva) calc(140ms + var(--i, 0) * 24ms),
         color 220ms var(--ease-nordic),
@@ -968,6 +1002,139 @@ interface PillRect {
       font-size: var(--text-sm);
       color: var(--header-muted, var(--muted));
     }
+    /* Floating layout foot: Sylva-style rows, dark-mode switch and user card with a small menu. */
+    .shell-nav__foot.is-floating {
+      gap: var(--space-1);
+      padding: var(--space-2) 0 0;
+      border-top: 0;
+    }
+    .shell-foot-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2-5);
+      width: 100%;
+      padding: var(--space-2) var(--space-2-5);
+      border: 0;
+      border-radius: var(--radius-nested);
+      background: transparent;
+      color: var(--nav-ink-muted);
+      font: inherit;
+      font-size: var(--text-sm);
+      text-align: left;
+      cursor: pointer;
+      transition: color var(--ui-dur) var(--ui-ease), background-color var(--ui-dur) var(--ui-ease);
+    }
+    .shell-foot-row:hover {
+      color: var(--nav-ink);
+      background: color-mix(in srgb, var(--nav-ink) 8%, transparent);
+    }
+    .shell-foot-row:focus-visible,
+    .shell-usercard__btn:focus-visible,
+    .shell-usermenu__item:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--primary-bright) 72%, transparent);
+      outline-offset: 2px;
+    }
+    .shell-foot-row__text { flex: 1 1 auto; min-width: 0; }
+    .shell-switch {
+      flex: none;
+      display: flex;
+      width: 34px;
+      height: 20px;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--nav-ink) 20%, transparent);
+      transition: background-color var(--ui-dur) var(--ui-ease);
+    }
+    .shell-switch.is-on { background: var(--primary); }
+    .shell-switch__knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--shadow-pill);
+      transition: transform var(--ui-dur) var(--ui-ease);
+    }
+    .shell-switch.is-on .shell-switch__knob { transform: translateX(14px); }
+    .shell-usercard { position: relative; margin-top: var(--space-1); }
+    .shell-usercard__btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2-5);
+      width: 100%;
+      padding: var(--space-2);
+      border: 1px solid color-mix(in srgb, var(--nav-ink) 12%, transparent);
+      border-radius: var(--radius-card);
+      background: color-mix(in srgb, var(--nav-ink) 6%, transparent);
+      color: var(--nav-ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease);
+    }
+    .shell-usercard__btn:hover { background: color-mix(in srgb, var(--nav-ink) 11%, transparent); }
+    .shell-usercard__mark {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--primary) 30%, transparent);
+      color: var(--nav-ink);
+      font-weight: 700;
+    }
+    .shell-usercard__who {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.25;
+    }
+    .shell-usercard__who strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: var(--text-sm);
+    }
+    .shell-usercard__chev {
+      flex: none;
+      font-size: var(--text-xs);
+      opacity: 0.7;
+      transition: transform var(--ui-dur) var(--ui-ease);
+    }
+    .shell-usercard__btn[aria-expanded='true'] .shell-usercard__chev { transform: rotate(180deg); }
+    .shell-usermenu {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + var(--space-2));
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-0-5);
+      padding: var(--space-1-5);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-card);
+      background: var(--surface-glass-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-floating);
+    }
+    .shell-usermenu__item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2-5);
+      padding: var(--space-2) var(--space-2-5);
+      border: 0;
+      border-radius: var(--radius-nested);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: var(--text-sm);
+      text-align: left;
+      cursor: pointer;
+    }
+    .shell-usermenu__item:hover { background: var(--surface-glass-hover); }
+    .shell-page__root { display: none; }
     .shell-nav__foot ::ng-deep .shell-logout.e-btn {
       color: var(--nav-ink);
       border-color: color-mix(in srgb, var(--nav-ink) 55%, transparent);
@@ -1093,7 +1260,13 @@ export class AppShell implements AfterViewInit {
 
   protected readonly collapsed = this.prefs.navCollapsed;
   /** Inset layout folds into a floating dock (Sylva) instead of narrowing to a rail. */
-  protected readonly dockMode = computed(() => !this.viewport.isMobile() && this.appearance.layout() === 'inset');
+  /** Floating (Sylva overview): glass sidebar, transparent header, content straight on the aurora. */
+  protected readonly floatingMode = computed(() => this.appearance.layout() === 'floating');
+  protected readonly userMenuOpen = signal(false);
+  protected readonly dockMode = computed(() => {
+    const layout = this.appearance.layout();
+    return !this.viewport.isMobile() && (layout === 'inset' || layout === 'floating');
+  });
   protected readonly navFolded = computed(() => this.dockMode() && this.collapsed());
   protected readonly navCollapsed = computed(
     () => !this.viewport.isMobile() && !this.dockMode() && (this.collapsed() || this.appearance.layout() === 'rail'),
@@ -1106,6 +1279,7 @@ export class AppShell implements AfterViewInit {
       this.viewport.isMobile() ||
       this.appearance.layout() === 'sidebar' ||
       this.appearance.layout() === 'inset' ||
+      this.appearance.layout() === 'floating' ||
       this.appearance.layout() === 'nested',
   );
   /** Collapse button in the sidebar head; the nested layout keeps it on its icon rail, the top bar on its menu button. */
@@ -1163,6 +1337,9 @@ export class AppShell implements AfterViewInit {
     localeSignal();
     return {
       skipToContent: t('skipToContent'),
+      workspace: t('workspace'),
+      darkMode: t('darkMode'),
+      userMenu: t('userMenu'),
       signOut: t('signOut'),
       lockSession: t('lockSession'),
       openMenu: t('openMenu'),
@@ -1302,6 +1479,16 @@ export class AppShell implements AfterViewInit {
     if (event.key === 'Escape' && this.appearanceOpen()) {
       this.appearanceOpen.set(false);
     }
+    if (event.key === 'Escape' && this.userMenuOpen()) {
+      this.userMenuOpen.set(false);
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected onDocumentClick(event: MouseEvent): void {
+    if (!this.userMenuOpen()) return;
+    const target = event.target as HTMLElement | null;
+    if (!target?.closest('.shell-usercard')) this.userMenuOpen.set(false);
   }
 
   private isTypingTarget(target: EventTarget | null): boolean {

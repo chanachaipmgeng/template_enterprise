@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { localeSignal, t } from '../../core/i18n';
+import { SessionService } from '../../core/session';
+import { CountUpDirective } from '../../shared/motion/count-up';
 import { BentoSpotlightDirective } from '../../shared/motion/bento-spotlight.directive';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import { StaggerDirective } from '../../shared/motion/stagger.directive';
@@ -31,17 +33,18 @@ import { HomeStore } from './data';
     SfChartComponent,
     SfListViewComponent,
     BentoSpotlightDirective,
+    CountUpDirective,
     MotionWrapperComponent,
     StaggerDirective,
     LivePulseComponent,
     RouterLink,
   ],
   template: `
-    <app-page-workspace asideMode="split" [asideTitle]="copy().homeToday" persistKey="home" [asideSubtitle]="copy().homeTodayLead">
+    <app-page-workspace>
       <div head>
         <app-page-head
-          [title]="copy().homeTitle"
-          [description]="copy().homeLead"
+          [title]="greeting()"
+          [description]="summary()"
           [crumbs]="[{ label: copy().workspace, route: '/home' }, { label: copy().homeTitle }]"
         >
           <app-live-pulse [label]="copy().homeReady" />
@@ -61,13 +64,51 @@ import { HomeStore } from './data';
           [skeletonCount]="3"
           (retry)="store.load()"
         >
-          <div class="home-grid">
-            <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
-              <app-sf-card class="home-card" [title]="copy().homeChart" motion="none" appBentoSpotlight>
-                <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
-              </app-sf-card>
-            </app-motion-wrapper>
-            <app-section-card [title]="copy().homeActivity" [subtitle]="copy().homeActivityLead" [badge]="copy().homeLive" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
+          <div class="home-bento">
+            <div class="home-span-8">
+              <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [refreshKey]="store.chart().length">
+                <app-sf-card class="home-card" [title]="copy().homeChart" motion="none" appBentoSpotlight>
+                  <app-sf-chart [series]="chartSeries()" height="260px" motion="none" />
+                </app-sf-card>
+              </app-motion-wrapper>
+            </div>
+            <app-section-card class="home-span-4" [title]="copy().homeBreakdown" [subtitle]="copy().homeBreakdownLead" [delay]="40" [refreshKey]="breakdown().length">
+              <ul class="home-bars">
+                @for (row of breakdown(); track row.id) {
+                  <li class="ui-rise" [style.--i]="$index">
+                    <div class="home-bars__head">
+                      <span>{{ row.label }}</span>
+                      <strong class="tabular-nums">{{ row.value }}</strong>
+                    </div>
+                    <div class="home-bars__track"><span [class]="'home-bars__fill tone-' + row.tone" [style.width.%]="row.percent"></span></div>
+                  </li>
+                }
+              </ul>
+            </app-section-card>
+            <article class="home-next home-span-4 ui-lift ui-motion">
+              <span class="home-next__eyebrow">{{ copy().homeNext }}</span>
+              @if (store.today()[0]; as first) {
+                <h3>{{ first.title }}</h3>
+                <p class="fine">{{ first.owner }}</p>
+              } @else {
+                <p class="fine">{{ copy().homeNextEmpty }}</p>
+              }
+              <div class="home-next__metric">
+                <strong class="tabular-nums" [appCountUp]="store.reviewCount()">{{ store.reviewCount() }}</strong>
+                <span class="fine">{{ copy().homeReview }}</span>
+              </div>
+              <a class="home-next__cta ui-press ui-motion" routerLink="/records">{{ copy().homeOpenRecords }}</a>
+            </article>
+            <app-section-card class="home-span-4" [title]="copy().homeToday" [subtitle]="copy().homeTodayLead" [delay]="80">
+              @for (item of store.today(); track item.title) {
+                <a class="today-row" routerLink="/records">
+                  <strong>{{ item.title }}</strong>
+                  <span class="fine">{{ item.owner }}</span>
+                  <app-status-badge [label]="item.status" [value]="item.status" [toneMap]="toneMap" />
+                </a>
+              }
+            </app-section-card>
+            <app-section-card class="home-span-4" [title]="copy().homeActivity" [subtitle]="copy().homeActivityLead" [badge]="copy().homeLive" badgeTone="success" glowTone="good" [delay]="70" [refreshKey]="store.activities().length">
               <ng-template #activityRow let-item>
                 <div class="activity-row">
                   <strong>{{ item.text }}</strong>
@@ -79,19 +120,52 @@ import { HomeStore } from './data';
           </div>
         </app-page-status>
       </div>
-      <div aside>
-        @for (item of store.today(); track item.title) {
-          <a class="today-row" routerLink="/records">
-            <strong>{{ item.title }}</strong>
-            <span class="fine">{{ item.owner }}</span>
-            <app-status-badge [label]="item.status" [value]="item.status" [toneMap]="toneMap" />
-          </a>
-        }
-      </div>
     </app-page-workspace>
   `,
   styles: `
-    .home-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-4, var(--space-4)); }
+    .home-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); }
+    .home-span-4 { grid-column: span 4; min-width: 0; }
+    .home-span-8 { grid-column: span 8; min-width: 0; }
+    .home-bars { display: grid; gap: var(--space-3-5); margin: 0; padding: 0; list-style: none; }
+    .home-bars__head { display: flex; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-1-5); font-size: var(--text-sm); }
+    .home-bars__track { height: 8px; border-radius: var(--radius-pill); background: var(--surface-track); overflow: hidden; }
+    .home-bars__fill { display: block; height: 100%; border-radius: inherit; transform-origin: left center; animation: drawX 700ms var(--ease-inout-soft) 200ms both; }
+    .home-bars__fill.tone-info { background: var(--primary-bright); }
+    .home-bars__fill.tone-success { background: var(--good); }
+    .home-bars__fill.tone-warning { background: var(--amber); }
+    .home-next {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+      padding: var(--space-4);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border-glass));
+      border-radius: var(--radius-card);
+      background:
+        radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--ai-accent) 22%, transparent), transparent 60%),
+        color-mix(in srgb, var(--primary) 16%, var(--surface-glass));
+      -webkit-backdrop-filter: var(--blur-glass);
+      backdrop-filter: var(--blur-glass);
+      box-shadow: var(--shadow-card);
+    }
+    .home-next__eyebrow { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+    .home-next h3 { margin: 0; font-size: var(--text-lg, 18px); line-height: var(--leading-tight); }
+    .home-next p { margin: 0; }
+    .home-next__metric { display: flex; align-items: baseline; gap: var(--space-2); margin-top: auto; }
+    .home-next__metric strong { font-size: var(--text-2xl); line-height: 1.1; }
+    .home-next__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .home-next__cta:hover { background: var(--primary-hover); }
     .home-card { min-width: 0; }
     .activity-row { display: flex; flex-direction: column; gap: var(--space-0-5); padding: var(--space-1) 0; }
     .today-row {
@@ -102,8 +176,12 @@ import { HomeStore } from './data';
       color: inherit;
       text-decoration: none;
     }
-    @media (max-width: 900px) {
-      .home-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1100px) {
+      .home-span-8 { grid-column: span 12; }
+      .home-span-4 { grid-column: span 6; }
+    }
+    @media (max-width: 700px) {
+      .home-span-4 { grid-column: span 12; }
     }
   `,
 })
@@ -134,7 +212,41 @@ export class HomePage implements OnInit {
       homeVsLastWeek: t('homeVsLastWeek'),
       homeTarget: t('homeTarget'),
       homeStable: t('homeStable'),
+      homeBreakdown: t('homeBreakdown'),
+      homeBreakdownLead: t('homeBreakdownLead'),
+      homeNext: t('homeNext'),
+      homeNextEmpty: t('homeNextEmpty'),
+      homeOpenRecords: t('homeOpenRecords'),
     };
+  });
+  private readonly session = inject(SessionService);
+  /** Time-of-day greeting with the signed-in name, like the Sylva overview heading. */
+  protected readonly greeting = computed(() => {
+    localeSignal();
+    const hour = new Date().getHours();
+    const hello = hour < 12 ? t('homeGreetMorning') : hour < 17 ? t('homeGreetAfternoon') : t('homeGreetEvening');
+    const name = this.session.user()?.name;
+    return name ? `${hello}, ${name}` : hello;
+  });
+  /** One line under the greeting: today's date plus the two counts that need attention. */
+  protected readonly summary = computed(() => {
+    const locale = localeSignal();
+    const date = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'th-TH', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'short',
+    }).format(new Date());
+    return `${date} · ${t('homeReview')} ${this.store.reviewCount()} · ${t('homeOpen')} ${this.store.openCount()}`;
+  });
+  protected readonly breakdown = computed(() => {
+    localeSignal();
+    const rows = [
+      { id: 'open', label: t('homeOpen'), value: this.store.openCount(), tone: 'info' },
+      { id: 'done', label: t('homeDone'), value: this.store.doneCount(), tone: 'success' },
+      { id: 'review', label: t('homeReview'), value: this.store.reviewCount(), tone: 'warning' },
+    ];
+    const total = rows.reduce((sum, row) => sum + row.value, 0) || 1;
+    return rows.map((row) => ({ ...row, percent: Math.round((row.value / total) * 100) }));
   });
   protected readonly openSpark = [6, 8, 7, 11, 9, 14, 18];
   protected readonly doneSpark = [20, 24, 22, 30, 28, 36, 42];

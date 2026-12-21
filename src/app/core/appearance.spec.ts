@@ -29,7 +29,7 @@ describe('AppearanceService', () => {
   it('falls back when stored values are unknown', () => {
     localStorage.setItem('es-layout', 'diagonal');
     const appearance = TestBed.inject(AppearanceService);
-    expect(appearance.layout()).toBe('inset');
+    expect(appearance.layout()).toBe('floating');
     expect(appearance.mode()).toBe('modern');
     expect(appearance.headerTone()).toBe('glass');
   });
@@ -43,7 +43,7 @@ describe('AppearanceService', () => {
 
     expect(appearance.layout()).toBe(APPEARANCE_DEFAULTS.layout);
     expect(appearance.headerTone()).toBe('glass');
-    expect(document.documentElement.dataset['shellLayout']).toBe('inset');
+    expect(document.documentElement.dataset['shellLayout']).toBe('floating');
     expect(document.documentElement.dataset['headerTone']).toBe('glass');
   });
 });

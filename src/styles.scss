@@ -135,7 +135,8 @@ body.e-light-mode .cosmic-border-beam::before {
   border: 1px solid var(--border-glass);
   /* Glass with a soft glow from the card's accent so it reads against the aurora. */
   background:
-    radial-gradient(120% 95% at 100% 0%, color-mix(in srgb, var(--kpi-accent, var(--primary)) 15%, transparent), transparent 62%),
+    radial-gradient(120% 95% at 100% 0%, color-mix(in srgb, var(--kpi-accent, var(--primary)) 22%, transparent), transparent 62%),
+    linear-gradient(color-mix(in srgb, var(--kpi-accent, var(--primary)) 9%, transparent), color-mix(in srgb, var(--kpi-accent, var(--primary)) 9%, transparent)),
     linear-gradient(var(--surface-glass), var(--surface-glass));
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);

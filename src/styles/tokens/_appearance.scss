@@ -488,6 +488,145 @@ html:root[data-header-tone='ink'] .shell-search {
   box-shadow: none;
 }
 
+/*
+ * Floating layout (Sylva overview): a glass sidebar panel, a header with no bar, and content placed
+ * straight on the aurora. The sidebar folds into the dock like inset.
+ */
+html:root[data-shell-layout='floating'][data-nav-tone='auto'] {
+  --nav-grad-from: var(--surface-glass);
+  --nav-grad-to: var(--surface-glass);
+  --nav-ink: var(--ink);
+  --nav-ink-muted: var(--muted);
+  --nav-pill: color-mix(in srgb, var(--primary) 18%, transparent);
+  --nav-brand-mark-bg: var(--primary);
+  --nav-brand-mark-ink: var(--on-primary);
+}
+
+html:root[data-shell-layout='floating']:is([data-header-tone='glass'], [data-header-tone='auto']) {
+  --header-bg: transparent;
+  --appbar-bg: transparent;
+  --header-border: transparent;
+  --header-blur: none;
+  --footer-bg: transparent;
+}
+
+.shell[data-layout='floating'] {
+  gap: 12px;
+  padding: 12px;
+  background: transparent;
+}
+
+.shell[data-layout='floating'] .shell-nav {
+  height: auto;
+  align-self: stretch;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+.shell[data-layout='floating'] .shell-dock {
+  border-color: var(--border-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+.shell[data-layout='floating'] .shell-body {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.shell[data-layout='floating'] .shell-chrome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.shell[data-layout='floating'] .shell-appbar.e-appbar {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.shell[data-layout='floating'] .shell-footer {
+  border-top: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Header: breadcrumb on the left, avatar mark only on the right. */
+.shell[data-layout='floating'] .shell-page {
+  margin-left: var(--space-2);
+  font-size: var(--text-md);
+}
+
+.shell[data-layout='floating'] .shell-page__root {
+  display: inline;
+  font-weight: 500;
+  color: var(--header-muted);
+}
+
+.shell[data-layout='floating'] .shell-page__root::after {
+  content: '/';
+  margin-inline: var(--space-2);
+  opacity: 0.5;
+}
+
+.shell[data-layout='floating'] .shell-search {
+  border-color: var(--border-glass);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+.shell[data-layout='floating'] .shell-user__name {
+  display: none;
+}
+
+.shell[data-layout='floating'] .shell-user__mark {
+  width: 34px;
+  height: 34px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Active row: filled pill plus a dot at the end, like the sample's Overview row. */
+.shell[data-layout='floating'] .shell-nav__item.is-active::after {
+  content: '';
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--primary-bright);
+}
+
+.shell[data-layout='floating'] .shell-nav__label {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.shell.is-mobile[data-layout='floating'] {
+  padding: 0;
+  gap: 0;
+}
+
+.shell.is-mobile[data-layout='floating'] .shell-nav,
+.shell.is-mobile[data-layout='floating'] .shell-body {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* The phone drawer sits over a scrim, so it gets the near-opaque glass. */
+html:root[data-shell-layout='floating'][data-nav-tone='auto'] .shell.is-mobile .shell-nav {
+  --nav-grad-from: var(--surface-glass-strong);
+  --nav-grad-to: var(--surface-glass-strong);
+}
+
 @media (max-width: 640px) {
   .shell[data-layout='top'] .shell-topnav {
     display: none;

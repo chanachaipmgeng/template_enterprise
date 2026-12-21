@@ -1,18 +1,18 @@
 import { Injectable, signal } from '@angular/core';
 
-export type ShellLayout = 'sidebar' | 'rail' | 'top' | 'inset' | 'nested';
+export type ShellLayout = 'sidebar' | 'rail' | 'top' | 'inset' | 'floating' | 'nested';
 export type ShellMode = 'modern' | 'classic' | 'regular';
 export type NavTone = 'auto' | 'ink' | 'paper' | 'accent' | 'slate' | 'ocean' | 'forest' | 'wine';
 export type PaperTone = 'auto' | 'mist' | 'slate' | 'warm' | 'cool' | 'ink';
 export type HeaderTone = 'auto' | 'glass' | 'solid' | 'accent' | 'ink' | 'paper';
 
-export const SHELL_LAYOUTS: readonly ShellLayout[] = ['sidebar', 'rail', 'top', 'inset', 'nested'];
+export const SHELL_LAYOUTS: readonly ShellLayout[] = ['sidebar', 'rail', 'top', 'inset', 'floating', 'nested'];
 export const SHELL_MODES: readonly ShellMode[] = ['modern', 'classic', 'regular'];
 export const NAV_TONES: readonly NavTone[] = ['auto', 'ink', 'paper', 'accent', 'slate', 'ocean', 'forest', 'wine'];
 export const PAPER_TONES: readonly PaperTone[] = ['auto', 'mist', 'slate', 'warm', 'cool', 'ink'];
 export const HEADER_TONES: readonly HeaderTone[] = ['auto', 'glass', 'solid', 'accent', 'ink', 'paper'];
 
-/** What a fresh install gets, and what Restore defaults sets. Floating panels and a glass header let the aurora background show. */
+/** What a fresh install gets, and what Restore defaults sets. A floating glass sidebar and header let the aurora background show. */
 export const APPEARANCE_DEFAULTS: {
   layout: ShellLayout;
   mode: ShellMode;
@@ -20,7 +20,7 @@ export const APPEARANCE_DEFAULTS: {
   paperTone: PaperTone;
   headerTone: HeaderTone;
 } = {
-  layout: 'inset',
+  layout: 'floating',
   mode: 'modern',
   navTone: 'auto',
   paperTone: 'auto',

@@ -104,6 +104,25 @@ export interface HeroBandMetric {
     .hero-band__metric { display: flex; flex-direction: column; min-width: 72px; }
     .hero-band__metric strong { font-size: var(--text-2xl); font-variant-numeric: tabular-nums; }
     .hero-band__actions { display: flex; gap: var(--space-2); align-items: center; }
+    /* Floating layout (Sylva overview): a greeting heading with the accent underline, not a banner. */
+    :host-context(html[data-shell-layout='floating']) .hero-band {
+      padding: var(--space-1) 0 var(--space-2);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--ink);
+    }
+    :host-context(html[data-shell-layout='floating']) h1 {
+      font-size: calc(var(--text-2xl) * 1.15);
+      letter-spacing: -0.02em;
+    }
+    :host-context(html[data-shell-layout='floating']) .fine { color: var(--muted); }
+    :host-context(html[data-shell-layout='floating']) .hero-band__crumb { opacity: 1; color: var(--muted); }
+    :host-context(html[data-shell-layout='floating']) .hero-band__badge {
+      background: color-mix(in srgb, var(--primary) 16%, transparent);
+      color: var(--ink);
+    }
   `,
 })
 export class HeroBandComponent {

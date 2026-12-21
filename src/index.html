@@ -27,11 +27,11 @@
           var value = localStorage.getItem(key);
           return allowed.indexOf(value) >= 0 ? value : fallback;
         }
-        root.dataset.shellLayout = pick('es-layout', ['sidebar', 'rail', 'top', 'inset'], 'sidebar');
+        root.dataset.shellLayout = pick('es-layout', ['sidebar', 'rail', 'top', 'inset', 'floating', 'nested'], 'floating');
         root.dataset.shellMode = pick('es-shell-mode', ['modern', 'classic', 'regular'], 'modern');
         root.dataset.navTone = pick('es-nav-tone', ['auto', 'ink', 'paper', 'accent', 'slate', 'ocean', 'forest', 'wine'], 'auto');
         root.dataset.paperTone = pick('es-paper-tone', ['auto', 'mist', 'slate', 'warm', 'cool', 'ink'], 'auto');
-        root.dataset.headerTone = pick('es-header-tone', ['auto', 'glass', 'solid', 'accent', 'ink', 'paper'], 'auto');
+        root.dataset.headerTone = pick('es-header-tone', ['auto', 'glass', 'solid', 'accent', 'ink', 'paper'], 'glass');
       } catch (e) {}
     })();
   </script>
