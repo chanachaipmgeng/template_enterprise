@@ -93,3 +93,33 @@ export { SearchStatusComponent } from './search/variants/search-status';
 export { SearchHistoryComponent } from './search/variants/search-history';
 export { SearchContactsComponent, type SearchPerson } from './search/variants/search-contacts';
 export { SearchChipsComponent, type SearchChip } from './search/variants/search-chips';
+export { PaginationComponent, type PaginationShape } from './pagination/pagination';
+export {
+  PAGE_SIZE_OPTIONS,
+  PAGE_WINDOW_MAX,
+  clampPage,
+  jumpTarget,
+  pageAfterSizeChange,
+  pageCount,
+  pageWindow,
+  type PageItem,
+} from './pagination/pagination-model';
+export { RatingStarsComponent, type RatingStarsSize } from './rating/rating-stars';
+export { RatingChoiceComponent, type RatingChoiceKind, type RatingChoiceOption } from './rating/rating-choice';
+export { RatingBarsComponent, type RatingBarRow, type RatingBarsLayout } from './rating/rating-bars';
+export { RatingThumbsComponent, type RatingThumbsValue, type RatingThumbsVariant } from './rating/rating-thumbs';
+export { RatingSummaryComponent } from './rating/variants/rating-summary';
+export { RatingReviewComponent } from './rating/variants/rating-review';
+export { RatingFeedbackComponent, type RatingFeedbackResult } from './rating/variants/rating-feedback';
+export { RatingCategoriesComponent, type RatingCategory } from './rating/variants/rating-categories';
+export {
+  averageOf,
+  breakdownOf,
+  clampRating,
+  formatScore,
+  scoreTone,
+  starFills,
+  totalOf,
+  type RatingBreakdownRow,
+  type RatingTone,
+} from './rating/rating-model';

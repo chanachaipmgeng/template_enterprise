@@ -689,3 +689,16 @@ html[data-motion='reduce'] .appearance-dock {
   animation: none;
   transition: none;
 }
+
+/* Central switch for shared UI motion (ui-motion, ui-lift, ui-press, ui-pop and sf/_friendly.scss). */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) {
+    --ui-dur: 0ms;
+    --ui-dur-press: 0ms;
+  }
+}
+
+html[data-motion='reduce'] {
+  --ui-dur: 0ms;
+  --ui-dur-press: 0ms;
+}

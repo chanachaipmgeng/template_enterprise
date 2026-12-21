@@ -5,8 +5,54 @@
  * and component CSS can still override them.
  */
 
+/*
+ * Motion. Durations come from --ui-dur / --ui-ease (tokens/_scale.scss); reduced motion
+ * sets --ui-dur to 0ms (tokens/_appearance.scss), so these need no per-component opt-out.
+ */
+@utility ui-motion {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--ui-dur);
+  transition-timing-function: var(--ui-ease);
+}
+
+/* Hover lift for surfaces that react to the pointer. Pair with ui-motion. */
+@utility ui-lift {
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* Pressed feedback for buttons and chips. Pair with ui-motion. */
+@utility ui-press {
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    transition-duration: var(--ui-dur-press);
+  }
+}
+
+@keyframes ui-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Opening animation for panels, dropdowns, toasts and inline messages. */
+@utility ui-pop {
+  animation: ui-pop var(--ui-dur) var(--ui-ease) both;
+}
+
 /* Surfaces */
 @utility ui-glass-card {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--ui-dur);
+  transition-timing-function: var(--ui-ease);
   width: 100%;
   padding: var(--space-7) var(--space-6);
   border: 1px solid var(--border-glass);
@@ -27,6 +73,14 @@
   color: var(--ink);
   font: inherit;
   cursor: pointer;
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--ui-dur);
+  transition-timing-function: var(--ui-ease);
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    transition-duration: var(--ui-dur-press);
+  }
 
   &:hover,
   &:focus-visible,
@@ -55,6 +109,9 @@
   background: color-mix(in oklab, var(--primary) 12%, transparent);
   font-size: var(--text-sm);
   font-weight: 600;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--ui-dur);
+  transition-timing-function: var(--ui-ease);
 }
 
 @utility ui-brand-mark {
@@ -202,17 +259,6 @@
 }
 
 /* Search blocks (shared/ui/search) */
-@keyframes ui-search-pop {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @utility ui-search-panel {
   position: absolute;
   inset-inline: 0;
@@ -228,15 +274,7 @@
   color: var(--ink);
   box-shadow: var(--shadow-floating);
   overscroll-behavior: contain;
-  animation: ui-search-pop var(--dur-fast) var(--ease-nordic) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-
-  html[data-motion='reduce'] & {
-    animation: none;
-  }
+  animation: ui-pop var(--ui-dur) var(--ui-ease) both;
 }
 
 @utility ui-search-head {
@@ -293,6 +331,7 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--ui-dur) var(--ui-ease);
 
   &:hover,
   &.is-active {
@@ -384,6 +423,14 @@
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--ui-dur) var(--ui-ease),
+    transform var(--ui-dur) var(--ui-ease);
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: var(--ui-dur-press);
+  }
 
   &:hover {
     background: color-mix(in srgb, var(--primary) 12%, transparent);
@@ -408,6 +455,15 @@
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  transition:
+    background-color var(--ui-dur) var(--ui-ease),
+    color var(--ui-dur) var(--ui-ease),
+    transform var(--ui-dur) var(--ui-ease);
+
+  &:active {
+    transform: scale(0.92);
+    transition-duration: var(--ui-dur-press);
+  }
 
   &:hover {
     background: color-mix(in srgb, var(--primary) 12%, transparent);

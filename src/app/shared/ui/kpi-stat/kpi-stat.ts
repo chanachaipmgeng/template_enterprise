@@ -96,7 +96,12 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
       min-height: 124px;
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
+      transition:
+        box-shadow var(--ui-dur) var(--ui-ease),
+        border-color var(--ui-dur) var(--ui-ease);
     }
+    .kpi:hover { box-shadow: var(--shadow-card-hover); }
+    .kpi__icon, .kpi strong { transition: color var(--ui-dur) var(--ui-ease), background-color var(--ui-dur) var(--ui-ease); }
     .kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2-5); }
     .kpi[data-layout='icon-start'] .kpi__top { flex-direction: row-reverse; justify-content: flex-end; }
     .kpi__caption { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }

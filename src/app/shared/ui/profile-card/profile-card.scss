@@ -12,6 +12,16 @@
   color: inherit;
   text-align: left;
   font: inherit;
+  transition:
+    border-color var(--ui-dur) var(--ui-ease),
+    box-shadow var(--ui-dur) var(--ui-ease),
+    background-color var(--ui-dur) var(--ui-ease),
+    transform var(--ui-dur) var(--ui-ease);
+}
+
+:host(.is-interactive:active) {
+  transform: scale(0.995);
+  transition-duration: var(--ui-dur-press);
 }
 
 :host(.is-list) {

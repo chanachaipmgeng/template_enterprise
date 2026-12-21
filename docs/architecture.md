@@ -68,6 +68,8 @@ app-shell (auth)
 - โครงหน้า: `PageWorkspace`, `PageHead`, `PageStatus`
 - ส่วนหัวที่มีแท็บ ตัวกรอง เส้นทาง และปุ่มลัด: 13 แบบใน `src/app/shared/ui/page-header` (ดูตัวอย่างที่ `/showcase/headers`)
 - ช่องค้นหาที่มีรายการผลลัพธ์: 5 แบบใน `src/app/shared/ui/search` ใช้ป๊อปอัป ARIA combobox ร่วมกัน (ดูตัวอย่างที่ `/showcase/search`)
+- การแบ่งหน้า: `app-pagination` ใน `src/app/shared/ui/pagination` เลือกหน้าด้วยวงกลมที่เลื่อนตาม (ใช้ `appLiquidIndicator`) พร้อมจำนวนต่อหน้าและสรุป (ดูตัวอย่างที่ `/showcase/pagination`)
+- คะแนนและรีวิว: `src/app/shared/ui/rating` มีดาว ตัวเลือกหน้าตา/เลข แท่งคะแนน ปุ่มถูกใจ และบล็อกประกอบ 4 แบบ (สรุป การ์ดรีวิว แบบสอบถาม คะแนนตามหมวด) ดูที่ `/showcase/reviews`
 - ฟอร์มหลัก: signals คู่กับ `app-form-field`
 - ตาราง: `app-sf-grid` โหมดลูกข่ายเป็นค่าเริ่ม รายการจริงเปิด `serverPaging`
 - ยืนยันการทำลาย: `ConfirmService.ask()` ผ่าน host ในเชลล์

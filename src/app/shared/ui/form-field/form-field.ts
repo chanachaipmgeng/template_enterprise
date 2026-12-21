@@ -24,9 +24,9 @@ let nextFieldId = 1;
         <ng-content />
       </div>
       @if (error()) {
-        <span class="field__error" [id]="errorId()" role="alert">{{ error() }}</span>
+        <span class="field__error ui-pop" [id]="errorId()" role="alert">{{ error() }}</span>
       } @else if (hint()) {
-        <span class="fine" [id]="hintId()">{{ hint() }}</span>
+        <span class="fine ui-pop" [id]="hintId()">{{ hint() }}</span>
       }
     </div>
   `,
@@ -35,6 +35,12 @@ let nextFieldId = 1;
     .field__label { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
     .field__req { color: var(--bad, var(--bad)); margin-left: var(--space-0-5); }
     .field__error { font-size: var(--text-sm); color: var(--bad, var(--bad)); }
+    .field__control {
+      border-radius: var(--radius-sm, 10px);
+      transition: outline-color var(--ui-dur) var(--ui-ease);
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+    }
     .field.is-invalid .field__control {
       outline: 2px solid color-mix(in srgb, var(--bad, var(--bad)) 55%, transparent);
       outline-offset: 2px;

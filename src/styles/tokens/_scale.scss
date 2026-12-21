@@ -67,6 +67,10 @@
   --ease-inout-soft: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-flow: 700ms;
   --dur-reveal: 850ms;
+  /* Shared UI motion: ui-motion / ui-lift / ui-press / ui-pop read these. Reduced motion sets --ui-dur to 0ms. */
+  --ui-dur: var(--dur-fast);
+  --ui-dur-press: var(--dur-instant);
+  --ui-ease: var(--ease-crisp);
 
   /* Layout */
   --shell-nav-width: 244px;

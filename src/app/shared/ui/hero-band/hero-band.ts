@@ -75,7 +75,7 @@ export interface HeroBandMetric {
       );
       color: var(--on-primary);
       box-shadow: var(--shadow-card);
-      transition: background var(--dur-slow, 320ms) var(--ease-crisp, ease);
+      transition: background calc(var(--ui-dur) * 1.8) var(--ease-crisp, ease);
     }
     .hero-band__crumb { margin: 0 0 var(--space-1); opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }
     .hero-band__title-row { display: flex; align-items: center; gap: var(--space-2); }

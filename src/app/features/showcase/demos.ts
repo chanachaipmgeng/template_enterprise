@@ -31,6 +31,8 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'surface', label: 'ป้ายและข้อความ', description: 'สถานะ ชิป ข้อความ', icon: 'e-icons e-home' },
   { id: 'headers', label: 'ส่วนหัวหน้า', description: 'ส่วนหัว 13 แบบ แท็บ ตัวกรอง เส้นทาง และปุ่มลัด', icon: 'e-icons e-menu' },
   { id: 'search', label: 'ช่องค้นหา', description: 'ช่องค้นหา 5 แบบ แยกหมวด ประวัติ รายชื่อ และชิปตัวกรอง', icon: 'e-icons e-search' },
+  { id: 'pagination', label: 'การแบ่งหน้า', description: 'แบ่งหน้าแบบเลือกหน้าด้วยวงกลม พร้อมจำนวนต่อหน้าและสรุป', icon: 'e-icons e-chevron-right' },
+  { id: 'reviews', label: 'คะแนนและรีวิว', description: 'บล็อกคะแนน 6 แบบ สรุปดาว การ์ดรีวิว แบบสอบถามหน้าตาและตัวเลข คะแนนตามหมวด และถูกใจ', icon: 'e-icons e-favorite' },
 ];
 
 const DEMO_IDS = new Set(SHOWCASE_DEMOS.map((demo) => demo.id));

@@ -30,6 +30,9 @@ Angular 22 standalone + signals + OnPush, Syncfusion ห่อที่ `app-sf-
 - สไตล์ใช้ Tailwind 4 (ไม่มี preflight) กับโทเคนใน `src/styles/tokens` ใช้คลาส `ui-*` จาก `src/styles/patterns.css` ก่อนเขียน CSS ในคอมโพเนนต์ และใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:` (ตรวจด้วย `npm run check:styles`)
 - หน้าที่ต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา ใช้ส่วนหัวใน `src/app/shared/ui/page-header` (13 แบบ ดูที่ `/showcase/headers`) แทนการเขียนแถบเอง
 - ช่องค้นหาที่เปิดรายการผลลัพธ์ใต้ช่อง ใช้ `src/app/shared/ui/search` (5 แบบ ดูที่ `/showcase/search`) แทนการเขียนป๊อปอัปเอง
+- ตัวควบคุมการแบ่งหน้าที่ต้องการเลขหน้า จำนวนต่อหน้า และสรุป ใช้ `src/app/shared/ui/pagination` (`app-pagination` ดูที่ `/showcase/pagination`) ส่วนตาราง Syncfusion ยังใช้ตัวแบ่งหน้าของ `app-sf-grid`
+- ดาวคะแนน สรุปคะแนน การ์ดรีวิว และแบบสอบถามความพึงพอใจ ใช้ `src/app/shared/ui/rating` (6 แบบ ดูที่ `/showcase/reviews`) แทนการเขียนเอง และไม่ใช้ `app-sf-rating`
+- motion ของคอมโพเนนต์ใช้คลาส `ui-motion` `ui-lift` `ui-press` `ui-pop` และโทเคน `--ui-dur` `--ui-ease` `--ui-dur-press` แทนการเขียนค่า `transition:` เอง โหมดลดการเคลื่อนไหวตั้ง `--ui-dur` เป็น 0ms ให้เองจึงไม่ต้องเพิ่มรายการยกเว้น
 - อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
 
 อ่านเพิ่มที่ `AGENTS.md` และ `docs/architecture.md`

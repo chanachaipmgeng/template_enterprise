@@ -92,6 +92,52 @@
 <app-search-grouped [items]="items" [suggestions]="frequent" (picked)="open($event)" />
 ```
 
+## การแบ่งหน้า (pagination)
+
+ใช้ `app-pagination` จาก `src/app/shared/ui/pagination` ดูตัวอย่างที่ `/showcase/pagination` ส่วนตารางที่ใช้ `app-sf-grid` ยังใช้ตัวแบ่งหน้าในตาราง
+
+```html
+<app-pagination [total]="total()" [(page)]="page" [(pageSize)]="size" />
+```
+
+- `page` เริ่มที่ 1 `pageSize` ปรับได้จากเมนู (`pageSizes` เริ่มต้น 10, 20, 50, 100) เมื่อเปลี่ยนจำนวนต่อหน้า หน้าจะคำนวณใหม่ให้รายการแรกที่เห็นยังอยู่ในหน้า
+- `shape="rounded"` (ค่าเริ่มต้น) เลือกหน้าด้วยวงกลมที่เลื่อนตาม `shape="square"` เป็นสี่เหลี่ยมมน
+- ถ้าจำนวนรายการลดลงจนหน้าปัจจุบันเกิน `page` จะถูกดึงกลับมาอยู่ในช่วง
+- ตรรกะล้วน (`pageCount`, `pageWindow`, `jumpTarget`, `pageAfterSizeChange`) อยู่ใน `pagination-model.ts`
+- ใช้กับรายการฝั่งเซิร์ฟเวอร์ได้ด้วยการส่ง `total` จาก `ListPage` แล้วฟัง `page` และ `pageSize` เพื่อตั้ง `ListQuery`
+
+## คะแนนและรีวิว (rating)
+
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/rating` ดูครบ 6 แบบที่ `/showcase/reviews` สร้างเองบนปุ่มและ SVG ไม่ได้ใช้ `app-sf-rating`
+
+```html
+<app-rating-stars [(value)]="stars" size="lg" />
+<app-rating-summary [counts]="[182, 64, 21, 8, 5]" />
+<app-rating-feedback kind="emoji" (submitted)="send($event)" />
+```
+
+- ชิ้นส่วนเล็ก: `app-rating-stars` (อ่านอย่างเดียวแสดงดาวครึ่งได้ หรือโต้ตอบด้วยเมาส์และลูกศร) `app-rating-choice` (หน้าตาหรือเลข 1-5) `app-rating-bars` (แท่งคะแนน) `app-rating-thumbs` (ถูกใจ/ไม่ถูกใจ)
+- บล็อกประกอบ: `app-rating-summary` (ส่ง `counts` เรียง 5 ดาวก่อน ค่าเฉลี่ยกับยอดรวมคำนวณให้) `app-rating-review` `app-rating-feedback` (มี `reset()`) `app-rating-categories`
+- ข้อความทุกอย่างอยู่ในคีย์ `rating*` ของ `i18n.ts` (ไทยและอังกฤษ)
+- ตรรกะล้วน (`starFills`, `averageOf`, `breakdownOf`, `scoreTone`) อยู่ใน `rating-model.ts`
+- แท่งขยายครั้งเดียวตอนแสดงครั้งแรก ระยะเวลาอิงตัวแปร `--ui-dur` จึงหยุดเองเมื่อผู้ใช้ลดการเคลื่อนไหว
+
+## Motion ของคอมโพเนนต์
+
+เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง
+
+| ต้องการ | ใช้ |
+| --- | --- |
+| เปลี่ยนสี เส้นขอบ เงา เมื่อ hover หรือโฟกัส | `ui-motion` |
+| ยกการ์ดหรือพื้นผิวเล็กน้อยเมื่อ hover | `ui-motion ui-lift` |
+| ย่อเล็กน้อยตอนกด (ปุ่ม ชิป แท็บ) | `ui-motion ui-press` |
+| แผง เมนู ข้อความที่โผล่ขึ้นมา | `ui-pop` |
+
+- ระยะเวลามาจาก `--ui-dur`, `--ui-dur-press` และ `--ui-ease` ใน `src/styles/tokens/_scale.scss` ใน `styles:` ของคอมโพเนนต์ให้ใช้ `transition: color var(--ui-dur) var(--ui-ease)` หรือ `calc(var(--ui-dur) * 1.5)` เมื่อต้องการช้ากว่า
+- โหมดลดการเคลื่อนไหว (`data-motion='reduce'` หรือ `prefers-reduced-motion` ที่ไม่ได้บังคับ `full`) ตั้ง `--ui-dur` เป็น 0ms ที่ `tokens/_appearance.scss` จึงไม่ต้องเขียนข้อยกเว้นเอง
+- ตัวห่อ Syncfusion ได้ motion จาก `src/styles/sf/_friendly.scss` อยู่แล้ว
+- องค์ประกอบที่ห่อด้วย `app-motion-wrapper` มีแอนิเมชันเข้าฉากที่ค้าง `transform` ไว้ อย่าใส่ `ui-lift` กับตัวใน wrapper นั้น
+
 ## ฟอร์ม
 
 - ใช้ `app-form-field` สำหรับป้าย คำใบ้ และข้อผิดพลาด

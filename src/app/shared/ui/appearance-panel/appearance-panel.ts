@@ -193,7 +193,14 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       color: inherit;
       font: inherit;
       cursor: pointer;
+      transition:
+        border-color var(--ui-dur) var(--ui-ease),
+        box-shadow var(--ui-dur) var(--ui-ease),
+        background-color var(--ui-dur) var(--ui-ease),
+        color var(--ui-dur) var(--ui-ease),
+        transform var(--ui-dur) var(--ui-ease);
     }
+    .choice:active, .tone:active, .swatch:active { transform: scale(0.97); transition-duration: var(--ui-dur-press); }
     .choice.is-active, .tone.is-active, .swatch.is-active {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
@@ -216,7 +223,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border-color: transparent;
       background: transparent;
       box-shadow: none;
-      transition: color 250ms var(--ease-sylva);
+      transition: color calc(var(--ui-dur) * 1.4) var(--ease-sylva);
     }
     .choice-row--liquid .choice:hover { border-color: transparent; box-shadow: none; background: color-mix(in srgb, var(--primary) 8%, transparent); }
     .choice-row--liquid .choice.is-active { border-color: transparent; box-shadow: none; background: transparent; color: var(--primary-bright, var(--primary)); }

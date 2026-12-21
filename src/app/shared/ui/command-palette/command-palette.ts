@@ -73,7 +73,7 @@ export interface CommandItem {
       overscroll-behavior: contain;
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
-      transition-duration: 220ms;
+      transition-duration: calc(var(--ui-dur) * 1.2);
       transition-timing-function: var(--ease-nordic, ease);
       transition-behavior: allow-discrete;
     }
@@ -96,7 +96,7 @@ export interface CommandItem {
     @media (prefers-reduced-motion: reduce) {
       :host-context(html:not([data-motion='full'])) .palette,
       :host-context(html:not([data-motion='full'])) .palette::backdrop {
-        transition-duration: 100ms;
+        transition-duration: var(--ui-dur-press);
       }
     }
     .palette::backdrop {
@@ -104,7 +104,7 @@ export interface CommandItem {
       overflow: hidden;
       overscroll-behavior: contain;
       transition-property: background-color, display, overlay;
-      transition-duration: 220ms;
+      transition-duration: calc(var(--ui-dur) * 1.2);
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }
@@ -145,6 +145,7 @@ export interface CommandItem {
       font: inherit;
       text-align: left;
       cursor: pointer;
+      transition: background-color var(--ui-dur) var(--ui-ease);
     }
     .palette__list button.is-active,
     .palette__list button:hover {

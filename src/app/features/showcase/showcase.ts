@@ -19,8 +19,10 @@ import {
   ShowcaseIntakeScreen,
   ShowcaseKpiScreen,
   ShowcaseOrgChartScreen,
+  ShowcasePaginationScreen,
   ShowcasePlanScreen,
   ShowcaseProfileScreen,
+  ShowcaseReviewsScreen,
   ShowcaseScheduleScreen,
   ShowcaseSearchScreen,
   ShowcaseSurfaceScreen,
@@ -51,6 +53,8 @@ import {
     ShowcaseSurfaceScreen,
     ShowcaseHeadersScreen,
     ShowcaseSearchScreen,
+    ShowcasePaginationScreen,
+    ShowcaseReviewsScreen,
   ],
   template: `
     <app-page-workspace
@@ -120,6 +124,12 @@ import {
           }
           @case ('search') {
             <app-showcase-search-screen />
+          }
+          @case ('pagination') {
+            <app-showcase-pagination-screen />
+          }
+          @case ('reviews') {
+            <app-showcase-reviews-screen />
           }
         }
       </div>

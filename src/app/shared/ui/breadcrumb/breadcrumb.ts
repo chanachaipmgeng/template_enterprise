@@ -37,8 +37,12 @@ export interface BreadcrumbItem {
     }
     .crumb li { display: inline-flex; align-items: center; gap: var(--space-1-5); }
     .crumb li:not(:last-child)::after { content: '/'; opacity: 0.7; }
-    a { color: inherit; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--ui-dur) var(--ui-ease);
+    }
+    a:hover { color: var(--primary-bright); text-decoration: underline; }
   `,
 })
 export class BreadcrumbComponent {

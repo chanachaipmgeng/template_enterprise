@@ -40,12 +40,46 @@ body.e-light-mode {
   border-radius: var(--radius-sm, 10px);
 }
 
-:where(.e-btn, .e-input-group, .e-chip, .e-list-item, .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap) {
-  transition:
-    background-color var(--dur-fast, 180ms) var(--ease-crisp, ease),
-    border-color var(--dur-fast, 180ms) var(--ease-crisp, ease),
-    color var(--dur-fast, 180ms) var(--ease-crisp, ease),
-    box-shadow var(--dur-fast, 180ms) var(--ease-crisp, ease);
+/* Syncfusion controls share the --ui-dur token, so reduced motion switches them off together with ui-motion. */
+:where(
+  .e-btn,
+  .e-input-group,
+  .e-chip,
+  .e-list-item,
+  .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap,
+  .e-card,
+  .e-menu-wrapper .e-menu-item,
+  .e-checkbox-wrapper .e-frame,
+  .e-radio + label::before,
+  .e-switch-wrapper .e-switch-inner,
+  .e-switch-wrapper .e-switch-handle,
+  .e-grid .e-rowcell,
+  .e-grid .e-headercell,
+  .e-breadcrumb .e-anchor-wrap,
+  .e-toolbar .e-toolbar-item .e-tbar-btn
+) {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--ui-dur, 180ms);
+  transition-timing-function: var(--ui-ease, ease);
+}
+
+/* The bundled theme sets its own shadow-only transition on .e-btn, so repeat the rule with higher specificity. */
+.e-btn.e-btn {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: var(--ui-dur, 180ms);
+  transition-timing-function: var(--ui-ease, ease);
+}
+
+/* Pressed feedback on buttons; --ui-dur-press keeps it quicker than hover. */
+.e-btn:active:not(:disabled):not(.e-round):not(.e-icon-btn) {
+  transform: scale(0.98);
+  transition-duration: var(--ui-dur-press, 90ms);
+}
+
+.e-btn.e-round:active:not(:disabled),
+.e-btn.e-icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+  transition-duration: var(--ui-dur-press, 90ms);
 }
 
 .e-control.e-btn:focus-visible,

@@ -20,7 +20,7 @@ import { HeaderTab, isTabNavKey, nextTabIndex } from './header-model';
         <button
           type="button"
           role="tab"
-          class="ht-tab"
+          class="ht-tab ui-motion ui-press"
           [class.is-active]="tab.id === value()"
           [attr.data-id]="tab.id"
           [attr.aria-selected]="tab.id === value()"
@@ -78,6 +78,9 @@ import { HeaderTab, isTabNavKey, nextTabIndex } from './header-model';
       font-weight: 700;
       line-height: 1.6;
       text-align: center;
+      transition:
+        background-color var(--ui-dur) var(--ui-ease),
+        color var(--ui-dur) var(--ui-ease);
     }
     .ht-tab.is-active .ht-count { background: var(--primary); color: var(--on-primary); }
 

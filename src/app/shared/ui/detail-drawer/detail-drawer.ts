@@ -72,7 +72,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       overscroll-behavior: contain;
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
-      transition-duration: 240ms;
+      transition-duration: calc(var(--ui-dur) * 1.33);
       transition-timing-function: var(--ease-nordic, ease);
       transition-behavior: allow-discrete;
     }
@@ -98,7 +98,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
     @media (prefers-reduced-motion: reduce) {
       :host-context(html:not([data-motion='full'])) .detail-drawer,
       :host-context(html:not([data-motion='full'])) .detail-drawer::backdrop {
-        transition-duration: 100ms;
+        transition-duration: var(--ui-dur-press);
       }
     }
     .detail-drawer::backdrop {
@@ -107,7 +107,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       overflow: hidden;
       overscroll-behavior: contain;
       transition-property: background-color, display, overlay;
-      transition-duration: 240ms;
+      transition-duration: calc(var(--ui-dur) * 1.33);
       transition-timing-function: ease-out;
       transition-behavior: allow-discrete;
     }

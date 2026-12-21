@@ -198,20 +198,26 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
     .ws-aside__toggle {
       width: 28px; height: 28px; border-radius: var(--radius-xs); border: 1px solid var(--line);
       background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease);
     }
+    .ws-aside__toggle:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--ink); }
     .ws-aside__panel-body { padding: var(--space-3) var(--space-3-5) var(--space-3-5); display: flex; flex-direction: column; gap: var(--space-3); overflow: auto; }
     .ws-aside__expand-tab {
       position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40;
       display: inline-flex; align-items: center; gap: var(--space-1-5); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill);
       border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
       background: var(--surface-glass-strong); color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+      transition: background-color var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
     }
+    .ws-aside__expand-tab:hover { border-color: var(--primary); box-shadow: var(--shadow-card-hover); }
     .ws-subnav__list { display: flex; flex-direction: column; gap: var(--space-1); }
     .ws-subnav__item {
       position: relative; width: 100%; display: flex; align-items: center; gap: var(--space-2-5);
       padding: var(--space-2) var(--space-3); border-radius: var(--radius-nested); border: 1px solid transparent; background: transparent;
       color: var(--muted); font: inherit; text-align: left; cursor: pointer;
+      transition: background-color var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease), color var(--ui-dur) var(--ui-ease);
     }
+    .ws-subnav__item:hover:not(.is-active) { background: color-mix(in srgb, var(--primary) 8%, transparent); color: var(--ink); }
     .ws-subnav__item.is-active {
       background: color-mix(in srgb, var(--primary) 14%, transparent);
       border-color: color-mix(in srgb, var(--primary) 34%, transparent);

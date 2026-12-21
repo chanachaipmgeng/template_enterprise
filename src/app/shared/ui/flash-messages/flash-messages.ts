@@ -14,7 +14,9 @@ const TONE: Record<'info' | 'success' | 'warning' | 'error', SfMessageSeverity> 
   imports: [SfMessageComponent],
   template: `
     @if (message()) {
-      <app-sf-message [content]="message()" [severity]="severity()" variant="Outlined" />
+      <div class="ui-pop">
+        <app-sf-message [content]="message()" [severity]="severity()" variant="Outlined" />
+      </div>
     }
   `,
 })
