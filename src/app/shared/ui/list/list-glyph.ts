@@ -74,6 +74,10 @@ const PATHS = {
   inbox: 'M4 13l2-8h12l2 8 M4 13v6h16v-6 M4 13h4l1 2h6l1-2h4',
   forward: 'M15 8l5 4.5-5 4.5 M20 12.5H10a6 6 0 0 0-6 6',
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5 M12 17h.01',
+  copy: 'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z M16 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3',
+  refresh: 'M20 12a8 8 0 1 1-2.3-5.7 M20 4v5h-5',
+  stop: 'M7 7h10v10H7z',
+  image: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M4 17l5-5 4 4 3-3 4 4',
 } as const;
 
 export type ListGlyphName = keyof typeof PATHS;

@@ -256,6 +256,24 @@
 - ร่างที่มีเนื้อหา "บันทึก" ให้เห็นเป็นข้อความสถานะหลังพิมพ์ครู่หนึ่ง (ในเครื่อง ไม่มีเซิร์ฟเวอร์) และทิ้งร่างถามผ่าน `ConfirmService`
 - `app-email-inbox` ถือ `[(messages)]` เพื่อให้หน้าเพิ่มข้อความที่ส่งเข้าโฟลเดอร์ส่งแล้ว ปุ่มเขียนอีเมลและส่งต่อส่ง `composeRequested` ให้หน้าเลือกวิธีแสดงฟอร์ม ส่วนตอบกลับในกล่องใต้ข้อความส่งเองในที่ ใต้ 600px แสดงรายการหรืออีเมลทีละอย่าง
 - ตัวแก้ไข `app-sf-rich-text-editor` ต้องมี `providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_RTE_SOURCE_PROVIDERS]` ในคอมโพเนนต์ที่ใช้ มีแค่ toolbar ตัวแก้ไขจะไม่แสดง (สูง 2px และมีข้อผิดพลาด "The renderer Content is not found")
+### บล็อกแชต AI (AI chat blocks)
+
+อยู่ใน `src/app/shared/ui/ai-chat` ดูครบ 4 แบบที่ `/showcase/ai-chat-blocks` (แชตพื้นฐานพร้อมปุ่มบนคำตอบ แชตภาพพร้อมแนบรูปและถามใหม่ แชตพร้อมประวัติและข้อความแนะนำ และแผงผู้ช่วยลอย) ประกอบจาก `app-chat` `app-chat-message` `app-chat-actions` และ `app-chat-composer`
+
+```html
+<app-chat [(messages)]="messages" [assist]="assist" [suggestions]="prompts" />
+<app-chat-history [(sessions)]="sessions" [assist]="assist" />
+<app-chat-panel [(open)]="open" [assist]="assist" />
+```
+
+- `assist` เป็นฟังก์ชัน `(prompt, image) => Observable<ChatChunk>` ที่ปล่อย `{ text, final }` โดย `text` เป็นข้อความทั้งหมดจนถึงตอนนี้ ไม่ใช่ส่วนต่อท้าย ต่อบริการจริงด้วยการส่งฟังก์ชันของหน้าเอง ถ้าไม่ส่งจะใช้ตัวอย่างในเครื่อง (`createSampleAssist` ใช้ `SfAiMockService`)
+- คำตอบแสดงเป็นข้อความธรรมดา (ย่อหน้ากับรายการ `-` `*` `1.`) ไม่ render HTML จึงปลอดภัยกับคำตอบจากภายนอก
+- ปุ่มบนข้อความตั้งด้วย `userActions` กับ `replyActions` (`copy` `like` `dislike` `edit` `share` `download` `regenerate`) ปุ่มถามใหม่โผล่เฉพาะคำตอบสุดท้าย ส่วนแถบเครื่องมือ `tools` ใต้เธรดมี `regenerate` กับ `download` (ทั้งบทสนทนา เป็น txt พร้อม BOM)
+- แก้พรอมต์แล้วคำตอบที่ตามหลังถูกตัดทิ้งและถามใหม่ ปุ่มหยุดเก็บข้อความที่ได้ไว้ ตัวช่วยบริสุทธิ์ทั้งหมด (`editUserMessage` `setFeedback` `groupSessionsByDay` ฯลฯ) อยู่ใน `ai-chat-model.ts` พร้อมสเปก
+- รูปแนบเป็น object URL ในเครื่อง ไม่อัปโหลด การคัดลอกแจ้งผลทั้งสำเร็จและล้มเหลว (`chatCopyFail`) และการลบบทสนทนาในประวัติถามผ่าน `ConfirmService`
+- `app-chat-history` พับแถบประวัติไว้หลังปุ่มเมื่อกว้างไม่ถึง 640px และ `app-chat-panel` ปิดด้วย Esc แล้วคืนโฟกัสปุ่มเปิด
+- `app-sf-ai-assistview` กับ `app-sf-chat-ui` ยังใช้กับหน้าที่ตั้งบน Syncfusion
+
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง

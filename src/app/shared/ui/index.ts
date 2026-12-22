@@ -502,3 +502,49 @@ export {
 export { EMAIL_SENDERS, sampleEmails, type EmailSender } from './email/email-samples';
 export { EmailComposeModalComponent } from './email/variants/email-compose-modal';
 export { EmailInboxComponent } from './email/variants/email-inbox';
+export { ChatActionsComponent, copyText, type ChatActionEvent } from './ai-chat/chat-actions';
+export { ChatMessageComponent } from './ai-chat/chat-message';
+export { ChatComposerComponent, type ChatSubmit } from './ai-chat/chat-composer';
+export { ChatComponent, type ChatActivity, type ChatActivityType, type ChatToolId } from './ai-chat/chat';
+export {
+  appendMessage,
+  canRegenerate,
+  chatBlocks,
+  editUserMessage,
+  groupSessionsByDay,
+  lastAiIndex,
+  lastUserMessage,
+  patchChatMessage,
+  removeSession,
+  sessionAfterRemoval,
+  sessionTitle,
+  setFeedback,
+  transcriptText,
+  upsertSession,
+  withoutTrailingReplies,
+  type ChatActionId,
+  type ChatAssist,
+  type ChatBlock,
+  type ChatChunk,
+  type ChatDayGroup,
+  type ChatFeedback,
+  type ChatImage,
+  type ChatMessage,
+  type ChatRole,
+  type ChatSession,
+  type ChatSessionGroup,
+  type TranscriptLabels,
+} from './ai-chat/ai-chat-model';
+export {
+  SAMPLE_CHAT_SUGGESTIONS,
+  SAMPLE_IMAGE,
+  createSampleAssist,
+  pacedChunks,
+  sampleBasicMessages,
+  sampleChatSessions,
+  sampleVisualMessages,
+} from './ai-chat/ai-chat-samples';
+export { ChatBasicComponent } from './ai-chat/variants/chat-basic';
+export { ChatVisualComponent } from './ai-chat/variants/chat-visual';
+export { ChatHistoryComponent } from './ai-chat/variants/chat-history';
+export { ChatPanelComponent } from './ai-chat/variants/chat-panel';

@@ -24,6 +24,7 @@ import {
   ShowcaseCardBlocksScreen,
   ShowcaseModalBlocksScreen,
   ShowcaseEmailBlocksScreen,
+  ShowcaseAiChatBlocksScreen,
   ShowcaseFaqBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
@@ -84,6 +85,7 @@ import {
     ShowcaseCardBlocksScreen,
     ShowcaseModalBlocksScreen,
     ShowcaseEmailBlocksScreen,
+    ShowcaseAiChatBlocksScreen,
     ShowcaseFaqBlocksScreen,
   ],
   template: `
@@ -211,6 +213,9 @@ import {
           }
           @case ('email-blocks') {
             <app-showcase-email-blocks-screen />
+          }
+          @case ('ai-chat-blocks') {
+            <app-showcase-ai-chat-blocks-screen />
           }
           @case ('faq-blocks') {
             <app-showcase-faq-blocks-screen />
