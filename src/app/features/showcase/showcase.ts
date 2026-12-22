@@ -19,6 +19,7 @@ import {
   ShowcaseStatBlocksScreen,
   ShowcaseNotificationBlocksScreen,
   ShowcaseFilterBlocksScreen,
+  ShowcaseListBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
   ShowcaseFilesScreen,
@@ -73,6 +74,7 @@ import {
     ShowcaseStatBlocksScreen,
     ShowcaseNotificationBlocksScreen,
     ShowcaseFilterBlocksScreen,
+    ShowcaseListBlocksScreen,
   ],
   template: `
     <app-page-workspace
@@ -184,6 +186,9 @@ import {
           }
           @case ('filter-blocks') {
             <app-showcase-filter-blocks-screen />
+          }
+          @case ('list-blocks') {
+            <app-showcase-list-blocks-screen />
           }
         }
         </div>
