@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { t } from '../../core/i18n';
 import { PreferencesService } from '../../core/preferences';
@@ -8,6 +8,14 @@ import { ThemeService } from '../../core/theme.service';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { environment } from '../../../environments/environment';
+import { LOGIN_ROLES, roleCounter, roleForKey, stepRole } from './login-roles';
+
+interface RoleView {
+  readonly label: string;
+  readonly title: string;
+  readonly lead: string;
+  readonly perks: string;
+}
 
 @Component({
   selector: 'app-login-page',
@@ -49,8 +57,16 @@ import { environment } from '../../../environments/environment';
       </header>
 
       <main class="login-stage">
-        <app-motion-wrapper variant="scale-glass" [borderBeam]="true" [delay]="80">
-          <form class="login-card ui-glass-card" aria-labelledby="login-title" (submit)="enter($event)">
+        <!-- One grain-textured gradient per role. They cross-fade as the tab changes. -->
+        <div class="login-art" aria-hidden="true">
+          @for (r of roles; track r) {
+            <span class="login-art__layer ui-motion" [class]="'art-' + r" [class.is-on]="role() === r"></span>
+          }
+          <span class="login-art__grain"></span>
+        </div>
+
+        <app-motion-wrapper class="login-card-wrap" variant="scale-glass" [borderBeam]="true" [delay]="80">
+          <form class="login-card ui-glass-card" [attr.aria-label]="copy().loginTitle" (submit)="enter($event)">
             <div class="login-brand">
               <span class="ui-brand-mark ui-pop" aria-hidden="true">{{ productMark }}</span>
               <span class="login-brand__text">
@@ -59,54 +75,78 @@ import { environment } from '../../../environments/environment';
               </span>
             </div>
 
-            <div class="login-heading">
-              <h1 id="login-title">{{ copy().loginTitle }}</h1>
-              <p class="fine">{{ copy().loginLead }}</p>
+            <div class="login-tabs" role="tablist" [attr.aria-label]="copy().roleLabel">
+              @for (r of roles; track r) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="login-tab ui-btn-reset ui-motion ui-focus"
+                  [id]="'login-tab-' + r"
+                  aria-controls="login-panel"
+                  [class.is-active]="role() === r"
+                  [attr.aria-selected]="role() === r"
+                  [attr.tabindex]="role() === r ? 0 : -1"
+                  (click)="setRole(r)"
+                  (keydown)="onTabKey($event)"
+                >
+                  {{ views()[r].label }}
+                </button>
+              }
             </div>
 
-            <fieldset class="role-fieldset">
-              <legend>{{ copy().roleLabel }}</legend>
-              <div class="role-list">
-                @for (account of accounts(); track account.role; let i = $index) {
-                  <label
-                    class="role-option ui-motion ui-lift ui-rise"
-                    [class.is-active]="role() === account.role"
-                    [style.--i]="i + 2"
-                  >
-                    <input
-                      class="ui-visually-hidden"
-                      type="radio"
-                      name="role"
-                      [value]="account.role"
-                      [checked]="role() === account.role"
-                      (change)="role.set(account.role)"
+            <div class="login-panel" id="login-panel" role="tabpanel" [attr.aria-labelledby]="'login-tab-' + role()">
+              <!-- Tracking the role recreates the body, so the rise animation plays on every tab change. -->
+              @for (r of [role()]; track r) {
+                <div class="login-panel__body ui-rise">
+                  <p class="ui-eyebrow">{{ current().label }}</p>
+                  <h1 class="login-title">{{ current().title }}</h1>
+                  <p class="login-lead">{{ current().lead }}</p>
+                  <div class="login-actions">
+                    <app-sf-button
+                      [content]="copy().loginAction"
+                      variant="primary"
+                      [stateMotion]="true"
+                      (clicked)="enter($event)"
                     />
-                    <span class="role-option__mark" aria-hidden="true">{{ account.mark }}</span>
-                    <span class="role-option__copy">
-                      <strong>{{ account.label }}</strong>
-                      <span>{{ account.name }}</span>
-                    </span>
-                    <span class="role-option__state" aria-hidden="true">
-                      @if (role() === account.role) {
-                        <span class="role-option__check ui-pop e-icons e-check"></span>
-                      }
-                    </span>
-                  </label>
-                }
-              </div>
-            </fieldset>
-
-            <div class="login-submit ui-rise" [style.--i]="5">
-              <app-sf-button
-                [content]="copy().loginAction"
-                variant="primary"
-                [stateMotion]="true"
-                (clicked)="enter($event)"
-              />
+                    <button
+                      type="button"
+                      class="login-link ui-btn-reset ui-motion ui-focus"
+                      aria-controls="login-perks"
+                      [attr.aria-expanded]="perksOpen()"
+                      (click)="perksOpen.set(!perksOpen())"
+                    >
+                      {{ perksOpen() ? copy().perksHide : copy().perksShow }}
+                    </button>
+                  </div>
+                  @if (perksOpen()) {
+                    <p id="login-perks" class="login-perks ui-fade">{{ current().perks }}</p>
+                  }
+                </div>
+              }
             </div>
             <p class="fine login-note">{{ copy().loginDemoNote }}</p>
           </form>
         </app-motion-wrapper>
+
+        <div class="login-pager">
+          <span class="login-counter" aria-live="polite">{{ counter() }}</span>
+          <button
+            type="button"
+            class="login-arrow ui-btn-reset ui-motion ui-press ui-focus"
+            [attr.aria-label]="copy().rolePrev"
+            (click)="step(-1)"
+          >
+            <span aria-hidden="true">&larr;</span>
+          </button>
+          <button
+            type="button"
+            class="login-arrow login-arrow--next ui-btn-reset ui-motion ui-press ui-focus"
+            [attr.aria-label]="copy().roleNext"
+            (click)="step(1)"
+          >
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
       </main>
     </div>
   `,
@@ -183,16 +223,65 @@ import { environment } from '../../../environments/environment';
       margin-bottom: var(--space-4);
     }
     .login-lang { display: flex; gap: var(--space-1-5); }
+
+    /* Stage: the artwork and the card share one grid cell. The card sits on the left and overlaps the artwork. */
     .login-stage {
       display: grid;
-      place-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
       align-content: center;
-      width: min(26.5rem, 100%);
+      width: min(62rem, 100%);
       margin-inline: auto;
       padding-bottom: var(--space-4);
     }
-    .login-stage app-motion-wrapper { width: 100%; }
+    .login-art {
+      grid-area: 1 / 1;
+      justify-self: end;
+      position: relative;
+      overflow: hidden;
+      width: min(40rem, 68%);
+      height: clamp(26rem, 62vh, 34rem);
+      border-radius: var(--radius-rail);
+      border: 1px solid var(--border-glass);
+      background: color-mix(in srgb, var(--surface) 80%, var(--brand-2) 8%);
+      box-shadow: var(--shadow-floating);
+    }
+    .login-art__layer { position: absolute; inset: 0; opacity: 0; filter: saturate(1.35); }
+    .login-art__layer.is-on { opacity: 1; }
+    .art-admin {
+      background:
+        radial-gradient(62% 70% at 24% 72%, color-mix(in srgb, var(--brand-2) 78%, transparent), transparent 70%),
+        radial-gradient(56% 62% at 82% 28%, color-mix(in srgb, var(--ai-accent) 72%, transparent), transparent 70%),
+        radial-gradient(48% 48% at 62% 92%, color-mix(in srgb, var(--coral) 62%, transparent), transparent 72%);
+    }
+    .art-lead {
+      background:
+        radial-gradient(60% 66% at 76% 76%, color-mix(in srgb, var(--coral) 74%, transparent), transparent 70%),
+        radial-gradient(56% 64% at 20% 26%, color-mix(in srgb, var(--primary) 70%, transparent), transparent 70%),
+        radial-gradient(46% 46% at 58% 8%, color-mix(in srgb, var(--ai-accent) 58%, transparent), transparent 72%);
+    }
+    .art-member {
+      background:
+        radial-gradient(62% 68% at 70% 26%, color-mix(in srgb, var(--primary-bright) 70%, transparent), transparent 70%),
+        radial-gradient(54% 60% at 18% 78%, color-mix(in srgb, var(--ai-accent) 66%, transparent), transparent 70%),
+        radial-gradient(46% 48% at 86% 90%, color-mix(in srgb, var(--brand-2) 60%, transparent), transparent 72%);
+    }
+    /* Film grain from SVG noise, so the gradients feel printed instead of flat. No image file is loaded. */
+    .login-art__grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.55;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
+    .login-card-wrap {
+      grid-area: 1 / 1;
+      justify-self: start;
+      align-self: center;
+      width: min(26rem, 50%);
+      margin-top: var(--space-7);
+    }
     .login-card {
       display: flex;
       flex-direction: column;
@@ -212,80 +301,109 @@ import { environment } from '../../../environments/environment';
       letter-spacing: var(--tracking-label);
       text-transform: uppercase;
     }
-    .login-heading { display: grid; gap: var(--space-1); }
-    h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.03em; line-height: 1.2; }
-    .login-heading .fine { margin: 0; }
 
-    .role-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-    .role-fieldset legend {
-      margin: 0 0 var(--space-2);
-      padding: 0;
-      font-size: var(--text-sm);
-      font-weight: 700;
+    /* Tabs: the three roles. The active tab carries the underline. */
+    .login-tabs {
+      display: flex;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--border-glass);
     }
-    .role-list { display: grid; gap: var(--space-2); }
-    .role-option {
-      display: grid;
-      grid-template-columns: 40px minmax(0, 1fr) 24px;
-      align-items: center;
-      gap: var(--space-2-5);
-      min-height: 56px;
-      padding: var(--space-2) var(--space-3);
-      border-radius: var(--radius-nested);
-      border: 1px solid var(--border-glass);
-      background: color-mix(in oklab, var(--surface) 60%, transparent);
-      color: inherit;
+    .login-tab {
+      min-height: 40px;
+      margin-bottom: -1px;
+      padding: var(--space-1-5) 0;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
       cursor: pointer;
     }
-    .role-option:has(input:focus-visible) {
-      outline: 2px solid var(--primary-bright);
-      outline-offset: 2px;
+    .login-tab:hover { color: var(--ink); }
+    .login-tab.is-active { color: var(--ink); border-bottom-color: var(--primary); }
+
+    .login-panel { min-height: 12.5rem; }
+    .login-panel__body { display: grid; gap: var(--space-2-5); align-content: start; }
+    .login-panel__body .ui-eyebrow { margin: 0; }
+    .login-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.95rem);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
     }
-    .role-option:hover { border-color: color-mix(in oklab, var(--primary) 45%, var(--border-glass)); }
-    .role-option.is-active {
-      border-color: var(--primary);
-      background: color-mix(in oklab, var(--primary) 12%, transparent);
-      box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
+    .login-lead { margin: 0; color: var(--muted); font-size: var(--text-md); line-height: 1.55; }
+    .login-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-1-5); }
+    .login-actions app-sf-button { display: block; }
+    .login-actions ::ng-deep .e-btn {
+      min-height: 44px;
+      padding-inline: var(--space-5);
+      border-radius: var(--radius-pill);
+      font-weight: 700;
     }
-    .role-option__mark {
+    .login-link {
+      min-height: 32px;
+      border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .login-link:hover { border-bottom-color: var(--ink); }
+    .login-perks {
+      margin: 0;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-nested);
+      background: color-mix(in oklab, var(--primary) 10%, transparent);
+      font-size: var(--text-sm);
+      line-height: 1.5;
+    }
+    .login-note { margin: 0; }
+
+    /* Counter and arrows under the card. */
+    .login-pager {
+      grid-area: 2 / 1;
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2-5);
+      margin-top: var(--space-4);
+    }
+    .login-counter {
+      margin-right: var(--space-2);
+      color: var(--muted);
+      font-size: var(--text-xs);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--tracking-label);
+    }
+    .login-arrow {
+      display: grid;
+      place-items: center;
       width: 40px;
       height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius-sm);
-      background: color-mix(in oklab, var(--primary) 16%, transparent);
-      color: var(--primary-bright);
-      font-weight: 700;
-    }
-    .role-option__copy { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
-    .role-option__copy strong { color: var(--ink); font-size: var(--text-md); }
-    .role-option__copy span { color: var(--muted); font-size: var(--text-sm); }
-    .role-option__state { display: grid; place-items: center; width: 24px; height: 24px; }
-    .role-option__check {
-      display: grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-pill);
-      background: var(--primary);
-      color: var(--on-primary);
-      font-size: var(--text-xs);
+      background: color-mix(in oklab, var(--surface-glass) 88%, transparent);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .login-arrow:hover { border-color: var(--primary); }
+    .login-arrow--next { border-color: transparent; background: var(--primary); color: var(--on-primary); }
+    @media (pointer: coarse) {
+      .login-arrow { width: 44px; height: 44px; }
+      .login-tab { min-height: 44px; }
     }
 
-    .login-submit app-sf-button { display: block; }
-    .login-submit ::ng-deep .e-btn {
-      width: 100%;
-      min-height: 46px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-    }
-    .login-note { margin: 0; text-align: center; }
-    @media (pointer: coarse) {
-      .role-option { min-height: 52px; }
+    /* Narrow screens: a short artwork strip on top, and the card stacks right under it. */
+    @media (max-width: 900px) {
+      .login-stage { width: min(30rem, 100%); }
+      .login-art { grid-area: 1 / 1; justify-self: stretch; width: 100%; height: 10.5rem; border-radius: var(--radius-panel); }
+      .login-card-wrap { grid-area: 2 / 1; justify-self: stretch; width: 100%; margin-top: calc(var(--space-6) * -1); padding-inline: var(--space-2); }
+      .login-pager { grid-area: 3 / 1; justify-self: center; }
+      .login-stage { grid-template-rows: auto auto auto; }
     }
     @media (max-width: 640px) {
       .login-card { padding: var(--space-5) var(--space-4); }
       .login-blob { filter: blur(44px); }
+      .login-panel { min-height: 0; }
     }
   `,
 })
@@ -295,8 +413,12 @@ export class LoginPage {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly roles = LOGIN_ROLES;
   protected readonly role = signal<AccessRole>('admin');
+  protected readonly perksOpen = signal(false);
   protected readonly productMark = environment.productMark;
+  protected readonly counter = computed(() => roleCounter(this.role()));
   protected readonly copy = computed(() => {
     return {
       productName: t('productName'),
@@ -307,19 +429,55 @@ export class LoginPage {
       english: t('english'),
       loginEyebrow: t('loginEyebrow'),
       loginTitle: t('loginTitle'),
-      loginLead: t('loginLead'),
       loginDemoNote: t('loginDemoNote'),
       roleLabel: t('roleLabel'),
       loginAction: t('loginAction'),
+      perksShow: t('loginRolePerksShow'),
+      perksHide: t('loginRolePerksHide'),
+      rolePrev: t('loginRolePrev'),
+      roleNext: t('loginRoleNext'),
     };
   });
-  protected readonly accounts = computed(() => {
-    return [
-      { role: 'admin' as const, mark: t('roleAdmin').slice(0, 1), label: t('roleAdmin'), name: t('roleAdminName') },
-      { role: 'lead' as const, mark: t('roleLead').slice(0, 1), label: t('roleLead'), name: t('roleLeadName') },
-      { role: 'member' as const, mark: t('roleMember').slice(0, 1), label: t('roleMember'), name: t('roleMemberName') },
-    ];
-  });
+  protected readonly views = computed<Record<AccessRole, RoleView>>(() => ({
+    admin: {
+      label: t('roleAdmin'),
+      title: t('loginRoleAdminTitle'),
+      lead: t('loginRoleAdminLead'),
+      perks: t('loginRoleAdminPerks'),
+    },
+    lead: {
+      label: t('roleLead'),
+      title: t('loginRoleLeadTitle'),
+      lead: t('loginRoleLeadLead'),
+      perks: t('loginRoleLeadPerks'),
+    },
+    member: {
+      label: t('roleMember'),
+      title: t('loginRoleMemberTitle'),
+      lead: t('loginRoleMemberLead'),
+      perks: t('loginRoleMemberPerks'),
+    },
+  }));
+  protected readonly current = computed(() => this.views()[this.role()]);
+
+  protected setRole(role: AccessRole): void {
+    if (role === this.role()) return;
+    this.role.set(role);
+    this.perksOpen.set(false);
+  }
+
+  protected step(delta: 1 | -1): void {
+    this.setRole(stepRole(this.role(), delta));
+  }
+
+  /** Arrow, Home and End move between the tabs and keep focus on the active one. */
+  protected onTabKey(event: KeyboardEvent): void {
+    const next = roleForKey(event.key, this.role());
+    if (!next) return;
+    event.preventDefault();
+    this.setRole(next);
+    this.host.nativeElement.querySelector<HTMLElement>(`#login-tab-${next}`)?.focus();
+  }
 
   protected enter(event: Event): void {
     event.preventDefault();
