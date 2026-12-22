@@ -274,6 +274,42 @@
 - `app-chat-history` พับแถบประวัติไว้หลังปุ่มเมื่อกว้างไม่ถึง 640px และ `app-chat-panel` ปิดด้วย Esc แล้วคืนโฟกัสปุ่มเปิด
 - `app-sf-ai-assistview` กับ `app-sf-chat-ui` ยังใช้กับหน้าที่ตั้งบน Syncfusion
 
+### บล็อกกล่องโต้ตอบ AI (AI dialog blocks)
+
+อยู่ใน `src/app/shared/ui/ai-dialog` ดูครบ 3 แบบที่ `/showcase/ai-dialog-blocks` (ตัวสร้างดีไซน์สองขั้น ข้อเสนอแนะเพื่อปรับปรุง และสร้างลิงก์แชร์หน้าสาธารณะ) ทั้งหมดสร้างบน `app-modal` จึงได้โฟกัสวน Esc ปิด เนื้อหาเริ่มใหม่ทุกครั้งที่เปิด และกล่องสั่นเมื่อส่งไม่ผ่าน
+
+```html
+<app-ai-design-dialog [(open)]="designOpen" (generated)="onGenerated($event)" />
+<app-ai-feedback-dialog [(open)]="feedbackOpen" (sent)="onSent($event)" />
+<app-ai-share-dialog [(open)]="shareOpen" [seed]="chat.id" (created)="onCreated($event)" />
+```
+
+- `app-ai-design-dialog` ส่ง `GeneratedDesign` (`name` `style` `prompt` `imageName` และ `url` ที่เป็น SVG data URL) ภาพที่เห็นวาดในเครื่องด้วย `designSvg` จากคำขอ ไม่ได้เรียกโมเดล ถ้าต่อบริการจริงให้สร้างภาพเองเมื่อรับ `generated` ปุ่มสร้างใหม่ใช้ตัวนับ `variant` เพื่อให้ได้ภาพอื่น
+- `app-ai-image-upload` (`[(file)]`) รับเฉพาะ JPG PNG SVG ไม่เกิน `AI_IMAGE_LIMIT` (5 MB) ไฟล์ที่ไม่ผ่านถูกบอกชื่อและเหตุผลด้วยข้อความ ไม่ใช้สีอย่างเดียว พรีวิวเป็น object URL ในเครื่องที่คืนเมื่อเปลี่ยนไฟล์ ไม่อัปโหลด
+- `app-ai-feedback-dialog` ส่ง `{ reasons, other }` ส่งได้เมื่อเลือกอย่างน้อยหนึ่งเหตุผลหรือมีข้อความ (`canSendFeedback`) ถ้าว่างกล่องสั่นและมีข้อความบอก ต่างจาก `app-modal-feedback` ที่เก็บคะแนนดาว
+- `app-ai-share-dialog` ส่ง `{ scope, url }` ที่อยู่ลิงก์สร้างจาก `shareUrl(scope, seed)` เป็นที่อยู่จำลองที่คงที่ต่อคู่ scope กับ `seed` เปลี่ยนตัวเลือกแล้วลิงก์เดิมถูกล้าง ปุ่มสร้างหน้าสาธารณะกดไม่ได้จนกว่าจะมีลิงก์ และการคัดลอกแจ้งทั้งสำเร็จและล้มเหลว (`chatCopyFail`)
+- ตัวช่วยบริสุทธิ์ทั้งหมด (`checkImage` `designIssues` `designSvg` `toggleReason` `shareUrl` ฯลฯ) อยู่ใน `ai-dialog-model.ts` พร้อมสเปก
+
+### บล็อกการ์ดพรอมต์ AI (AI prompt card blocks)
+
+อยู่ใน `src/app/shared/ui/ai-prompt-card` ดูครบ 4 แบบที่ `/showcase/ai-prompt-card-blocks` (เลือกประเภทเนื้อหาที่ให้ AI สร้าง พรอมต์ที่บันทึกไว้ บทบาทแบบกะทัดรัด และการ์ดมีภาพปก) ประกอบจาก `app-prompt-card` (พื้นผิวการ์ด) กับ `app-prompt-card-grid` (คอลัมน์ ตัวหน่วงโหลด และข้อความว่าง)
+
+```html
+<app-prompt-card-topics [(selected)]="kind" (picked)="next($event)" />
+<app-prompt-card-saved [(prompts)]="prompts" (used)="run($event)" (savedChange)="onSaved($event)" />
+<app-prompt-card-compact [(selected)]="role" (picked)="setRole($event)" />
+<app-prompt-card-visual [items]="items" (used)="run($event)" (copied)="onCopied($event)" />
+```
+
+- ข้อมูลของทุกแบบคือ `PromptCardItem` (`id` `title` `text` `glyph` `tone` และ `uses` `saved` สำหรับแบบที่บันทึก) ถ้าไม่ส่งจะใช้ตัวอย่างภาษาไทยจาก `ai-prompt-card-samples.ts` ทุกแบบรับ `loading` (แสดงตัวหน่วงพร้อมข้อความสถานะสำหรับโปรแกรมอ่านหน้าจอ) `disabled` และ `items` ว่างจะแสดงข้อความว่าง
+- `app-prompt-card-topics` การ์ดเป็นปุ่มเดียวที่มี `aria-pressed` กดแล้วเลือก มีป้าย "เลือกแล้ว" กำกับและส่ง `picked` กดซ้ำเพื่อยกเลิก (ไม่ส่งอะไร) ใช้ลูกศรบอกว่าไปต่อขั้นถัดไป
+- `app-prompt-card-saved` ถือรายการด้วย `[(prompts)]` ปุ่มบุ๊กมาร์กเป็นปุ่มสลับ (ส่ง `savedChange`) ปุ่ม "ใช้พรอมต์นี้" นับเพิ่มหนึ่งครั้งแล้วส่ง `used` ช่องค้นหากับชิป "เฉพาะที่บันทึกไว้" กรองด้วย `filterPrompts` และมีบรรทัดบอกจำนวนที่แสดงกับข้อความสถานะ `aria-live` ทุกครั้งที่บันทึกหรือใช้
+- `app-prompt-card-compact` แต่ละใบเป็นปุ่มวิทยุเนทีฟที่ซ่อนด้วย `ui-visually-hidden` ภายในกลุ่ม `role="radiogroup"` จึงได้ Tab เข้ากลุ่มและลูกศรเลื่อนตัวเลือกจากเบราว์เซอร์ คำอธิบายยาวถูกตัดเหลือบรรทัดเดียวแต่ยังอยู่ใน `aria-describedby` และ tooltip
+- `app-prompt-card-visual` ภาพปกใช้ `app-card-media` (แผ่นสีกับไอคอน ไม่ใช้รูปจากภายนอก) ปุ่ม "ใช้พรอมต์นี้" ส่ง `used` และปุ่มคัดลอกใช้ `copyText` ส่ง `copied` เมื่อสำเร็จ ถ้าไม่ได้จะแจ้งผ่าน `ShellNotice` (`chatCopyFail`)
+- การ์ดตั้งชื่อปุ่มด้วยชื่อพรอมต์ (เช่น "ใช้พรอมต์ Midjourney") เพื่อให้ปุ่มซ้ำกันยังแยกกันได้ในโปรแกรมอ่านหน้าจอ
+- ข้อความอยู่ในคีย์ `aiCard*` ของ `i18n.ts` ตรรกะล้วน (`toggleChoice` `filterPrompts` `toggleSaved` `bumpUses` `savedCount` `fillText`) อยู่ใน `ai-prompt-card-model.ts` พร้อมสเปก ไอคอนใหม่ (`video` `audio` `code`) เพิ่มใน `list/list-glyph.ts`
+- ไม่มีอะไรออกจากเบราว์เซอร์ หน้าที่ต่อบริการจริงทำเองเมื่อรับ `picked` `used` และ `copied`
+
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง

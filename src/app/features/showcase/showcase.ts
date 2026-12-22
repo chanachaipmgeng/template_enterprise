@@ -25,6 +25,8 @@ import {
   ShowcaseModalBlocksScreen,
   ShowcaseEmailBlocksScreen,
   ShowcaseAiChatBlocksScreen,
+  ShowcaseAiDialogBlocksScreen,
+  ShowcaseAiPromptCardBlocksScreen,
   ShowcaseFaqBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
@@ -86,6 +88,8 @@ import {
     ShowcaseModalBlocksScreen,
     ShowcaseEmailBlocksScreen,
     ShowcaseAiChatBlocksScreen,
+    ShowcaseAiDialogBlocksScreen,
+    ShowcaseAiPromptCardBlocksScreen,
     ShowcaseFaqBlocksScreen,
   ],
   template: `
@@ -216,6 +220,12 @@ import {
           }
           @case ('ai-chat-blocks') {
             <app-showcase-ai-chat-blocks-screen />
+          }
+          @case ('ai-dialog-blocks') {
+            <app-showcase-ai-dialog-blocks-screen />
+          }
+          @case ('ai-prompt-card-blocks') {
+            <app-showcase-ai-prompt-card-blocks-screen />
           }
           @case ('faq-blocks') {
             <app-showcase-faq-blocks-screen />

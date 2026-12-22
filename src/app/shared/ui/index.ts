@@ -548,3 +548,40 @@ export { ChatBasicComponent } from './ai-chat/variants/chat-basic';
 export { ChatVisualComponent } from './ai-chat/variants/chat-visual';
 export { ChatHistoryComponent } from './ai-chat/variants/chat-history';
 export { ChatPanelComponent } from './ai-chat/variants/chat-panel';
+export { AiImageUploadComponent, type ImageRejection } from './ai-dialog/ai-image-upload';
+export { AiDesignDialogComponent, type GeneratedDesign } from './ai-dialog/variants/ai-design-dialog';
+export { AiFeedbackDialogComponent, type AiFeedback } from './ai-dialog/variants/ai-feedback-dialog';
+export { AiShareDialogComponent, type AiShare } from './ai-dialog/variants/ai-share-dialog';
+export {
+  AI_IMAGE_LIMIT,
+  canSendFeedback,
+  checkImage,
+  designIssues,
+  designSvg,
+  shareUrl,
+  svgFromDataUrl,
+  toggleReason,
+  type DesignDraft,
+  type DesignField,
+  type FeedbackReason,
+  type ImageIssue,
+  type ShareScope,
+} from './ai-dialog/ai-dialog-model';
+export { AI_DESIGN_STYLES, AI_FEEDBACK_REASONS } from './ai-dialog/ai-dialog-samples';
+export { PromptCardComponent } from './ai-prompt-card/prompt-card';
+export { PromptCardGridComponent } from './ai-prompt-card/prompt-card-grid';
+export { PromptCardIconComponent } from './ai-prompt-card/prompt-card-icon';
+export { PromptCardTopicsComponent } from './ai-prompt-card/variants/prompt-card-topics';
+export { PromptCardSavedComponent, type PromptSavedChange } from './ai-prompt-card/variants/prompt-card-saved';
+export { PromptCardCompactComponent } from './ai-prompt-card/variants/prompt-card-compact';
+export { PromptCardVisualComponent } from './ai-prompt-card/variants/prompt-card-visual';
+export {
+  bumpUses,
+  fillText,
+  filterPrompts,
+  savedCount,
+  toggleChoice,
+  toggleSaved,
+  type PromptCardItem,
+} from './ai-prompt-card/ai-prompt-card-model';
+export { PROMPT_COMPACT, PROMPT_SAVED, PROMPT_TOPICS, PROMPT_VISUAL } from './ai-prompt-card/ai-prompt-card-samples';

@@ -78,6 +78,9 @@ const PATHS = {
   refresh: 'M20 12a8 8 0 1 1-2.3-5.7 M20 4v5h-5',
   stop: 'M7 7h10v10H7z',
   image: 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M4 17l5-5 4 4 3-3 4 4',
+  video: 'M3 6h12v12H3z M15 10.5l6-3.5v10l-6-3.5',
+  audio: 'M4 10v4 M8 7v10 M12 4v16 M16 8v8 M20 11v2',
+  code: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16',
 } as const;
 
 export type ListGlyphName = keyof typeof PATHS;
