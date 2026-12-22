@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type ToastModel, type ToastPositionModel } from '@syncfusion/ej2-angular-notifications';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfToastComponent, SfToastService, sfToastTitle, type SfToastSeverity } from './sf-toast';
 
 const ITEMS: readonly { severity: SfToastSeverity; label: string; css: string; content: string }[] = [

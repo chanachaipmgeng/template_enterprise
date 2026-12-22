@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TabModel } from '@syncfusion/ej2-navigations';
 import { SfTabItem, SfTabsComponent } from '../../../shared/sf/sf-tabs/sf-tabs';
-import { CatalogDemoContext } from '../catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../catalog-variants';
+import { CatalogDemoContext } from '../../../shared/sf/catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../shared/sf/catalog-demo/catalog-variants';
 
 const SIDE: SfTabItem[] = [
   { id: 'side-draft', text: 'ร่าง', content: 'รายการที่ยังไม่ส่ง' },

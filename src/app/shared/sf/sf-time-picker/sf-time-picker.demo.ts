@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { type TimePickerModel } from '@syncfusion/ej2-angular-calendars';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfTimePickerComponent } from './sf-time-picker';
 
@@ -24,7 +24,7 @@ import { SfTimePickerComponent } from './sf-time-picker';
             (valueChange)="value.set($event)"
           />
         </div>
-        <p class="fine">ค่า: {{ label() }}</p>
+        <p class="ui-note fine">ค่า: {{ label() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ขั้น 15 นาที">
         <div class="field">
@@ -59,9 +59,7 @@ import { SfTimePickerComponent } from './sf-time-picker';
     </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 280px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field { max-width: 280px; }  `,
 })
 export class SfTimePickerDemo {
   protected readonly options = sfCatalogOptions<Partial<TimePickerModel>>();

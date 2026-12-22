@@ -10,15 +10,9 @@ import {
   type FaqAsked,
   type FaqVote,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface FaqCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly FaqCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'basic',
     title: 'อะคอร์เดียนเรียบง่าย',
@@ -60,7 +54,7 @@ const CASES: readonly FaqCase[] = [
 @Component({
   selector: 'app-showcase-faq-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FaqBasicComponent, FaqSearchTagsComponent, FaqCategoriesComponent, FaqAiAskComponent, FaqSupportComponent, FaqColumnsComponent],
+  imports: [ShowcaseCaseComponent, FaqBasicComponent, FaqSearchTagsComponent, FaqCategoriesComponent, FaqAiAskComponent, FaqSupportComponent, FaqColumnsComponent],
   template: `
     <div class="ui-stack fb-gallery">
       <p class="ui-lead">
@@ -69,12 +63,7 @@ const CASES: readonly FaqCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="fb-case" [attr.aria-labelledby]="'fb-' + c.id">
-          <div class="fb-meta">
-            <h3 class="fb-title" [id]="'fb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="fb-demo ui-panel">
             <!-- Rows rise in when the block scrolls into view. -->
             @defer (on viewport) {
@@ -102,29 +91,15 @@ const CASES: readonly FaqCase[] = [
               <div class="fb-hold"></div>
             }
           </div>
-
-          <p class="fb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="fb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .fb-gallery { --ui-gap: var(--space-6); }
-    .fb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .fb-meta { display: grid; gap: var(--space-0-5); }
-    .fb-title { margin: 0; font-size: var(--text-lg); }
     .fb-demo { --panel-pad: var(--space-5); min-width: 0; }
     .fb-hold { min-height: 280px; }
-    .fb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .fb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseFaqBlocksScreen {

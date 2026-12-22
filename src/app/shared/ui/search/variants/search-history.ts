@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SearchPopupComponent } from '../search-popup';
 import { filterSearch, pushHistory, removeHistory, type SearchItem } from '../search-model';
 
@@ -101,7 +101,6 @@ export class SearchHistoryComponent {
   protected readonly removeLabel = computed(() => this.text('searchRemoveRecent'));
 
   private text(key: 'searchRecent' | 'searchClearHistory' | 'searchRemoveRecent'): string {
-    localeSignal();
     return t(key);
   }
 

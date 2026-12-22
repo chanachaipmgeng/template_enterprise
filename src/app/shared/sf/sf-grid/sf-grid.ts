@@ -332,7 +332,7 @@ let nextGridId = 1;
                         @case ('progress') {
                           @if (isFiniteNum(raw(row, col.field))) {
                             <div class="sf-grid-progress">
-                              <span class="sf-grid-progress__val" [style.color]="progressColor(raw(row, col.field))">
+                              <span class="tabular-nums sf-grid-progress__val" [style.color]="progressColor(raw(row, col.field))">
                                 {{ formatMetric(raw(row, col.field), col.format) }}{{ col.suffix ?? '' }}
                               </span>
                               <span class="sf-grid-progress__track">
@@ -349,23 +349,23 @@ let nextGridId = 1;
                         }
                         @case ('metric') {
                           @if (isFiniteNum(raw(row, col.field))) {
-                            <span class="sf-grid-metric">{{ formatMetric(raw(row, col.field), col.format) }}{{ col.suffix ?? '' }}</span>
+                            <span class="tabular-nums sf-grid-metric">{{ formatMetric(raw(row, col.field), col.format) }}{{ col.suffix ?? '' }}</span>
                           } @else {
                             <span class="sf-grid-muted">—</span>
                           }
                         }
                         @case ('date') {
-                          <span class="sf-grid-date">{{ formatDateVal(row, col.field, false) }}</span>
+                          <span class="tabular-nums sf-grid-date">{{ formatDateVal(row, col.field, false) }}</span>
                         }
                         @case ('datetime') {
-                          <span class="sf-grid-date">{{ formatDateVal(row, col.field, true) }}</span>
+                          <span class="tabular-nums sf-grid-date">{{ formatDateVal(row, col.field, true) }}</span>
                         }
                         @case ('code') {
                           @if (text(row, col.field); as code) {
                             @if (httpUrl(row, col.linkField); as href) {
-                              <a class="sf-grid-code sf-grid-code--link" [href]="href" target="_blank" rel="noopener noreferrer" [title]="code" (click)="onCellAction($event, col, row)">{{ code }}</a>
+                              <a class="truncate sf-grid-code sf-grid-code--link" [href]="href" target="_blank" rel="noopener noreferrer" [title]="code" (click)="onCellAction($event, col, row)">{{ code }}</a>
                             } @else {
-                              <span class="sf-grid-code" [title]="code">{{ code }}</span>
+                              <span class="truncate sf-grid-code" [title]="code">{{ code }}</span>
                             }
                           } @else {
                             <span class="sf-grid-muted">—</span>
@@ -389,9 +389,9 @@ let nextGridId = 1;
                         }
                         @case ('title-sub') {
                           <div class="sf-grid-title-sub">
-                            <span class="sf-grid-title-sub__main" [title]="text(row, col.field)">{{ text(row, col.field) || '—' }}</span>
+                            <span class="truncate sf-grid-title-sub__main" [title]="text(row, col.field)">{{ text(row, col.field) || '—' }}</span>
                             @if (col.subtitleField && text(row, col.subtitleField)) {
-                              <span class="sf-grid-title-sub__sub">{{ text(row, col.subtitleField) }}</span>
+                              <span class="truncate sf-grid-title-sub__sub">{{ text(row, col.subtitleField) }}</span>
                             }
                           </div>
                         }
@@ -437,7 +437,7 @@ let nextGridId = 1;
       padding-bottom: var(--space-3) !important;
     }
     .sf-grid-progress { display: flex; align-items: center; gap: var(--space-2); min-width: 84px; }
-    .sf-grid-progress__val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--text-sm); min-width: 36px; text-align: right; }
+    .sf-grid-progress__val { font-weight: 700; font-size: var(--text-sm); min-width: 36px; text-align: right; }
     .sf-grid-progress__track { flex: 1; height: 6px; border-radius: var(--radius-pill); background: var(--surface-track); overflow: hidden; }
     .sf-grid-progress__fill {
       display: block;
@@ -447,15 +447,12 @@ let nextGridId = 1;
       animation: sf-grid-fill calc(var(--ui-dur) * 4) var(--ui-ease) backwards;
     }
     @keyframes sf-grid-fill { from { transform: scaleX(0); } }
-    .sf-grid-metric { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .sf-grid-metric { font-weight: 600; }
     .sf-grid-muted { color: var(--muted); }
-    .sf-grid-date { font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+    .sf-grid-date { font-size: var(--text-sm); color: var(--muted); white-space: nowrap; }
     .sf-grid-code {
       display: inline-block;
       max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
       padding: var(--space-0-5) var(--space-1-5);
       border-radius: var(--radius-xs);
       font-family: ui-monospace, monospace;
@@ -486,8 +483,8 @@ let nextGridId = 1;
     .sf-grid-bool.is-true { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
     .sf-grid-bool.is-false { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
     .sf-grid-title-sub { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .sf-grid-title-sub__main { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sf-grid-title-sub__sub { font-size: var(--text-sm); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sf-grid-title-sub__main { font-weight: 600; }
+    .sf-grid-title-sub__sub { font-size: var(--text-sm); color: var(--muted); }
   `,
 })
 export class SfGridComponent {

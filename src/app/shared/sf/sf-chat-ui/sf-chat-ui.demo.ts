@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, viewChild } from '@angular/core';
 import { type MessageModel, type UserModel } from '@syncfusion/ej2-angular-interactive-chat';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfChatUiComponent, type SfChatUiOptions } from './sf-chat-ui';
 
 const ME: UserModel = { id: 'me', user: 'คุณ', avatarBgColor: '#5b6cff' };

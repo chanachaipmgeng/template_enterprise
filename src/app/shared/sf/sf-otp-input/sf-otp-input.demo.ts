@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfOtpInputComponent, SfOtpInputOptions } from './sf-otp-input';
 
@@ -19,7 +19,7 @@ import { SfOtpInputComponent, SfOtpInputOptions } from './sf-otp-input';
           (valueChange)="code.set($event)"
           (completed)="done.set($event)"
         />
-        <p class="fine">{{ done() ? 'ครบ ' + done() : 'กำลังกรอก: ' + (code() || '—') }}</p>
+        <p class="ui-note fine">{{ done() ? 'ครบ ' + done() : 'กำลังกรอก: ' + (code() || '—') }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ขีดล่าง · ข้อความ">
         <app-sf-otp-input
@@ -38,9 +38,7 @@ import { SfOtpInputComponent, SfOtpInputOptions } from './sf-otp-input';
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class SfOtpInputDemo {
   protected readonly options = sfCatalogOptions<SfOtpInputOptions>();

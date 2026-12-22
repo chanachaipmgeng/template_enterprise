@@ -120,7 +120,6 @@ export class CalendarTodoListComponent {
   protected readonly draft = signal('');
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       add: t('calAddTask'),
       placeholder: t('calTaskPlaceholder'),

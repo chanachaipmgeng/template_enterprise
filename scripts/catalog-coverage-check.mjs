@@ -4,13 +4,18 @@
  * when a wrapped item's wrapper or demo file is missing, or when a missing
  * item is not one of the documented Syncfusion 32.2.x gaps.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const registryPath = join(root, 'src/app/features/catalog/sf-catalog.registry.ts');
-const source = readFileSync(registryPath, 'utf8');
+// The registry is split per group under catalog/registry/: group files hold the items, loaders.ts the demo imports.
+const registryDir = join(root, 'src/app/features/catalog/registry');
+const source = readdirSync(registryDir)
+  .filter((name) => name.endsWith('.ts'))
+  .sort()
+  .map((name) => readFileSync(join(registryDir, name), 'utf8'))
+  .join('\n');
 
 const DOCUMENTED_GAPS = new Map([
   ['sankey', { preview: false, note: 'not exported by @syncfusion/ej2-angular-charts 32.2.9' }],
@@ -117,7 +122,6 @@ for (const match of source.matchAll(loaderRe)) {
   loaders.set(match[1], { specifier: match[2], exportName: match[3] });
 }
 
-const registryDir = dirname(registryPath);
 const blocks = extractBlocks(source);
 const counts = { wrapped: 0, partial: 0, missing: 0, preview: 0 };
 const ids = new Set();
@@ -185,9 +189,33 @@ if (counts.wrapped !== 97 || counts.partial !== 0 || counts.missing !== 3 || cou
   fail(`Status drift: wrapped ${counts.wrapped}, partial ${counts.partial}, missing ${counts.missing}, preview ${counts.preview}`);
 }
 
+// The shared/sf barrel is the documented public surface: every wrapper must stay exported from it.
+const BARREL_EXEMPT = new Set(['SfPreviewGapComponent']);
+const sfDir = join(root, 'src/app/shared/sf');
+const barrel = readFileSync(join(sfDir, 'index.ts'), 'utf8');
+function sfSources(dir) {
+  const found = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...sfSources(path));
+    else if (path.endsWith('.ts') && !/\.(demo|spec)\.ts$/.test(path)) found.push(path);
+  }
+  return found;
+}
+let wrappersChecked = 0;
+for (const file of sfSources(sfDir)) {
+  for (const match of readFileSync(file, 'utf8').matchAll(/export class (Sf\w+)/g)) {
+    wrappersChecked += 1;
+    if (!BARREL_EXEMPT.has(match[1]) && !new RegExp('\\b' + match[1] + '\\b').test(barrel)) {
+      fail('shared/sf/index.ts does not export ' + match[1]);
+    }
+  }
+}
+
 console.log(
   `catalog coverage: ${blocks.length} items, wrapped ${counts.wrapped}, partial ${counts.partial}, missing ${counts.missing}, preview ${counts.preview}`,
 );
+console.log(`sf barrel: ${wrappersChecked} wrapper classes checked`);
 console.log('documented gaps: sankey (32.2.9 has no Sankey), form-builder (needs 35+), form-renderer (needs 34+)');
 if (failures.length) {
   for (const message of failures) console.error(`- ${message}`);

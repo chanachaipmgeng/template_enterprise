@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions, sfCatalogPick } from '../sf-demo';
 import { SfInputMaskComponent, SfInputMaskOptions, SfInputMaskPreset } from './sf-input-mask';
 
@@ -20,7 +20,7 @@ import { SfInputMaskComponent, SfInputMaskOptions, SfInputMaskPreset } from './s
             (maskedChange)="masked.set($event)"
           />
         </div>
-        <p class="fine">ค่าดิบ: {{ raw() || 'ว่าง' }} · ค่าที่จัดรูป: {{ masked() || 'ว่าง' }}</p>
+        <p class="ui-note fine">ค่าดิบ: {{ raw() || 'ว่าง' }} · ค่าที่จัดรูป: {{ masked() || 'ว่าง' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="บัตรประชาชน">
         <div class="field field-wide">
@@ -52,9 +52,7 @@ import { SfInputMaskComponent, SfInputMaskOptions, SfInputMaskPreset } from './s
   `,
   styles: `
     .field { max-width: 280px; }
-    .field-wide { max-width: 360px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field-wide { max-width: 360px; }  `,
 })
 export class SfInputMaskDemo {
   protected readonly options = sfCatalogOptions<SfInputMaskOptions>();

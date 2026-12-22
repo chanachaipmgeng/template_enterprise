@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfTextboxComponent } from '../../../sf/sf-textbox/sf-textbox';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { ListFrameComponent } from '../list-frame';
@@ -47,7 +47,7 @@ export interface ListChat {
         >
           <app-person-avatar lead [name]="chat.name" [personId]="chat.name" size="md" />
           @if (chat.unread) {
-            <span trail class="lc-count">
+            <span trail class="tabular-nums lc-count">
               <span aria-hidden="true">{{ badge(chat.unread) }}</span>
               <span class="ui-visually-hidden">{{ chat.unread }} {{ copy().unread }}</span>
             </span>
@@ -68,7 +68,6 @@ export interface ListChat {
       color: var(--on-primary);
       font-size: var(--text-xs);
       font-weight: 800;
-      font-variant-numeric: tabular-nums;
     }
   `,
 })
@@ -80,7 +79,6 @@ export class ListChatsComponent {
   protected readonly query = signal('');
   protected readonly visible = computed(() => searchItems(this.items(), this.query(), (chat) => [chat.name, chat.last]));
   protected readonly copy = computed(() => {
-    localeSignal();
     return { search: t('listSearch'), unread: t('listUnread') };
   });
 

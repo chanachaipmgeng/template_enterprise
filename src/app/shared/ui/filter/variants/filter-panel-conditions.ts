@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { FilterFrameComponent } from '../filter-frame';
 import {
   addCondition,
@@ -129,7 +129,7 @@ let nextUid = 0;
     .fpd-add { justify-self: start; }
     .fpd-and { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) 0; color: var(--muted); font-size: var(--text-xs); font-weight: 700; }
     .fpd-and::before, .fpd-and::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--border-glass); }
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
       .fpd-row { grid-template-columns: minmax(0, 1fr) auto; }
       .fpd-row > :nth-child(-n + 3) { grid-column: 1; }
       .fpd-row .fpd-del { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
@@ -164,7 +164,6 @@ export class FilterPanelConditionsComponent {
   protected readonly hasValid = computed(() => validConditions(this.all()).length + validConditions(this.any()).length > 0);
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('filterTitle'),
       apply: t('filterApply'),

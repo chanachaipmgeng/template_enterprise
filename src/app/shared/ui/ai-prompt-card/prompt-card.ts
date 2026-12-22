@@ -23,7 +23,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: `<div class="pcs ui-panel ui-motion ui-lift"><ng-content /></div>`,
   styles: `
     :host { display: block; min-width: 0; }
-    :host(:focus-within) { position: relative; z-index: 2; }
+    :host(:focus-within) { position: relative; z-index: var(--z-raised); }
     .pcs { --panel-pad: 0; position: relative; display: grid; height: 100%; overflow: hidden; }
     :host([data-selected]) .pcs {
       border-color: var(--primary-bright);

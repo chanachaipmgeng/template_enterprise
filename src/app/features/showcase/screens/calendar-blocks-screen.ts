@@ -10,15 +10,9 @@ import {
   type CalendarPerson,
   type CalendarTask,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface CalendarCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly CalendarCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'quick',
     title: 'ปฏิทินดูด่วนพร้อมตารางของวัน',
@@ -100,7 +94,7 @@ const LEAVES: CalendarLeave[] = [
 @Component({
   selector: 'app-showcase-calendar-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     CalendarQuickViewComponent,
     CalendarMeetingListComponent,
     CalendarTodoListComponent,
@@ -114,12 +108,7 @@ const LEAVES: CalendarLeave[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="cal-case" [attr.aria-labelledby]="'cal-' + c.id">
-          <div class="cal-meta">
-            <h3 class="cal-title" [id]="'cal-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="eventLog()[c.id]">
           <div class="cal-demo">
             <!-- A block starts when it scrolls into view, so its rise and count-up are seen. -->
             @defer (on viewport) {
@@ -157,29 +146,15 @@ const LEAVES: CalendarLeave[] = [
               <div class="cal-hold"></div>
             }
           </div>
-
-          <p class="cal-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ eventLog()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="cal-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .cal-gallery { --ui-gap: var(--space-6); }
-    .cal-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .cal-meta { display: grid; gap: var(--space-0-5); }
-    .cal-title { margin: 0; font-size: var(--text-lg); }
     .cal-demo { min-width: 0; }
     .cal-hold { min-height: 420px; }
-    .cal-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .cal-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseCalendarBlocksScreen {

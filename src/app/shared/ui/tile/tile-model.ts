@@ -12,7 +12,6 @@ export const TILE_PRIORITIES: readonly TilePriority[] = ['high', 'medium', 'low'
 export const TILE_TICKET_STATUSES: readonly TileTicketStatus[] = ['open', 'in-progress', 'closed'];
 
 const PRIORITY_TONE: Readonly<Record<TilePriority, BadgeTone>> = { high: 'danger', medium: 'warning', low: 'success' };
-const TICKET_TONE: Readonly<Record<TileTicketStatus, BadgeTone>> = { open: 'info', 'in-progress': 'primary', closed: 'success' };
 const TRANSACTION_TONE: Readonly<Record<TileTransactionStatus, BadgeTone>> = {
   completed: 'success',
   pending: 'warning',
@@ -21,10 +20,6 @@ const TRANSACTION_TONE: Readonly<Record<TileTransactionStatus, BadgeTone>> = {
 
 export function priorityTone(priority: TilePriority): BadgeTone {
   return PRIORITY_TONE[priority];
-}
-
-export function ticketTone(status: TileTicketStatus): BadgeTone {
-  return TICKET_TONE[status];
 }
 
 export function transactionTone(status: TileTransactionStatus): BadgeTone {

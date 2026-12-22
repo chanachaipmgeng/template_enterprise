@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { EmptyStateComponent } from '../empty-state/empty-state';
 import { ErrorStateComponent } from '../error-state/error-state';
 import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-skeleton/loading-skeleton';
@@ -34,10 +34,6 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
     }
     .page-status__fade { min-width: 0; }
     @keyframes pageStatusOut { to { opacity: 0; } }
-    :host-context(html[data-motion='reduce']) .page-status__leave { animation: none; }
-    @media (prefers-reduced-motion: reduce) {
-      :host-context(html:not([data-motion='full'])) .page-status__leave { animation: none; }
-    }
   `,
 })
 export class PageStatusComponent {
@@ -53,7 +49,6 @@ export class PageStatusComponent {
   readonly retry = output<void>();
   readonly emptyActionClick = output<void>();
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       loading: t('loading'),
       errorTitle: t('errorTitle'),

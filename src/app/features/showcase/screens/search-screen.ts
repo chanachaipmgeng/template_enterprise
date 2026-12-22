@@ -9,15 +9,9 @@ import {
   type SearchPerson,
 } from '../../../shared/ui';
 import { SEARCH_PEOPLE, buildSearchItems, buildSuggestions, searchChips } from '../search.data';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface SearchCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly SearchCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'grouped',
     title: 'ค้นหาแยกหมวดพร้อมไฮไลต์คำ',
@@ -53,7 +47,7 @@ const CASES: readonly SearchCase[] = [
 @Component({
   selector: 'app-showcase-search-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     SearchGroupedComponent,
     SearchStatusComponent,
     SearchHistoryComponent,
@@ -66,12 +60,7 @@ const CASES: readonly SearchCase[] = [
         ช่องค้นหา 5 แบบจาก <code>shared/ui/search</code> ทุกแบบใช้ป๊อปอัปเดียวกัน (ARIA combobox) ส่งรายการเข้าทาง input และรับผลทาง output
       </p>
       @for (c of cases; track c.id) {
-        <section class="sr-case" [attr.aria-labelledby]="'sr-' + c.id">
-          <div class="sr-meta">
-            <h3 class="sr-title" [id]="'sr-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="sr-demo">
             @switch (c.id) {
               @case ('grouped') {
@@ -111,28 +100,14 @@ const CASES: readonly SearchCase[] = [
               }
             }
           </div>
-
-          <p class="sr-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="sr-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .sr-gallery { --ui-gap: var(--space-6); }
-    .sr-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .sr-meta { display: grid; gap: var(--space-0-5); }
-    .sr-title { margin: 0; font-size: var(--text-lg); }
     .sr-demo { max-width: 36rem; min-width: 0; padding-bottom: var(--space-1); }
-    .sr-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .sr-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseSearchScreen {

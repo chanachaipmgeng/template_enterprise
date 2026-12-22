@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, vi
 import { TextBoxComponent, TextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import type { FloatLabelType, TextBoxModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfIconTemplate, sfPassThrough, sfPick } from '../sf-option';
+import { sfIconTemplate, sfPassThrough, sfPickOption } from '../sf-options';
 
 export interface SfTextboxOptions extends Partial<TextBoxModel> {
   prependIcon?: string;
@@ -108,7 +108,7 @@ export class SfTextboxComponent {
   }
 
   protected pick<K extends keyof TextBoxModel>(key: K, fallback: TextBoxModel[K]): TextBoxModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onValue(event: { value?: string | null }): void {

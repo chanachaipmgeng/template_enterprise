@@ -14,6 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import type { Subscription } from 'rxjs';
+import { copyText } from '../../../core/clipboard';
 import { localeSignal, t } from '../../../core/i18n';
 import { saveBlob } from '../../../core/file-download';
 import { ShellNotice } from '../../../core/shell-notice';
@@ -37,7 +38,7 @@ import {
 } from './ai-chat-model';
 import { createSampleAssist } from './ai-chat-samples';
 import { ChatComposerComponent, type ChatSubmit } from './chat-composer';
-import { copyText, type ChatActionEvent } from './chat-actions';
+import { type ChatActionEvent } from './chat-actions';
 import { ChatMessageComponent } from './chat-message';
 
 export type ChatToolId = 'regenerate' | 'download';
@@ -98,7 +99,7 @@ let nextChatId = 1;
               <ul class="ch-chips">
                 @for (text of suggestions(); track text; let i = $index) {
                   <li class="ui-rise" [style.--i]="i">
-                    <button type="button" class="ch-chip ui-motion ui-press" (click)="submit({ text: text, image: null })">{{ text }}</button>
+                    <button type="button" class="ui-focus ch-chip ui-motion ui-press" (click)="submit({ text: text, image: null })">{{ text }}</button>
                   </li>
                 }
               </ul>
@@ -186,9 +187,7 @@ let nextChatId = 1;
       font-size: var(--text-sm);
       cursor: pointer;
     }
-    .ch-chip:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .ch-chip:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .ch-thinking { display: flex; align-items: center; gap: var(--space-2-5); color: var(--muted); }
+    .ch-chip:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .ch-thinking { display: flex; align-items: center; gap: var(--space-2-5); color: var(--muted); }
     .ch-badge {
       display: inline-grid;
       place-items: center;

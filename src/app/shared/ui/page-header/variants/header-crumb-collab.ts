@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { BreadcrumbItem } from '../../breadcrumb/breadcrumb';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { HeaderActionsComponent } from '../header-actions';
@@ -74,7 +74,6 @@ export class HeaderCrumbCollabComponent {
   protected readonly shown = computed(() => this.people().slice(0, this.maxPeople()));
   protected readonly hidden = computed(() => overflowCount(this.people().length, this.maxPeople()));
   protected readonly peopleLabel = computed(() => {
-    localeSignal();
     return t('headerPeople');
   });
 }

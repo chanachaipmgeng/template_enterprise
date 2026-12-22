@@ -19,7 +19,7 @@ import {
 import { ThemeService } from '../../../core/theme.service';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { registerEditorThai } from '../sf-editor-l10n';
-import { applyUnboundOptions } from '../sf-model';
+import { applyUnboundOptions } from '../sf-options';
 
 registerEditorThai();
 

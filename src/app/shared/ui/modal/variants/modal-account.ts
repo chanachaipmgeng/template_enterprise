@@ -91,21 +91,21 @@ const ROLE_KEY: Record<AccessRole, MessageKey> = { admin: 'roleAdmin', lead: 'ro
                       <app-modal-row [label]="copy().language">
                         <div class="ac-seg" role="radiogroup" [attr.aria-label]="copy().language">
                           @for (item of languages(); track item.id) {
-                            <button type="button" role="radio" class="ac-seg__item ui-motion ui-press" [class.is-on]="prefs.locale() === item.id" [attr.aria-checked]="prefs.locale() === item.id" (click)="prefs.setLocale(item.id)">{{ item.label }}</button>
+                            <button type="button" role="radio" class="ui-focus ac-seg__item ui-motion ui-press" [class.is-on]="prefs.locale() === item.id" [attr.aria-checked]="prefs.locale() === item.id" (click)="prefs.setLocale(item.id)">{{ item.label }}</button>
                           }
                         </div>
                       </app-modal-row>
                       <app-modal-row [label]="copy().density">
                         <div class="ac-seg" role="radiogroup" [attr.aria-label]="copy().density">
                           @for (item of densities(); track item.id) {
-                            <button type="button" role="radio" class="ac-seg__item ui-motion ui-press" [class.is-on]="prefs.density() === item.id" [attr.aria-checked]="prefs.density() === item.id" (click)="prefs.setDensity(item.id)">{{ item.label }}</button>
+                            <button type="button" role="radio" class="ui-focus ac-seg__item ui-motion ui-press" [class.is-on]="prefs.density() === item.id" [attr.aria-checked]="prefs.density() === item.id" (click)="prefs.setDensity(item.id)">{{ item.label }}</button>
                           }
                         </div>
                       </app-modal-row>
                       <app-modal-row [label]="copy().motion">
                         <div class="ac-seg" role="radiogroup" [attr.aria-label]="copy().motion">
                           @for (item of motions(); track item.id) {
-                            <button type="button" role="radio" class="ac-seg__item ui-motion ui-press" [class.is-on]="prefs.motion() === item.id" [attr.aria-checked]="prefs.motion() === item.id" (click)="prefs.setMotion(item.id)">{{ item.label }}</button>
+                            <button type="button" role="radio" class="ui-focus ac-seg__item ui-motion ui-press" [class.is-on]="prefs.motion() === item.id" [attr.aria-checked]="prefs.motion() === item.id" (click)="prefs.setMotion(item.id)">{{ item.label }}</button>
                           }
                         </div>
                       </app-modal-row>
@@ -142,9 +142,7 @@ const ROLE_KEY: Record<AccessRole, MessageKey> = { admin: 'roleAdmin', lead: 'ro
     .ac-seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-0-5); padding: var(--space-0-5); border: 1px solid var(--border-glass); border-radius: var(--radius-pill); background: var(--surface-glass); }
     .ac-seg__item { padding: var(--space-1) var(--space-3); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
     .ac-seg__item:hover { color: var(--ink); }
-    .ac-seg__item.is-on { background: var(--primary); color: var(--on-primary); }
-    .ac-seg__item:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    @media (max-width: 640px) {
+    .ac-seg__item.is-on { background: var(--primary); color: var(--on-primary); }    @media (max-width: 640px) {
       .ac { grid-template-columns: minmax(0, 1fr); }
       .ac-nav { border-inline-end: 0; border-bottom: 1px solid var(--line); }
       .ac-head { order: -1; }
@@ -216,7 +214,6 @@ export class ModalAccountComponent {
     return this.groups().flatMap((group) => group.items).find((item) => item.id === id)?.label ?? '';
   });
   protected readonly roleLabel = computed(() => {
-    localeSignal();
     const role = this.user()?.role;
     return role ? t(ROLE_KEY[role]) : '';
   });

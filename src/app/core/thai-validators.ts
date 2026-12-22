@@ -1,11 +1,11 @@
 const THAI_PHONE = /^0[0-9]{8,9}$/;
 const THAI_ID = /^[0-9]{13}$/;
 
-export function digitsOnly(value: string): string {
+function digitsOnly(value: string): string {
   return value.replace(/\D/g, '');
 }
 
-export function normalizeThaiPhone(value: string): string {
+function normalizeThaiPhone(value: string): string {
   const digits = digitsOnly(value);
   if (digits.startsWith('66') && digits.length >= 11) return `0${digits.slice(2)}`;
   return digits;

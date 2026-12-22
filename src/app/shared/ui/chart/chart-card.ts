@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { CountUpDirective } from '../../motion/count-up';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import type { Delta } from './chart-model';
@@ -40,9 +40,9 @@ import type { Delta } from './chart-model';
 
       @if (value()) {
         <div class="cc-kpi">
-          <strong class="cc-value" [appCountUp]="value()" [countUpDuration]="900">{{ value() }}</strong>
+          <strong class="tabular-nums cc-value" [appCountUp]="value()" [countUpDuration]="900">{{ value() }}</strong>
           @if (delta(); as change) {
-            <span class="cc-delta ui-pop" [attr.data-tone]="tone()" [attr.data-direction]="change.direction">
+            <span class="tabular-nums cc-delta ui-pop" [attr.data-tone]="tone()" [attr.data-direction]="change.direction">
               <svg class="cc-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 2 10.5 9h-9z" /></svg>
               {{ deltaText() }}
             </span>
@@ -71,7 +71,6 @@ import type { Delta } from './chart-model';
       font-size: var(--text-2xl);
       font-weight: 800;
       line-height: 1.1;
-      font-variant-numeric: tabular-nums;
     }
     .cc-delta {
       --cc-tone: var(--muted);
@@ -84,7 +83,6 @@ import type { Delta } from './chart-model';
       color: var(--cc-tone);
       font-size: var(--text-sm);
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
     }
     .cc-delta[data-tone='good'] { --cc-tone: var(--good); }
     .cc-delta[data-tone='bad'] { --cc-tone: var(--bad); }
@@ -111,7 +109,6 @@ export class ChartCardComponent {
   readonly action = output<void>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { more: t('chartMore') };
   });
 

@@ -41,7 +41,7 @@ import { revealCount, type FaqItem } from './faq-model';
                 <ul class="fa-list">
                   @for (source of sources(); track source.id) {
                     <li>
-                      <button type="button" class="fa-source ui-motion ui-press" (click)="sourceOpened.emit(source)">
+                      <button type="button" class="ui-focus fa-source ui-motion ui-press" (click)="sourceOpened.emit(source)">
                         <app-list-glyph name="link" />{{ source.question }}
                       </button>
                     </li>
@@ -103,9 +103,7 @@ import { revealCount, type FaqItem } from './faq-model';
       text-align: start;
       cursor: pointer;
     }
-    .fa-source:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .fa-source:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .fa-note { margin: 0; color: var(--muted); font-size: var(--text-xs); }
+    .fa-source:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .fa-note { margin: 0; color: var(--muted); font-size: var(--text-xs); }
   `,
 })
 export class FaqAiAnswerComponent {

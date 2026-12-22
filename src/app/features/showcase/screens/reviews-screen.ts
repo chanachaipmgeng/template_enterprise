@@ -10,15 +10,9 @@ import {
   type RatingFeedbackResult,
   type RatingThumbsValue,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface ReviewCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly ReviewCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'summary',
     title: 'สรุปคะแนนพร้อมการกระจายตามดาว',
@@ -67,7 +61,7 @@ const LONG_REVIEW =
 @Component({
   selector: 'app-showcase-reviews-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     RatingStarsComponent,
     RatingSummaryComponent,
     RatingReviewComponent,
@@ -83,12 +77,7 @@ const LONG_REVIEW =
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="rv-case" [attr.aria-labelledby]="'rv-' + c.id">
-          <div class="rv-meta">
-            <h3 class="rv-title" [id]="'rv-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="rv-demo" [class.rv-demo--center]="c.id === 'thumbs'">
             <!-- A block starts when it scrolls into view, so its rise and count-up are seen. -->
             @defer (on viewport) {
@@ -121,7 +110,7 @@ const LONG_REVIEW =
                   description="บอกความรู้สึกของคุณต่อบริการของเรา"
                   (submitted)="logSent(c.id, $event)"
                 />
-                <button type="button" class="rv-reset" (click)="emojiFeedback.reset()">ตอบอีกครั้ง</button>
+                <button type="button" class="ui-focus ui-btn-reset rv-reset" (click)="emojiFeedback.reset()">ตอบอีกครั้ง</button>
               }
               @case ('number') {
                 <app-rating-feedback
@@ -133,7 +122,7 @@ const LONG_REVIEW =
                   [withComment]="false"
                   (submitted)="logSent(c.id, $event)"
                 />
-                <button type="button" class="rv-reset" (click)="numberFeedback.reset()">ตอบอีกครั้ง</button>
+                <button type="button" class="ui-focus ui-btn-reset rv-reset" (click)="numberFeedback.reset()">ตอบอีกครั้ง</button>
               }
               @case ('categories') {
                 <app-rating-categories class="ui-rise" [score]="4.6" [reviewCount]="1280" [categories]="categories" />
@@ -157,28 +146,16 @@ const LONG_REVIEW =
             <div class="rv-stars">
               <span class="ui-eyebrow">ดาวแบบโต้ตอบ</span>
               <app-rating-stars [(value)]="stars" [allowReset]="true" size="lg" />
-              <span class="rv-value">{{ stars() }} / 5</span>
+              <span class="tabular-nums rv-value">{{ stars() }} / 5</span>
             </div>
           }
-
-          <p class="rv-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="rv-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .rv-gallery { --ui-gap: var(--space-6); }
-    .rv-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .rv-meta { display: grid; gap: var(--space-0-5); }
-    .rv-title { margin: 0; font-size: var(--text-lg); }
     .rv-demo { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
     .rv-demo > * { width: 100%; max-width: 640px; }
     .rv-demo--center > * { max-width: none; width: auto; }
@@ -189,21 +166,13 @@ const LONG_REVIEW =
     .rv-reset {
       justify-self: center;
       width: auto;
-      padding: 0;
-      border: 0;
-      background: transparent;
       color: var(--primary-bright);
-      font: inherit;
       font-size: var(--text-sm);
       cursor: pointer;
       border-radius: var(--radius-xs);
     }
-    .rv-reset:hover { text-decoration: underline; }
-    .rv-reset:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .rv-stars { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-    .rv-value { color: var(--muted); font-size: var(--text-md); font-variant-numeric: tabular-nums; }
-    .rv-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .rv-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
+    .rv-reset:hover { text-decoration: underline; }    .rv-stars { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    .rv-value { color: var(--muted); font-size: var(--text-md); }
   `,
 })
 export class ShowcaseReviewsScreen {

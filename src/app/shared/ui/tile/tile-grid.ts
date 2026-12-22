@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 export type TileLayout = 'list' | 'grid';
 
@@ -33,7 +33,6 @@ export class TileGridComponent {
   readonly emptyLabel = input('');
 
   protected readonly emptyText = computed(() => {
-    localeSignal();
     return this.emptyLabel() || t('listEmpty');
   });
 }

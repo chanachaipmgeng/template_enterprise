@@ -12,15 +12,9 @@ import {
   type CardOffer,
   type CardRated,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface CardCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly CardCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'simple',
     title: 'การ์ดพื้นฐาน',
@@ -116,7 +110,7 @@ const CASES: readonly CardCase[] = [
 @Component({
   selector: 'app-showcase-card-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     CardSimpleComponent,
     CardAuthorHeadComponent,
     CardBenefitsCtaComponent,
@@ -134,12 +128,7 @@ const CASES: readonly CardCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="cv-case" [attr.aria-labelledby]="'cv-' + c.id">
-          <div class="cv-meta">
-            <h3 class="cv-title" [id]="'cv-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="cv-demo">
             <!-- Cards rise in when the block scrolls into view. -->
             @defer (on viewport) {
@@ -194,29 +183,15 @@ const CASES: readonly CardCase[] = [
               <div class="cv-hold"></div>
             }
           </div>
-
-          <p class="cv-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="cv-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .cv-gallery { --ui-gap: var(--space-6); }
-    .cv-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .cv-meta { display: grid; gap: var(--space-0-5); }
-    .cv-title { margin: 0; font-size: var(--text-lg); }
     .cv-demo { min-width: 0; }
     .cv-hold { min-height: 260px; }
-    .cv-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .cv-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseCardBlocksScreen {

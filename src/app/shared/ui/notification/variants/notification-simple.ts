@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import type { NotificationTone } from '../notification-model';
+import type { NotificationTone } from '../../../../core/notification-model';
 import { NotificationToastComponent } from '../notification-toast';
 
 /** The smallest notification: a tone icon, a short sentence and a close button. */

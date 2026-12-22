@@ -49,7 +49,7 @@ let nextFeedbackId = 1;
               [value]="other()"
               (input)="other.set($any($event.target).value)"
             ></textarea>
-            <span class="fd-count" aria-live="polite">{{ other().length }} / {{ max }}</span>
+            <span class="tabular-nums fd-count" aria-live="polite">{{ other().length }} / {{ max }}</span>
           </app-form-field>
         </app-modal-form>
       }
@@ -63,7 +63,7 @@ let nextFeedbackId = 1;
     .fd-legend { padding: 0; margin-bottom: var(--space-1); font-size: var(--text-sm); font-weight: 600; }
     .fd-error { margin: 0; color: var(--bad); font-size: var(--text-sm); }
     .fd-other { width: 100%; min-height: 6rem; resize: vertical; font: inherit; }
-    .fd-count { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); text-align: end; font-variant-numeric: tabular-nums; }
+    .fd-count { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); text-align: end; }
   `,
 })
 export class AiFeedbackDialogComponent {

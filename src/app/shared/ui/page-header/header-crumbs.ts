@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { SfBreadcrumbComponent, type SfBreadcrumbItem } from '../../sf/sf-breadcrumb/sf-breadcrumb';
 import type { BreadcrumbItem } from '../breadcrumb/breadcrumb';
 
@@ -32,12 +32,10 @@ export class HeaderCrumbsComponent {
   readonly homeRoute = input('/');
 
   protected readonly label = computed(() => {
-    localeSignal();
     return t('headerCrumbs');
   });
 
   protected readonly sfItems = computed<SfBreadcrumbItem[]>(() => {
-    localeSignal();
     const trail: SfBreadcrumbItem[] = this.items().map((item, index) => ({
       id: `crumb-${index}`,
       text: item.label,

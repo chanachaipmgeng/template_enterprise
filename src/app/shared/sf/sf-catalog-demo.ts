@@ -9,7 +9,7 @@ export interface SfCatalogToggleSource {
   options(): Record<string, unknown>;
 }
 
-export function catalogHasToggle(ctx: SfCatalogToggleSource | null, id: string): boolean {
+function catalogHasToggle(ctx: SfCatalogToggleSource | null, id: string): boolean {
   return Boolean(ctx?.entry()?.toggles.some((toggle) => toggle.id === id));
 }
 

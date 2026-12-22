@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import type { NotificationGlyphName, NotificationTone } from './notification-model';
+import type { NotificationGlyphName, NotificationTone } from '../../../core/notification-model';
 
 const PATHS: Readonly<Record<NotificationGlyphName, string>> = {
   bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8 M13.7 20a2 2 0 0 1-3.4 0',

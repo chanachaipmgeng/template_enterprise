@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type SkeletonModel } from '@syncfusion/ej2-angular-notifications';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfSkeletonComponent } from './sf-skeleton';
 
 @Component({

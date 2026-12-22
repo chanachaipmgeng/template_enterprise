@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
+import { copyText } from '../../../../core/clipboard';
 import { localeSignal, t } from '../../../../core/i18n';
 import { ShellNotice } from '../../../../core/shell-notice';
-import { copyText } from '../../ai-chat/chat-actions';
 import { CardMediaComponent } from '../../content-card/card-media';
 import { headingLevel } from '../../content-card/card-model';
 import { ListGlyphComponent } from '../../list/list-glyph';

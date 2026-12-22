@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfDropdownTreeComponent, type SfDropdownTreeOptions } from './sf-dropdown-tree';
 
@@ -45,7 +45,7 @@ const NODES = [
             (valueChange)="value.set($event)"
           />
         </div>
-        <p class="fine">ค่า: {{ value().join(', ') || 'ยังไม่เลือก' }}</p>
+        <p class="ui-note fine">ค่า: {{ value().join(', ') || 'ยังไม่เลือก' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เลือกโหนดเดียว">
         <div class="field">
@@ -93,9 +93,7 @@ const NODES = [
     </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 360px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field { max-width: 360px; }  `,
 })
 export class SfDropdownTreeCatalogDemo {
   protected readonly nodes = NODES;

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfRadioGroupComponent, SfRadioGroupOptions, SfRadioItem } from './sf-radio';
 
@@ -23,7 +23,7 @@ const ITEMS: readonly SfRadioItem[] = [
           [options]="options()"
           (valueChange)="value.set($event)"
         />
-        <p class="fine">สถานะ: {{ value() }}</p>
+        <p class="ui-note fine">สถานะ: {{ value() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="แนวนอน">
         <app-sf-radio-group
@@ -48,9 +48,7 @@ const ITEMS: readonly SfRadioItem[] = [
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class SfRadioDemo {
   protected readonly options = sfCatalogOptions<SfRadioGroupOptions>();

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type RangeModel } from '@syncfusion/ej2-angular-lineargauge';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_LINEAR_GAUGE_EXPORT_PROVIDERS,

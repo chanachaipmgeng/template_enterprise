@@ -15,14 +15,11 @@ import {
   type GridRole,
   type GridTicket,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface GridCase {
-  id: string;
-  title: string;
-  description: string;
+interface GridCase extends ShowcaseCase {
   /** Height held while the block waits to scroll into view. */
   hold: number;
-  snippet: string;
 }
 
 const CASES: readonly GridCase[] = [
@@ -169,7 +166,7 @@ const GROUPS: GridPermissionGroup[] = [
 @Component({
   selector: 'app-showcase-grid-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     GridLeadsComponent,
     GridTicketsComponent,
     GridInvoicesComponent,
@@ -185,12 +182,7 @@ const GROUPS: GridPermissionGroup[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="gb-case" [attr.aria-labelledby]="'gb-' + c.id">
-          <div class="gb-meta">
-            <h3 class="gb-title" [id]="'gb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="eventLog()[c.id]">
           <div class="gb-demo">
             <!-- A block is drawn when it scrolls into view, so its row entrance and count-up are seen. -->
             @defer (on viewport) {
@@ -240,28 +232,14 @@ const GROUPS: GridPermissionGroup[] = [
               <div class="gb-hold" [style.min-height.px]="c.hold"></div>
             }
           </div>
-
-          <p class="gb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ eventLog()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="gb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .gb-gallery { --ui-gap: var(--space-6); }
-    .gb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .gb-meta { display: grid; gap: var(--space-0-5); }
-    .gb-title { margin: 0; font-size: var(--text-lg); }
     .gb-demo { min-width: 0; }
-    .gb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .gb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseGridBlocksScreen {

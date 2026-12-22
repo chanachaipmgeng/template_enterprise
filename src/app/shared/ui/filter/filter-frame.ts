@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 /**
  * Frame for a filter panel: a glass card with a header (title, optional subtitle, selected count, tools, close),
@@ -22,7 +22,7 @@ import { localeSignal, t } from '../../../core/i18n';
           <h2 class="fr-title">
             {{ title() }}
             @if (count() > 0) {
-              <span class="fr-count" [attr.aria-label]="count() + ' ' + copy().active">{{ count() }}</span>
+              <span class="tabular-nums fr-count" [attr.aria-label]="count() + ' ' + copy().active">{{ count() }}</span>
             }
           </h2>
           @if (subtitle()) {
@@ -65,7 +65,6 @@ import { localeSignal, t } from '../../../core/i18n';
       font-weight: 700;
       line-height: 22px;
       text-align: center;
-      font-variant-numeric: tabular-nums;
     }
     .fr-tools { display: inline-flex; flex: none; align-items: center; gap: var(--space-1); }
     .fr-close {
@@ -100,7 +99,6 @@ export class FilterFrameComponent {
   readonly closed = output<void>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { close: t('filterClose'), active: t('filterActive') };
   });
 }

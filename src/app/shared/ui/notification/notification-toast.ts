@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { NotificationGlyphComponent, TONE_GLYPH } from './notification-glyph';
-import type { NotificationGlyphName, NotificationTone } from './notification-model';
+import type { NotificationGlyphName, NotificationTone } from '../../../core/notification-model';
 
 /**
  * Inline notification card, shown in the page flow. The global toast of the shell is separate.
@@ -115,7 +115,6 @@ export class NotificationToastComponent {
 
   protected readonly glyph = computed(() => TONE_GLYPH[this.tone()]);
   protected readonly copy = computed(() => {
-    localeSignal();
     return { close: t('notifClose') };
   });
 }

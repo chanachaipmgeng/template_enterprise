@@ -1,3 +1,5 @@
+import { sameDay, startOfDay } from '../date-model';
+
 export interface CalendarPerson {
   id: string;
   name: string;
@@ -44,14 +46,7 @@ export interface CalendarMonthGroup<T> {
   items: T[];
 }
 
-export function startOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-export function sameDay(a: Date | null | undefined, b: Date | null | undefined): boolean {
-  if (!a || !b) return false;
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-}
+export { sameDay, startOfDay };
 
 /** Stable key for a day, "2026-12-22". Used to match calendar cells to items. */
 export function dayKey(date: Date): string {

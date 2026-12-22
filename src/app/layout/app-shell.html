@@ -1,0 +1,372 @@
+<a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
+<div
+  class="shell"
+  [class.is-collapsed]="navCollapsed()"
+  [class.is-folded]="navFolded()"
+  [class.is-booting]="booting()"
+  [class.is-mobile]="viewport.isMobile()"
+  [class.is-inspecting]="appearance.inspectorOpen()"
+  [attr.data-layout]="appearance.layout()"
+>
+  @if (viewport.isMobile()) {
+    <button
+      type="button"
+      class="shell-backdrop"
+      [class.is-visible]="mobileOpen()"
+      [attr.aria-label]="closeMenuLabel"
+      [attr.aria-hidden]="mobileOpen() ? null : 'true'"
+      [attr.tabindex]="mobileOpen() ? 0 : -1"
+      (click)="mobileOpen.set(false)"
+    ></button>
+  }
+  <aside
+    class="shell-nav"
+    [class.is-open]="!viewport.isMobile() || mobileOpen()"
+    [attr.aria-hidden]="(viewport.isMobile() && !mobileOpen()) || navFolded() ? 'true' : null"
+    [attr.inert]="navFolded() ? '' : null"
+    (transitionend)="onNavTransitionEnd($event)"
+  >
+    @if (nestedMode()) {
+      <app-nested-rail
+        [groups]="nestedGroups()"
+        [activeGroupId]="activeNav().groupId"
+        [browsedGroupId]="browsedGroupId()"
+        [collapsed]="navCollapsed()"
+        [labels]="railLabels()"
+        (browse)="browseGroup($event)"
+        (lockRequested)="lockSession()"
+        (signOutRequested)="logout()"
+        (toggleRequested)="toggleNav()"
+      >
+        <span class="shell-brand__mark">{{ productMark }}</span>
+      </app-nested-rail>
+    }
+    <div
+      class="shell-nav__panel"
+      id="nest-panel"
+      [attr.inert]="nestedMode() && navCollapsed() ? '' : null"
+    >
+    <div class="shell-brand" [class.has-toggle]="showNavToggle()">
+      <span class="shell-brand__mark">{{ productMark }}</span>
+      <strong class="shell-brand__text">{{ productName }}</strong>
+      @if (showNavToggle()) {
+        <button
+          type="button"
+          class="shell-nav__toggle"
+          [attr.aria-label]="navCollapsed() ? expandMenuLabel : collapseMenuLabel"
+          [attr.aria-expanded]="!navCollapsed()"
+          [title]="(navCollapsed() ? expandMenuLabel : collapseMenuLabel) + ' ( [ / Ctrl+B )'"
+          (click)="toggleNav()"
+        >
+          <span class="e-icons e-chevron-left" aria-hidden="true"></span>
+        </button>
+      }
+    </div>
+    <nav #sideNav class="shell-nav__list" [attr.aria-label]="navMainLabel">
+      <span
+        class="shell-nav__indicator"
+        aria-hidden="true"
+        [class.is-ready]="navPill().ready"
+        [class.is-tracking]="pillTracking()"
+        [class.is-stretch]="navPill().stretch"
+        [style.transform]="'translate3d(0, ' + navPill().y + 'px, 0)'"
+        [style.height.px]="navPill().height"
+      ></span>
+      @if (nestedMode()) {
+        @for (group of browsedList(); track group.id) {
+          <p class="shell-nav__label nest-swap">{{ group.text }}</p>
+          @for (item of group.items; track item.id; let i = $index) {
+            <a
+              class="shell-nav__item nest-swap"
+              [style.--i]="i"
+              [routerLink]="item.route"
+              [queryParams]="item.queryParams"
+              [class.is-active]="activeNav().itemId === item.id"
+              [attr.aria-current]="activeNav().itemId === item.id ? 'page' : null"
+              [title]="item.text"
+            >
+              @if (item.iconCss) {
+                <span [class]="item.iconCss" aria-hidden="true"></span>
+              } @else {
+                <span class="nest-dot" aria-hidden="true"></span>
+              }
+              <span class="shell-nav__text">{{ item.text }}</span>
+            </a>
+          }
+        }
+      } @else {
+        @for (section of sections(); track section.id) {
+          <p class="shell-nav__label">{{ section.label }}</p>
+          @for (item of section.items; track item.id) {
+            <a
+              class="shell-nav__item"
+              [style.--i]="navOrder().get(item.id) ?? 0"
+              [routerLink]="item.route"
+              [queryParams]="item.queryParams"
+              [class.is-active]="isActive(item.route)"
+              [attr.aria-current]="isActive(item.route) ? 'page' : null"
+              [title]="item.text"
+              (click)="mobileOpen.set(false)"
+            >
+              <span [class]="item.iconCss" aria-hidden="true"></span>
+              <span class="shell-nav__text">{{ item.text }}</span>
+            </a>
+          }
+        }
+      }
+    </nav>
+    <div class="shell-nav__foot" [class.is-floating]="floatingMode()">
+      @if (floatingMode()) {
+        <button type="button" class="shell-foot-row" [attr.aria-expanded]="appearance.inspectorOpen()" (click)="appearance.toggleInspector()">
+          <span class="e-icons e-settings" aria-hidden="true"></span>
+          <span class="shell-foot-row__text">{{ appearanceOpenLabel }}</span>
+        </button>
+        <button type="button" class="shell-foot-row" role="switch" [attr.aria-checked]="theme.isDark()" [attr.aria-label]="toggleThemeLabel" (click)="theme.toggleTheme()">
+          <span [class]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'" aria-hidden="true"></span>
+          <span class="shell-foot-row__text">{{ copy().darkMode }}</span>
+          <span class="shell-switch" [class.is-on]="theme.isDark()" aria-hidden="true"><span class="shell-switch__knob"></span></span>
+        </button>
+        <div class="shell-usercard">
+          @if (userMenuOpen()) {
+            <div class="shell-usermenu ui-pop" role="menu" [attr.aria-label]="copy().userMenu">
+              <button type="button" role="menuitem" class="shell-usermenu__item" (click)="openAccount()">
+                <span class="e-icons e-user" aria-hidden="true"></span>{{ copy().account }}
+              </button>
+              <button type="button" role="menuitem" class="shell-usermenu__item" (click)="openFeedback()">
+                <span class="e-icons e-comment-show" aria-hidden="true"></span>{{ copy().feedback }}
+              </button>
+              <button type="button" role="menuitem" class="shell-usermenu__item" (click)="userMenuOpen.set(false); lockSession()">
+                <span class="e-icons e-lock" aria-hidden="true"></span>{{ lockLabel }}
+              </button>
+              <button type="button" role="menuitem" class="shell-usermenu__item" (click)="userMenuOpen.set(false); logout()">
+                <span class="e-icons e-export" aria-hidden="true"></span>{{ signOutLabel }}
+              </button>
+            </div>
+          }
+          <button type="button" class="shell-usercard__btn ui-press" aria-haspopup="menu" [attr.aria-expanded]="userMenuOpen()" [attr.aria-label]="copy().userMenu" (click)="userMenuOpen.update((open) => !open)">
+            <span class="shell-usercard__mark" aria-hidden="true">{{ userMark() }}</span>
+            <span class="shell-usercard__who">
+              <strong>{{ session.user()?.name }}</strong>
+              <span class="fine">{{ roleLabel() }}</span>
+            </span>
+            <span class="e-icons e-chevron-up shell-usercard__chev" aria-hidden="true"></span>
+          </button>
+        </div>
+      } @else {
+      <div class="shell-nav__who">
+        <span>{{ session.user()?.name }}</span>
+        <span class="fine">{{ roleLabel() }}</span>
+      </div>
+      @if (!nestedMode()) {
+        <app-sf-button
+          [content]="copy().account"
+          variant="outline"
+          size="small"
+          [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+          [iconCss]="navCollapsed() ? 'e-icons e-user' : ''"
+          [ariaLabel]="copy().account"
+          [title]="copy().account"
+          [stateMotion]="true"
+          (clicked)="openAccount()"
+        />
+        <app-sf-button
+          [content]="lockLabel"
+          variant="outline"
+          size="small"
+          [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+          [iconCss]="navCollapsed() ? 'e-icons e-lock' : ''"
+          [ariaLabel]="lockLabel"
+          [title]="lockLabel + ' (Ctrl+Shift+L)'"
+          (clicked)="lockSession()"
+        />
+        <app-sf-button
+          [content]="signOutLabel"
+          variant="outline"
+          size="small"
+          [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+          [iconCss]="navCollapsed() ? 'e-icons e-export' : ''"
+          [ariaLabel]="signOutLabel"
+          [title]="signOutLabel"
+          [stateMotion]="true"
+          (clicked)="logout()"
+        />
+      }
+      }
+    </div>
+    </div>
+  </aside>
+
+  @if (dockMode()) {
+    <nav
+      class="shell-dock"
+      [class.is-visible]="navFolded()"
+      [attr.aria-label]="navMainLabel"
+      [attr.aria-hidden]="navFolded() ? null : 'true'"
+      [attr.inert]="navFolded() ? null : ''"
+    >
+      <button type="button" class="shell-dock__btn shell-dock__expand" aria-expanded="false" [attr.aria-label]="expandMenuLabel" (click)="toggleNav()">
+        <span class="e-icons e-chevron-right" aria-hidden="true"></span>
+        <span class="shell-dock__tip" aria-hidden="true">{{ expandMenuLabel }} <kbd>Ctrl B</kbd></span>
+      </button>
+      <span class="shell-dock__sep" aria-hidden="true"></span>
+      @for (item of flatItems(); track item.id) {
+        <a
+          class="shell-dock__btn"
+          [routerLink]="item.route"
+          [queryParams]="item.queryParams"
+          [class.is-active]="isActive(item.route)"
+          [attr.aria-label]="item.text"
+          [attr.aria-current]="isActive(item.route) ? 'page' : null"
+        >
+          <span [class]="item.iconCss" aria-hidden="true"></span>
+          <span class="shell-dock__tip" aria-hidden="true">{{ item.text }}</span>
+        </a>
+      }
+      <span class="shell-dock__sep" aria-hidden="true"></span>
+      <button type="button" class="shell-dock__btn" [attr.aria-label]="toggleThemeLabel" (click)="theme.toggleTheme()">
+        <span [class]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'" aria-hidden="true"></span>
+        <span class="shell-dock__tip" aria-hidden="true">{{ toggleThemeLabel }}</span>
+      </button>
+      <button type="button" class="shell-dock__btn" [attr.aria-label]="lockLabel" (click)="lockSession()">
+        <span class="e-icons e-lock" aria-hidden="true"></span>
+        <span class="shell-dock__tip" aria-hidden="true">{{ lockLabel }} <kbd>Ctrl Shift L</kbd></span>
+      </button>
+      <button type="button" class="shell-dock__btn" [attr.aria-label]="signOutLabel" (click)="logout()">
+        <span class="e-icons e-export" aria-hidden="true"></span>
+        <span class="shell-dock__tip" aria-hidden="true">{{ signOutLabel }}</span>
+      </button>
+    </nav>
+  }
+
+  <div class="shell-body">
+    <header class="shell-chrome">
+      <app-sf-app-bar class="shell-appbar-host" cssClass="shell-appbar" colorMode="Inherit" motion="none">
+        @if (viewport.isMobile()) {
+          <app-sf-button
+            leading
+            variant="flat"
+            cssClass="e-round e-small e-icon-btn"
+            iconCss="e-icons e-menu"
+            [ariaLabel]="openMenuLabel"
+            [title]="openMenuLabel"
+            [stateMotion]="true"
+            (clicked)="toggleNav()"
+          />
+        }
+        <p class="shell-page"><span class="shell-page__root">{{ copy().workspace }}</span>{{ pageTitle() }}</p>
+        <button type="button" class="shell-search" [attr.aria-label]="commandLabel" (click)="paletteOpen.set(true)">
+          <span class="e-icons e-search" aria-hidden="true"></span>
+          <span>{{ commandLabel }}</span>
+          <kbd>{{ commandHint }}</kbd>
+        </button>
+        <app-notification-bell #bell trailing [count]="center.unread()" [expanded]="notifOpen()" (pressed)="toggleNotifications()" />
+        <div class="shell-user" [attr.title]="session.user()?.name">
+          <span class="shell-user__mark" aria-hidden="true">{{ userMark() }}</span>
+          <span class="shell-user__name">{{ session.user()?.name }}</span>
+        </div>
+        <app-sf-button
+          trailing
+          variant="flat"
+          cssClass="e-round e-small e-icon-btn"
+          iconCss="e-icons e-highlight"
+          [ariaLabel]="cycleTemplateLabel + ': ' + theme.template()"
+          [title]="cycleTemplateLabel"
+          [stateMotion]="true"
+          (clicked)="theme.cycleTemplate()"
+        />
+        <app-sf-button
+          trailing
+          variant="flat"
+          cssClass="e-round e-small e-icon-btn"
+          iconCss="e-icons e-settings"
+          [ariaLabel]="appearanceOpenLabel"
+          [title]="appearanceOpenLabel"
+          [stateMotion]="true"
+          (clicked)="appearance.toggleInspector()"
+        />
+        @if (!floatingMode()) {
+          <app-sf-button
+            trailing
+            variant="flat"
+            cssClass="e-round e-small e-icon-btn"
+            [iconCss]="theme.isDark() ? 'e-icons e-brightness' : 'e-icons e-circle-info'"
+            [ariaLabel]="toggleThemeLabel"
+            [title]="toggleThemeLabel"
+            [stateMotion]="true"
+            (clicked)="theme.toggleTheme()"
+          />
+        }
+      </app-sf-app-bar>
+      <nav #topNav class="shell-topnav" [attr.aria-label]="navMainLabel" [attr.aria-hidden]="appearance.layout() === 'top' ? null : 'true'">
+        <span
+          class="shell-topnav__indicator"
+          aria-hidden="true"
+          [class.is-ready]="topPill().ready"
+          [class.is-tracking]="pillTracking()"
+          [class.is-stretch]="topPill().stretch"
+          [style.transform]="'translate3d(' + topPill().x + 'px, ' + topPill().y + 'px, 0)'"
+          [style.width.px]="topPill().width"
+          [style.height.px]="topPill().height"
+        ></span>
+        @for (item of flatItems(); track item.id) {
+          <a
+            [routerLink]="item.route"
+            [queryParams]="item.queryParams"
+            [class.is-active]="isActive(item.route)"
+            [attr.aria-current]="isActive(item.route) ? 'page' : null"
+          >
+            <span [class]="item.iconCss" aria-hidden="true"></span>
+            <span>{{ item.text }}</span>
+          </a>
+        }
+      </nav>
+    </header>
+    <main
+      id="shell-main"
+      class="shell-main"
+      tabindex="-1"
+      [class.route-swap]="!supportsViewTransition && routeTick() % 2 === 0"
+      [class.route-swap-alt]="!supportsViewTransition && routeTick() % 2 === 1"
+    >
+      <router-outlet />
+    </main>
+  </div>
+</div>
+<app-command-palette [open]="paletteOpen()" (closed)="paletteOpen.set(false)" />
+@if (notifOpen()) {
+  <button type="button" class="notif-backdrop" tabindex="-1" aria-hidden="true" (click)="closeNotifications(false)"></button>
+  <div class="notif-pop">
+    <app-notification-panel-tabs
+      [items]="center.items()"
+      footer=""
+      (opened)="center.markRead($event.id)"
+      (action)="onNoticeAction($event)"
+      (markAll)="center.markAll()"
+      (closed)="closeNotifications()"
+    />
+  </div>
+}
+@if (inspectorMounted()) {
+  <button
+    type="button"
+    class="appearance-backdrop"
+    [class.is-open]="appearance.inspectorOpen()"
+    [attr.aria-label]="closeLabel"
+    [attr.tabindex]="appearance.inspectorOpen() ? 0 : -1"
+    (click)="appearance.toggleInspector(false)"
+  ></button>
+  <div
+    class="appearance-dock"
+    role="complementary"
+    [class.is-open]="appearance.inspectorOpen()"
+    [attr.aria-label]="appearanceOpenLabel"
+    [attr.aria-hidden]="appearance.inspectorOpen() ? null : 'true'"
+    [attr.inert]="appearance.inspectorOpen() ? null : ''"
+  >
+    <app-appearance-panel group="shell" />
+  </div>
+}
+<app-modal-account [(open)]="accountOpen" (lockRequested)="lockSession()" (signOutRequested)="logout()" />
+<app-modal-feedback [(open)]="feedbackOpen" (saved)="onFeedbackSaved()" />
+<app-confirm-host />
+<ejs-toast #toast position="toastPosition" [showCloseButton]="true" />

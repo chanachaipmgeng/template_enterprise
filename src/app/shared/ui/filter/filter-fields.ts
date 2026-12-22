@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import {
   moveRange,
   percentOf,
@@ -32,7 +32,7 @@ let nextUid = 0;
         @switch (def.kind) {
           @case ('select') {
             <div class="ff-field">
-              <label class="ff-label" [class.ff-hidden]="def.hideLabel" [for]="fid(def)">{{ def.label }}</label>
+              <label class="ff-label" [class.ui-visually-hidden]="def.hideLabel" [for]="fid(def)">{{ def.label }}</label>
               <select class="e-input ff-select" [id]="fid(def)" (change)="onSelect(def, $event)">
                 <option value="" [selected]="!text(def)">{{ def.placeholder || copy().pick }}</option>
                 @for (opt of def.options; track opt.id) {
@@ -43,13 +43,13 @@ let nextUid = 0;
           }
           @case ('date') {
             <div class="ff-field">
-              <label class="ff-label" [class.ff-hidden]="def.hideLabel" [for]="fid(def)">{{ def.label }}</label>
+              <label class="ff-label" [class.ui-visually-hidden]="def.hideLabel" [for]="fid(def)">{{ def.label }}</label>
               <input type="date" class="e-input ff-input" [id]="fid(def)" [value]="text(def)" (change)="onText(def, $event)" />
             </div>
           }
           @case ('search') {
             <div class="ff-field">
-              <label class="ff-label" [class.ff-hidden]="def.hideLabel" [for]="fid(def)">{{ def.label }}</label>
+              <label class="ff-label" [class.ui-visually-hidden]="def.hideLabel" [for]="fid(def)">{{ def.label }}</label>
               <div class="ff-search">
                 <svg class="ff-search-ico" viewBox="0 0 20 20" aria-hidden="true">
                   <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7" />
@@ -68,7 +68,7 @@ let nextUid = 0;
           }
           @case ('tags') {
             <fieldset class="ff-group">
-              <legend class="ff-label" [class.ff-hidden]="def.hideLabel">{{ def.label }}</legend>
+              <legend class="ff-label" [class.ui-visually-hidden]="def.hideLabel">{{ def.label }}</legend>
               <div class="ff-tags">
                 @for (opt of def.options; track opt.id) {
                   <button
@@ -86,14 +86,14 @@ let nextUid = 0;
           }
           @case ('checks') {
             <fieldset class="ff-group">
-              <legend class="ff-label" [class.ff-hidden]="def.hideLabel">{{ def.label }}</legend>
+              <legend class="ff-label" [class.ui-visually-hidden]="def.hideLabel">{{ def.label }}</legend>
               <div class="ff-list">
                 @for (opt of def.options; track opt.id) {
                   <label class="ff-choice">
                     <input type="checkbox" [checked]="list(def).includes(opt.id)" (change)="toggle(def, opt)" />
                     <span class="ff-choice-text">{{ opt.label }}</span>
                     @if (opt.count !== undefined) {
-                      <span class="ff-count">{{ opt.count }}</span>
+                      <span class="tabular-nums ff-count">{{ opt.count }}</span>
                     }
                   </label>
                 }
@@ -102,14 +102,14 @@ let nextUid = 0;
           }
           @case ('radio') {
             <fieldset class="ff-group">
-              <legend class="ff-label" [class.ff-hidden]="def.hideLabel">{{ def.label }}</legend>
+              <legend class="ff-label" [class.ui-visually-hidden]="def.hideLabel">{{ def.label }}</legend>
               <div class="ff-list">
                 @for (opt of def.options; track opt.id) {
                   <label class="ff-choice">
                     <input type="radio" [name]="fid(def)" [value]="opt.id" [checked]="opt.id === text(def)" (change)="pick(def, opt.id)" />
                     <span class="ff-choice-text">{{ opt.label }}</span>
                     @if (opt.count !== undefined) {
-                      <span class="ff-count">{{ opt.count }}</span>
+                      <span class="tabular-nums ff-count">{{ opt.count }}</span>
                     }
                   </label>
                 }
@@ -119,7 +119,7 @@ let nextUid = 0;
           @case ('switch') {
             <div class="ff-field ff-switch-row">
               <span class="ff-switch-text">
-                <span class="ff-label" [id]="fid(def) + '-l'" [class.ff-hidden]="def.hideLabel">{{ def.label }}</span>
+                <span class="ff-label" [id]="fid(def) + '-l'" [class.ui-visually-hidden]="def.hideLabel">{{ def.label }}</span>
                 @if (def.description) {
                   <span class="ff-desc">{{ def.description }}</span>
                 }
@@ -141,7 +141,7 @@ let nextUid = 0;
             <div class="ff-field">
               <div class="ff-range-head">
                 <span class="ff-label" [id]="fid(def) + '-l'">{{ def.label }}</span>
-                <output class="ff-out">{{ rangeText(def) }}</output>
+                <output class="tabular-nums ff-out">{{ rangeText(def) }}</output>
               </div>
               <div class="ff-range" [class.is-dual]="def.dual">
                 <span class="ff-track" aria-hidden="true"></span>
@@ -194,7 +194,6 @@ let nextUid = 0;
     .ff { display: grid; gap: var(--space-3); }
     .ff-field, .ff-group { display: grid; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
     .ff-label { color: var(--ink); font-size: var(--text-sm); font-weight: 600; }
-    .ff-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .ff-select, .ff-input { width: 100%; min-width: 0; }
     .ff-search { position: relative; }
     .ff-search-ico { position: absolute; top: 50%; inset-inline-start: var(--space-2); width: 16px; height: 16px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
@@ -218,7 +217,7 @@ let nextUid = 0;
     .ff-choice input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--primary-bright); }
     .ff-choice input:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
     .ff-choice-text { flex: 1 1 auto; min-width: 0; }
-    .ff-count { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .ff-count { color: var(--muted); font-size: var(--text-xs); }
     .ff-switch-row { grid-auto-flow: column; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
     .ff-switch-text { display: grid; gap: var(--space-0-5); }
     .ff-desc { color: var(--muted); font-size: var(--text-xs); }
@@ -237,7 +236,7 @@ let nextUid = 0;
     .ff-knob { position: absolute; top: 2px; inset-inline-start: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform var(--ui-dur) var(--ui-ease); }
     .ff-switch.is-on .ff-knob { background: var(--on-primary); transform: translateX(18px); }
     .ff-range-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
-    .ff-out { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .ff-out { color: var(--muted); font-size: var(--text-xs); }
     .ff-range { position: relative; height: 24px; }
     .ff-track, .ff-fill { position: absolute; top: 50%; height: 4px; border-radius: var(--radius-pill); transform: translateY(-50%); }
     .ff-track { inset-inline: 0; background: var(--surface-track); box-shadow: inset 0 0 0 1px var(--border-glass); }
@@ -291,7 +290,6 @@ export class FilterFieldsComponent {
   private readonly uid = `ff${nextUid++}`;
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { pick: t('filterPick') };
   });
 

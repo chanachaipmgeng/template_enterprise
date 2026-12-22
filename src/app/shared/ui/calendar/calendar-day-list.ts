@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { CountUpDirective } from '../../motion/count-up';
 
 /**
@@ -60,7 +60,6 @@ export class CalendarDayListComponent {
   readonly emptyText = input('');
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { items: t('calItems'), empty: t('calNoItems') };
   });
 }

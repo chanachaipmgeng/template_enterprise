@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfBadgeComponent } from '../../../sf/sf-badge/sf-badge';
 import { SfGridColumn, SfGridComponent, listGridOptions } from '../../../sf/sf-grid/sf-grid';
 import type { BadgeTone } from '../../badge';
@@ -26,7 +26,7 @@ const SCORE_BADGE: Record<GridScoreTone, BadgeTone> = { good: 'success', warn: '
     </app-grid-block>
 
     <ng-template #rankCell let-row>
-      <span class="gs-rank" [class.is-top]="row.rank === 1" [attr.aria-label]="row.rank">{{ row.rank }}</span>
+      <span class="tabular-nums gs-rank" [class.is-top]="row.rank === 1" [attr.aria-label]="row.rank">{{ row.rank }}</span>
     </ng-template>
     <ng-template #nameCell let-row>
       <span class="gs-name">
@@ -36,8 +36,8 @@ const SCORE_BADGE: Record<GridScoreTone, BadgeTone> = { good: 'success', warn: '
         }
       </span>
     </ng-template>
-    <ng-template #revenueCell let-row><span class="gs-money">{{ money(row.revenue) }}</span></ng-template>
-    <ng-template #winCell let-row><span class="gs-money">{{ row.winRate }}%</span></ng-template>
+    <ng-template #revenueCell let-row><span class="tabular-nums gs-money">{{ money(row.revenue) }}</span></ng-template>
+    <ng-template #winCell let-row><span class="tabular-nums gs-money">{{ row.winRate }}%</span></ng-template>
     <ng-template #scoreCell let-row>
       <app-sf-badge [text]="'' + row.score" [tone]="badgeTone(row.score)" [pill]="true" motion="none" />
     </ng-template>
@@ -45,7 +45,7 @@ const SCORE_BADGE: Record<GridScoreTone, BadgeTone> = { good: 'success', warn: '
   styles: `
     :host { display: block; min-width: 0; }
     .gs-name { display: inline-flex; align-items: center; gap: var(--space-2); }
-    .gs-money { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .gs-money { font-weight: 600; }
     .gs-rank {
       display: inline-flex;
       align-items: center;
@@ -56,7 +56,6 @@ const SCORE_BADGE: Record<GridScoreTone, BadgeTone> = { good: 'success', warn: '
       background: color-mix(in srgb, var(--muted) 16%, transparent);
       color: var(--muted);
       font-size: var(--text-sm);
-      font-variant-numeric: tabular-nums;
       font-weight: 700;
     }
     .gs-rank.is-top {
@@ -82,12 +81,10 @@ export class GridSalesPerformanceComponent {
   });
 
   protected readonly topLabel = computed(() => {
-    localeSignal();
     return t('gridTopRep');
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       { field: 'rank', headerText: t('gridRepRank'), width: 90 },
       { field: 'name', headerText: t('gridRepName'), width: 240 },

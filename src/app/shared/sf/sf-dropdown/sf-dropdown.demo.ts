@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SF_DROPDOWN_VIRTUAL_PROVIDERS, SfDropdownComponent, type SfDropdownOptions } from './sf-dropdown';
 
@@ -51,7 +51,7 @@ const VIRTUAL_STATUSES: StatusRow[] = Array.from({ length: 80 }, (_, index) => {
             (valueChange)="value.set($event)"
           />
         </div>
-        <p class="fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
+        <p class="ui-note fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="กรองแบบมีคำ · เส้นขอบ">
         <div class="field">
@@ -98,9 +98,7 @@ const VIRTUAL_STATUSES: StatusRow[] = Array.from({ length: 80 }, (_, index) => {
   styles: `
     .field { max-width: 360px; }
     .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-    .row .field { flex: 1 1 200px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .row .field { flex: 1 1 200px; }  `,
 })
 export class SfDropdownCatalogDemo {
   protected readonly fields = { text: 'text', value: 'id', groupBy: 'group', disabled: 'disabled' };

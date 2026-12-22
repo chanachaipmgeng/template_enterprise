@@ -1,3 +1,6 @@
+import { escapeXml } from '../../../core/escape';
+import { hashString } from '../../../core/hash';
+
 /** Largest image the design dialog accepts, in bytes (5 MB). */
 export const AI_IMAGE_LIMIT = 5 * 1024 * 1024;
 
@@ -15,20 +18,6 @@ export function checkImage(file: { name: string; type: string; size: number }, l
   const typeOk = file.type ? IMAGE_TYPES.includes(file.type) : IMAGE_EXTENSIONS.some((ext) => name.endsWith(ext));
   if (!typeOk) return 'type';
   return file.size > limit ? 'size' : null;
-}
-
-/** A small stable number for a string (FNV-1a), used to pick colors and link names without a random source. */
-export function hashString(text: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    hash ^= text.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return hash >>> 0;
-}
-
-export function escapeXml(text: string): string {
-  return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 }
 
 export interface DesignInput {

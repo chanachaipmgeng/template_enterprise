@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfListBoxComponent, type SfListBoxOptions } from './sf-list-box';
 
@@ -38,7 +38,7 @@ const CHOSEN = [
             (targetValueChange)="targetValue.set($event)"
           />
         </div>
-        <p class="fine">ซ้าย: {{ value().join(', ') || '—' }} · ขวา: {{ targetValue().join(', ') || '—' }}</p>
+        <p class="ui-note fine">ซ้าย: {{ value().join(', ') || '—' }} · ขวา: {{ targetValue().join(', ') || '—' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เลือกเดียว">
         <div class="field">
@@ -80,9 +80,7 @@ const CHOSEN = [
   `,
   styles: `
     .wide { max-width: 640px; }
-    .field { max-width: 360px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field { max-width: 360px; }  `,
 })
 export class SfListBoxCatalogDemo {
   protected readonly available = AVAILABLE.map((row) => ({ ...row }));

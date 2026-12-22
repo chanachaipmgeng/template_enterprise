@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 
@@ -52,7 +52,6 @@ export class ErrorStateComponent {
   readonly description = input('');
   readonly retry = output<void>();
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('errorTitle'), retry: t('retry') };
   });
 }

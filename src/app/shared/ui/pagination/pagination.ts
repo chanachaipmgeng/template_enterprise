@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, model } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { LiquidIndicatorDirective } from '../../motion/liquid-indicator.directive';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfDropdownComponent } from '../../sf/sf-dropdown/sf-dropdown';
@@ -108,7 +108,7 @@ export type PaginationShape = 'rounded' | 'square';
 
     .pg-page {
       position: relative;
-      z-index: 1;
+      z-index: var(--z-base);
       display: grid;
       place-items: center;
       min-width: 36px;
@@ -182,7 +182,6 @@ export class PaginationComponent {
   });
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       label: t('paginationLabel'),
       prev: t('paginationPrev'),

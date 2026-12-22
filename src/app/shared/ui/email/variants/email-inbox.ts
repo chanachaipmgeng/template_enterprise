@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, model, output, signal } from '@angular/core';
 import { ConfirmService } from '../../../../core/confirm.service';
+import { escapeHtml } from '../../../../core/escape';
 import { localeSignal, t } from '../../../../core/i18n';
 import { ShellNotice } from '../../../../core/shell-notice';
 import { SfButtonComponent } from '../../../sf/sf-button/sf-button';
@@ -11,7 +12,6 @@ import { formatRelativeTime } from '../../relative-time';
 import {
   EMAIL_FOLDERS,
   draftToMessage,
-  escapeHtml,
   folderCount,
   forwardSubject,
   messagesIn,
@@ -53,7 +53,7 @@ const FOLDER_GLYPH: Record<EmailFolder, ListGlyphName> = {
           @for (key of folders; track key) {
             <button
               type="button"
-              class="ei-folder ui-motion ui-press"
+              class="ui-focus ei-folder ui-motion ui-press"
               [class.is-active]="key === folder()"
               [attr.aria-current]="key === folder() ? 'page' : null"
               (click)="selectFolder(key)"
@@ -147,16 +147,16 @@ const FOLDER_GLYPH: Record<EmailFolder, ListGlyphName> = {
                 <h3 class="ei-read-subject">{{ m.subject }}</h3>
                 <div class="ei-tools" role="toolbar" [attr.aria-label]="m.subject">
                   @if (canReply(m)) {
-                    <button type="button" class="ei-tool ui-motion ui-press" (click)="focusReply()">
+                    <button type="button" class="ui-focus ei-tool ui-motion ui-press" (click)="focusReply()">
                       <app-list-glyph name="reply" />{{ copy().reply }}
                     </button>
                   }
-                  <button type="button" class="ei-tool ui-motion ui-press" (click)="forward(m)">
+                  <button type="button" class="ui-focus ei-tool ui-motion ui-press" (click)="forward(m)">
                     <app-list-glyph name="forward" />{{ copy().forward }}
                   </button>
                   <button
                     type="button"
-                    class="ei-tool is-icon ui-motion ui-press"
+                    class="ui-focus ei-tool is-icon ui-motion ui-press"
                     [class.is-on]="m.starred"
                     [attr.aria-pressed]="m.starred"
                     [attr.aria-label]="m.starred ? copy().unstar : copy().star"
@@ -167,7 +167,7 @@ const FOLDER_GLYPH: Record<EmailFolder, ListGlyphName> = {
                   </button>
                   <button
                     type="button"
-                    class="ei-tool is-icon ui-motion ui-press"
+                    class="ui-focus ei-tool is-icon ui-motion ui-press"
                     [attr.aria-label]="copy().markUnread"
                     [attr.title]="copy().markUnread"
                     (click)="markUnread(m.id)"
@@ -176,7 +176,7 @@ const FOLDER_GLYPH: Record<EmailFolder, ListGlyphName> = {
                   </button>
                   <button
                     type="button"
-                    class="ei-tool is-icon is-danger ui-motion ui-press"
+                    class="ui-focus ei-tool is-icon is-danger ui-motion ui-press"
                     [attr.aria-label]="copy().delete"
                     [attr.title]="copy().delete"
                     (click)="remove(m)"
@@ -277,9 +277,7 @@ const FOLDER_GLYPH: Record<EmailFolder, ListGlyphName> = {
       text-align: start;
       cursor: pointer;
     }
-    .ei-folder:hover { background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .ei-folder:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .ei-folder.is-active { background: color-mix(in srgb, var(--primary-bright) 18%, transparent); font-weight: 600; }
+    .ei-folder:hover { background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .ei-folder.is-active { background: color-mix(in srgb, var(--primary-bright) 18%, transparent); font-weight: 600; }
     .ei-folder-name { flex: 1; min-width: 0; }
     .ei-badge {
       min-width: 1.5rem;
@@ -375,9 +373,7 @@ const FOLDER_GLYPH: Record<EmailFolder, ListGlyphName> = {
     }
     .ei-tool.is-icon { padding: var(--space-1-5); }
     .ei-tool:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .ei-tool.is-danger:hover { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
-    .ei-tool:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .ei-sender { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); }
+    .ei-tool.is-danger:hover { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }    .ei-sender { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); }
     .ei-sender-text { display: grid; min-width: 0; }
     .ei-email, .ei-to, .ei-date { color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
     .ei-body { display: grid; gap: var(--space-2); line-height: 1.7; }

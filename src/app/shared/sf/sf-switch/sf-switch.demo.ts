@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfSwitchComponent, SfSwitchOptions } from './sf-switch';
 
@@ -18,7 +18,7 @@ import { SfSwitchComponent, SfSwitchOptions } from './sf-switch';
           [options]="options()"
           (checkedChange)="on.set($event)"
         />
-        <p class="fine">{{ on() ? 'เปิด' : 'ปิด' }}</p>
+        <p class="ui-note fine">{{ on() ? 'เปิด' : 'ปิด' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เล็ก">
         <app-sf-switch [checked]="small()" size="small" onLabel="ใช่" offLabel="ไม่" (checkedChange)="small.set($event)" />
@@ -31,9 +31,7 @@ import { SfSwitchComponent, SfSwitchOptions } from './sf-switch';
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class SfSwitchDemo {
   protected readonly options = sfCatalogOptions<SfSwitchOptions>();

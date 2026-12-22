@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfButtonComponent } from '../../../sf/sf-button/sf-button';
 import { SfTextAreaComponent } from '../../../sf/sf-textarea/sf-textarea';
 import { RatingChoiceComponent, type RatingChoiceKind } from '../rating-choice';
@@ -89,7 +89,6 @@ export class RatingFeedbackComponent {
   protected readonly sent = signal(false);
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       overall: t('ratingOverall'),
       submit: t('ratingSubmit'),

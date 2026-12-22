@@ -1,0 +1,101 @@
+/* Cursor spotlight, travelling border beam and the accent-glow KPI panel. */
+
+.bento-spotlight-host {
+  position: relative;
+  --mx: 50%;
+  --my: 40%;
+}
+
+.bento-spotlight-host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: var(--z-raised);
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    var(--spotlight-color),
+    rgba(49, 84, 204, 0.08) 42%,
+    transparent 74%
+  );
+  transition: opacity 220ms var(--ease-crisp);
+}
+
+.bento-spotlight-host.is-spotlight-active::after {
+  opacity: 1;
+}
+
+.cosmic-border-beam {
+  position: relative;
+  isolation: isolate;
+}
+
+.cosmic-border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    transparent 215deg,
+    rgba(49, 84, 204, 0.65) 265deg,
+    rgba(168, 85, 247, 0.95) 315deg,
+    rgba(56, 189, 248, 0.75) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: var(--z-fx);
+  animation: cosmicBeamSpin 6.5s linear infinite;
+}
+
+body.e-light-mode .cosmic-border-beam::before {
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    transparent 225deg,
+    rgba(39, 70, 179, 0.45) 275deg,
+    rgba(124, 58, 237, 0.65) 325deg,
+    rgba(14, 165, 233, 0.48) 350deg,
+    transparent 360deg
+  );
+}
+
+@keyframes cosmicBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.bento-obsidian-panel {
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-glass);
+  /* Glass with a soft glow from the card's accent so it reads against the aurora. */
+  background:
+    radial-gradient(120% 95% at 100% 0%, color-mix(in srgb, var(--kpi-accent, var(--primary)) 22%, transparent), transparent 62%),
+    linear-gradient(color-mix(in srgb, var(--kpi-accent, var(--primary)) 9%, transparent), color-mix(in srgb, var(--kpi-accent, var(--primary)) 9%, transparent)),
+    linear-gradient(var(--surface-glass), var(--surface-glass));
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    border-color var(--ui-dur) var(--ui-ease),
+    box-shadow var(--ui-dur) var(--ui-ease),
+    transform var(--ui-dur) var(--ui-ease);
+}
+
+.bento-obsidian-panel:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}

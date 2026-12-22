@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { NotificationListComponent } from '../notification-list';
-import { filterItems, unreadCount, type NotificationItem } from '../notification-model';
+import { filterItems, unreadCount, type NotificationItem } from '../../../../core/notification-model';
 import { NotificationPanelComponent } from '../notification-panel';
 import { notificationState } from '../notification-state';
 
@@ -26,7 +26,7 @@ import { notificationState } from '../notification-state';
       @if (categories().length) {
         <div panelFilters class="nstr-filters">
           <label class="nstr-field">
-            <span class="nstr-hidden">{{ categoryLabel() }}</span>
+            <span class="ui-visually-hidden">{{ categoryLabel() }}</span>
             <select class="e-input" [value]="category()" (change)="onCategory($event)">
               <option value="">{{ allLabel() }}</option>
               @for (name of categories(); track name) {
@@ -42,7 +42,6 @@ import { notificationState } from '../notification-state';
   styles: `
     :host { display: block; min-width: 0; height: 100%; }
     .nstr-filters { padding: var(--space-2) var(--space-3) 0; }
-    .nstr-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   `,
 })
 export class NotificationSidebarTransactionsComponent {
@@ -63,7 +62,6 @@ export class NotificationSidebarTransactionsComponent {
   private readonly state = notificationState(() => this.items());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('notifTitle') };
   });
 

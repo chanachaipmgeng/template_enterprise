@@ -19,7 +19,7 @@ import {
   type SelectEventArgs,
 } from '@syncfusion/ej2-angular-dropdowns';
 import type { Query } from '@syncfusion/ej2-data';
-import { SfListData, applySfModel, sfFields, sfModelExtra, sfPick } from '../sf-pass';
+import { SfListData, applySfModel, sfFields, sfModelExtra, sfOption } from '../sf-options';
 
 export type SfMentionOptions = Partial<MentionModel> & {
   /** Folded into `fields.groupBy` when `options.fields` is omitted. */
@@ -93,7 +93,7 @@ export class SfMentionComponent {
 
   protected readonly view = computed(() => {
     const options = this.options();
-    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    const pick = <T>(key: string, fallback: T): T => sfOption(options, key, fallback);
     return {
       dataSource: pick('dataSource', this.data()),
       fields: sfFields(this.fields(), options, this.groupBy()),
@@ -110,7 +110,7 @@ export class SfMentionComponent {
   });
 
   protected readonly liveTarget = computed(() => {
-    const explicit = sfPick(this.options(), 'target', this.target() ?? null);
+    const explicit = sfOption(this.options(), 'target', this.target() ?? null);
     return explicit || this.discovered();
   });
 
@@ -118,7 +118,7 @@ export class SfMentionComponent {
     afterNextRender(() => this.viewReady.set(true));
     effect(() => {
       if (!this.viewReady()) return;
-      const explicit = sfPick(this.options(), 'target', this.target() ?? null);
+      const explicit = sfOption(this.options(), 'target', this.target() ?? null);
       if (explicit) {
         this.discovered.set(null);
         return;

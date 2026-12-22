@@ -1,14 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { PaginationComponent } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface PageCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly PageCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'rounded',
     title: 'การแบ่งหน้าแบบเลือกหน้าด้วยวงกลม',
@@ -29,7 +23,7 @@ const PREVIEW_ROWS = 5;
 @Component({
   selector: 'app-showcase-pagination-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PaginationComponent],
+  imports: [ShowcaseCaseComponent, PaginationComponent],
   template: `
     <div class="ui-stack pn-gallery">
       <p class="ui-lead">
@@ -38,12 +32,7 @@ const PREVIEW_ROWS = 5;
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="pn-case" [attr.aria-labelledby]="'pn-' + c.id">
-          <div class="pn-meta">
-            <h3 class="pn-title" [id]="'pn-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="pn-demo ui-panel">
             @if (c.id === 'rounded') {
               <app-pagination
@@ -71,25 +60,13 @@ const PREVIEW_ROWS = 5;
               />
             }
           </div>
-
-          <p class="pn-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="pn-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .pn-gallery { --ui-gap: var(--space-6); }
-    .pn-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .pn-meta { display: grid; gap: var(--space-0-5); }
-    .pn-title { margin: 0; font-size: var(--text-lg); }
     .pn-demo { display: grid; gap: var(--space-4); padding: var(--space-4); min-width: 0; }
     .pn-rows {
       display: grid;
@@ -106,8 +83,6 @@ const PREVIEW_ROWS = 5;
       font-size: var(--text-md);
     }
     .pn-range { margin: 0; }
-    .pn-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .pn-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcasePaginationScreen {

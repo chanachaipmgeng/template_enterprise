@@ -11,7 +11,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { ListActionComponent } from '../list-action';
 import { ListFrameComponent } from '../list-frame';
 import { ListGlyphComponent } from '../list-glyph';
@@ -104,7 +104,6 @@ export class ListFieldsReorderComponent {
   private refocusing = false;
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       handle: t('listDragHandle'),
       up: t('listMoveUp'),

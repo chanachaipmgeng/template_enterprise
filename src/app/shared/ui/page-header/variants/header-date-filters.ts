@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfButtonComponent } from '../../../sf/sf-button/sf-button';
 import { SfDatepickerComponent } from '../../../sf/sf-datepicker/sf-datepicker';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
@@ -94,7 +94,6 @@ export class HeaderDateFiltersComponent {
   protected readonly fields = { text: 'label', value: 'id' };
 
   protected readonly labels = computed(() => {
-    localeSignal();
     return { start: t('headerStartDate'), end: t('headerEndDate'), range: t('headerRange') };
   });
 

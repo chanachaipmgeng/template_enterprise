@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { ListActionComponent } from '../list-action';
 import { ListCheckComponent } from '../list-check';
@@ -67,7 +67,6 @@ export class ListInboxComponent {
   readonly opened = output<ListMail>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { select: t('listSelectRow'), star: t('listStar') };
   });
 

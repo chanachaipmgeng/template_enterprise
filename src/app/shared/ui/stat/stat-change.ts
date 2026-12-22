@@ -10,7 +10,7 @@ import { changeTone, formatChange, type StatChange } from './stat-model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (change(); as value) {
-      <span class="sch ui-pop" [attr.data-tone]="tone()" [attr.data-direction]="value.direction" [attr.data-variant]="variant()">
+      <span class="tabular-nums sch ui-pop" [attr.data-tone]="tone()" [attr.data-direction]="value.direction" [attr.data-variant]="variant()">
         <svg class="sch-arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 2 10.5 9h-9z" /></svg>
         {{ text() }}
       </span>
@@ -26,7 +26,6 @@ import { changeTone, formatChange, type StatChange } from './stat-model';
       color: var(--sch-tone);
       font-size: var(--text-sm);
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .sch[data-variant='pill'] {

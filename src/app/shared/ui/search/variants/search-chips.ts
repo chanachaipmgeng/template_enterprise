@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal, viewChild } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfChip, SfChipsComponent } from '../../../sf/sf-chips/sf-chips';
 import { SearchPopupComponent } from '../search-popup';
 import { SEARCH_ALL_CHIP, filterSearch, type SearchItem } from '../search-model';
@@ -51,7 +51,6 @@ export class SearchChipsComponent {
   protected readonly chip = signal(SEARCH_ALL_CHIP);
   protected readonly selection = computed(() => [this.chip()]);
   protected readonly chipList = computed<SfChip[]>(() => {
-    localeSignal();
     return [{ value: SEARCH_ALL_CHIP, text: t('searchAll') }, ...this.chips().map((chip) => ({ value: chip.value, text: chip.text }))];
   });
   protected readonly results = computed(() => {

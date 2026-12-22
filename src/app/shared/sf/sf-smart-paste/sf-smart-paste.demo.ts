@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfAiMockService } from '../sf-ai-mock/sf-ai-mock';
 import { SfSmartPasteComponent, type SfSmartPasteField, type SfSmartPasteOptions } from './sf-smart-paste';
 

@@ -2,7 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, effect, input, out
 import { SpeechToTextComponent, SpeechToTextModule } from '@syncfusion/ej2-angular-inputs';
 import type { SpeechToTextModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export interface SfSpeechTranscript {
   text: string;
@@ -90,7 +90,7 @@ export class SfSpeechToTextComponent {
   }
 
   protected pick<K extends keyof SpeechToTextModel>(key: K, fallback: SpeechToTextModel[K]): SpeechToTextModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onStart(): void {

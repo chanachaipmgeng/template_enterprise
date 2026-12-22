@@ -15,7 +15,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { SfTextboxComponent } from '../../sf/sf-textbox/sf-textbox';
 import { PersonAvatarComponent } from '../person-avatar/person-avatar';
 import { groupSearch, highlightParts, type SearchItem, type TextPart } from './search-model';
@@ -127,20 +127,13 @@ export interface SearchPopupContext {
           }
         </div>
       }
-      <p class="sp-live" aria-live="polite">{{ liveText() }}</p>
+      <p class="sp-live ui-visually-hidden" aria-live="polite">{{ liveText() }}</p>
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .sp { position: relative; }
-    .sp-live {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-    }
+    .sp-live { margin: 0; }
   `,
 })
 export class SearchPopupComponent implements AfterViewInit {
@@ -185,15 +178,12 @@ export class SearchPopupComponent implements AfterViewInit {
   private readonly inputEl = signal<HTMLInputElement | null>(null);
 
   protected readonly defaultPlaceholder = computed(() => {
-    localeSignal();
     return t('searchPlaceholder');
   });
   protected readonly listLabel = computed(() => {
-    localeSignal();
     return t('searchResults');
   });
   protected readonly noResultText = computed(() => {
-    localeSignal();
     return t('searchNoResultTitle');
   });
 
@@ -216,7 +206,6 @@ export class SearchPopupComponent implements AfterViewInit {
   });
 
   protected readonly liveText = computed(() => {
-    localeSignal();
     if (!this.panelOpen() || !this.value().trim()) return '';
     return t('searchResultsCount').replace('{n}', String(this.flat().length));
   });

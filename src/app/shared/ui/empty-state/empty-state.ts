@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 
@@ -55,7 +55,6 @@ export class EmptyStateComponent {
   readonly action = output<void>();
   protected readonly iconClass = computed(() => `empty__icon e-icons ${this.iconCss()}`);
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('emptyTitle') };
   });
 }

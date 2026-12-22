@@ -14,7 +14,7 @@ import { parseRecipients } from './email-model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ListGlyphComponent],
   template: `
-    <div class="er" [class.is-focus]="focused()" [class.is-invalid]="!!error() || hasBad()">
+    <div class="er ui-motion" [class.is-focus]="focused()" [class.is-invalid]="!!error() || hasBad()">
       <ul class="er-chips">
         @for (address of value(); track address) {
           <li class="er-chip ui-pop" [class.is-bad]="!valid(address)">
@@ -58,7 +58,6 @@ import { parseRecipients } from './email-model';
       border-radius: var(--radius-md);
       background: var(--surface-glass);
       cursor: text;
-      transition: border-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
     }
     .er.is-focus { border-color: var(--primary-bright); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-bright) 22%, transparent); }
     .er.is-invalid { border-color: color-mix(in srgb, var(--bad) 70%, transparent); }

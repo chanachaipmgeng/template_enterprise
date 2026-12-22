@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { CountUpDirective } from '../../../motion/count-up';
 import { RatingBarsComponent, type RatingBarRow } from '../rating-bars';
 import { averageOf, breakdownOf, formatScore, totalOf } from '../rating-model';
@@ -20,7 +20,7 @@ import { RatingStarsComponent } from '../rating-stars';
       }
       <div class="rsum-body" [class.rsum-body--solo]="!showBreakdown()">
         <div class="rsum-score">
-          <span class="rsum-number" [appCountUp]="scoreText()" [countUpDuration]="900">{{ scoreText() }}</span>
+          <span class="tabular-nums rsum-number" [appCountUp]="scoreText()" [countUpDuration]="900">{{ scoreText() }}</span>
           <app-rating-stars [value]="score()" [readonly]="true" size="lg" />
           <span class="rsum-note">{{ note() }}</span>
         </div>
@@ -41,10 +41,9 @@ import { RatingStarsComponent } from '../rating-stars';
       font-size: 48px;
       font-weight: 800;
       line-height: 1;
-      font-variant-numeric: tabular-nums;
     }
     .rsum-note { color: var(--muted); font-size: var(--text-sm); }
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
       .rsum-body { grid-template-columns: 1fr; justify-items: stretch; }
       .rsum-score { justify-items: center; }
     }
@@ -67,18 +66,15 @@ export class RatingSummaryComponent {
   protected readonly peak = computed(() => Math.max(1, ...this.counts()));
 
   protected readonly heading = computed(() => {
-    localeSignal();
     return this.title() || t('ratingCustomerReviews');
   });
 
   protected readonly note = computed(() => {
-    localeSignal();
     const key = this.unit() === 'reviews' ? 'ratingBasedOnReviews' : 'ratingBasedOn';
     return t(key).replace('{n}', this.count().toLocaleString());
   });
 
   protected readonly rows = computed<RatingBarRow[]>(() => {
-    localeSignal();
     const label = t('ratingStarLevel');
     return breakdownOf(this.counts()).map((row) => ({
       label: label.replace('{n}', String(row.stars)),

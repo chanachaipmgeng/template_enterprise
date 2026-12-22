@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import type { AggregateRowModel } from '@syncfusion/ej2-angular-grids';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SF_GRID_AGGREGATE_PROVIDERS, SfGridColumn, SfGridComponent, listGridOptions } from '../../../sf/sf-grid/sf-grid';
 import { formatMoney } from '../../chart/chart-model';
 import { KpiStatCardComponent } from '../../kpi-stat/kpi-stat';
@@ -37,7 +37,7 @@ export interface GridInvoiceAction {
     </app-grid-block>
 
     <ng-template #customerCell let-row><app-grid-person [name]="row.customer" [detail]="row.email" /></ng-template>
-    <ng-template #totalCell let-row><span class="gi-money">{{ money(row.total) }}</span></ng-template>
+    <ng-template #totalCell let-row><span class="tabular-nums gi-money">{{ money(row.total) }}</span></ng-template>
     <ng-template #actionsCell let-row>
       <app-grid-row-actions [actions]="rowActions()" [subject]="row.code" (action)="act($event, row.code)" />
     </ng-template>
@@ -45,7 +45,7 @@ export interface GridInvoiceAction {
   styles: `
     :host { display: block; min-width: 0; }
     .gi-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
-    .gi-money { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .gi-money { font-weight: 600; }
   `,
 })
 export class GridInvoicesComponent {
@@ -57,7 +57,6 @@ export class GridInvoicesComponent {
   protected readonly totals = computed(() => invoiceTotals(this.rows()));
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { paid: t('gridPaid'), pending: t('gridPending'), count: t('gridInvoiceCount') };
   });
 
@@ -71,7 +70,6 @@ export class GridInvoicesComponent {
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       { field: 'code', headerText: t('gridInvCode'), width: 110, cellType: 'code' },
       { field: 'customer', headerText: t('gridInvCustomer'), width: 230 },
@@ -86,12 +84,10 @@ export class GridInvoicesComponent {
   });
 
   protected readonly aggregates = computed<AggregateRowModel[]>(() => {
-    localeSignal();
     return [{ columns: [{ type: 'Sum', field: 'total', format: 'N0', footerTemplate: `${t('gridTotalAmount')} \${Sum}` }] }];
   });
 
   protected readonly rowActions = computed<GridRowAction[]>(() => {
-    localeSignal();
     return [
       { id: 'view', label: t('gridView'), icon: 'e-icons e-eye' },
       { id: 'print', label: t('gridPrint'), icon: 'e-icons e-print' },

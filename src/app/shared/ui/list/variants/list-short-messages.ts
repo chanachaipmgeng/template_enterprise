@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { ListFrameComponent } from '../list-frame';
 import { ListMenuComponent, type ListMenuItem } from '../list-menu';
@@ -44,7 +44,6 @@ export class ListShortMessagesComponent {
   readonly picked = output<ListShortMessagePick>();
 
   protected readonly defaults = computed<ListMenuItem[]>(() => {
-    localeSignal();
     return [
       { id: 'reply', label: t('listReply'), icon: 'reply' },
       { id: 'remove', label: t('listRemove'), icon: 'trash', danger: true },

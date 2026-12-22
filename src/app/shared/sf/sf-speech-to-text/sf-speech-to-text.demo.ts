@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfSpeechToTextComponent, SfSpeechToTextOptions } from './sf-speech-to-text';
 
@@ -20,13 +20,13 @@ import { SfSpeechToTextComponent, SfSpeechToTextOptions } from './sf-speech-to-t
         >
           เบราว์เซอร์นี้ไม่รองรับการแปลงเสียงเป็นข้อความ
         </app-sf-speech-to-text>
-        <p class="fine">
+        <p class="ui-note fine">
           กำลังฟัง: {{ listening() ? 'ใช่' : 'ไม่' }}
           @if (fault()) {
             · {{ fault() }}
           }
         </p>
-        <p class="fine">ถอดความ: {{ text() || '—' }}{{ interim() ? ' …' : '' }}</p>
+        <p class="ui-note fine">ถอดความ: {{ text() || '—' }}{{ interim() ? ' …' : '' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เล็ก">
         <app-sf-speech-to-text cssClass="e-small" [showTooltip]="false">
@@ -45,9 +45,7 @@ import { SfSpeechToTextComponent, SfSpeechToTextOptions } from './sf-speech-to-t
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class SfSpeechToTextDemo {
   protected readonly options = sfCatalogOptions<SfSpeechToTextOptions>();

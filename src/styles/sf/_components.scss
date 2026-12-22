@@ -99,7 +99,7 @@
 
 .shell-appbar.e-appbar {
   overflow: visible !important;
-  z-index: 100 !important;
+  z-index: var(--z-sticky) !important;
   flex-wrap: nowrap !important;
   height: 56px;
   background: var(--appbar-bg, var(--surface-glass-strong)) !important;

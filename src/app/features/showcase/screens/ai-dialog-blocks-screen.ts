@@ -2,12 +2,10 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { ShellNotice } from '../../../core/shell-notice';
 import { SfButtonComponent } from '../../../shared/sf/sf-button/sf-button';
 import { AiDesignDialogComponent, AiFeedbackDialogComponent, AiShareDialogComponent } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface DialogCase {
+interface DialogCase extends ShowcaseCase {
   id: 'design' | 'feedback' | 'share';
-  title: string;
-  description: string;
-  snippet: string;
 }
 
 const CASES: readonly DialogCase[] = [
@@ -37,7 +35,7 @@ const CASES: readonly DialogCase[] = [
 @Component({
   selector: 'app-showcase-ai-dialog-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SfButtonComponent, AiDesignDialogComponent, AiFeedbackDialogComponent, AiShareDialogComponent],
+  imports: [ShowcaseCaseComponent, SfButtonComponent, AiDesignDialogComponent, AiFeedbackDialogComponent, AiShareDialogComponent],
   template: `
     <div class="ui-stack ad-gallery">
       <p class="ui-lead">
@@ -46,23 +44,10 @@ const CASES: readonly DialogCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="ad-case ui-panel" [attr.aria-labelledby]="'ad-' + c.id">
-          <div class="ad-meta">
-            <h3 class="ad-title" [id]="'ad-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]" [panel]="true">
           <div class="ad-actions">
             <app-sf-button content="เปิดตัวอย่าง" variant="primary" [stateMotion]="true" (clicked)="show(c.id)" />
-          </div>
-          <p class="ad-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="ad-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+          </div>        </app-showcase-case>
       }
     </div>
 
@@ -86,12 +71,7 @@ const CASES: readonly DialogCase[] = [
   styles: `
     :host { display: block; min-width: 0; }
     .ad-gallery { --ui-gap: var(--space-4); }
-    .ad-case { --panel-pad: var(--space-4); display: grid; gap: var(--space-2-5); min-width: 0; }
-    .ad-meta { display: grid; gap: var(--space-0-5); }
-    .ad-title { margin: 0; font-size: var(--text-lg); }
     .ad-actions { display: flex; }
-    .ad-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
-    .ad-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseAiDialogBlocksScreen {

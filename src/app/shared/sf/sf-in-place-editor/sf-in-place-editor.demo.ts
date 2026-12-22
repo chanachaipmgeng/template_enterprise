@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type InPlaceEditorModel, type InputType } from '@syncfusion/ej2-angular-inplace-editor';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_INPLACE_MULTISELECT_PROVIDERS,

@@ -18,12 +18,9 @@ import {
   type FilterValues,
 } from '../../../shared/ui';
 import { flattenFields, newCondition } from '../../../shared/ui/filter/filter-model';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface FilterCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
+interface FilterCase extends ShowcaseCase {
   /** Fixed height of the stage for sidebars. */
   tall?: boolean;
 }
@@ -239,7 +236,7 @@ const ACCORDION_SECTIONS: FilterSection[] = [
 @Component({
   selector: 'app-showcase-filter-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     FilterPanelBasicComponent,
     FilterPanelConditionsComponent,
     FilterPanelGroupedComponent,
@@ -257,12 +254,7 @@ const ACCORDION_SECTIONS: FilterSection[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="fb-case" [attr.aria-labelledby]="'fb-' + c.id">
-          <div class="fb-meta">
-            <h3 class="fb-title" [id]="'fb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="fb-demo" [class.is-tall]="c.tall">
             @defer (on viewport) {
               @if (hidden()[c.id]) {
@@ -351,30 +343,16 @@ const ACCORDION_SECTIONS: FilterSection[] = [
               <div class="fb-hold"></div>
             }
           </div>
-
-          <p class="fb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="fb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .fb-gallery { --ui-gap: var(--space-6); }
-    .fb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .fb-meta { display: grid; gap: var(--space-0-5); }
-    .fb-title { margin: 0; font-size: var(--text-lg); }
     .fb-demo { min-width: 0; }
     .fb-demo.is-tall { height: 620px; max-width: 400px; }
     .fb-hold { min-height: 120px; }
-    .fb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .fb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseFilterBlocksScreen {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfBadgeComponent } from '../../../sf/sf-badge/sf-badge';
 import { SF_GRID_GROUP_PROVIDERS, SfGridColumn, SfGridComponent, listGridOptions } from '../../../sf/sf-grid/sf-grid';
 import { GridBlockComponent } from '../grid-block';
@@ -82,7 +82,6 @@ export class GridPermissionsComponent {
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       { field: 'category', headerText: t('gridPermCategory'), visible: false },
       { field: 'permission', headerText: t('gridPermName'), width: 240 },

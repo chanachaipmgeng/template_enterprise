@@ -3,6 +3,7 @@ import { SfButtonGroupComponent, type SfButtonGroupItem, type SfButtonGroupValue
 import { SfCalendarComponent } from '../../../shared/sf/sf-calendar/sf-calendar';
 import { SfScheduleComponent, type SfScheduleView } from '../../../shared/sf/sf-schedule/sf-schedule';
 import { DateThaiPipe, DateTimePipe } from '../../../shared/ui/date-format';
+import { sameDay } from '../../../shared/ui/date-model';
 import { SectionCardComponent } from '../../../shared/ui/section-card/section-card';
 import { SCHEDULE_EVENTS } from '../fixtures';
 
@@ -70,7 +71,7 @@ const SCHEDULE_VIEWS: readonly SfScheduleView[] = ['Day', 'Week', 'Month'];
       align-items: start;
     }
     .day-label { margin-top: var(--space-2); }
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
       .schedule-layout { grid-template-columns: 1fr; }
     }
   `,
@@ -98,10 +99,4 @@ export class ShowcaseScheduleScreen {
   protected onView(value: SfButtonGroupValue): void {
     if (value === 'Day' || value === 'Week' || value === 'Month') this.view.set(value);
   }
-}
-
-function sameDay(left: Date, right: Date): boolean {
-  return left.getFullYear() === right.getFullYear()
-    && left.getMonth() === right.getMonth()
-    && left.getDate() === right.getDate();
 }

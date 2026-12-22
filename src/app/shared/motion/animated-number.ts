@@ -6,11 +6,7 @@ import { prefersReducedMotion } from './count-up';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<span class="anim-num tabular-nums">{{ prefix() }}{{ formatted() }}{{ suffix() }}</span>`,
-  styles: `
-    .anim-num {
-      font-variant-numeric: tabular-nums;
-    }
-  `,
+  styles: `  `,
 })
 export class AnimatedNumberComponent {
   private readonly destroyRef = inject(DestroyRef);

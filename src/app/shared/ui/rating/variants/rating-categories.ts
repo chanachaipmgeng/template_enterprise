@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { CountUpDirective } from '../../../motion/count-up';
 import { RatingBarsComponent, type RatingBarRow } from '../rating-bars';
 import { formatScore } from '../rating-model';
@@ -19,7 +19,7 @@ export interface RatingCategory {
     <section class="rcat ui-panel" [attr.aria-label]="heading()">
       <div class="rcat-score">
         <span class="rcat-label">{{ heading() }}</span>
-        <span class="rcat-number" [appCountUp]="scoreText()" [countUpDuration]="900">{{ scoreText() }}</span>
+        <span class="tabular-nums rcat-number" [appCountUp]="scoreText()" [countUpDuration]="900">{{ scoreText() }}</span>
         <app-rating-stars [value]="score()" [readonly]="true" size="md" />
         @if (reviewCount() > 0) {
           <span class="rcat-note">{{ note() }}</span>
@@ -43,10 +43,9 @@ export interface RatingCategory {
       font-size: 48px;
       font-weight: 800;
       line-height: 1;
-      font-variant-numeric: tabular-nums;
     }
     .rcat-note { color: var(--muted); font-size: var(--text-sm); }
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
       .rcat { grid-template-columns: 1fr; }
     }
   `,
@@ -61,12 +60,10 @@ export class RatingCategoriesComponent {
   protected readonly scoreText = computed(() => formatScore(this.score()));
 
   protected readonly heading = computed(() => {
-    localeSignal();
     return this.title() || t('ratingOverall');
   });
 
   protected readonly note = computed(() => {
-    localeSignal();
     return t('ratingBasedOnReviews').replace('{n}', this.reviewCount().toLocaleString());
   });
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfColorPickerComponent, SfColorPickerOptions } from './sf-color-picker';
 
@@ -22,7 +22,7 @@ const PRESETS: { [key: string]: string[] } = {
             (valueChange)="color.set($event)"
           />
           <span class="swatch" [style.background]="color()"></span>
-          <span class="fine">{{ color() }}</span>
+          <span class="tabular-nums fine">{{ color() }}</span>
         </div>
       </app-catalog-variant>
       <app-catalog-variant label="จานสีในบรรทัด">
@@ -60,7 +60,7 @@ const PRESETS: { [key: string]: string[] } = {
   styles: `
     .row { display: flex; align-items: center; gap: var(--space-3); }
     .swatch { width: 28px; height: 28px; border-radius: var(--radius-xs); border: 1px solid var(--border-glass); }
-    .fine { font-variant-numeric: tabular-nums; color: var(--muted); font-size: var(--text-sm); }
+    .fine { color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class SfColorPickerDemo {

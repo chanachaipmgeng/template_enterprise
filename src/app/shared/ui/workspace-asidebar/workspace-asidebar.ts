@@ -12,7 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { TabScrollerDirective } from '../../motion/tab-scroller.directive';
 import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
@@ -73,7 +73,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
                   <span [class]="item.icon + ' ws-subnav__icon'" aria-hidden="true"></span>
                 }
                 <span class="ws-subnav__body">
-                  <span class="ws-subnav__label">{{ itemLabel(item) }}</span>
+                  <span class="truncate ws-subnav__label">{{ itemLabel(item) }}</span>
                   @if (item.description) {
                     <span class="ws-subnav__desc">{{ item.description }}</span>
                   }
@@ -206,7 +206,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
     .ws-aside__toggle:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--ink); }
     .ws-aside__panel-body { padding: var(--space-3) var(--space-3-5) var(--space-3-5); display: flex; flex-direction: column; gap: var(--space-3); overflow: auto; }
     .ws-aside__expand-tab {
-      position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40;
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: var(--z-float);
       display: inline-flex; align-items: center; gap: var(--space-1-5); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill);
       border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
       background: var(--surface-glass-strong); color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
@@ -231,7 +231,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
     }
     .ws-subnav__icon { width: 16px; font-size: var(--text-md); text-align: center; flex: none; }
     .ws-subnav__body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-    .ws-subnav__label { font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ws-subnav__label { font-size: var(--text-sm); font-weight: 600; }
     .ws-subnav__desc { font-size: var(--text-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ws-subnav__badge {
       flex: none; font-size: var(--text-xs); font-weight: 700; padding: 1px var(--space-2); border-radius: var(--radius-pill);
@@ -347,7 +347,6 @@ export class WorkspaceAsidebarComponent {
 
   readonly mode = input<WorkspaceAsideMode>('split');
   protected readonly tx = computed(() => {
-    localeSignal();
     return {
       subnav: t('asideSubnav'),
       openPanel: t('asideOpenPanel'),

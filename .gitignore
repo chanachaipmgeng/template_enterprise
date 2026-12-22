@@ -49,3 +49,7 @@ Thumbs.db
 !.env.example
 src/app/core/syncfusion-license.generated.ts
 public/assets/themes/
+
+# Local browser-automation artefacts
+.playwright-mcp/
+critique-*.png

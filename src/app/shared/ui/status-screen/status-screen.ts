@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { PreferencesService } from '../../../core/preferences';
 import { ThemeService } from '../../../core/theme.service';
 import { environment } from '../../../../environments/environment';
@@ -240,7 +240,6 @@ export class StatusScreenComponent {
   protected readonly layout = computed(() => this.queryLayout() ?? this.defaultLayout());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       productName: t('productName'),
       language: t('language'),
@@ -253,11 +252,9 @@ export class StatusScreenComponent {
     };
   });
   protected readonly bullets = computed(() => {
-    localeSignal();
     return [t('statusBullet1'), t('statusBullet2'), t('statusBullet3'), t('statusBullet4')];
   });
   protected readonly hubNodes = computed<readonly EcosystemHubNode[]>(() => {
-    localeSignal();
     return [
       { id: 'inbox', label: t('loginNodeInbox'), sublabel: t('loginNodeInboxLead'), tone: 'primary', side: 'left' },
       { id: 'files', label: t('loginNodeFiles'), sublabel: t('loginNodeFilesLead'), tone: 'coral', side: 'left' },

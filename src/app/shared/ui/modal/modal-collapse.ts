@@ -32,10 +32,10 @@ let nextCollapseId = 1;
           @if (done()) {
             <span class="mc-done ui-pop" aria-hidden="true"><app-list-glyph name="check" /></span>
           }
-          <span class="mc-chevron" aria-hidden="true"><app-list-glyph name="down" /></span>
+          <span class="mc-chevron ui-chevron" aria-hidden="true"><app-list-glyph name="down" /></span>
         </button>
       </h3>
-      <div class="mc-panel" [id]="panelId" role="region" [attr.aria-labelledby]="buttonId" [attr.inert]="open() ? null : ''">
+      <div class="mc-panel ui-collapse" [id]="panelId" role="region" [attr.aria-labelledby]="buttonId" [attr.inert]="open() ? null : ''">
         <div class="mc-inner"><div class="mc-content"><ng-content /></div></div>
       </div>
     </section>
@@ -71,15 +71,7 @@ let nextCollapseId = 1;
       background: color-mix(in srgb, var(--good) 20%, transparent);
       color: var(--good);
     }
-    .mc-chevron { display: inline-flex; color: var(--muted); transition: transform var(--ui-dur) var(--ui-ease); }
-    .is-open .mc-chevron { transform: rotate(180deg); }
-    .mc-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows calc(var(--ui-dur) * 1.5) var(--ui-ease);
-    }
-    .is-open .mc-panel { grid-template-rows: 1fr; }
-    .mc-inner { min-height: 0; overflow: hidden; }
+    .mc-chevron { display: inline-flex; color: var(--muted); }
     .mc-content { padding: var(--space-1) var(--space-4) var(--space-4); }
   `,
 })

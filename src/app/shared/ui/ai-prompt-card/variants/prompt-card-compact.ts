@@ -45,7 +45,7 @@ let nextCompactId = 1;
             />
             <app-prompt-card-icon [glyph]="item.glyph" [tone]="item.tone" [small]="true" />
             <span class="pk-body">
-              <span class="pk-title" [id]="group + '-t-' + item.id">{{ item.title }}</span>
+              <span class="truncate pk-title" [id]="group + '-t-' + item.id">{{ item.title }}</span>
               <span class="pk-text" [id]="group + '-d-' + item.id">{{ item.text }}</span>
             </span>
             @if (selected() === item.id) {
@@ -61,7 +61,7 @@ let nextCompactId = 1;
     .pk { display: flex; align-items: center; gap: var(--space-2-5); min-width: 0; padding: var(--space-2-5) var(--space-3); cursor: pointer; }
     .pk:has(:disabled) { cursor: not-allowed; }
     .pk-body { display: grid; flex: 1 1 auto; gap: var(--space-0-5); min-width: 0; }
-    .pk-title { overflow: hidden; font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-snug); text-overflow: ellipsis; white-space: nowrap; }
+    .pk-title { font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-snug); }
     .pk-text { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: var(--text-xs); line-height: var(--leading-snug); -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; }
     .pk-tag { --tag-tone: var(--primary-bright); }
   `,

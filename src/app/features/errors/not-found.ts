@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { StatusScreenComponent } from '../../shared/ui/status-screen/status-screen';
 
@@ -22,7 +22,6 @@ export class NotFoundPage {
   private readonly location = inject(Location);
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('notFoundTitle'),
       body: t('notFoundBody'),

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { ShellNotice } from '../../core/shell-notice';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
@@ -76,7 +76,6 @@ export class ComingSoonPage {
   );
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('comingSoonTitle'),
       lead: t('comingSoonLead'),

@@ -52,17 +52,21 @@
   --radius-panel: var(--radius-xl);
   --radius-rail: var(--radius-2xl);
 
-  /* Motion */
+  /*
+   * Motion, two layers.
+   * --dur-* / --ease-* are the raw scale: they never change, so use them only for keyframes defaults and for
+   * values that must keep playing under reduced motion.
+   * --ui-* (below) is what components read: every duration and delay is multiplied by --ui-t, which reduced
+   * motion sets to 0, so nothing waits, slides or hides. Write one-off choreography as calc(520ms * var(--ui-t)).
+   */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-nordic: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-stretch: cubic-bezier(0.3, 0.7, 0.2, 1);
   --dur-instant: 90ms;
   --dur-fast: 180ms;
   --dur-base: 260ms;
   --dur-slow: 320ms;
-  --dur-deliberate: 460ms;
   /* Sylva-style motion: soft spring, back-ease reveals, long in-out slides. */
   --ease-sylva: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring-soft: cubic-bezier(0.32, 1.24, 0.5, 1);
@@ -70,15 +74,32 @@
   --ease-inout-soft: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-flow: 700ms;
   --dur-reveal: 850ms;
-  /* Shared UI motion: ui-motion / ui-lift / ui-press / ui-pop read these. Reduced motion sets --ui-dur to 0ms. */
-  --ui-dur: var(--dur-fast);
-  --ui-dur-press: var(--dur-instant);
+  /* Motion clock: 1 normally, 0 under reduced motion (see tokens/_appearance.scss). Every --ui-dur* / --ui-lag* / --ui-step* below scales with it. */
+  --ui-t: 1;
+  /* Shared UI motion: ui-motion / ui-lift / ui-press / ui-pop read these. */
+  --ui-dur: calc(var(--dur-fast) * var(--ui-t));
+  --ui-dur-press: calc(var(--dur-instant) * var(--ui-t));
   --ui-ease: var(--ease-crisp);
   /* Delay between siblings of ui-rise; each sibling sets --i to its index. */
-  --ui-step: 60ms;
-  /* Layout motion (inspector dock, panel and aside reflow, fit panes). Reduced motion sets --ui-dur-layout to 0ms. */
-  --ui-dur-layout: var(--dur-slow);
+  --ui-step: calc(60ms * var(--ui-t));
+  /* Layout motion (inspector dock, panel and aside reflow, fit panes). */
+  --ui-dur-layout: calc(var(--dur-slow) * var(--ui-t));
   --ui-ease-layout: var(--ease-sylva);
+  /* Longer choreography: shell fold slides, the liquid nav pill, the floating dock, route flows. */
+  --ui-dur-base: calc(var(--dur-base) * var(--ui-t));
+  --ui-dur-slow: calc(600ms * var(--ui-t));
+  --ui-dur-dock: calc(900ms * var(--ui-t));
+  --ui-dur-spring: calc(520ms * var(--ui-t));
+  --ui-dur-stretch: calc(220ms * var(--ui-t));
+  --ui-dur-flow: calc(var(--dur-flow) * var(--ui-t));
+  --ui-dur-reveal: calc(var(--dur-reveal) * var(--ui-t));
+  /* Start delays used when the sidebar collapses: first the rows move, then the shell follows. */
+  --ui-lag-1: calc(100ms * var(--ui-t));
+  --ui-lag-2: calc(140ms * var(--ui-t));
+  --ui-lag-3: calc(160ms * var(--ui-t));
+  /* Per-row delays in the sidebar fold (rows fade in a cascade). */
+  --ui-step-row: calc(18ms * var(--ui-t));
+  --ui-step-fold: calc(24ms * var(--ui-t));
   /* Width of the docked appearance inspector (desktop). */
   --inspector-w: 380px;
 
@@ -93,24 +114,54 @@
   --nest-btn: 44px;
   --shell-main-pad: var(--space-4);
   --shell-main-pad-mobile: var(--space-3);
-  --shell-aside-width: 300px;
   /* App chrome outside the scrolling main pane (appbar + tabs). */
   --shell-chrome-top: 96px;
+  /*
+   * Breakpoints. The only widths allowed in @media are these four (CSS cannot read var() inside @media, so write the number).
+   * Narrow side: max-width 640 / 900 / 1100 (write 1099 where it pairs with min-width: 1100). Wide side: min-width 641 / 901 / 1100 / 1281.
+   * Phone/tablet logic in TypeScript lives in ViewportService (640 and 1024). Prefer @container for component-level layout.
+   */
   --bp-sm: 640px;
   --bp-md: 900px;
   --bp-lg: 1100px;
   --bp-xl: 1280px;
   --content-max: 1280px;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
 
   /* Elevation blur */
   --blur-glass: blur(20px) saturate(165%);
   --blur-soft: blur(28px) saturate(140%);
 
-  /* Z */
-  --z-base: 1;
-  --z-sticky: 100;
+  /*
+   * Z scale. Never write a number in z-index: pick a step.
+   * Local steps (-1 to 9) only order things inside one component; global layers sit above the page, low to high.
+   */
+  --z-below: -1; /* decor behind its parent's content (login glow) */
+  --z-flat: 0; /* starts a stacking context without lifting anything */
+  --z-base: 1; /* lifts a child above a sibling background or pseudo-element */
+  --z-raised: 2; /* rings, borders and docks laid over a card or panel */
+  --z-menu: 3; /* sticky control bars and user menus inside the page */
+  --z-fx: 4; /* animated beams (motion-wrap, border beam) */
+  --z-focus: 5; /* the focused card, row or tile, so its menu opens over neighbours */
+  --z-fx-top: 9; /* sheen and progress bars above the beam (the sheen sits one step below) */
+  --z-popover: 20; /* open list menus and inline popups */
+  --z-float: 40; /* floating chat panel, aside panels */
+  --z-sticky: 100; /* app bar */
   --z-drawer: 1100;
   --z-nav: 1200;
   --z-toast: 1400;
+  --z-skip: 2000; /* skip link, above everything */
+}
+
+/*
+ * Reduced motion: data-motion='reduce' forces it, and the OS setting applies unless data-motion='full'.
+ * Zeroing the clock turns every --ui-dur*, --ui-lag* and --ui-step* token (and any calc(Nms * var(--ui-t))) into 0ms.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) {
+    --ui-t: 0;
+  }
+}
+
+html[data-motion='reduce'] {
+  --ui-t: 0;
 }

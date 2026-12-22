@@ -89,7 +89,7 @@ const DEFAULT_COMMANDS: readonly SfInlineAiCommand[] = [
     .sf-inline-ai__gap { margin: 0; font-size: var(--text-sm); color: var(--muted); }
     .sf-inline-ai__popup {
       --panel-pad: var(--space-3);
-      position: fixed; z-index: 20; width: min(360px, calc(100vw - 16px));
+      position: fixed; z-index: var(--z-popover); width: min(360px, calc(100vw - 16px));
       display: flex; flex-direction: column; gap: var(--space-2);
       box-shadow: var(--shadow-floating);
     }

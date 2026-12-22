@@ -1,0 +1,211 @@
+/* Page and catalogue route transitions, tab panel glide and the Syncfusion tab indicator. */
+
+.shell-main {
+  view-transition-name: shell-main;
+}
+
+/*
+ * Browse-and-tweak screens (`<app-page-workspace fit>`, used by /showcase and /catalog) use a wider content
+ * column, and their routed host takes the height of the pane so the menu and the preview scroll on their own.
+ * Same thresholds as workspace-asidebar; below them the page flows and scrolls as usual.
+ */
+.shell-main:has(app-page-workspace[data-fit]) {
+  --content-max: 1680px;
+}
+
+@media (min-width: 1100px) and (min-height: 560px) {
+  .shell-main > :has(> app-page-workspace[data-fit]) {
+    display: block;
+    height: 100%;
+  }
+}
+
+/*
+ * Page change, Sylva style and direction aware (--route-dir is +1 going down the menu, -1 going up):
+ * the old page slips out 12px opposite to travel in 180ms, the new one glides in from 26px with expo-out.
+ * Cards and KPIs run their own reveal on top.
+ */
+::view-transition-group(shell-main) {
+  animation-duration: var(--ui-dur-flow);
+  animation-timing-function: var(--ease-out-expo);
+}
+
+::view-transition-old(shell-main) {
+  animation: routeLeaveDir 180ms var(--ease-exit) both;
+}
+
+::view-transition-new(shell-main) {
+  animation: routeEnterDir var(--ui-dur-flow) var(--ease-out-expo) 90ms both;
+}
+
+@keyframes routeLeaveDir {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-12px * var(--route-dir, 1)));
+  }
+}
+
+@keyframes routeEnterDir {
+  from {
+    opacity: 0;
+    transform: translateX(calc(26px * var(--route-dir, 1)));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Two names so the fallback below restarts when the class alternates. */
+@keyframes routeSettleA {
+  from {
+    opacity: 0;
+    transform: translateX(calc(26px * var(--route-dir, 1)));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes routeSettleB {
+  from {
+    opacity: 0;
+    transform: translateX(calc(26px * var(--route-dir, 1)));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  ::view-transition-group(shell-main) {
+    animation-duration: 400ms;
+  }
+
+  ::view-transition-old(shell-main) {
+    animation-duration: 140ms;
+  }
+
+  ::view-transition-new(shell-main) {
+    animation: routeEnterUp 400ms var(--ease-out-expo) 60ms both;
+  }
+
+  .shell-main.route-swap,
+  .shell-main.route-swap-alt {
+    animation-duration: 400ms;
+  }
+}
+
+@keyframes routeEnterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes routeLeave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--route-shift, 12px) * -0.45));
+  }
+}
+
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--route-shift, 12px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tabPanelGlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.e-tab .e-tab-header .e-indicator {
+  transition:
+    transform 280ms var(--ui-ease),
+    left 280ms var(--ui-ease),
+    width 280ms var(--ui-ease);
+}
+
+.e-tab .e-content > .e-item.e-active {
+  animation: tabPanelGlide 240ms var(--ui-ease) both;
+}
+
+.e-tab .e-content > .e-item.e-active.sf-motion-settled {
+  animation: none !important;
+  transform: none !important;
+}
+
+html.is-catalog-route-nav .catalog-route-stage {
+  view-transition-name: catalog-pane;
+}
+
+::view-transition-group(catalog-pane) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ui-ease);
+}
+
+::view-transition-old(catalog-pane) {
+  animation: routeLeave 180ms var(--ease-crisp) both;
+}
+
+::view-transition-new(catalog-pane) {
+  animation: routeEnter 320ms var(--ui-ease) both;
+}
+
+html.is-catalog-route-nav::view-transition-group(shell-main),
+html.is-catalog-route-nav::view-transition-new(shell-main) {
+  animation: none;
+}
+
+html.is-catalog-route-nav::view-transition-old(shell-main) {
+  animation: none;
+  opacity: 0;
+}
+
+.catalog-route-stage.is-route-enter {
+  animation: routeEnter 320ms var(--ui-ease) both;
+}
+
+.catalog-route-stage.is-route-enter.is-settled {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+
+.shell-main.route-swap {
+  animation: routeSettleA var(--ui-dur-base) var(--ui-ease) both;
+}
+
+.shell-main.route-swap-alt {
+  animation: routeSettleB var(--ui-dur-base) var(--ui-ease) both;
+}

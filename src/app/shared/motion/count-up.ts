@@ -1,13 +1,8 @@
 import { Directive, ElementRef, OnChanges, OnDestroy, OnInit, inject, input } from '@angular/core';
+import { isMotionReduced } from '../../core/motion';
 
-export function prefersReducedMotion(): boolean {
-  if (typeof document !== 'undefined') {
-    const pref = document.documentElement.dataset['motion'];
-    if (pref === 'reduce') return true;
-    if (pref === 'full') return false;
-  }
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
+/** Kept under its old name for the motion directives. The logic lives in `core/motion`. */
+export const prefersReducedMotion = isMotionReduced;
 
 export interface CountParts {
   prefix: string;

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfNumberComponent, SfNumberOptions } from './sf-number';
 
@@ -13,7 +13,7 @@ import { SfNumberComponent, SfNumberOptions } from './sf-number';
         <div class="field">
           <app-sf-number [value]="value()" [options]="options()" (valueChange)="value.set($event)" />
         </div>
-        <p class="fine">ค่า: {{ value() }}</p>
+        <p class="ui-note fine">ค่า: {{ value() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="บาท">
         <div class="field">
@@ -33,9 +33,7 @@ import { SfNumberComponent, SfNumberOptions } from './sf-number';
     </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 240px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field { max-width: 240px; }  `,
 })
 export class SfNumberDemo {
   protected readonly options = sfCatalogOptions<SfNumberOptions>();

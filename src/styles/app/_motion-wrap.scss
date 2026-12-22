@@ -1,0 +1,309 @@
+@use '../mixins' as *;
+
+/* app-motion-wrapper reveals, stagger rise, liquid indicator and the draw-in lines. */
+
+/* Sylva reveal: cards rise 30px from a slight tilt and settle with a soft back-ease. */
+@keyframes mwFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mw-rise, 30px)) scale(0.97) rotate(var(--mw-tilt, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mwScaleGlass {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--mw-rise, 30px) * 0.7)) scale(0.97) rotate(calc(var(--mw-tilt, 0deg) * 0.6));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mwSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-stagger-item:nth-child(odd) { --mw-tilt: -1.6deg; }
+.motion-stagger-item:nth-child(even) { --mw-tilt: 1.6deg; }
+
+@media (max-width: 640px) {
+  :root { --mw-rise: 12px; }
+  .motion-stagger-item { --mw-tilt: 0deg !important; }
+}
+
+@keyframes mwRefreshPulse {
+  0% { opacity: 1; }
+  38% { opacity: 0.76; }
+  100% { opacity: 1; }
+}
+
+@keyframes mwSheenSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.motion-wrap {
+  position: relative;
+  min-width: 0;
+  opacity: 0;
+}
+
+.motion-wrap > .e-card,
+.motion-wrap > .e-card.kpi-stat,
+.motion-wrap > .e-card.section-card {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+app-kpi-stat,
+app-section-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+app-kpi-stat > app-motion-wrapper,
+app-section-card > app-motion-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.motion-wrap[data-motion-variant='none'] {
+  opacity: 1;
+}
+
+.motion-wrap.is-revealed[data-motion-variant='fade-up'],
+.motion-wrap.is-revealed[data-motion-variant='cascade'] {
+  animation: mwFadeUp var(--mw-dur, 850ms) var(--ease-back-soft) var(--mw-delay, 0ms) both;
+}
+
+.motion-wrap.is-revealed[data-motion-variant='scale-glass'] {
+  animation: mwScaleGlass var(--mw-dur, 750ms) var(--ease-back-soft) var(--mw-delay, 0ms) both;
+}
+
+.motion-wrap.is-revealed[data-motion-variant='slide-in'] {
+  animation: mwSlideIn var(--mw-dur, 600ms) var(--ease-out-expo) var(--mw-delay, 0ms) both;
+}
+
+.motion-wrap.is-settled {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.motion-wrap.is-refreshing {
+  animation: mwRefreshPulse 260ms var(--ui-ease) !important;
+}
+
+.motion-wrap.is-refreshing::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, var(--primary-bright, #4c68e5), #38bdf8, transparent);
+  pointer-events: none;
+  z-index: calc(var(--z-fx-top) - 1);
+  animation: mwSheenSweep 280ms var(--ui-ease) forwards;
+}
+
+.motion-wrap__shimmer-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  z-index: var(--z-fx-top);
+  pointer-events: none;
+  background: rgba(46, 79, 200, 0.12);
+}
+
+.motion-wrap__shimmer-bar::before {
+  content: '';
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary, #2e4fc8), #38bdf8, transparent);
+  animation: mwSheenSweep 1.1s infinite ease-in-out;
+}
+
+.motion-wrap[data-motion-glow='primary'] > .e-card {
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(46, 79, 200, 0.22);
+}
+.motion-wrap[data-motion-glow='good'] > .e-card {
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(16, 185, 129, 0.28);
+}
+.motion-wrap[data-motion-glow='warning'] > .e-card {
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(245, 158, 11, 0.28);
+}
+.motion-wrap[data-motion-glow='danger'] > .e-card {
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(244, 63, 94, 0.28);
+}
+.motion-wrap[data-motion-glow='ai'] > .e-card {
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(139, 92, 246, 0.3);
+}
+
+.motion-wrap.has-border-beam > .e-card,
+.motion-wrap.has-border-beam > .ui-glass-card,
+.motion-wrap.has-border-beam > .login-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.motion-wrap.has-border-beam > .e-card::after,
+.motion-wrap.has-border-beam > .ui-glass-card::after,
+.motion-wrap.has-border-beam > .login-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    transparent 215deg,
+    rgba(49, 84, 204, 0.65) 265deg,
+    rgba(168, 85, 247, 0.95) 315deg,
+    rgba(56, 189, 248, 0.75) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: var(--z-fx);
+  animation: cosmicBeamSpin 6.5s linear infinite;
+}
+
+.motion-stagger-item {
+  animation: staggerRise var(--ui-dur-reveal) var(--ease-back-soft) both;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+/* The item's own motion-wrapper already animates it, so a second rise would stack and double the delay. */
+.motion-stagger-item:has(> app-motion-wrapper),
+.motion-stagger-item:has(> .motion-wrap) {
+  animation: none;
+}
+
+@keyframes staggerRise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mw-rise, 30px)) scale(0.97) rotate(var(--mw-tilt, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sliding highlight created by LiquidIndicatorDirective: trailing edge follows the leading edge. */
+.has-liquid-indicator {
+  position: relative;
+}
+
+.liquid-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-flat);
+  pointer-events: none;
+  opacity: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.liquid-indicator.is-ready {
+  opacity: 1;
+  transition:
+    transform 550ms var(--ease-inout-soft),
+    width 550ms var(--ease-inout-soft),
+    height 550ms var(--ease-inout-soft),
+    opacity 160ms ease;
+}
+
+.liquid-indicator.is-ready.is-stretch {
+  transition:
+    transform 360ms var(--ease-sylva),
+    width 360ms var(--ease-sylva),
+    height 360ms var(--ease-sylva),
+    opacity 160ms ease;
+}
+
+.liquid-indicator {
+  @include when-motion-reduced {
+    transition: none !important;
+  }
+}
+
+/* KPI meters and the title underline draw in from the left, like Sylva's scaleX reveals. */
+.kpi__meter {
+  transform-origin: left center;
+  animation: drawX 900ms var(--ease-out-expo) 300ms both;
+}
+
+.hero-band__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--ai-accent, currentColor);
+  opacity: 0.85;
+  transform-origin: left center;
+  animation: drawX 700ms var(--ease-inout-soft) 320ms both;
+}
+
+@keyframes drawX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Phones: shorter rise, no tilt, quicker settle (Sylva does the same). */
+@media (max-width: 640px) {
+  .motion-wrap.is-revealed[data-motion-variant='fade-up'],
+  .motion-wrap.is-revealed[data-motion-variant='cascade'] {
+    animation-duration: 600ms;
+  }
+
+  .motion-stagger-item {
+    animation-duration: 600ms;
+  }
+}

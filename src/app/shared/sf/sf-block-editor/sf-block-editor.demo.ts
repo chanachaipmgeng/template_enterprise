@@ -5,8 +5,8 @@ import {
   type CommandItemModel,
   ContentType,
 } from '@syncfusion/ej2-angular-blockeditor';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfBlockEditorComponent } from './sf-block-editor';
 

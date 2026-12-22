@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type IDrillStartEventArgs, type IItemSelectedEventArgs, type LevelSettingsModel } from '@syncfusion/ej2-angular-treemap';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import {
   SF_TREEMAP_EXPORT_PROVIDERS,
@@ -45,7 +45,7 @@ const LEVELS: LevelSettingsModel[] = [{ groupPath: 'category', groupGap: 4 }];
           (itemSelected)="onItem($event)"
           (drillStart)="onDrill($event)"
         />
-        <p class="fine">{{ note() }}</p>
+        <p class="ui-note fine">{{ note() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="หั่นแนวตั้ง">
         <app-sf-treemap
@@ -63,7 +63,7 @@ const LEVELS: LevelSettingsModel[] = [{ groupPath: 'category', groupGap: 4 }];
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `.fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }`,
+  styles: ``,
 })
 export class SfTreeMapCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;

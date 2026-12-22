@@ -29,15 +29,15 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   styles: `
     :host { display: block; min-width: 0; }
     /* A tile menu opens inside the tile, and each tile is its own stacking context. Lift the focused tile above its neighbours. */
-    :host(:focus-within) { position: relative; z-index: 5; }
+    :host(:focus-within) { position: relative; z-index: var(--z-focus); }
     .tl {
       --panel-pad: var(--space-4);
+      --lift-y: -2px;
       display: grid;
       gap: var(--space-3);
       height: 100%;
       border-inline-start: 3px solid transparent;
     }
-    .tl:hover { transform: translateY(-2px); }
     .tl.is-selected {
       border-inline-start-color: var(--primary-bright);
       background: color-mix(in srgb, var(--primary-bright) 10%, var(--card));

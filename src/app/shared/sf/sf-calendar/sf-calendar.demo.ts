@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { type CalendarModel } from '@syncfusion/ej2-angular-calendars';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SF_CALENDAR_ISLAMIC_PROVIDERS, SfCalendarComponent } from './sf-calendar';
 
@@ -22,7 +22,7 @@ import { SF_CALENDAR_ISLAMIC_PROVIDERS, SfCalendarComponent } from './sf-calenda
           motion="none"
           (valueChange)="value.set($event)"
         />
-        <p class="fine">วันที่เลือก: {{ label() }}</p>
+        <p class="ui-note fine">วันที่เลือก: {{ label() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เลือกหลายวัน">
         <app-sf-calendar
@@ -33,7 +33,7 @@ import { SF_CALENDAR_ISLAMIC_PROVIDERS, SfCalendarComponent } from './sf-calenda
           [weekNumber]="true"
           (valuesChange)="multi.set($event)"
         />
-        <p class="fine">เลือก {{ multi().length }} วัน</p>
+        <p class="ui-note fine">เลือก {{ multi().length }} วัน</p>
       </app-catalog-variant>
       <app-catalog-variant label="มุมมองปี">
         <app-sf-calendar
@@ -54,9 +54,7 @@ import { SF_CALENDAR_ISLAMIC_PROVIDERS, SfCalendarComponent } from './sf-calenda
     </app-catalog-variants>
   `,
   styles: `
-    :host { display: block; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    :host { display: block; }  `,
 })
 export class SfCalendarDemo {
   protected readonly options = sfCatalogOptions<Partial<CalendarModel>>();

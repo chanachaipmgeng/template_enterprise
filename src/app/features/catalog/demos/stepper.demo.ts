@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { StepperModel } from '@syncfusion/ej2-navigations';
 import { SfStepperComponent, SfStepperStep } from '../../../shared/sf/sf-stepper/sf-stepper';
-import { CatalogDemoContext } from '../catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../catalog-variants';
+import { CatalogDemoContext } from '../../../shared/sf/catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../../../shared/sf/catalog-demo/catalog-variants';
 
 const STEPS: SfStepperStep[] = [
   { label: 'ข้อมูล', iconCss: 'e-icons e-edit', text: '1' },

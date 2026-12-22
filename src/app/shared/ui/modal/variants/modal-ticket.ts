@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, model, output, signal, untracked } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfDatepickerComponent } from '../../../sf/sf-datepicker/sf-datepicker';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
 import { SfRichTextEditorComponent, SF_RTE_SOURCE_PROVIDERS, SF_RTE_TOOLBAR_PROVIDERS } from '../../../sf/sf-rich-text-editor/sf-rich-text-editor';
@@ -41,7 +41,7 @@ export const TICKET_DESCRIPTION_MAX = 500;
           </app-form-field>
           <app-form-field label="รายละเอียด" [required]="true" [error]="shown().description">
             <app-sf-rich-text-editor [value]="value().description" height="170px" placeholder="เกิดอะไรขึ้น ทำอะไรก่อนหน้านั้น" (valueChange)="patch({ description: $event })" />
-            <span class="tk-count" [class.is-over]="length() > max" aria-live="polite">{{ length() }} / {{ max }}</span>
+            <span class="tabular-nums tk-count" [class.is-over]="length() > max" aria-live="polite">{{ length() }} / {{ max }}</span>
           </app-form-field>
           <app-form-field label="ผู้รับเรื่อง">
             <app-sf-dropdown [data]="people" [value]="value().assignee" placeholder="ยังไม่ระบุ" (valueChange)="patch({ assignee: $event })" />
@@ -60,7 +60,7 @@ export const TICKET_DESCRIPTION_MAX = 500;
     </app-modal>
   `,
   styles: `
-    .tk-count { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); text-align: end; font-variant-numeric: tabular-nums; }
+    .tk-count { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); text-align: end; }
     .tk-count.is-over { color: var(--bad); font-weight: 700; }
   `,
 })
@@ -77,7 +77,6 @@ export class ModalTicketComponent {
   protected readonly length = computed(() => rteTextLength(this.value().description));
 
   private readonly errors = computed(() => {
-    localeSignal();
     const current = this.value();
     return {
       subject: requiredError(current.subject, t('modalFieldRequired')),

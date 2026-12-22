@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type PanelModel } from '@syncfusion/ej2-layouts';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfDashboardLayoutComponent, type SfDashboardOptions, type SfDashboardPanel } from './sf-dashboard-layout';
 
 const PANELS: SfDashboardPanel[] = [
@@ -38,7 +38,7 @@ const LOCKED: SfDashboardPanel[] = [
           motion="none"
           (layoutChange)="onLayout($event)"
         />
-        <p class="fine">{{ note() }}</p>
+        <p class="ui-note fine">{{ note() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="คงที่">
         <app-sf-dashboard-layout
@@ -59,9 +59,7 @@ const LOCKED: SfDashboardPanel[] = [
     </ng-template>
   `,
   styles: `
-    .body { margin: 0; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .body { margin: 0; }  `,
 })
 export class DashboardLayoutCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

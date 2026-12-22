@@ -13,6 +13,7 @@ import {
 } from '@syncfusion/ej2-angular-lineargauge';
 import { ThemeService } from '../../../core/theme.service';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { isMotionOff } from '../sf-model';
 import { CHART_FONT, chartPalette } from '../chart-template';
 import { applyUnboundSfOptions } from '../sf-options';
 
@@ -132,9 +133,4 @@ export class SfLinearGaugeComponent {
       animationDuration: this.resolvedAnimation(),
     }));
   }
-}
-
-function isMotionOff(motion: MotionInput): boolean {
-  if (motion === false || motion === 'none') return true;
-  return typeof motion === 'object' && motion != null && Boolean(motion.disabled);
 }

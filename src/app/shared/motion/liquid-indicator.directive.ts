@@ -12,7 +12,7 @@ interface Box {
  * A sliding highlight behind the active choice of a segmented row.
  *
  * Moves in two beats like a drop of water: the leading edge races to the new choice, then the trailing edge
- * follows. Styles live in `styles.scss` (`.liquid-indicator`) because the node is created outside Angular's view.
+ * follows. Styles live in `styles/app/_motion-wrap.scss` (`.liquid-indicator`) because the node is created outside Angular's view.
  */
 @Directive({
   selector: '[appLiquidIndicator]',

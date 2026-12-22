@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { type BarcodeType } from '@syncfusion/ej2-angular-barcode-generator';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfBarcodeComponent, type SfBarcodeKind } from './sf-barcode';
 
@@ -27,7 +27,7 @@ const TYPES = ['Code128', 'Code39', 'Ean8', 'Ean13', 'UpcA', 'Codabar'] as const
         <div class="row">
           <button type="button" class="e-btn e-small e-outline" (click)="exportCode()">ส่งออก base64</button>
         </div>
-        <p class="fine">{{ note() }}</p>
+        <p class="ui-note fine">{{ note() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="คิวอาร์โค้ด">
         <app-sf-barcode
@@ -52,9 +52,7 @@ const TYPES = ['Code128', 'Code39', 'Ean8', 'Ean13', 'UpcA', 'Codabar'] as const
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; gap: var(--space-2); margin-top: var(--space-2-5); }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .row { display: flex; gap: var(--space-2); margin-top: var(--space-2-5); }  `,
 })
 export class SfBarcodeCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;

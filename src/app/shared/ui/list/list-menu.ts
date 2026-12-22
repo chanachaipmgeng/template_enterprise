@@ -11,7 +11,7 @@ import {
   signal,
   viewChildren,
 } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { ListGlyphComponent, type ListGlyphName } from './list-glyph';
 
 export interface ListMenuItem {
@@ -63,7 +63,7 @@ export interface ListMenuItem {
   `,
   styles: `
     :host { position: relative; display: inline-flex; flex: none; }
-    :host(.is-open) { z-index: 20; }
+    :host(.is-open) { z-index: var(--z-popover); }
     .lm-btn {
       display: inline-grid;
       place-items: center;
@@ -123,7 +123,6 @@ export class ListMenuComponent {
   private readonly trigger = viewChildren<ElementRef<HTMLButtonElement>>('trigger');
   protected readonly open = signal(false);
   protected readonly resolvedLabel = computed(() => {
-    localeSignal();
     return this.label() || t('listMoreOptions');
   });
 

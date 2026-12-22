@@ -29,7 +29,7 @@ import {
       <app-calendar-day-list [heading]="heading()" [count]="dayMeetings().length">
         @for (meeting of dayMeetings(); track meeting.id; let i = $index) {
           <article role="listitem" class="ml-row ui-rise ui-motion" [style.--i]="i" [class.is-online]="meeting.online">
-            <div class="ml-time">
+            <div class="tabular-nums ml-time">
               <strong>{{ meeting.start }}</strong>
               <span>{{ length(meeting) }}</span>
             </div>
@@ -71,7 +71,7 @@ import {
     }
     .ml-row:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
     .ml-row.is-online { border-inline-start: 3px solid var(--good); }
-    .ml-time { display: grid; gap: var(--space-0-5); font-variant-numeric: tabular-nums; }
+    .ml-time { display: grid; gap: var(--space-0-5); }
     .ml-time strong { color: var(--ink); font-size: var(--text-lg); line-height: 1.1; }
     .ml-time span { color: var(--muted); font-size: var(--text-xs); }
     .ml-main { display: grid; gap: var(--space-1-5); min-width: 0; }
@@ -90,7 +90,6 @@ export class CalendarMeetingListComponent {
   readonly join = output<CalendarEvent>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { online: t('calOnline'), join: t('calJoin'), hour: t('calHourUnit'), minute: t('calMinUnit') };
   });
   protected readonly marked = computed(() => eventDays(this.meetings()));

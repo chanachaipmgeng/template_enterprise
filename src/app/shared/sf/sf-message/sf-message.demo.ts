@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfMessageComponent, type SfMessageOptions } from './sf-message';
 
 @Component({
@@ -12,7 +12,7 @@ import { SfMessageComponent, type SfMessageOptions } from './sf-message';
       <app-catalog-variant label="หลัก">
         <app-sf-message content="บันทึกแบบร่างแล้ว" [options]="options()" (closed)="closed.set(true)" />
         @if (closed()) {
-          <p class="fine">ปิดข้อความแล้ว</p>
+          <p class="ui-note fine">ปิดข้อความแล้ว</p>
         }
       </app-catalog-variant>
       <app-catalog-variant label="เส้นขอบ · สำเร็จ">
@@ -28,9 +28,7 @@ import { SfMessageComponent, type SfMessageOptions } from './sf-message';
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class MessageCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

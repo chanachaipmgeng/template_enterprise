@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { TileGridComponent } from '../../tile/tile-grid';
 import { CardLinkComponent } from '../card-link';
 import type { CardItem } from '../card-model';
@@ -41,7 +41,6 @@ export class CardTextActionComponent {
   readonly opened = output<CardItem>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { viewMore: t('cardViewMore') };
   });
 }

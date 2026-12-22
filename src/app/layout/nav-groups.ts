@@ -1,4 +1,4 @@
-import { localeSignal, t } from '../core/i18n';
+import { t } from '../core/i18n';
 import type { NavGroup } from '../core/navigation';
 import type { AccessRole } from '../core/session';
 import { SF_CATALOG_GROUPS, catalogEntryById } from '../features/catalog/sf-catalog.registry';
@@ -6,7 +6,6 @@ import { SHOWCASE_DEMOS } from '../features/showcase/demos';
 
 /** Layer-1 / layer-2 data for the nested sidebar. Other layouts keep using `navForRole`. */
 export function navGroupsForRole(role: AccessRole | null): NavGroup[] {
-  localeSignal();
   const groups: NavGroup[] = [
     {
       id: 'workspace',

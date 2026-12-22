@@ -14,7 +14,7 @@ export const SHELL_TEMPLATES: readonly { id: ShellTemplate; label: string }[] = 
   { id: 'berry', label: 'เบอร์รี' },
 ] as const;
 
-export function isShellTemplate(value: string | null | undefined): value is ShellTemplate {
+function isShellTemplate(value: string | null | undefined): value is ShellTemplate {
   return SHELL_TEMPLATES.some((item) => item.id === value);
 }
 

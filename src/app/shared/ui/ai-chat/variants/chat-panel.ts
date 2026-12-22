@@ -64,7 +64,7 @@ let nextPanelId = 1;
   `,
   styles: `
     :host { position: relative; display: block; min-width: 0; min-height: 34rem; }
-    :host(.is-fixed) { position: fixed; inset: auto var(--space-5) var(--space-5) auto; z-index: 40; min-height: 0; width: 0; height: 0; }
+    :host(.is-fixed) { position: fixed; inset: auto var(--space-5) var(--space-5) auto; z-index: var(--z-float); min-height: 0; width: 0; height: 0; }
     .cp-fab { position: absolute; inset-inline-end: 0; bottom: 0; display: inline-flex; align-items: center; gap: var(--space-1-5); border-radius: var(--radius-pill); }
     .cp {
       --panel-pad: var(--space-3);

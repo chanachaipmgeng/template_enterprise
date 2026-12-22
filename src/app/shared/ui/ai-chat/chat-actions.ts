@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
+import { copyText } from '../../../core/clipboard';
 import { localeSignal, t } from '../../../core/i18n';
 import { ListGlyphComponent, type ListGlyphName } from '../list/list-glyph';
 import type { ChatActionId, ChatMessage } from './ai-chat-model';
@@ -19,16 +20,6 @@ const GLYPH: Record<ChatActionId, ListGlyphName> = {
   download: 'download',
   regenerate: 'refresh',
 };
-
-/** Copies text. False when the browser refuses (no permission, or an insecure page). */
-export async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * The row of small buttons under a message: like, dislike, edit, copy, share, download, regenerate. `show` says which

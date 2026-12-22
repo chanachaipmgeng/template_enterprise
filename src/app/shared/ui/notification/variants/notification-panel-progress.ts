@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { SfProgressBarComponent } from '../../../sf/sf-progress-bar/sf-progress-bar';
 import type { NotificationActionEvent } from '../notification-item';
 import { NotificationListComponent } from '../notification-list';
-import { uploadPercent, unreadCount, type NotificationItem } from '../notification-model';
+import { uploadPercent, unreadCount, type NotificationItem } from '../../../../core/notification-model';
 import { NotificationPanelComponent } from '../notification-panel';
 import { notificationState } from '../notification-state';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 
 /**
  * Panel with an upload in progress above the message list: file name, a progress bar with the percent,
@@ -31,7 +31,7 @@ import { localeSignal, t } from '../../../../core/i18n';
           <p class="npp-text">{{ uploadText() }}</p>
         }
         <app-sf-progress-bar [value]="percent()" tone="Info" />
-        <p class="npp-percent" aria-live="polite">{{ percent() }}% {{ percentLabel() }}</p>
+        <p class="tabular-nums npp-percent" aria-live="polite">{{ percent() }}% {{ percentLabel() }}</p>
         <div class="npp-actions">
           <button type="button" class="e-btn e-small e-flat ui-press" (click)="cancelled.emit()">{{ cancelLabel() }}</button>
           <button type="button" class="e-btn e-small e-primary ui-press" (click)="another.emit()">{{ anotherLabel() }}</button>
@@ -52,9 +52,7 @@ import { localeSignal, t } from '../../../../core/i18n';
       background: color-mix(in srgb, var(--primary-bright) 8%, transparent);
     }
     .npp-title { margin: 0; color: var(--ink); font-size: var(--text-sm); font-weight: 700; overflow-wrap: anywhere; }
-    .npp-text, .npp-percent { margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .npp-percent { font-variant-numeric: tabular-nums; }
-    .npp-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .npp-text, .npp-percent { margin: 0; color: var(--muted); font-size: var(--text-sm); }    .npp-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   `,
 })
 export class NotificationPanelProgressComponent {
@@ -82,7 +80,6 @@ export class NotificationPanelProgressComponent {
   protected readonly percent = computed(() => uploadPercent(this.loaded(), this.total()));
   protected readonly unread = computed(() => unreadCount(this.state.items()));
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('notifTitle'), viewAll: t('notifViewAll') };
   });
 

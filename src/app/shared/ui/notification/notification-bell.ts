@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { NotificationGlyphComponent } from './notification-glyph';
 
 /** Round bell button with an unread badge. The accessible name carries the unread number. */
@@ -19,7 +19,7 @@ import { NotificationGlyphComponent } from './notification-glyph';
     >
       <app-notification-glyph name="bell" />
       @if (count() > 0) {
-        <span class="nb-badge ui-pop" aria-hidden="true">{{ count() > 99 ? '99+' : count() }}</span>
+        <span class="tabular-nums nb-badge ui-pop" aria-hidden="true">{{ count() > 99 ? '99+' : count() }}</span>
       }
     </button>
   `,
@@ -55,7 +55,6 @@ import { NotificationGlyphComponent } from './notification-glyph';
       font-weight: 700;
       line-height: 16px;
       text-align: center;
-      font-variant-numeric: tabular-nums;
     }
   `,
 })
@@ -65,7 +64,6 @@ export class NotificationBellComponent {
   readonly pressed = output<void>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('notifTitle'), unread: t('notifUnread') };
   });
 

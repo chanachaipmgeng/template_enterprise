@@ -1,4 +1,5 @@
 import type { Locale } from '../../../core/i18n';
+import { toneVar } from '../tone';
 import type { ListGlyphName } from '../list/list-glyph';
 
 /** Tint of a card cover. These are the tone tokens the list and tile blocks already use. */
@@ -50,10 +51,7 @@ export interface CardOffer {
   tone?: CardTone;
 }
 
-/** CSS colour for a tone, for tags and rules that take a custom property such as --tag-tone. */
-export function toneVar(tone: CardTone): string {
-  return tone === 'primary' ? 'var(--primary-bright)' : `var(--${tone})`;
-}
+export { toneVar };
 
 export interface AvatarStack {
   shown: readonly string[];
@@ -86,7 +84,4 @@ export function formatCardDate(iso: string | null | undefined, locale: Locale): 
   return new Intl.DateTimeFormat(tag, { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(time);
 }
 
-/** Review count as grouped digits, for example `1,280`. The count-up directive reads this shape. */
-export function formatCount(value: number): string {
-  return Math.max(0, Math.trunc(value)).toLocaleString('en-US');
-}
+export { formatCount } from '../format';

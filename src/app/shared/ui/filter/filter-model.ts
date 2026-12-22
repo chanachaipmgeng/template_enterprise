@@ -48,7 +48,7 @@ export interface FilterCondition {
 }
 
 /** `Array.isArray` does not narrow readonly arrays, so this guard does it. */
-export function isList(value: FilterValue | undefined): value is readonly string[] | readonly [number, number] {
+function isList(value: FilterValue | undefined): value is readonly string[] | readonly [number, number] {
   return Array.isArray(value);
 }
 
@@ -92,9 +92,7 @@ export function activeCount(fields: readonly FilterFieldDef[], values: FilterVal
   return fields.filter((def) => isActive(def, values[def.id])).length;
 }
 
-export function toggleId(list: readonly string[], id: string): string[] {
-  return list.includes(id) ? list.filter((entry) => entry !== id) : [...list, id];
-}
+export { toggleId } from '../set-model';
 
 export function setValue(values: FilterValues, id: string, value: FilterValue): FilterValues {
   return { ...values, [id]: value };

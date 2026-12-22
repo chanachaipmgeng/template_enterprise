@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SF_PREVIEW_ENABLED } from '../sf-preview';
 import { SfModernRichTextEditorComponent } from './sf-modern-rich-text-editor';
 

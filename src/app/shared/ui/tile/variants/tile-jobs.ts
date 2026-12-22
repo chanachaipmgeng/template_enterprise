@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { ListActionComponent } from '../../list/list-action';
 import { ListLeadComponent, type ListLeadTone } from '../../list/list-lead';
 import { CountUpDirective } from '../../../motion/count-up';
@@ -108,7 +108,6 @@ export class TileJobsComponent {
   protected readonly hasMore = computed(() => this.shown().length < this.matched().length);
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       remote: t('tileRemoteOnly'),
       favorite: t('tileFavorite'),

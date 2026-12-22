@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import type { NotificationGlyphName } from '../notification-model';
+import type { NotificationGlyphName } from '../../../../core/notification-model';
 import { NotificationToastComponent } from '../notification-toast';
 
 /** Promotional card: a picture tile, title with a close button, short text and one call to action. */

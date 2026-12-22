@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, model, output, signal, untracked } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { thaiNationalIdError, thaiPhoneError } from '../../../../core/thai-validators';
 import { SfDatepickerComponent } from '../../../sf/sf-datepicker/sf-datepicker';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
@@ -76,7 +76,6 @@ export class ModalPersonalComponent {
   protected readonly attempted = signal(false);
 
   private readonly errors = computed(() => {
-    localeSignal();
     const current = this.value();
     const required = t('modalFieldRequired');
     return {

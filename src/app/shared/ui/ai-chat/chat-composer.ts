@@ -25,7 +25,7 @@ const MAX_HEIGHT = 160;
       @if (image(); as picture) {
         <div class="cc-preview ui-pop">
           <img [src]="picture.url" [alt]="picture.alt" />
-          <span class="cc-name">{{ picture.name }}</span>
+          <span class="truncate cc-name">{{ picture.name }}</span>
           <button type="button" class="cc-x ui-motion ui-press" [attr.aria-label]="copy().removeImage" [attr.title]="copy().removeImage" (click)="removeImage()">
             <app-list-glyph name="close" />
           </button>
@@ -109,7 +109,7 @@ const MAX_HEIGHT = 160;
     .cc-btn:focus-visible, .cc-send:focus-visible, .cc-x:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
     .cc-preview { display: flex; align-items: center; gap: var(--space-2); width: fit-content; max-width: 100%; padding: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-md); }
     .cc-preview img { width: 40px; height: 40px; border-radius: var(--radius-sm); object-fit: cover; }
-    .cc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
+    .cc-name { min-width: 0; font-size: var(--text-sm); }
     .cc-x { width: 1.75rem; height: 1.75rem; font-size: var(--text-md); }
   `,
 })

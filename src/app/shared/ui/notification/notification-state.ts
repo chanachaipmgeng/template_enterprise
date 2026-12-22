@@ -1,5 +1,5 @@
 import { linkedSignal } from '@angular/core';
-import { markAllRead, markRead, resolveItem, type NotificationItem } from './notification-model';
+import { markAllRead, markRead, resolveItem, type NotificationItem } from '../../../core/notification-model';
 
 /**
  * Local copy of a notification list for a block. It follows the `source` input whenever that changes, and lets the

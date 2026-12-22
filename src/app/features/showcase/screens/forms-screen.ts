@@ -230,8 +230,8 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
           />
         </div>
         <p class="fine">ผลตรวจ: {{ verdict() }}@if (sendNote()) { · {{ sendNote() }} }</p>
-        <p class="gap">{{ formBuilderGap }}</p>
-        <p class="gap">{{ formRendererGap }}</p>
+        <p class="ui-note gap">{{ formBuilderGap }}</p>
+        <p class="ui-note gap">{{ formRendererGap }}</p>
       </app-section-card>
 
       <app-section-card title="ประเมิน Signal Forms" subtitle="ฟอร์มสั้นบน Angular 22 ยังไม่ย้ายฟอร์ม Syncfusion ทั้งหน้า">
@@ -262,9 +262,9 @@ const CLIPBOARD = 'ชื่อ: มาลา ศรีสุข\nอีเม�
     .clip textarea { width: 100%; box-sizing: border-box; }
     .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
     .fine { margin-top: var(--space-2-5); }
-    .gap { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.45; }
+    .gap { line-height: 1.45; }
     input[id^='eval-'] { width: 100%; box-sizing: border-box; }
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
       .span-2 { grid-column: auto; }
     }
   `,

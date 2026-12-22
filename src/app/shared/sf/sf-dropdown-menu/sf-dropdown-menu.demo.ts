@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfDropdownMenuComponent, type SfDropdownMenuOptions, type SfMenuItem } from './sf-dropdown-menu';
 
 const ITEMS: readonly SfMenuItem[] = [
@@ -36,7 +36,7 @@ const ITEMS: readonly SfMenuItem[] = [
           [options]="options()"
           (select)="picked.set($event.item?.text ?? '')"
         />
-        <p class="fine">เลือก: {{ picked() || '—' }}</p>
+        <p class="ui-note fine">เลือก: {{ picked() || '—' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เส้นขอบ">
         <app-sf-dropdown-menu content="เพิ่มเติม" iconCss="e-icons e-menu" variant="outline" [items]="items" />
@@ -56,9 +56,7 @@ const ITEMS: readonly SfMenuItem[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .dd-item { display: inline-flex; align-items: center; gap: var(--space-2); }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .dd-item { display: inline-flex; align-items: center; gap: var(--space-2); }  `,
 })
 export class DropdownMenuCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

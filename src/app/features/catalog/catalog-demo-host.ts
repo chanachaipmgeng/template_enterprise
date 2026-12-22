@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, signal, type Type } from '@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
-import { CatalogDemoContext } from './catalog-demo.context';
+import { CatalogDemoContext } from '../../shared/sf/catalog-demo/catalog-demo.context';
 import { type CatalogDemoResolved } from './catalog-demo.resolver';
 import { CatalogDemoShell } from './catalog-demo-shell';
 import { catalogEntryById } from './sf-catalog.registry';

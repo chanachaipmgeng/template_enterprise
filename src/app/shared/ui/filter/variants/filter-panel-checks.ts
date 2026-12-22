@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { FilterFieldsComponent } from '../filter-fields';
 import { FilterFrameComponent } from '../filter-frame';
 import { flattenFields, type FilterSection, type FilterValues } from '../filter-model';
@@ -48,7 +48,6 @@ export class FilterPanelChecksComponent {
   protected readonly state = filterState(() => flattenFields(this.groups()), () => this.value());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('filterTitle'), apply: t('filterApply'), clear: t('filterClear') };
   });
 

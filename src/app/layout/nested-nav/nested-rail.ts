@@ -120,13 +120,13 @@ export interface NestedRailLabels {
       pointer-events: none;
       transform: translateY(calc(var(--i, 0) * var(--nest-row)));
       transition:
-        transform 520ms var(--ease-spring-soft),
+        transform var(--ui-dur-spring) var(--ease-spring-soft),
         opacity var(--ui-dur) ease;
     }
     .nest-rail__list.is-lit .nest-rail__pill { opacity: 1; }
     .nest-rail__btn {
       position: relative;
-      z-index: 1;
+      z-index: var(--z-base);
       width: var(--nest-btn);
       height: var(--nest-btn);
       display: grid;
@@ -170,11 +170,6 @@ export interface NestedRailLabels {
     .nest-rail__btn.is-tool { font-size: var(--text-md); }
     .nest-rail__toggle .e-icons { transition: transform var(--ui-dur-layout) var(--ui-ease-layout); }
     .nest-rail__toggle.is-collapsed .e-icons { transform: rotate(180deg); }
-    @media (prefers-reduced-motion: reduce) {
-      .nest-rail__pill, .nest-rail__toggle .e-icons { transition: none; }
-    }
-    :host-context(html[data-motion='reduce']) .nest-rail__pill,
-    :host-context(html[data-motion='reduce']) .nest-rail__toggle .e-icons { transition: none; }
   `,
 })
 export class NestedRail {

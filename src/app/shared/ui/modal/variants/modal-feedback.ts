@@ -38,7 +38,7 @@ const MAX = 600;
           </app-form-field>
           <app-form-field [label]="copy().message" [required]="true" [error]="shown().message">
             <app-sf-rich-text-editor [value]="value().message" height="150px" [placeholder]="copy().placeholder" (valueChange)="patch({ message: $event })" />
-            <span class="fb-count" [class.is-over]="length() > max" aria-live="polite">{{ length() }} / {{ max }}</span>
+            <span class="tabular-nums fb-count" [class.is-over]="length() > max" aria-live="polite">{{ length() }} / {{ max }}</span>
           </app-form-field>
           <app-sf-checkbox [label]="copy().contact" [checked]="value().canContact" (checkedChange)="patch({ canContact: $event })" />
         </app-modal-form>
@@ -49,7 +49,7 @@ const MAX = 600;
     </app-modal>
   `,
   styles: `
-    .fb-count { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); text-align: end; font-variant-numeric: tabular-nums; }
+    .fb-count { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); text-align: end; }
     .fb-count.is-over { color: var(--bad); font-weight: 700; }
   `,
 })
@@ -79,7 +79,6 @@ export class ModalFeedbackComponent {
   ]));
 
   private readonly errors = computed(() => {
-    localeSignal();
     return {
       rating: this.value().rating > 0 ? '' : t('modalFeedbackPickRating'),
       message: this.length() === 0 ? t('modalFieldRequired') : this.length() > MAX ? t('modalFeedbackTooLong') : '',

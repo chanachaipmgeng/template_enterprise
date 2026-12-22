@@ -9,7 +9,7 @@
 3. เพิ่มเมนูใน `src/app/core/navigation.ts` ถ้าผู้ใช้ต้องเปิดจากแถบข้าง
 4. ถ้าจำกัดบทบาท ใส่ `roleGuard` ใน `routes.ts` และ `roles` ในเมนู
 5. ใช้ `PageWorkspace` + `PageHead` + `PageStatus`
-6. ข้อความที่ต้องสลับภาษาให้ใส่คีย์ใน `src/app/core/i18n.ts` ทั้ง `th` และ `en`
+6. ข้อความที่ต้องสลับภาษาให้ใส่คีย์ใน `src/app/core/i18n/th.ts` และ `en.ts` ทั้งสองไฟล์ (สเปก `i18n.spec.ts` เช็กว่าคีย์และ `{ตัวแทน}` ตรงกัน)
 
 ตัวอย่างเส้นทางจำกัดสิทธิ์อยู่ที่ `src/app/features/settings/routes.ts`
 
@@ -34,7 +34,9 @@
 - selector `app-sf-<name>`
 - standalone + OnPush + `input()` / `output()`
 - มี `options` สำหรับส่งค่าต่อโดยไม่แยกสาขาตัวห่อ
-- ลงทะเบียนในแคตตาล็อกที่ `sf-catalog.registry.ts`
+- ลงทะเบียนในแคตตาล็อกที่ไฟล์กลุ่มใน `src/app/features/catalog/registry/` (ตัวโหลดเดโมอยู่ที่ `registry/loaders.ts`)
+- ส่งออกจาก `shared/sf/index.ts` แล้วรัน `npm run catalog-coverage`
+- ตัวช่วยตัวเลือกใช้จาก `sf-options.ts` ไม่สร้างไฟล์ใหม่
 - ใส่ข้อความไทยของแพ็กเกจใน `src/app/core/syncfusion-th.ts`
 
 หน้าธุรกิจเรียกตัวห่อ แคตตาล็อกและ showcase เท่านั้นที่ประเมินของใหม่โดยตรงได้
@@ -108,7 +110,7 @@
 
 ## คะแนนและรีวิว (rating)
 
-ชิ้นส่วนอยู่ใน `src/app/shared/ui/rating` ดูครบ 6 แบบที่ `/showcase/reviews` สร้างเองบนปุ่มและ SVG ไม่ได้ใช้ `app-sf-rating`
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/rating` ดูทุกแบบที่ `/showcase/reviews` สร้างเองบนปุ่มและ SVG ไม่ได้ใช้ `app-sf-rating`
 
 ```html
 <app-rating-stars [(value)]="stars" size="lg" />
@@ -118,13 +120,13 @@
 
 - ชิ้นส่วนเล็ก: `app-rating-stars` (อ่านอย่างเดียวแสดงดาวครึ่งได้ หรือโต้ตอบด้วยเมาส์และลูกศร) `app-rating-choice` (หน้าตาหรือเลข 1-5) `app-rating-bars` (แท่งคะแนน) `app-rating-thumbs` (ถูกใจ/ไม่ถูกใจ)
 - บล็อกประกอบ: `app-rating-summary` (ส่ง `counts` เรียง 5 ดาวก่อน ค่าเฉลี่ยกับยอดรวมคำนวณให้) `app-rating-review` `app-rating-feedback` (มี `reset()`) `app-rating-categories`
-- ข้อความทุกอย่างอยู่ในคีย์ `rating*` ของ `i18n.ts` (ไทยและอังกฤษ)
+- ข้อความทุกอย่างอยู่ในคีย์ `rating*` ของ `core/i18n` (ไทยและอังกฤษ)
 - ตรรกะล้วน (`starFills`, `averageOf`, `breakdownOf`, `scoreTone`) อยู่ใน `rating-model.ts`
 - แท่งขยายครั้งเดียวตอนแสดงครั้งแรก ระยะเวลาอิงตัวแปร `--ui-dur` จึงหยุดเองเมื่อผู้ใช้ลดการเคลื่อนไหว
 
 ## บล็อกกราฟ (chart blocks)
 
-ชิ้นส่วนอยู่ใน `src/app/shared/ui/chart` ดูครบ 7 แบบที่ `/showcase/chart-blocks` กราฟวาดด้วย `app-sf-chart` ห่อด้วยการ์ดของเรา
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/chart` ดูทุกแบบที่ `/showcase/chart-blocks` กราฟวาดด้วย `app-sf-chart` ห่อด้วยการ์ดของเรา
 
 ```html
 <app-chart-revenue-bar title="รายได้" [rows]="rows" currentLabel="สัปดาห์นี้" previousLabel="สัปดาห์ก่อน" />
@@ -141,7 +143,7 @@
 
 ## บล็อกปฏิทิน (calendar blocks)
 
-ชิ้นส่วนอยู่ใน `src/app/shared/ui/calendar` ดูครบ 4 แบบที่ `/showcase/calendar-blocks` ตารางเดือนใช้ `app-sf-calendar` และแต่งผิวใน `src/styles/sf/_calendar.scss`
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/calendar` ดูทุกแบบที่ `/showcase/calendar-blocks` ตารางเดือนใช้ `app-sf-calendar` และแต่งผิวใน `src/styles/sf/_calendar.scss`
 
 ```html
 <app-calendar-quick-view title="ตารางนัดหมาย" [events]="events" [(selected)]="day" />
@@ -152,11 +154,11 @@
 - โครง: `app-calendar-card` (หัวข้อกับสองคอลัมน์ที่พับเป็นคอลัมน์เดียวเมื่อแคบ) `app-calendar-panel` (ตารางเดือนพร้อมจุดบอกวันที่มีรายการ ส่งเซ็ตจาก `eventDays`) `app-calendar-day-list` (หัวข้อวัน จำนวนรายการ ข้อความว่าง)
 - วันที่มีรายการได้คลาส `cal-has-event` จาก `renderDayCell` ตารางจะสร้างใหม่เมื่อเซ็ตวันที่เปลี่ยน เพราะ Syncfusion อ่านเซลล์ตอนวาดเท่านั้น
 - แถวรายการใช้ `ui-rise` กับ `[style.--i]="index"` เพื่อไล่เข้าทีละแถว เมื่อเปลี่ยนวัน แถวใหม่จึงเล่นอีกครั้ง
-- ข้อความอยู่ในคีย์ `cal*` ของ `i18n.ts` ตรรกะล้วน (`eventsOn`, `eventDays`, `groupByMonth`, `taskProgress`) อยู่ใน `calendar-model.ts`
+- ข้อความอยู่ในคีย์ `cal*` ของ `core/i18n` ตรรกะล้วน (`eventsOn`, `eventDays`, `groupByMonth`, `taskProgress`) อยู่ใน `calendar-model.ts`
 
 ## บล็อกตาราง (grid blocks)
 
-ชิ้นส่วนอยู่ใน `src/app/shared/ui/grid-blocks` ดูครบ 6 แบบที่ `/showcase/grid-blocks` ทุกบล็อกใช้ `app-sf-grid` และรับข้อมูลทาง `input`
+ชิ้นส่วนอยู่ใน `src/app/shared/ui/grid-blocks` ดูทุกแบบที่ `/showcase/grid-blocks` ทุกบล็อกใช้ `app-sf-grid` และรับข้อมูลทาง `input`
 
 ```html
 <app-grid-leads title="ลูกค้าเป้าหมาย" [rows]="leads" [bulkActions]="actions" (bulk)="onBulk($event)" />
@@ -168,19 +170,19 @@
 - ผิวตารางทุกหน้ามาจาก `src/styles/sf/_grid.scss` แถวไล่เข้าทีละแถวและแถบความคืบหน้ายืดออกเอง ปิดเมื่อลดการเคลื่อนไหว แถวไม่เล่นซ้ำเมื่อเลือกหรือชี้ ปิดได้ด้วย `options.motion: 'none'` เฉพาะการเข้าของตัวตาราง
 - `app-sf-grid` มี output `selectionChange` (ทุกแถวที่เลือก รวมเลือกทั้งหมด) และเมธอด `clearSelection()` และส่ง `column` ให้แม่แบบเซลล์ จึงใช้แม่แบบเดียวกับหลายคอลัมน์ที่ตั้ง `templateKey` ซ้ำกันได้
 - ใช้ `code` เป็นฟิลด์รหัสที่แสดง ไม่ใช้ `id`
-- ข้อความอยู่ในคีย์ `grid*` ของ `i18n.ts` ตรรกะล้วน (`invoiceTotals`, `withRank`, `permissionRows`, `togglePermission`) อยู่ใน `grid-model.ts`
+- ข้อความอยู่ในคีย์ `grid*` ของ `core/i18n` ตรรกะล้วน (`invoiceTotals`, `withRank`, `permissionRows`, `togglePermission`) อยู่ใน `grid-model.ts`
 
 ### บล็อกสถิติ
 
-การ์ดตัวเลขอยู่ใน `src/app/shared/ui/stat` ดูครบ 12 แบบที่ `/showcase/stat-blocks` ใช้ `changeOf(ปัจจุบัน, ก่อนหน้า)` สร้างค่าเปลี่ยนแปลง แล้วส่งเข้า `[change]` ของ `app-stat-card` ตัวเลขที่ลดลงเป็นข่าวดี เช่น ค่าใช้จ่าย ตั้ง `invertTone`
+การ์ดตัวเลขอยู่ใน `src/app/shared/ui/stat` ดูทุกแบบที่ `/showcase/stat-blocks` ใช้ `changeOf(ปัจจุบัน, ก่อนหน้า)` สร้างค่าเปลี่ยนแปลง แล้วส่งเข้า `[change]` ของ `app-stat-card` ตัวเลขที่ลดลงเป็นข่าวดี เช่น ค่าใช้จ่าย ตั้ง `invertTone`
 
 ### บล็อกแจ้งเตือน
 
-อยู่ใน `src/app/shared/ui/notification` ดูครบ 10 แบบที่ `/showcase/notification-blocks` แผงและแถบข้างรับรายการ `NotificationItem[]` ทาง `input` และส่งเหตุการณ์ออกทาง `output` จะเพิ่มการแจ้งเตือนจากโค้ดให้ใช้ `ShellNotice` (ขึ้นโทสต์และเก็บเข้ากระดิ่ง) หรือ `NotificationCenter.add()` (เก็บเข้ากระดิ่งอย่างเดียว)
+อยู่ใน `src/app/shared/ui/notification` ดูทุกแบบที่ `/showcase/notification-blocks` แผงและแถบข้างรับรายการ `NotificationItem[]` ทาง `input` และส่งเหตุการณ์ออกทาง `output` จะเพิ่มการแจ้งเตือนจากโค้ดให้ใช้ `ShellNotice` (ขึ้นโทสต์และเก็บเข้ากระดิ่ง) หรือ `NotificationCenter.add()` (เก็บเข้ากระดิ่งอย่างเดียว)
 
 ### บล็อกตัวกรอง
 
-อยู่ใน `src/app/shared/ui/filter` ดูครบ 8 แบบที่ `/showcase/filter-blocks` ทุกแบบประกอบจากช่องกรอง `app-filter-fields` ที่ถูกนิยามด้วย `FilterFieldDef` (ชนิด `select` `tags` `checks` `radio` `switch` `range` `date` `search`) แล้วใส่ในกรอบ `app-filter-frame` บล็อกเก็บค่าร่างเอง แก้ได้จนกดใช้ตัวกรอง แล้วส่งออกทาง `applied` เป็น `FilterValues` (คีย์คือ `id` ของช่อง) ใช้ `summarizeFilter(fields, values)` ทำข้อความสรุป ส่วนบล็อกที่ไม่มีปุ่มท้ายแผง (`app-filter-panel-accordion`) ส่งค่าทันทีทาง `changed` ตัวเลขผลลัพธ์ของ `app-filter-panel-chips` ให้หน้าที่เรียกคำนวณแล้วส่งเข้า `[resultCount]`
+อยู่ใน `src/app/shared/ui/filter` ดูทุกแบบที่ `/showcase/filter-blocks` ทุกแบบประกอบจากช่องกรอง `app-filter-fields` ที่ถูกนิยามด้วย `FilterFieldDef` (ชนิด `select` `tags` `checks` `radio` `switch` `range` `date` `search`) แล้วใส่ในกรอบ `app-filter-frame` บล็อกเก็บค่าร่างเอง แก้ได้จนกดใช้ตัวกรอง แล้วส่งออกทาง `applied` เป็น `FilterValues` (คีย์คือ `id` ของช่อง) ใช้ `summarizeFilter(fields, values)` ทำข้อความสรุป ส่วนบล็อกที่ไม่มีปุ่มท้ายแผง (`app-filter-panel-accordion`) ส่งค่าทันทีทาง `changed` ตัวเลขผลลัพธ์ของ `app-filter-panel-chips` ให้หน้าที่เรียกคำนวณแล้วส่งเข้า `[resultCount]`
 
 ```html
 <app-filter-panel-basic [fields]="fields" (applied)="onApply($event)" (closed)="close()" />
@@ -189,19 +191,19 @@
 
 ### บล็อกรายการ
 
-อยู่ใน `src/app/shared/ui/list` ดูครบ 11 แบบที่ `/showcase/list-blocks` ประกอบจาก `app-list` กับ `app-list-row` (แถวมีช่องติ๊ก ดาว อวาตาร์ ปุ่มตอบกลับ จำนวนที่ยังไม่อ่าน ตะกร้าสินค้า ค้นหาแล้วเลือก หรือจัดลำดับ) แถวเลือกมีแถบหน้าแถว ยังไม่อ่านเป็นตัวหนาพร้อมจุด การจัดลำดับด้วยการลากต้องมีทางคีย์บอร์ดและปุ่มสำหรับจอสัมผัสคู่กันเสมอ รายการข้อมูลธรรมดายังใช้ `app-sf-listview`
+อยู่ใน `src/app/shared/ui/list` ดูทุกแบบที่ `/showcase/list-blocks` ประกอบจาก `app-list` กับ `app-list-row` (แถวมีช่องติ๊ก ดาว อวาตาร์ ปุ่มตอบกลับ จำนวนที่ยังไม่อ่าน ตะกร้าสินค้า ค้นหาแล้วเลือก หรือจัดลำดับ) แถวเลือกมีแถบหน้าแถว ยังไม่อ่านเป็นตัวหนาพร้อมจุด การจัดลำดับด้วยการลากต้องมีทางคีย์บอร์ดและปุ่มสำหรับจอสัมผัสคู่กันเสมอ รายการข้อมูลธรรมดายังใช้ `app-sf-listview`
 
 ### บล็อกไทล์
 
-อยู่ใน `src/app/shared/ui/tile` ดูครบ 5 แบบที่ `/showcase/tile-blocks` (ตั๋วงานที่แก้ในไทล์ได้ สินค้าพร้อมใส่ตะกร้า ธุรกรรม จองรถโดยสาร ค้นหางานแบบโหลดเพิ่ม) ประกอบจาก `app-tile` กับ `app-tile-grid` และ `app-tile-toolbar` ตัวเลือกในไทล์ใช้ `app-tile-select` (select เนทีฟ) ป้ายสถานะต้องมีตัวอักษรกำกับ ไม่ใช้รูปจากภายนอก และปุ่มลบส่ง `removeRequested` ให้หน้าถามยืนยันผ่าน `ConfirmService`
+อยู่ใน `src/app/shared/ui/tile` ดูทุกแบบที่ `/showcase/tile-blocks` (ตั๋วงานที่แก้ในไทล์ได้ สินค้าพร้อมใส่ตะกร้า ธุรกรรม จองรถโดยสาร ค้นหางานแบบโหลดเพิ่ม) ประกอบจาก `app-tile` กับ `app-tile-grid` และ `app-tile-toolbar` ตัวเลือกในไทล์ใช้ `app-tile-select` (select เนทีฟ) ป้ายสถานะต้องมีตัวอักษรกำกับ ไม่ใช้รูปจากภายนอก และปุ่มลบส่ง `removeRequested` ให้หน้าถามยืนยันผ่าน `ConfirmService`
 
 ### บล็อกการ์ดเนื้อหา
 
-อยู่ใน `src/app/shared/ui/content-card` ดูครบ 15 แบบที่ `/showcase/card-blocks` (บทความ สถานที่ ผู้เขียน ข้อดีพร้อมปุ่ม คะแนนรีวิว ภาพแยกซ้ายขวา) ประกอบจาก `app-content-card` กับ `app-card-media` `app-card-author` `app-card-avatars` `app-card-benefits` และ `app-card-link` ภาพปกเป็นแผ่นสีกับไอคอน ปุ่มทุกปุ่มส่งเหตุการณ์กลับให้หน้า วาง `ui-rise` ที่ตัวห่อการ์ดและ `ui-lift` ที่พื้นผิวด้านใน ส่วน `app-section-card` ใช้กับแผงแดชบอร์ด และ `app-profile-card` ใช้กับข้อมูลบุคคล
+อยู่ใน `src/app/shared/ui/content-card` ดูทุกแบบที่ `/showcase/card-blocks` (บทความ สถานที่ ผู้เขียน ข้อดีพร้อมปุ่ม คะแนนรีวิว ภาพแยกซ้ายขวา) ประกอบจาก `app-content-card` กับ `app-card-media` `app-card-author` `app-card-avatars` `app-card-benefits` และ `app-card-link` ภาพปกเป็นแผ่นสีกับไอคอน ปุ่มทุกปุ่มส่งเหตุการณ์กลับให้หน้า วาง `ui-rise` ที่ตัวห่อการ์ดและ `ui-lift` ที่พื้นผิวด้านใน ส่วน `app-section-card` ใช้กับแผงแดชบอร์ด และ `app-profile-card` ใช้กับข้อมูลบุคคล
 
 ### บล็อกกล่องโต้ตอบ (modal blocks)
 
-อยู่ใน `src/app/shared/ui/modal` ดูครบ 11 แบบที่ `/showcase/modal-blocks` กรอบ `app-modal` ห่อ `app-sf-dialog` (ไม่ใช้ `<dialog>` เนทีฟ เพราะรายการเลือกและปฏิทินของ Syncfusion จะไปอยู่หลังกล่อง) รับ `[(open)]` `title` `subtitle` และ `size` (`sm` `md` `lg` `xl`) ท้ายกล่องวาง `app-modal-actions` ด้วย `footer`
+อยู่ใน `src/app/shared/ui/modal` ดูทุกแบบที่ `/showcase/modal-blocks` กรอบ `app-modal` ห่อ `app-sf-dialog` (ไม่ใช้ `<dialog>` เนทีฟ เพราะรายการเลือกและปฏิทินของ Syncfusion จะไปอยู่หลังกล่อง) รับ `[(open)]` `title` `subtitle` และ `size` (`sm` `md` `lg` `xl`) ท้ายกล่องวาง `app-modal-actions` ด้วย `footer`
 
 ```html
 <app-modal #m [(open)]="open" title="เพิ่มรายการ" size="sm">
@@ -218,12 +220,12 @@
 - ส่งไม่ผ่านให้เรียก `m.reject()` (สั่น `ui-shake` แล้วโฟกัสช่องแรกที่ผิด)
 - การกระทำที่ทำลายข้อมูล (เช่น ออกจากระบบ) ถามผ่าน `ConfirmService`
 - แบบที่ผูกกับระบบจริง: `app-modal-account` (บัญชีของฉัน ผูก `SessionService.rename` `ThemeService` `PreferencesService`) และ `app-modal-feedback` เปิดจากเมนูผู้ใช้ใน `app-shell` ส่วนฟอร์มสร้างรายการใน `records` ก็ใช้ `app-modal`
-- ตัวช่วยบริสุทธิ์ (ตรวจอีเมล รวมยอด กรองสมาชิก ติ๊กทั้งหมด) อยู่ใน `modal-model.ts` พร้อมสเปก ข้อความอยู่ในคีย์ `modal*` ของ `i18n.ts`
+- ตัวช่วยบริสุทธิ์ (ตรวจอีเมล รวมยอด กรองสมาชิก ติ๊กทั้งหมด) อยู่ใน `modal-model.ts` พร้อมสเปก ข้อความอยู่ในคีย์ `modal*` ของ `core/i18n`
 - จอแคบ (≤640px) กล่องเป็นแผ่นล่าง โหมดลดการเคลื่อนไหวปิดแอนิเมชันเข้าออกให้เอง
 
 ### บล็อกคำถามที่พบบ่อย (FAQ blocks)
 
-อยู่ใน `src/app/shared/ui/faq` ดูครบ 6 แบบที่ `/showcase/faq-blocks` ทุกแบบรับ `FaqItem[]` (`id` `question` `answer` `category` `tags`) ทาง `input` ประกอบจากรายการอะคอร์เดียน `app-faq-list` (ตัวต่อข้อคือ `app-faq-item`) ช่องค้นหา `app-faq-search` ชิปแท็ก `app-faq-tags` แถวโหวต `app-faq-vote` และคำตอบของผู้ช่วย `app-faq-ai-answer`
+อยู่ใน `src/app/shared/ui/faq` ดูทุกแบบที่ `/showcase/faq-blocks` ทุกแบบรับ `FaqItem[]` (`id` `question` `answer` `category` `tags`) ทาง `input` ประกอบจากรายการอะคอร์เดียน `app-faq-list` (ตัวต่อข้อคือ `app-faq-item`) ช่องค้นหา `app-faq-search` ชิปแท็ก `app-faq-tags` แถวโหวต `app-faq-vote` และคำตอบของผู้ช่วย `app-faq-ai-answer`
 
 ```html
 <app-faq-search-tags [items]="faq" (filtered)="onFiltered($event)" />
@@ -235,11 +237,11 @@
 - คำตอบที่ปิดเป็น `inert` จึงไม่รับโฟกัส ส่วนข้อที่ตัวกรองตัดออกใช้ `animate.leave="ui-leave"`
 - ตัวช่วยบริสุทธิ์ใน `faq-model.ts`: `filterFaq` กรองด้วยคำค้น แท็ก หมวด `tagCounts` `categoryCounts` นับ `faqHighlight` แบ่งข้อความเพื่อขีดคำค้น `rankFaq` จัดอันดับคำถามจากประโยคอิสระ และ `toggleOpenId`
 - ผู้ช่วย AI จับคู่ในเครื่องด้วยคู่ตัวอักษร (`bigrams`) ไม่เรียกบริการภายนอก ถ้าต่อโมเดลจริง ให้คงสัญญา `answer` กับ `sources` ของ `app-faq-ai-answer` แล้วเปลี่ยนเฉพาะตัวหาคำตอบ
-- ข้อความของส่วนประกอบอยู่ในคีย์ `faq*` ของ `i18n.ts` ส่วนเนื้อหาคำถามมาจากหน้าที่เรียกใช้
+- ข้อความของส่วนประกอบอยู่ในคีย์ `faq*` ของ `core/i18n` ส่วนเนื้อหาคำถามมาจากหน้าที่เรียกใช้
 
 ### บล็อกอีเมล (Email blocks)
 
-อยู่ใน `src/app/shared/ui/email` ดูครบ 4 แบบที่ `/showcase/email-blocks` (ฟอร์มเปล่า ฟอร์มตอบกลับที่เติมค่า หน้าต่างข้อความใหม่ และกล่องจดหมาย) ประกอบจากช่องผู้รับแบบชิป `app-email-recipients` ไฟล์แนบ `app-email-attachments` และฟอร์ม `app-email-compose`
+อยู่ใน `src/app/shared/ui/email` ดูทุกแบบที่ `/showcase/email-blocks` (ฟอร์มเปล่า ฟอร์มตอบกลับที่เติมค่า หน้าต่างข้อความใหม่ และกล่องจดหมาย) ประกอบจากช่องผู้รับแบบชิป `app-email-recipients` ไฟล์แนบ `app-email-attachments` และฟอร์ม `app-email-compose`
 
 ```html
 <app-email-compose (sent)="onSent($event)" (discarded)="onDiscarded()" />
@@ -258,7 +260,7 @@
 - ตัวแก้ไข `app-sf-rich-text-editor` ต้องมี `providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_RTE_SOURCE_PROVIDERS]` ในคอมโพเนนต์ที่ใช้ มีแค่ toolbar ตัวแก้ไขจะไม่แสดง (สูง 2px และมีข้อผิดพลาด "The renderer Content is not found")
 ### บล็อกแชต AI (AI chat blocks)
 
-อยู่ใน `src/app/shared/ui/ai-chat` ดูครบ 4 แบบที่ `/showcase/ai-chat-blocks` (แชตพื้นฐานพร้อมปุ่มบนคำตอบ แชตภาพพร้อมแนบรูปและถามใหม่ แชตพร้อมประวัติและข้อความแนะนำ และแผงผู้ช่วยลอย) ประกอบจาก `app-chat` `app-chat-message` `app-chat-actions` และ `app-chat-composer`
+อยู่ใน `src/app/shared/ui/ai-chat` ดูทุกแบบที่ `/showcase/ai-chat-blocks` (แชตพื้นฐานพร้อมปุ่มบนคำตอบ แชตภาพพร้อมแนบรูปและถามใหม่ แชตพร้อมประวัติและข้อความแนะนำ และแผงผู้ช่วยลอย) ประกอบจาก `app-chat` `app-chat-message` `app-chat-actions` และ `app-chat-composer`
 
 ```html
 <app-chat [(messages)]="messages" [assist]="assist" [suggestions]="prompts" />
@@ -276,7 +278,7 @@
 
 ### บล็อกกล่องโต้ตอบ AI (AI dialog blocks)
 
-อยู่ใน `src/app/shared/ui/ai-dialog` ดูครบ 3 แบบที่ `/showcase/ai-dialog-blocks` (ตัวสร้างดีไซน์สองขั้น ข้อเสนอแนะเพื่อปรับปรุง และสร้างลิงก์แชร์หน้าสาธารณะ) ทั้งหมดสร้างบน `app-modal` จึงได้โฟกัสวน Esc ปิด เนื้อหาเริ่มใหม่ทุกครั้งที่เปิด และกล่องสั่นเมื่อส่งไม่ผ่าน
+อยู่ใน `src/app/shared/ui/ai-dialog` ดูทุกแบบที่ `/showcase/ai-dialog-blocks` (ตัวสร้างดีไซน์สองขั้น ข้อเสนอแนะเพื่อปรับปรุง และสร้างลิงก์แชร์หน้าสาธารณะ) ทั้งหมดสร้างบน `app-modal` จึงได้โฟกัสวน Esc ปิด เนื้อหาเริ่มใหม่ทุกครั้งที่เปิด และกล่องสั่นเมื่อส่งไม่ผ่าน
 
 ```html
 <app-ai-design-dialog [(open)]="designOpen" (generated)="onGenerated($event)" />
@@ -292,7 +294,7 @@
 
 ### บล็อกการ์ดพรอมต์ AI (AI prompt card blocks)
 
-อยู่ใน `src/app/shared/ui/ai-prompt-card` ดูครบ 4 แบบที่ `/showcase/ai-prompt-card-blocks` (เลือกประเภทเนื้อหาที่ให้ AI สร้าง พรอมต์ที่บันทึกไว้ บทบาทแบบกะทัดรัด และการ์ดมีภาพปก) ประกอบจาก `app-prompt-card` (พื้นผิวการ์ด) กับ `app-prompt-card-grid` (คอลัมน์ ตัวหน่วงโหลด และข้อความว่าง)
+อยู่ใน `src/app/shared/ui/ai-prompt-card` ดูทุกแบบที่ `/showcase/ai-prompt-card-blocks` (เลือกประเภทเนื้อหาที่ให้ AI สร้าง พรอมต์ที่บันทึกไว้ บทบาทแบบกะทัดรัด และการ์ดมีภาพปก) ประกอบจาก `app-prompt-card` (พื้นผิวการ์ด) กับ `app-prompt-card-grid` (คอลัมน์ ตัวหน่วงโหลด และข้อความว่าง)
 
 ```html
 <app-prompt-card-topics [(selected)]="kind" (picked)="next($event)" />
@@ -307,7 +309,7 @@
 - `app-prompt-card-compact` แต่ละใบเป็นปุ่มวิทยุเนทีฟที่ซ่อนด้วย `ui-visually-hidden` ภายในกลุ่ม `role="radiogroup"` จึงได้ Tab เข้ากลุ่มและลูกศรเลื่อนตัวเลือกจากเบราว์เซอร์ คำอธิบายยาวถูกตัดเหลือบรรทัดเดียวแต่ยังอยู่ใน `aria-describedby` และ tooltip
 - `app-prompt-card-visual` ภาพปกใช้ `app-card-media` (แผ่นสีกับไอคอน ไม่ใช้รูปจากภายนอก) ปุ่ม "ใช้พรอมต์นี้" ส่ง `used` และปุ่มคัดลอกใช้ `copyText` ส่ง `copied` เมื่อสำเร็จ ถ้าไม่ได้จะแจ้งผ่าน `ShellNotice` (`chatCopyFail`)
 - การ์ดตั้งชื่อปุ่มด้วยชื่อพรอมต์ (เช่น "ใช้พรอมต์ Midjourney") เพื่อให้ปุ่มซ้ำกันยังแยกกันได้ในโปรแกรมอ่านหน้าจอ
-- ข้อความอยู่ในคีย์ `aiCard*` ของ `i18n.ts` ตรรกะล้วน (`toggleChoice` `filterPrompts` `toggleSaved` `bumpUses` `savedCount` `fillText`) อยู่ใน `ai-prompt-card-model.ts` พร้อมสเปก ไอคอนใหม่ (`video` `audio` `code`) เพิ่มใน `list/list-glyph.ts`
+- ข้อความอยู่ในคีย์ `aiCard*` ของ `core/i18n` ตรรกะล้วน (`toggleChoice` `filterPrompts` `toggleSaved` `bumpUses` `savedCount` `fillText`) อยู่ใน `ai-prompt-card-model.ts` พร้อมสเปก ไอคอนใหม่ (`video` `audio` `code`) เพิ่มใน `list/list-glyph.ts`
 - ไม่มีอะไรออกจากเบราว์เซอร์ หน้าที่ต่อบริการจริงทำเองเมื่อรับ `picked` `used` และ `copied`
 
 ## Motion ของคอมโพเนนต์
@@ -324,10 +326,15 @@
 | ตัวเลขตัวชี้วัดที่นับขึ้น | `appCountUp` |
 | กล่องที่ส่งไม่ผ่านต้องสั่นเตือน | `ui-shake` (ตั้งแล้วถอดออกเมื่อ `animationend`) |
 | ช่องในกล่องโต้ตอบที่ไล่เข้าทีละช่อง | `ui-modal-stack` (ลูกขึ้นเป็นขั้น 8 ขั้น) |
+| ลูกศรที่หมุนเมื่อพับหรือกาง | `ui-chevron` (ตามตัวปุ่มที่ `aria-expanded="true"` หรือพ่อที่มี `.is-open` ปรับมุมด้วย `--chevron-turn`) |
+| ส่วนที่พับเก็บความสูงเมื่อปิด | `ui-collapse` (ลูกตัวเดียวห่อเนื้อหา เปิดเมื่อตัวมันหรือพ่อตรงๆ มี `.is-open` ใส่ `[attr.inert]` ตอนปิด) |
+| ไอคอนที่เด้งครั้งเดียวเมื่อสลับเป็นเปิด | `ui-bounce` |
+| `<dialog>` แบบ `showModal()` (ลิ้นชัก พาเลต) ที่ต้องเลือนเข้า เลื่อน และมีฟิล์มมืด | `ui-dialog-motion` (ตั้งระยะเลื่อนด้วย `--dialog-x` `--dialog-y` และสเกลเริ่มด้วย `--dialog-s` เช่นลิ้นชัก `--dialog-x: 24px; --dialog-y: 0px; --dialog-s: 1` ความยาวด้วย `--dialog-dur` ความเข้มฟิล์มด้วย `--dialog-scrim`) |
+| ยก/กดลึกกว่าปกติ | ตั้ง `--lift-y` หรือ `--press-scale` บนองค์ประกอบที่ใช้ `ui-lift` / `ui-press` |
 
-- ระยะเวลามาจาก `--ui-dur`, `--ui-dur-press` และ `--ui-ease` ใน `src/styles/tokens/_scale.scss` ใน `styles:` ของคอมโพเนนต์ให้ใช้ `transition: color var(--ui-dur) var(--ui-ease)` หรือ `calc(var(--ui-dur) * 1.5)` เมื่อต้องการช้ากว่า
-- โหมดลดการเคลื่อนไหว (`data-motion='reduce'` หรือ `prefers-reduced-motion` ที่ไม่ได้บังคับ `full`) ตั้ง `--ui-dur` เป็น 0ms ที่ `tokens/_appearance.scss` จึงไม่ต้องเขียนข้อยกเว้นเอง
-- `ui-rise` หน่วงตามลำดับด้วย `--i * --ui-step` (ไม่เกิน 8 ขั้น) โหมดลดการเคลื่อนไหวตั้ง `--ui-step` เป็น 0ms เช่นกัน
+- ระยะเวลามาจาก `--ui-dur`, `--ui-dur-press`, `--ui-dur-layout` และ `--ui-ease` ใน `src/styles/tokens/_scale.scss` (ชุด `--dur-*` กับ `--ease-*` เป็นสเกลดิบสำหรับนิยามโทเคน) ใน `styles:` ของคอมโพเนนต์ให้ใช้ `transition: color var(--ui-dur) var(--ui-ease)` หรือ `calc(var(--ui-dur) * 1.5)` เมื่อต้องการช้ากว่า
+- โหมดลดการเคลื่อนไหว (`data-motion='reduce'` หรือ `prefers-reduced-motion` ที่ไม่ได้บังคับ `full`) ตั้งนาฬิกา `--ui-t` เป็น 0 ที่ `tokens/_scale.scss` ทุกโทเคนเวลาคูณด้วยมัน จึงไม่ต้องเขียนข้อยกเว้นเอง ค่าเวลาเฉพาะจุดเขียน `calc(260ms * var(--ui-t))`
+- `ui-rise` หน่วงตามลำดับด้วย `--i * --ui-step` (ไม่เกิน 8 ขั้น) โหมดลดการเคลื่อนไหวตั้ง `--ui-step` เป็น 0ms เช่นกัน (ใช้ `ui-rise` กับ `[style.--i]` แทนดิเรกทีฟ stagger เดิม ซึ่งถูกลบแล้ว)
 - `appCountUp` อ่านค่าที่จัดรูปแล้ว เช่น `1,472` `92%` `4.8` `฿1,279.00` และคงรูปเดิมระหว่างนับ ข้อความที่ไม่ใช่ตัวเลขเดียว เช่น `2026-12` จะแสดงทันที เมื่อค่าเปลี่ยนจะนับต่อจากค่าเดิม
 - กราฟ ตัวเลข และการ์ดที่เล่นแอนิเมชันตอนแสดงครั้งแรก ให้ห่อด้วย `@defer (on viewport)` พร้อม `@placeholder` ที่กำหนดความสูง เพื่อให้เริ่มเล่นเมื่อเลื่อนมาถึง ไม่เล่นจบตอนยังอยู่นอกจอ
 - ตัวห่อ Syncfusion ได้ motion จาก `src/styles/sf/_friendly.scss` อยู่แล้ว

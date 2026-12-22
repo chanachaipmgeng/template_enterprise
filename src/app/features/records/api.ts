@@ -55,7 +55,7 @@ export function pageRecords(rows: readonly RecordRow[], query: ListQuery): ListP
   };
 }
 
-export function filterRecords(
+function filterRecords(
   rows: readonly RecordRow[],
   query: ListQuery,
 ): { rows: RecordRow[]; statusCounts: Record<string, number> } {

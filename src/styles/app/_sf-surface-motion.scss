@@ -1,0 +1,58 @@
+/* Colour-only active, selected and focus motion for Syncfusion surfaces. */
+
+/*
+ * Active, selected, and focus motion for Syncfusion surfaces.
+ * Color and shadow only — never transform, top, left, width, or height —
+ * so grids and scheduler appointments keep their absolute layout.
+ */
+.sf-surface-motion :is(
+    .e-list-item,
+    .e-menu-item,
+    .e-btn,
+    .e-chip,
+    .e-tab .e-toolbar-item .e-tab-wrap,
+    .e-tab .e-toolbar-item .e-tab-text,
+    .e-grid .e-rowcell,
+    .e-schedule .e-appointment,
+    .e-schedule .e-work-cells
+  ),
+:is(.e-btn, .e-chip).sf-surface-motion,
+.e-grid.sf-surface-motion .e-rowcell,
+.e-schedule.sf-surface-motion :is(.e-appointment, .e-work-cells),
+.e-tab.sf-surface-motion :is(.e-toolbar-item .e-tab-wrap, .e-toolbar-item .e-tab-text) {
+  transition:
+    background-color 220ms var(--ui-ease),
+    color 220ms var(--ui-ease),
+    border-color 220ms var(--ui-ease),
+    box-shadow 220ms var(--ui-ease),
+    outline-color 220ms var(--ui-ease);
+}
+
+.sf-surface-motion :is(.e-list-item.e-active, .e-list-item.e-focused, .e-menu-item.e-selected, .e-menu-item.e-focused),
+.e-grid.sf-surface-motion .e-row > .e-rowcell.e-selectionbackground:first-child,
+.sf-surface-motion .e-grid .e-row > .e-rowcell.e-selectionbackground:first-child,
+.e-grid.sf-surface-motion tr.e-selectionbackground > .e-rowcell:first-child,
+.sf-surface-motion .e-grid tr.e-selectionbackground > .e-rowcell:first-child {
+  box-shadow: inset 3px 0 0 var(--primary-bright);
+}
+
+.sf-surface-motion :is(.e-btn, .e-list-item, .e-menu-item, .e-chip):focus-visible,
+:is(.e-btn, .e-chip).sf-surface-motion:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 38%, transparent);
+}
+
+.sf-surface-motion .e-schedule .e-appointment,
+.e-schedule.sf-surface-motion .e-appointment {
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+
+.sf-surface-motion .e-schedule .e-appointment.e-appointment-border,
+.e-schedule.sf-surface-motion .e-appointment.e-appointment-border {
+  outline-color: var(--primary-bright);
+}
+
+.sf-surface-motion .e-schedule td.e-selected-cell,
+.e-schedule.sf-surface-motion td.e-selected-cell {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-bright) 72%, transparent);
+}

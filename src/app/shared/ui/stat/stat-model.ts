@@ -1,8 +1,9 @@
 /** Pure helpers for the statistics blocks. No Angular imports, so they are easy to unit test. */
 import { deltaOf, type DeltaDirection } from '../chart/chart-model';
+import { TONES, toneVar, type Tone } from '../tone';
 
 /** Colour of the icon chip and the sparkline. Each name maps to a theme token. */
-export type StatAccent = 'primary' | 'teal' | 'violet' | 'amber' | 'coral' | 'cyan' | 'good' | 'bad';
+export type StatAccent = Tone;
 
 /** Which side the change reads as: good (green), bad (red) or flat (muted). */
 export type StatTone = 'good' | 'bad' | 'flat';
@@ -21,16 +22,9 @@ export interface StatChange {
 }
 
 /** Token that tints the icon chip. Set it as `--stat-accent` on the card. */
-export const STAT_ACCENT_VAR: Readonly<Record<StatAccent, string>> = {
-  primary: 'var(--primary-bright)',
-  teal: 'var(--teal)',
-  violet: 'var(--violet)',
-  amber: 'var(--amber)',
-  coral: 'var(--coral)',
-  cyan: 'var(--cyan)',
-  good: 'var(--good)',
-  bad: 'var(--bad)',
-};
+export const STAT_ACCENT_VAR = Object.fromEntries(TONES.map((tone) => [tone, toneVar(tone)])) as Readonly<
+  Record<StatAccent, string>
+>;
 
 /** Position of each accent in `chartPalette()`, so sparklines use the same colours as the charts. */
 export const STAT_ACCENT_PALETTE: Readonly<Record<StatAccent, number>> = {

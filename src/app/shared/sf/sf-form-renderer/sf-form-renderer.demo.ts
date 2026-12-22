@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
 import { type SfFormSchema } from '../sf-form-builder/sf-form-builder';
 import { SF_PREVIEW_ENABLED } from '../sf-preview';
 import { SF_FORM_RENDERER_GAP, SfFormRendererComponent, type SfFormRendererOptions } from './sf-form-renderer';

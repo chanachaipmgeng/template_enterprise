@@ -31,7 +31,7 @@ export interface FaqAsked {
           <p class="fq-lead">{{ lead() }}</p>
         }
         <form class="fq-form" (submit)="$event.preventDefault(); ask(draft())">
-          <label class="fq-box">
+          <label class="fq-box ui-motion">
             <span class="ui-visually-hidden">{{ copy().label }}</span>
             <input
               class="fq-input"
@@ -50,7 +50,7 @@ export interface FaqAsked {
         <div class="fq-ideas" role="group" [attr.aria-label]="copy().ideas">
           <span class="fq-ideas-label">{{ copy().ideas }}</span>
           @for (idea of prompts(); track idea) {
-            <button type="button" class="fq-idea ui-motion ui-press" [disabled]="thinking()" (click)="ask(idea)">{{ idea }}</button>
+            <button type="button" class="ui-focus fq-idea ui-motion ui-press" [disabled]="thinking()" (click)="ask(idea)">{{ idea }}</button>
           }
         </div>
       </div>
@@ -95,7 +95,6 @@ export interface FaqAsked {
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-pill);
       background: var(--surface-glass);
-      transition: border-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
     }
     .fq-box:focus-within { border-color: var(--primary-bright); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-bright) 22%, transparent); }
     .fq-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
@@ -113,10 +112,8 @@ export interface FaqAsked {
       font-size: var(--text-sm);
       cursor: pointer;
     }
-    .fq-idea:hover:not(:disabled) { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .fq-idea:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .fq-idea:disabled { opacity: 0.5; cursor: default; }
-    @media (max-width: 520px) {
+    .fq-idea:hover:not(:disabled) { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .fq-idea:disabled { opacity: 0.5; cursor: default; }
+    @media (max-width: 640px) {
       .fq-form { flex-direction: column; }
     }
   `,

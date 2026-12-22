@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { localeSignal, t } from '../../../core/i18n';
 import { NotificationItemComponent, type NotificationActionEvent } from './notification-item';
-import { dayHeading, groupByDay, type NotificationItem } from './notification-model';
+import { dayHeading, groupByDay, type NotificationItem } from '../../../core/notification-model';
 
 /** List of notification rows, flat or grouped by day, with an empty message. */
 @Component({
@@ -60,7 +60,6 @@ export class NotificationListComponent {
   readonly actionClick = output<NotificationActionEvent>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { empty: t('notifEmpty') };
   });
 

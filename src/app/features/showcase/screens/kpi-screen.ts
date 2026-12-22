@@ -250,7 +250,7 @@ const SPARK_BAND: SfSparklineRangeBand = { start: 24, end: 36, color: '#94a3b8',
     .gauge { min-width: 0; padding: var(--space-1) var(--space-2) var(--space-2); }
     .meters { display: grid; gap: var(--space-2-5); }
     .meter { display: grid; gap: var(--space-1); }
-    @media (max-width: 720px) {
+    @media (max-width: 640px) {
       .sparks { grid-template-columns: 1fr; }
     }
   `,

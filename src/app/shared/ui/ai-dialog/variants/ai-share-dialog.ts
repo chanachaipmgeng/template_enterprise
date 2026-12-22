@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, model, output, signal, untracked } from '@angular/core';
+import { copyText } from '../../../../core/clipboard';
 import { localeSignal, t } from '../../../../core/i18n';
 import { ShellNotice } from '../../../../core/shell-notice';
-import { copyText } from '../../ai-chat/chat-actions';
 import { FormFieldComponent } from '../../form-field/form-field';
 import { ListGlyphComponent } from '../../list/list-glyph';
 import { ModalActionsComponent } from '../../modal/modal-actions';

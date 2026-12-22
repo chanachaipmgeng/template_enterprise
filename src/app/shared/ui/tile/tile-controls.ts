@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { SfSwitchComponent } from '../../sf/sf-switch/sf-switch';
 import { SfTextboxComponent } from '../../sf/sf-textbox/sf-textbox';
 
@@ -28,7 +28,6 @@ export class TileSearchComponent {
   readonly valueChange = output<string>();
 
   protected readonly resolved = computed(() => {
-    localeSignal();
     return this.placeholder() || t('listSearch');
   });
 }

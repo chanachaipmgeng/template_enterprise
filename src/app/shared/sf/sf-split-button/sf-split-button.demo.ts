@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { type SfMenuItem } from '../sf-dropdown-menu/sf-dropdown-menu';
 import { SfSplitButtonComponent, type SfSplitButtonOptions } from './sf-split-button';
 
@@ -27,7 +27,7 @@ const ITEMS: readonly SfMenuItem[] = [
           (click)="last.set('ปุ่มหลัก')"
           (select)="last.set($event.item?.text ?? '')"
         />
-        <p class="fine">การทำงานล่าสุด: {{ last() || '—' }}</p>
+        <p class="ui-note fine">การทำงานล่าสุด: {{ last() || '—' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เส้นขอบ">
         <app-sf-split-button content="ส่งออก" iconCss="e-icons e-export" variant="outline" [items]="items" />
@@ -46,9 +46,7 @@ const ITEMS: readonly SfMenuItem[] = [
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class SplitButtonCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

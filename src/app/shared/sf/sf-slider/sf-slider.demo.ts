@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfSliderComponent, SfSliderOptions } from './sf-slider';
 
@@ -22,7 +22,7 @@ import { SfSliderComponent, SfSliderOptions } from './sf-slider';
             (valueChange)="onValue($event)"
           />
         </div>
-        <p class="fine">ค่า: {{ label() }}</p>
+        <p class="ui-note fine">ค่า: {{ label() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ช่วง">
         <div class="track">
@@ -37,7 +37,7 @@ import { SfSliderComponent, SfSliderOptions } from './sf-slider';
             (valueChange)="onRange($event)"
           />
         </div>
-        <p class="fine">ช่วง: {{ range().join(' – ') }}</p>
+        <p class="ui-note fine">ช่วง: {{ range().join(' – ') }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="แนวตั้ง">
         <app-sf-slider
@@ -59,9 +59,7 @@ import { SfSliderComponent, SfSliderOptions } from './sf-slider';
     </app-catalog-variants>
   `,
   styles: `
-    .track { max-width: 420px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .track { max-width: 420px; }  `,
 })
 export class SfSliderDemo {
   protected readonly options = sfCatalogOptions<SfSliderOptions>();

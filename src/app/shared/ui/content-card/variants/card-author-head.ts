@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { ListActionComponent } from '../../list/list-action';
 import { TileGridComponent } from '../../tile/tile-grid';
 import { CardAuthorComponent } from '../card-author';
@@ -45,7 +45,6 @@ export class CardAuthorHeadComponent {
   readonly edit = output<CardItem>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { edit: t('cardEdit') };
   });
 }

@@ -7,7 +7,8 @@ import {
   TimePickerModel,
   TimePickerModule,
 } from '@syncfusion/ej2-angular-calendars';
-import { sfPick, watchSfOptions } from '../sf-pass';
+import { copyDate } from '../sf-model';
+import { sfOption, watchSfOptions } from '../sf-options';
 
 const BOUND = [
   'value',
@@ -69,9 +70,9 @@ export class SfTimePickerComponent {
       const picker = this.picker();
       if (!picker) return;
       const patch: Partial<TimePickerModel> = {};
-      const min = copyDate(sfPick(this.options(), 'min', this.min()));
-      const max = copyDate(sfPick(this.options(), 'max', this.max()));
-      const scrollTo = copyDate(sfPick(this.options(), 'scrollTo', this.scrollTo()));
+      const min = copyDate(sfOption(this.options(), 'min', this.min()));
+      const max = copyDate(sfOption(this.options(), 'max', this.max()));
+      const scrollTo = copyDate(sfOption(this.options(), 'scrollTo', this.scrollTo()));
       if (min) patch.min = min;
       if (max) patch.max = max;
       if (scrollTo) patch.scrollTo = scrollTo;
@@ -79,17 +80,17 @@ export class SfTimePickerComponent {
     });
   }
 
-  protected readonly resolvedValue = computed(() => copyDate(sfPick(this.options(), 'value', this.value())));
-  protected readonly resolvedStep = computed(() => sfPick(this.options(), 'step', this.step()));
-  protected readonly resolvedFormat = computed(() => sfPick(this.options(), 'format', this.format()));
+  protected readonly resolvedValue = computed(() => copyDate(sfOption(this.options(), 'value', this.value())));
+  protected readonly resolvedStep = computed(() => sfOption(this.options(), 'step', this.step()));
+  protected readonly resolvedFormat = computed(() => sfOption(this.options(), 'format', this.format()));
   protected readonly resolvedEnabled = computed(() => {
     if (Object.prototype.hasOwnProperty.call(this.options(), 'enabled') && this.options().enabled !== undefined) {
       return this.options().enabled !== false;
     }
     return this.disabled() ? false : this.enabled();
   });
-  protected readonly resolvedPlaceholder = computed(() => sfPick(this.options(), 'placeholder', this.placeholder()));
-  protected readonly resolvedWidth = computed(() => sfPick(this.options(), 'width', this.width()));
+  protected readonly resolvedPlaceholder = computed(() => sfOption(this.options(), 'placeholder', this.placeholder()));
+  protected readonly resolvedWidth = computed(() => sfOption(this.options(), 'width', this.width()));
 
   protected onChange(event: ChangeEventArgs): void {
     this.options().change?.(event);
@@ -100,8 +101,4 @@ export class SfTimePickerComponent {
     this.options().cleared?.(event);
     this.valueChange.emit(null);
   }
-}
-
-function copyDate(value: Date | null | undefined): Date | null {
-  return value ? new Date(value) : null;
 }

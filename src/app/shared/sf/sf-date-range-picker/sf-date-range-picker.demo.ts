@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { type DateRangePickerModel } from '@syncfusion/ej2-angular-calendars';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfDateRangePickerComponent, type SfDateRangePresetLabels } from './sf-date-range-picker';
 
@@ -25,7 +25,7 @@ import { SfDateRangePickerComponent, type SfDateRangePresetLabels } from './sf-d
             (endChange)="end.set($event)"
           />
         </div>
-        <p class="fine">ช่วง: {{ label() }}</p>
+        <p class="ui-note fine">ช่วง: {{ label() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ไม่มีชุดล่วงหน้า">
         <div class="field">
@@ -68,9 +68,7 @@ import { SfDateRangePickerComponent, type SfDateRangePresetLabels } from './sf-d
     </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 320px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field { max-width: 320px; }  `,
 })
 export class SfDateRangePickerDemo {
   protected readonly options = sfCatalogOptions<Partial<DateRangePickerModel>>();

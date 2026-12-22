@@ -13,7 +13,6 @@ const PATHS = {
   plus: 'M12 5v14 M5 12h14',
   minus: 'M5 12h14',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-4.5-4.5',
-  chevron: 'M9 6l6 6-6 6',
   up: 'M6 15l6-6 6 6',
   down: 'M6 9l6 6 6-6',
   calendar: 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',
@@ -21,7 +20,6 @@ const PATHS = {
   team: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20a6.5 6.5 0 0 1 13 0 M16 4.3a3.5 3.5 0 0 1 0 6.4 M18.5 14a6.5 6.5 0 0 1 3 6',
   mail: 'M4 6h16v12H4z M4 7l8 6 8-6',
   chat: 'M4 5h16v11H9l-5 4V5z',
-  news: 'M4 10v4h3l7 4V6L7 10H4z M17 9a4 4 0 0 1 0 6',
   task: 'M5 4h14v16H5z M8.5 9.5l1.5 1.5 3-3 M8.5 15h7',
   sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8L18 16z',
   bag: 'M12 3l8 4v10l-8 4-8-4V7l8-4z M4 7l8 4 8-4 M12 11v10',
@@ -59,12 +57,9 @@ const PATHS = {
   landmark: 'M3 10l9-6 9 6 M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5',
-  lock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 15v2',
-  sliders: 'M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4 M4 12h16',
   upload: 'M12 16V4 M7 9l5-5 5 5 M5 20h14',
   download: 'M12 4v12 M7 11l5 5 5-5 M5 20h14',
   key: 'M8 15a4 4 0 1 1 3.9-4.9L21 10v3h-3v3h-3v-2.5h-2.1A4 4 0 0 1 8 15z M7 11h.01',
-  logout: 'M10 4H5v16h5 M15 8l4 4-4 4 M19 12H9',
   palette: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01',
   close: 'M6 6l12 12 M18 6L6 18',
   thumbUp: 'M7 11v9H4v-9h3z M7 11l4-7c1.7 0 2.5 1.3 2 3l-.6 2H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 19H7',
@@ -84,9 +79,6 @@ const PATHS = {
 } as const;
 
 export type ListGlyphName = keyof typeof PATHS;
-
-/** Names of the glyphs the list blocks draw, for pickers and tests. */
-export const LIST_GLYPHS = Object.keys(PATHS) as readonly ListGlyphName[];
 
 /**
  * Small line icon for the list blocks. It follows the text colour and is hidden from screen readers,

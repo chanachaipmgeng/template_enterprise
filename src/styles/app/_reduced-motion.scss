@@ -1,0 +1,76 @@
+@use '../mixins' as *;
+
+/*
+ * Reduced motion. One list serves both triggers: the OS setting (unless the app is forced to "full") and the
+ * app's own "reduce" choice, via `when-motion-reduced`. Parts that run on `--ui-dur` already stop by themselves;
+ * these carry literal timings or keyframes, so they are stopped outright. !important beats component styles.
+ */
+$motion-stopped:
+  'body::before', 'body::after', '.cosmic-border-beam::before', '.motion-wrap.has-border-beam > .e-card::after',
+  '.motion-wrap.has-border-beam > .ui-glass-card::after', '.motion-wrap.has-border-beam > .login-card::after',
+  '.motion-wrap', '.motion-wrap.is-revealed', '.motion-wrap.is-refreshing', '.motion-wrap__shimmer-bar::before',
+  '.kpi__meter', '.hero-band__line', '.motion-stagger-item', '.shell-main.route-swap', '.shell-main.route-swap-alt',
+  '.e-tab .e-content > .e-item.e-active', '.catalog-route-stage.is-route-enter';
+
+@each $part in $motion-stopped {
+  #{$part} {
+    @include when-motion-reduced {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+.sf-surface-motion :is(.e-list-item, .e-menu-item, .e-btn, .e-chip, .e-tab-wrap, .e-tab-text, .e-rowcell, .e-appointment, .e-work-cells),
+:is(.e-btn, .e-chip).sf-surface-motion,
+.e-grid.sf-surface-motion .e-rowcell,
+.e-schedule.sf-surface-motion :is(.e-appointment, .e-work-cells) {
+  @include when-motion-reduced {
+    transition: none !important;
+  }
+}
+
+.bento-spotlight-host::after {
+  @include when-motion-reduced {
+    display: none !important;
+  }
+}
+
+.detail-drawer,
+.palette,
+.appearance-backdrop,
+.appearance-dock {
+  @include when-motion-reduced {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Dialogs keep a short fade so they do not pop in. */
+.detail-drawer,
+.detail-drawer::backdrop,
+.palette,
+.palette::backdrop {
+  @include when-motion-reduced {
+    transition-duration: 100ms !important;
+  }
+}
+
+/* The view-transition pseudo-elements hang off the root element, so they cannot use the mixin. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full'])::view-transition-old(shell-main),
+  html:not([data-motion='full'])::view-transition-new(shell-main),
+  html:not([data-motion='full'])::view-transition-old(catalog-pane),
+  html:not([data-motion='full'])::view-transition-new(catalog-pane) {
+    animation: none !important;
+  }
+}
+
+html[data-motion='reduce']::view-transition-old(shell-main),
+html[data-motion='reduce']::view-transition-new(shell-main),
+html[data-motion='reduce']::view-transition-old(catalog-pane),
+html[data-motion='reduce']::view-transition-new(catalog-pane) {
+  animation: none !important;
+}

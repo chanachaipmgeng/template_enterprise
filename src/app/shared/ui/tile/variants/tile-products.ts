@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { formatMoney } from '../../chart/chart-model';
 import { ListActionComponent } from '../../list/list-action';
 import { ListGlyphComponent } from '../../list/list-glyph';
@@ -69,7 +69,7 @@ export interface TileProductAdd {
           <app-list-lead lead glyph="bag" size="lg" shape="square" [tone]="product.tone ?? 'primary'" />
           <span head>{{ product.name }}</span>
           <app-tile-meta meta [facts]="facts(product)" />
-          <div class="tp-price">
+          <div class="tabular-nums tp-price">
             <strong class="tp-now" [appCountUp]="money(product.price)">{{ money(product.price) }}</strong>
             @if (off(product); as percent) {
               <s class="tp-was">{{ money(product.listPrice ?? 0) }}</s>
@@ -99,7 +99,7 @@ export interface TileProductAdd {
   `,
   styles: `
     :host { display: grid; gap: var(--space-4); min-width: 0; }
-    .tp-price { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; font-variant-numeric: tabular-nums; }
+    .tp-price { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; }
     .tp-now { color: var(--ink); font-size: var(--text-xl); }
     .tp-was { color: var(--muted); font-size: var(--text-sm); }
     .tp-qty { display: inline-flex; gap: var(--space-2); align-items: center; color: var(--muted); font-size: var(--text-sm); }
@@ -127,7 +127,6 @@ export class TileProductsComponent {
   );
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       discountedOnly: t('tileDiscountedOnly'),
       category: t('tileCategory'),

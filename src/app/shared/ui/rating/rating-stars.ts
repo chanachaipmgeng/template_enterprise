@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { clampRating, formatScore, starFills } from './rating-model';
 
 export type RatingStarsSize = 'sm' | 'md' | 'lg';
@@ -40,7 +40,7 @@ const STAR_PATH = 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.6
           <button
             type="button"
             role="radio"
-            class="rs-star rs-star--button ui-press"
+            class="ui-focus rs-star rs-star--button ui-press"
             [class.is-picked]="picked() === n"
             [attr.aria-checked]="n === current()"
             [attr.aria-label]="setLabel(n)"
@@ -72,9 +72,7 @@ const STAR_PATH = 'M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.6
       background: transparent;
       line-height: 0;
     }
-    .rs-star--button { cursor: pointer; border-radius: var(--radius-xs); }
-    .rs-star--button:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .rs-track, .rs-fill { position: absolute; inset: 0; overflow: hidden; }
+    .rs-star--button { cursor: pointer; border-radius: var(--radius-xs); }    .rs-track, .rs-fill { position: absolute; inset: 0; overflow: hidden; }
     .rs-fill {
       right: auto;
       transition: width var(--ui-dur) var(--ui-ease);
@@ -111,7 +109,6 @@ export class RatingStarsComponent {
   private readonly fills = computed(() => starFills(this.shown(), this.max()));
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { choose: t('ratingChoose'), setStars: t('ratingSetStars'), outOf: t('ratingOutOf') };
   });
 

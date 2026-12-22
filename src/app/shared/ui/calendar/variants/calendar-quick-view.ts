@@ -28,14 +28,14 @@ const ACCENTS = ['var(--primary-bright)', 'var(--teal)', 'var(--violet)', 'var(-
               [style.--accent]="accent(i)"
               (click)="eventSelect.emit(event)"
             >
-              <span class="qv-time">
+              <span class="tabular-nums qv-time">
                 <strong>{{ event.start }}</strong>
                 <span>{{ event.end }}</span>
               </span>
               <span class="qv-bar" aria-hidden="true"></span>
               <span class="qv-main">
                 <span class="qv-title">{{ event.title }}</span>
-                <span class="qv-slot">{{ range(event) }}</span>
+                <span class="tabular-nums qv-slot">{{ range(event) }}</span>
                 @if (event.people?.length) {
                   <span class="qv-people">
                     @for (person of event.people; track person.id) {
@@ -68,12 +68,12 @@ const ACCENTS = ['var(--primary-bright)', 'var(--teal)', 'var(--violet)', 'var(-
     }
     .qv-row:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
     .qv-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .qv-time { display: grid; align-content: center; justify-items: end; color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .qv-time { display: grid; align-content: center; justify-items: end; color: var(--muted); font-size: var(--text-xs); }
     .qv-time strong { color: var(--ink); font-size: var(--text-md); }
     .qv-bar { border-radius: var(--radius-pill); background: var(--accent); }
     .qv-main { display: grid; gap: var(--space-1); min-width: 0; }
     .qv-title { color: var(--ink); font-weight: 600; }
-    .qv-slot { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .qv-slot { color: var(--muted); font-size: var(--text-sm); }
     .qv-people { display: inline-flex; padding-top: var(--space-0-5); }
     .qv-people app-person-avatar + app-person-avatar { margin-inline-start: calc(var(--space-1) * -1); }
     .qv-people app-person-avatar { border-radius: var(--radius-pill); box-shadow: 0 0 0 2px var(--surface-glass-strong); }

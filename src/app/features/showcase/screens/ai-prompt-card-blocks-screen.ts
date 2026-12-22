@@ -11,14 +11,12 @@ import {
   type PromptCardItem,
   type PromptSavedChange,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
 type CaseId = 'topics' | 'saved' | 'compact' | 'visual';
 
-interface PromptCase {
+interface PromptCase extends ShowcaseCase {
   id: CaseId;
-  title: string;
-  description: string;
-  snippet: string;
 }
 
 const CASES: readonly PromptCase[] = [
@@ -55,7 +53,7 @@ const CASES: readonly PromptCase[] = [
 @Component({
   selector: 'app-showcase-ai-prompt-card-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PromptCardTopicsComponent, PromptCardSavedComponent, PromptCardCompactComponent, PromptCardVisualComponent],
+  imports: [ShowcaseCaseComponent, PromptCardTopicsComponent, PromptCardSavedComponent, PromptCardCompactComponent, PromptCardVisualComponent],
   template: `
     <div class="ui-stack pc-gallery">
       <p class="ui-lead">
@@ -65,12 +63,7 @@ const CASES: readonly PromptCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="pc-case" [attr.aria-labelledby]="'pc-' + c.id">
-          <div class="pc-meta">
-            <h3 class="pc-title" [id]="'pc-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="pc-modes" role="group" [attr.aria-label]="'สถานะจำลอง: ' + c.title">
             <span class="ui-eyebrow">สถานะจำลอง</span>
             <button type="button" class="ui-chip ui-press" [class.is-active]="flag(loading(), c.id)" [attr.aria-pressed]="flag(loading(), c.id)" (click)="flip(loading, c.id)">กำลังโหลด</button>
@@ -123,30 +116,16 @@ const CASES: readonly PromptCase[] = [
               <div class="pc-hold"></div>
             }
           </div>
-
-          <p class="pc-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="pc-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .pc-gallery { --ui-gap: var(--space-6); }
-    .pc-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .pc-meta { display: grid; gap: var(--space-0-5); }
-    .pc-title { margin: 0; font-size: var(--text-lg); }
     .pc-modes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
     .pc-demo { min-width: 0; }
     .pc-hold { min-height: 10rem; }
-    .pc-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
-    .pc-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseAiPromptCardBlocksScreen {

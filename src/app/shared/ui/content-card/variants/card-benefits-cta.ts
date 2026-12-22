@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { ListLeadComponent } from '../../list/list-lead';
 import { TileGridComponent } from '../../tile/tile-grid';
 import { CardBenefitsComponent } from '../card-benefits';
@@ -50,7 +50,6 @@ export class CardBenefitsCtaComponent {
   readonly started = output<CardOffer>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { benefits: t('cardBenefits'), startNow: t('cardGetStartedNow') };
   });
 

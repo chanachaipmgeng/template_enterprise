@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { ConfirmService } from '../../../../core/confirm.service';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfButtonComponent } from '../../../sf/sf-button/sf-button';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
 import { SfGridColumn, SfGridComponent, listGridOptions } from '../../../sf/sf-grid/sf-grid';
@@ -116,12 +116,10 @@ export class GridAssetsComponent {
   });
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { edit: t('gridEdit'), name: t('gridEditName'), save: t('gridSave'), cancel: t('gridCancel') };
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       { field: 'code', headerText: t('gridAssetCode'), width: 110, cellType: 'code' },
       { field: 'name', headerText: t('gridAssetName'), width: 220 },
@@ -134,7 +132,6 @@ export class GridAssetsComponent {
   });
 
   protected readonly rowActions = computed<GridRowAction[]>(() => {
-    localeSignal();
     return [
       { id: 'edit', label: t('gridEdit'), icon: 'e-icons e-edit' },
       { id: 'delete', label: t('gridDelete'), icon: 'e-icons e-trash', tone: 'danger' },

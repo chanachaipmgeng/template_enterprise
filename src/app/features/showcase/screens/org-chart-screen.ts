@@ -381,7 +381,7 @@ const ASSISTANT_NAMES = [
     .oc-seg--grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
     .oc-seg__btn {
       position: relative;
-      z-index: 1;
+      z-index: var(--z-base);
       border: 0;
       border-radius: var(--radius-sm);
       padding: var(--space-2) var(--space-1-5);
@@ -494,13 +494,6 @@ const ASSISTANT_NAMES = [
       border-color: var(--primary-bright);
       box-shadow: 0 0 0 2px var(--primary-bright), 0 14px 30px -10px var(--primary-bright);
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html:not([data-motion='full']) .oc-canvas app-sf-diagram { animation: none; }
-      html:not([data-motion='full']) .oc-card { transition: none; }
-    }
-    html[data-motion='reduce'] .oc-canvas app-sf-diagram { animation: none; }
-    html[data-motion='reduce'] .oc-card { transition: none; }
   `,
 })
 export class ShowcaseOrgChartScreen {

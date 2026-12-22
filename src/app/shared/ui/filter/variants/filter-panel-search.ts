@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { FilterAccordionComponent } from '../filter-accordion';
 import { FilterFieldsComponent } from '../filter-fields';
 import { FilterFrameComponent } from '../filter-frame';
@@ -58,7 +58,6 @@ export class FilterPanelSearchComponent {
   protected readonly state = filterState(() => flattenFields(this.sections()), () => this.value());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('filterTitle'), apply: t('filterApply'), clearAll: t('filterClearAll'), none: t('filterNone'), search: t('filterSearch') };
   });
 

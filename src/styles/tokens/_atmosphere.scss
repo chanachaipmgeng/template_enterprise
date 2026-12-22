@@ -11,7 +11,7 @@ body::after {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: var(--z-flat);
 }
 
 /* Aurora wash (both modes): four large soft blobs that drift slowly. The layer is oversized so the

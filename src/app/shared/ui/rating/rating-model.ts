@@ -25,9 +25,7 @@ export function starFills(value: number, max = 5): number[] {
   return Array.from({ length: total }, (_, index) => Math.min(1, Math.max(0, Number((clamped - index).toFixed(4)))));
 }
 
-export function formatScore(value: number, digits = 1): string {
-  return (Number.isFinite(value) ? value : 0).toFixed(digits);
-}
+export { formatScore } from '../format';
 
 /** Average star level from counts listed 5 down to 1 (index 0 is five stars). Returns 0 when there are no ratings. */
 export function averageOf(counts: readonly number[]): number {

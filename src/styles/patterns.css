@@ -15,18 +15,18 @@
   transition-timing-function: var(--ui-ease);
 }
 
-/* Hover lift for surfaces that react to the pointer. Pair with ui-motion. */
+/* Hover lift for surfaces that react to the pointer. Pair with ui-motion. Set --lift-y for a taller lift (default -1px). */
 @utility ui-lift {
   &:hover {
-    transform: translateY(-1px);
+    transform: translateY(var(--lift-y, -1px));
     box-shadow: var(--shadow-card-hover);
   }
 }
 
-/* Pressed feedback for buttons and chips. Pair with ui-motion. */
+/* Pressed feedback for buttons and chips. Pair with ui-motion. Set --press-scale for a deeper press (default 0.98). */
 @utility ui-press {
   &:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(var(--press-scale, 0.98));
     transition-duration: var(--ui-dur-press);
   }
 }
@@ -175,6 +175,100 @@
   animation: ui-spin 0.8s linear infinite;
 }
 
+/*
+ * Disclosure chevron: turns half a way round while its trigger (or an ancestor) is open, that is
+ * .is-open or aria-expanded="true". Set --chevron-turn for another angle (default 180deg).
+ */
+/* Native <dialog> open/close: fade + move/scale in from an offset, with a fading backdrop.
+   Put it on a <dialog>; set --dialog-x, --dialog-y (offset, default 0 / 10px), --dialog-s (start scale, default 0.98),
+   --dialog-dur and --dialog-scrim on the same element. Timing and offset both scale with --ui-t, so reduced motion
+   leaves a plain fade (the shell sets its length). */
+@utility ui-dialog-motion {
+  --dialog-from: translate(calc(var(--dialog-x, 0px) * var(--ui-t)), calc(var(--dialog-y, 10px) * var(--ui-t)))
+    scale(calc(1 - (1 - var(--dialog-s, 0.98)) * var(--ui-t)));
+  --dialog-dur: calc(var(--ui-dur) * 1.2);
+  --dialog-scrim: 55%;
+  opacity: 0;
+  transform: var(--dialog-from);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--dialog-dur);
+  transition-timing-function: var(--ui-ease);
+  transition-behavior: allow-discrete;
+  &[open] {
+    opacity: 1;
+    transform: none;
+    @starting-style {
+      opacity: 0;
+      transform: var(--dialog-from);
+    }
+  }
+  &::backdrop {
+    background: color-mix(in srgb, var(--scrim) 0%, transparent);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: var(--dialog-dur);
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  &[open]::backdrop {
+    background: color-mix(in srgb, var(--scrim) var(--dialog-scrim), transparent);
+    @starting-style {
+      background: color-mix(in srgb, var(--scrim) 0%, transparent);
+    }
+  }
+}
+
+@utility ui-chevron {
+  transition: transform var(--ui-dur) var(--ui-ease);
+
+  &.is-open,
+  &[aria-expanded='true'],
+  :is(.is-open, [aria-expanded='true']) & {
+    transform: rotate(var(--chevron-turn, 180deg));
+  }
+}
+
+/*
+ * Height collapse without measuring: the element is a one-row grid and its single child holds the content.
+ * It opens when it, or its direct parent, has .is-open. Pair it with [attr.inert] while closed so the hidden
+ * content cannot take focus. Reduced motion zeroes --ui-dur.
+ */
+@utility ui-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows calc(var(--ui-dur) * 1.5) var(--ui-ease);
+
+  &.is-open,
+  .is-open > & {
+    grid-template-rows: 1fr;
+  }
+
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* One overshoot bounce for an icon that has just turned on (a star, a heart). Add the class while the state is on. */
+@keyframes ui-bounce {
+  0% {
+    transform: scale(0.6);
+  }
+
+  55% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility ui-bounce {
+  animation: ui-bounce calc(var(--ui-dur) * 2.5) var(--ui-ease);
+}
+
 /* Text that only screen readers see (a label for an icon button, a "required" hint). */
 @utility ui-visually-hidden {
   position: absolute;
@@ -196,7 +290,12 @@
   font-size: var(--text-sm);
 }
 
-/* Surfaces */
+/*
+ * Surfaces. There are three glass surfaces and each has one job:
+ *   ui-glass-card        a single centered hero card on its own screen (login, status screens). Stronger glass, floating shadow.
+ *   ui-panel             the content panel inside a page (below). Use this unless you are building a hero card.
+ *   .bento-obsidian-panel the home KPI tile with a pointer glow (styles/app/_fx.scss). Only app-kpi-stat uses it.
+ */
 @utility ui-glass-card {
   transition-property: background-color, border-color, color, box-shadow, opacity, transform;
   transition-duration: var(--ui-dur);
@@ -344,18 +443,34 @@
   color: transparent;
 }
 
+/* Muted helper text under a field, a title or a block. */
+@utility ui-note {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Strips the browser look from a <button> that you style yourself. Add cursor and color in the component. */
+@utility ui-btn-reset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+/* The keyboard focus ring for a custom control (a card, a row, a chip) that is a button or a link. */
+@utility ui-focus {
+  &:focus-visible {
+    outline: 2px solid var(--primary-bright);
+    outline-offset: 2px;
+  }
+}
+
 /* Layout */
 @utility ui-stack {
   display: grid;
   gap: var(--ui-gap, var(--space-3));
   min-width: 0;
-}
-
-@utility ui-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-gap, var(--space-2));
 }
 
 /* Equal columns that collapse to one on narrow containers. */
@@ -381,12 +496,6 @@
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-@utility ui-form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-3) var(--space-4);
 }
 
 /* Page headers (shared/ui/page-header) */

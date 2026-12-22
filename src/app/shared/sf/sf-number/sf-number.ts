@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, vi
 import { NumericTextBoxComponent, NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import type { NumericTextBoxModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfNumberPreset = 'default' | 'yearBe' | 'md' | 'int' | 'percent' | 'thb';
 
@@ -134,7 +134,7 @@ export class SfNumberComponent {
   }
 
   protected pick<K extends keyof NumericTextBoxModel>(key: K, fallback: NumericTextBoxModel[K]): NumericTextBoxModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onChange(event: { value?: number | null }): void {

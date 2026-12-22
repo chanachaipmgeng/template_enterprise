@@ -7,7 +7,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
 
@@ -18,7 +18,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
   template: `
     <dialog
       #dlg
-      class="detail-drawer"
+      class="detail-drawer ui-dialog-motion"
       closedby="any"
       [style.width]="width()"
       aria-labelledby="detail-drawer-title"
@@ -72,53 +72,14 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       display: none;
       flex-direction: column;
       overscroll-behavior: contain;
-      opacity: 0;
-      transition-property: opacity, transform, display, overlay;
-      transition-duration: calc(var(--ui-dur) * 1.33);
-      transition-timing-function: var(--ui-ease);
-      transition-behavior: allow-discrete;
+      --dialog-x: 24px;
+      --dialog-y: 0px;
+      --dialog-s: 1;
+      --dialog-dur: calc(var(--ui-dur) * 1.33);
+      --dialog-scrim: 60%;
     }
-    .detail-drawer[open] {
-      display: flex;
-      opacity: 1;
-      @starting-style {
-        opacity: 0;
-      }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      :host-context(html:not([data-motion='reduce'])) .detail-drawer { transform: translateX(24px); }
-      :host-context(html:not([data-motion='reduce'])) .detail-drawer[open] {
-        transform: none;
-        @starting-style { transform: translateX(24px); }
-      }
-    }
-    :host-context(html[data-motion='full']) .detail-drawer { transform: translateX(24px); }
-    :host-context(html[data-motion='full']) .detail-drawer[open] {
-      transform: none;
-      @starting-style { transform: translateX(24px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      :host-context(html:not([data-motion='full'])) .detail-drawer,
-      :host-context(html:not([data-motion='full'])) .detail-drawer::backdrop {
-        transition-duration: var(--ui-dur-press);
-      }
-    }
-    .detail-drawer::backdrop {
-      background: color-mix(in srgb, var(--scrim) 0%, transparent);
-      backdrop-filter: blur(2px);
-      overflow: hidden;
-      overscroll-behavior: contain;
-      transition-property: background-color, display, overlay;
-      transition-duration: calc(var(--ui-dur) * 1.33);
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
-    }
-    .detail-drawer[open]::backdrop {
-      background: color-mix(in srgb, var(--scrim) 60%, transparent);
-      @starting-style {
-        background: color-mix(in srgb, var(--scrim) 0%, transparent);
-      }
-    }
+    .detail-drawer[open] { display: flex; }
+    .detail-drawer::backdrop { backdrop-filter: blur(2px); }
     .detail-drawer__head,
     .detail-drawer__foot {
       display: flex;
@@ -168,11 +129,9 @@ export class DetailDrawerComponent {
 
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dlg');
   protected readonly resolvedTitle = () => {
-    localeSignal();
     return this.title() || t('detailTitle');
   };
   protected readonly closeLabel = () => {
-    localeSignal();
     return t('close');
   };
 

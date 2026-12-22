@@ -5,7 +5,7 @@ import { SHOWCASE_DEMOS } from './demos';
  * Each catalog component is embedded once in a composed showcase screen.
  * Gaps stay as muted notes on the related screen (not live Syncfusion).
  */
-export const SHOWCASE_EMBEDS: Readonly<Record<string, readonly string[]>> = {
+const SHOWCASE_EMBEDS: Readonly<Record<string, readonly string[]>> = {
   forms: [
     'textbox',
     'smart-textarea',

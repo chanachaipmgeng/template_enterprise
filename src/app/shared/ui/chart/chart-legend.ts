@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 export interface ChartLegendItem {
   id: string;
@@ -35,7 +35,7 @@ export type ChartLegendPosition = 'top' | 'bottom' | 'right';
               <span class="cl-dot" aria-hidden="true" [style.background]="item.color"></span>
               <span class="cl-label">{{ item.label }}</span>
               @if (item.value) {
-                <span class="cl-value">{{ item.value }}</span>
+                <span class="tabular-nums cl-value">{{ item.value }}</span>
               }
             </button>
           } @else {
@@ -43,7 +43,7 @@ export type ChartLegendPosition = 'top' | 'bottom' | 'right';
               <span class="cl-dot" aria-hidden="true" [style.background]="item.color"></span>
               <span class="cl-label">{{ item.label }}</span>
               @if (item.value) {
-                <span class="cl-value">{{ item.value }}</span>
+                <span class="tabular-nums cl-value">{{ item.value }}</span>
               }
             </span>
           }
@@ -80,7 +80,7 @@ export type ChartLegendPosition = 'top' | 'bottom' | 'right';
     }
     .cl-item:hover .cl-dot { transform: scale(1.2); }
     .cl-label { white-space: nowrap; }
-    .cl-value { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .cl-value { color: var(--muted); }
     .cl-item.is-off .cl-label { color: var(--muted); text-decoration: line-through; }
     .cl-item.is-off .cl-dot { opacity: 0.35; transform: scale(0.8); }
   `,
@@ -93,7 +93,6 @@ export class ChartLegendComponent {
   readonly hidden = model<readonly string[]>([]);
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { legend: t('chartLegend') };
   });
 

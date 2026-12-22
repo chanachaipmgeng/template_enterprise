@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfBadgeComponent } from '../../../sf/sf-badge/sf-badge';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { ListCheckComponent } from '../list-check';
@@ -55,7 +55,6 @@ export class ListTasksCheckComponent {
   readonly label = input('รายการงาน');
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { new: t('listNew'), select: t('listSelectRow') };
   });
 

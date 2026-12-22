@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 export type RatingThumbsValue = 'up' | 'down' | null;
 export type RatingThumbsVariant = 'round' | 'inline';
@@ -19,7 +19,7 @@ const THUMB_PATH =
     <div class="rt" role="group" [attr.aria-label]="label() || copy().wasHelpful">
       <button
         type="button"
-        class="rt-btn rt-btn--up ui-press"
+        class="ui-focus rt-btn rt-btn--up ui-press"
         [class.is-on]="value() === 'up'"
         [attr.aria-pressed]="value() === 'up'"
         [attr.aria-label]="copy().up"
@@ -32,7 +32,7 @@ const THUMB_PATH =
       </button>
       <button
         type="button"
-        class="rt-btn rt-btn--down ui-press"
+        class="ui-focus rt-btn rt-btn--down ui-press"
         [class.is-on]="value() === 'down'"
         [attr.aria-pressed]="value() === 'down'"
         [attr.aria-label]="copy().down"
@@ -64,9 +64,7 @@ const THUMB_PATH =
         box-shadow var(--ui-dur) var(--ui-ease),
         transform var(--ui-dur) var(--ui-ease);
     }
-    .rt-btn--down { --rt-tone: var(--bad); }
-    .rt-btn:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .rt-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--rt-tone) 55%, var(--border-glass)); }
+    .rt-btn--down { --rt-tone: var(--bad); }    .rt-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--rt-tone) 55%, var(--border-glass)); }
     .rt-icon { display: grid; place-items: center; transition: transform var(--ui-dur) var(--ease-back-soft); }
     .rt-icon--down { transform: rotate(180deg); }
     .rt-btn.is-on .rt-icon { transform: scale(1.18); }
@@ -135,7 +133,6 @@ export class RatingThumbsComponent {
   protected readonly path = THUMB_PATH;
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       wasHelpful: t('ratingWasHelpful'),
       up: t('ratingThumbUp'),

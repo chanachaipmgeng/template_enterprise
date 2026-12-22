@@ -37,7 +37,7 @@ import { SAMPLE_FAQ } from '../faq-samples';
               (keydown)="onKeydown($event)"
             >
               <span class="fc-name">{{ entry.category }}</span>
-              <span class="fc-count">{{ entry.count }}</span>
+              <span class="tabular-nums fc-count">{{ entry.count }}</span>
             </button>
           }
         </div>
@@ -76,9 +76,9 @@ import { SAMPLE_FAQ } from '../faq-samples';
     .fc-tab:hover { background: color-mix(in srgb, var(--primary-bright) 8%, transparent); }
     .fc-tab:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: -2px; }
     .fc-tab.is-on { background: color-mix(in srgb, var(--primary-bright) 20%, transparent); font-weight: 700; box-shadow: inset 3px 0 0 var(--primary-bright); }
-    .fc-count { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .fc-count { color: var(--muted); font-size: var(--text-sm); }
     .fc-panel { min-width: 0; }
-    @media (min-width: 760px) {
+    @media (min-width: 641px) {
       .fc-body { grid-template-columns: 15rem minmax(0, 1fr); }
       .fc-nav { flex-direction: column; overflow: visible; position: sticky; top: var(--space-4); }
       .fc-tab { white-space: normal; }

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { AppearanceService } from '../../core/appearance';
+import { copyText } from '../../core/clipboard';
 import { ThemeService } from '../../core/theme.service';
 import { SfSurfaceMotionDirective } from '../../shared/motion/sf-surface-motion';
 import { SfBadgeComponent, SfBadgeTone } from '../../shared/sf/sf-badge/sf-badge';
@@ -9,7 +10,7 @@ import { SfCheckboxComponent } from '../../shared/sf/sf-checkbox/sf-checkbox';
 import { SfChip, SfChipsComponent } from '../../shared/sf/sf-chips/sf-chips';
 import { SfDropdownComponent } from '../../shared/sf/sf-dropdown/sf-dropdown';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
-import { CatalogDemoContext } from './catalog-demo.context';
+import { CatalogDemoContext } from '../../shared/sf/catalog-demo/catalog-demo.context';
 import {
   type CatalogStatus,
   catalogGroupLabel,
@@ -170,7 +171,7 @@ const STATUS_TONE: Record<CatalogStatus, SfBadgeTone> = {
       .cat-controls {
         position: sticky;
         top: 0;
-        z-index: 3;
+        z-index: var(--z-menu);
         max-height: calc(var(--ws-pane-h, 100dvh) * 0.4);
         overflow: hidden auto;
         overscroll-behavior: contain;
@@ -262,12 +263,11 @@ export class CatalogDemoShell {
 
   protected async copyUsage(): Promise<void> {
     this.copyFailed.set(false);
-    try {
-      await navigator.clipboard.writeText(this.snippet());
+    if (await copyText(this.snippet())) {
       this.copied.set(true);
       window.clearTimeout(this.copyTimer);
       this.copyTimer = window.setTimeout(() => this.copied.set(false), 1600);
-    } catch {
+    } else {
       this.copied.set(false);
       this.copyFailed.set(true);
     }

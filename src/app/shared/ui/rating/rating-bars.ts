@@ -35,7 +35,7 @@ export type RatingBarsLayout = 'inline' | 'stacked';
           >
             <span class="rb-fill" [style.width.%]="ready() ? percent(row) : 0"></span>
           </span>
-          <span class="rb-value">{{ row.text ?? row.value }}</span>
+          <span class="tabular-nums rb-value">{{ row.text ?? row.value }}</span>
         </li>
       }
     </ul>
@@ -45,7 +45,7 @@ export type RatingBarsLayout = 'inline' | 'stacked';
     .rb { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
     .rb-row { display: grid; align-items: center; gap: var(--space-3); }
     .rb-label { color: var(--muted); font-size: var(--text-sm); }
-    .rb-value { color: var(--ink); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; }
+    .rb-value { color: var(--ink); font-size: var(--text-sm); font-weight: 600; text-align: end; }
     .rb-bar {
       display: block;
       height: 8px;

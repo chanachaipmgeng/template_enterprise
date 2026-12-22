@@ -202,7 +202,7 @@ import { BOARD_ITEMS, SHOWCASE_PEOPLE, WIZARD_STEPS } from '../fixtures';
     .span-2 { grid-column: 1 / -1; }
     .step-actions, .sig-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
     .sig-actions { margin-top: var(--space-2); }
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
       .fields { grid-template-columns: 1fr; }
       .span-2 { grid-column: auto; }
     }

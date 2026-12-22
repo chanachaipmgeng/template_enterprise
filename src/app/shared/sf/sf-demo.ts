@@ -1,5 +1,5 @@
 import { computed, inject, type Signal } from '@angular/core';
-import { CatalogDemoContext } from '../../features/catalog/catalog-demo.context';
+import { CatalogDemoContext } from './catalog-demo/catalog-demo.context';
 
 /** Catalog toggles when the demo is hosted on `/catalog`; local fallbacks otherwise. */
 export function sfCatalogOptions<T extends object>(): Signal<T> {

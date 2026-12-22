@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 /**
  * Glass card for a list. Put `app-list-row` elements inside. Content with `header` or `footer` as an attribute
@@ -40,7 +40,6 @@ export class ListFrameComponent {
   readonly maxHeight = input('');
 
   protected readonly emptyText = computed(() => {
-    localeSignal();
     return this.emptyLabel() || t('listEmpty');
   });
 }

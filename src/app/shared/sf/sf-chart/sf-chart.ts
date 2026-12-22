@@ -35,6 +35,7 @@ import {
 import { ThemeService } from '../../../core/theme.service';
 import { prefersReducedMotion } from '../../motion/count-up';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
+import { isMotionOff } from '../sf-model';
 import {
   CHART_FONT,
   chartCornerFor,
@@ -447,9 +448,4 @@ export class SfChartComponent implements AfterViewInit, OnDestroy {
   private activeChart(): { refresh(): void; isDestroyed: boolean; print(): void } | undefined {
     return this.chartRef ?? this.pieRef;
   }
-}
-
-function isMotionOff(motion: MotionInput): boolean {
-  if (motion === false || motion === 'none') return true;
-  return typeof motion === 'object' && motion != null && Boolean(motion.disabled);
 }

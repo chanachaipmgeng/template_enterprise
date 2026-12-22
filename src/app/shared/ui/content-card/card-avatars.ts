@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { PersonAvatarComponent } from '../person-avatar/person-avatar';
 import { avatarStack } from './card-model';
 
@@ -20,7 +20,7 @@ import { avatarStack } from './card-model';
       }
       @if (stack().extra > 0) {
         <span class="cv-item ui-motion" [style.--i]="stack().shown.length" aria-hidden="true">
-          <span class="cv-more ui-pop">+{{ stack().extra }}</span>
+          <span class="tabular-nums cv-more ui-pop">+{{ stack().extra }}</span>
         </span>
       }
     </span>
@@ -40,7 +40,6 @@ import { avatarStack } from './card-model';
       color: var(--ink);
       font-size: var(--text-xs);
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
     }
     :host-context(.cc:hover) .cv-item, :host-context(app-content-card:focus-within) .cv-item { transform: translateX(calc(var(--i, 0) * 5px)); }
   `,
@@ -52,7 +51,6 @@ export class CardAvatarsComponent {
 
   protected readonly stack = computed(() => avatarStack(this.names(), this.max()));
   protected readonly label = computed(() => {
-    localeSignal();
     return t('cardReviewers').replace('{n}', String(this.names().length));
   });
 }

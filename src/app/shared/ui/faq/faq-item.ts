@@ -26,7 +26,7 @@ let nextFaqId = 1;
           (click)="open.set(!open())"
         >
           @if (index() > 0) {
-            <span class="fi-index" aria-hidden="true">{{ numberLabel() }}</span>
+            <span class="tabular-nums fi-index" aria-hidden="true">{{ numberLabel() }}</span>
           }
           <span class="fi-q">
             @for (part of questionParts(); track $index) {
@@ -40,7 +40,7 @@ let nextFaqId = 1;
           <span class="fi-icon" aria-hidden="true"><app-list-glyph name="plus" /></span>
         </button>
       </h3>
-      <div class="fi-panel" [id]="panelId" role="region" [attr.aria-labelledby]="buttonId" [attr.inert]="open() ? null : ''">
+      <div class="fi-panel ui-collapse" [id]="panelId" role="region" [attr.aria-labelledby]="buttonId" [attr.inert]="open() ? null : ''">
         <div class="fi-inner">
           <div class="fi-content">
             <p class="fi-a">
@@ -92,7 +92,6 @@ let nextFaqId = 1;
       background: color-mix(in srgb, var(--primary-bright) 16%, transparent);
       color: var(--primary-bright);
       font-size: var(--text-sm);
-      font-variant-numeric: tabular-nums;
     }
     .fi-q { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .fi-icon {
@@ -107,13 +106,6 @@ let nextFaqId = 1;
       transition: transform calc(var(--ui-dur) * 1.5) var(--ui-ease), background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur) var(--ui-ease);
     }
     .is-open .fi-icon { transform: rotate(135deg); background: color-mix(in srgb, var(--primary-bright) 16%, transparent); color: var(--primary-bright); }
-    .fi-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows calc(var(--ui-dur) * 1.5) var(--ui-ease);
-    }
-    .is-open .fi-panel { grid-template-rows: 1fr; }
-    .fi-inner { min-height: 0; overflow: hidden; }
     .fi-content {
       display: grid;
       gap: var(--space-3);

@@ -74,7 +74,7 @@ export interface PromptSavedChange {
             </div>
             <p class="ps-text">{{ item.text }}</p>
             <div class="ps-foot">
-              <span class="ps-uses">{{ fill(copy().uses, { count: item.uses ?? 0 }) }}</span>
+              <span class="tabular-nums ps-uses">{{ fill(copy().uses, { count: item.uses ?? 0 }) }}</span>
               <button
                 type="button"
                 class="e-btn e-outline ui-press ps-use"
@@ -119,7 +119,7 @@ export interface PromptSavedChange {
     .ps-mark:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 1px; }
     .ps-text { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-snug); -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
     .ps-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-block-start: auto; padding-block-start: var(--space-1); }
-    .ps-uses { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .ps-uses { color: var(--muted); font-size: var(--text-xs); }
     .ps-use { white-space: nowrap; }
   `,
 })

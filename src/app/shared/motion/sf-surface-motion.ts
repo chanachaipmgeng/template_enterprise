@@ -1,7 +1,7 @@
 import { AfterViewInit, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
 
 /** Class that turns on active / selected / focus motion for Syncfusion surfaces. */
-export const SF_SURFACE_MOTION_CLASS = 'sf-surface-motion';
+const SF_SURFACE_MOTION_CLASS = 'sf-surface-motion';
 
 const POPUP_SELECTOR = '.e-popup, .e-menu-popup, .e-menu-wrapper';
 

@@ -4,7 +4,6 @@ import {
   attachmentsUsed,
   draftToMessage,
   emptyDraft,
-  escapeHtml,
   firstEmailError,
   folderCount,
   forwardSubject,
@@ -137,7 +136,6 @@ describe('email-model', () => {
   });
 
   it('escapes html and quotes the original for a reply body', () => {
-    expect(escapeHtml('a <b> & "c"')).toBe('a &lt;b&gt; &amp; &quot;c&quot;');
     const html = quoteHtml({ fromName: 'Ann', body: ['<hi>'] }, '{name} wrote:');
     expect(html).toContain('<blockquote><p>&lt;hi&gt;</p></blockquote>');
     expect(html).toContain('Ann wrote:');

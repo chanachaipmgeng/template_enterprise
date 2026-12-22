@@ -127,7 +127,7 @@ import { BOARD_ITEMS } from '../fixtures';
     .request-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .summary-title { margin: 0; font-weight: 700; }
     .summary-note { margin: var(--space-2) 0 0; }
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
       .request-row { flex-direction: column; align-items: stretch; }
     }
   `,

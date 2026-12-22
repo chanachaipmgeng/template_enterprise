@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
@@ -27,7 +27,6 @@ import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-work
 })
 export class ForbiddenPage {
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('forbiddenTitle'),
       lead: t('forbiddenLead'),

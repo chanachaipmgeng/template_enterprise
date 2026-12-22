@@ -14,7 +14,7 @@ let nextSearchId = 1;
   imports: [ListGlyphComponent],
   template: `
     <div class="fs">
-      <label class="fs-box" [for]="inputId">
+      <label class="fs-box ui-motion" [for]="inputId">
         <span class="ui-visually-hidden">{{ label() || copy().label }}</span>
         <span class="fs-icon" aria-hidden="true"><app-list-glyph name="search" /></span>
         <input
@@ -28,7 +28,7 @@ let nextSearchId = 1;
           (keydown.escape)="clear()"
         />
         @if (value()) {
-          <button type="button" class="fs-clear ui-motion ui-pop" [attr.aria-label]="copy().clear" (click)="clear()">
+          <button type="button" class="ui-focus fs-clear ui-motion ui-pop" [attr.aria-label]="copy().clear" (click)="clear()">
             <app-list-glyph name="close" />
           </button>
         }
@@ -53,7 +53,6 @@ let nextSearchId = 1;
       border-radius: var(--radius-pill);
       background: var(--surface-glass);
       color: var(--ink);
-      transition: border-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
     }
     .fs-box:focus-within { border-color: var(--primary-bright); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-bright) 22%, transparent); }
     .fs-icon { display: inline-flex; color: var(--muted); font-size: var(--text-lg); }
@@ -78,9 +77,7 @@ let nextSearchId = 1;
       background: color-mix(in srgb, var(--primary-bright) 14%, transparent);
       color: var(--ink);
       cursor: pointer;
-    }
-    .fs-clear:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .fs-count { margin: 0; min-height: 1.2em; padding-inline: var(--space-3); color: var(--muted); font-size: var(--text-sm); }
+    }    .fs-count { margin: 0; min-height: 1.2em; padding-inline: var(--space-3); color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class FaqSearchComponent {

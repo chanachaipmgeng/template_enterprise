@@ -37,7 +37,7 @@ function defaultDuration(variant: MotionVariant): number {
   return 320;
 }
 
-export function resolveMotionOptions(
+function resolveMotionOptions(
   raw: MotionInput,
   defaultVariant: MotionVariant = 'fade-up',
 ): Required<MotionWrapperOptions> {

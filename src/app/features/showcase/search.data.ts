@@ -1,4 +1,4 @@
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import type { SearchChip, SearchItem, SearchPerson } from '../../shared/ui';
 import { SF_CATALOG, catalogGroupLabel } from '../catalog/sf-catalog.registry';
 import { SHOWCASE_DEMOS } from './demos';
@@ -12,7 +12,6 @@ export const SEARCH_PEOPLE: readonly SearchPerson[] = ORG_PEOPLE.map((person) =>
 }));
 
 export function searchChips(): SearchChip[] {
-  localeSignal();
   return [
     { value: 'pages', text: t('searchGroupPages') },
     { value: 'components', text: t('searchGroupComponents') },
@@ -22,7 +21,6 @@ export function searchChips(): SearchChip[] {
 
 /** Pages, catalog components and people in one list, tagged so chips can filter them. */
 export function buildSearchItems(): SearchItem[] {
-  localeSignal();
   const pages = t('searchGroupPages');
   const components = t('searchGroupComponents');
   const people = t('searchGroupPeople');
@@ -58,7 +56,6 @@ export function buildSearchItems(): SearchItem[] {
 
 /** The first few pages, shown under "Frequently used" while the field is empty. */
 export function buildSuggestions(items: readonly SearchItem[]): SearchItem[] {
-  localeSignal();
   const frequent = t('searchGroupFrequent');
   return items
     .filter((item) => item.tags?.includes('pages'))

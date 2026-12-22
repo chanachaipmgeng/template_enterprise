@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import type { NotificationActionEvent } from '../notification-item';
 import { NotificationListComponent } from '../notification-list';
-import { countByTab, filterItems, unreadCount, type NotificationItem } from '../notification-model';
+import { countByTab, filterItems, unreadCount, type NotificationItem } from '../../../../core/notification-model';
 import { NotificationPanelComponent } from '../notification-panel';
 import { notificationState } from '../notification-state';
 import { NotificationTabsComponent, type NotificationTab } from '../notification-tabs';
@@ -30,7 +30,7 @@ let nextId = 0;
       <app-notification-tabs panelTabs [tabs]="tabList()" [value]="activeTab()" (valueChange)="tab.set($event)" [label]="title() || copy().title" [panelId]="panelId" />
       <div panelFilters class="nst-filters">
         <label class="nst-field">
-          <span class="nst-hidden">{{ moduleLabel() }}</span>
+          <span class="ui-visually-hidden">{{ moduleLabel() }}</span>
           <select class="e-input nst-select" [value]="module()" (change)="onModule($event)">
             <option value="">{{ allModulesLabel() }}</option>
             @for (name of modules(); track name) {
@@ -59,7 +59,6 @@ let nextId = 0;
     .nst-check input { accent-color: var(--primary-bright); width: 16px; height: 16px; }
     .nst-check input:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
     .nst-period { margin: 0; padding: var(--space-2) var(--space-3) 0; color: var(--muted); font-size: var(--text-xs); }
-    .nst-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   `,
 })
 export class NotificationSidebarTabsComponent {
@@ -85,7 +84,6 @@ export class NotificationSidebarTabsComponent {
   private readonly state = notificationState(() => this.items());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('notifTitle') };
   });
 

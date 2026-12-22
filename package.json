@@ -12,9 +12,10 @@
     "test": "ng test",
     "lint": "ng lint",
     "check:styles": "node scripts/check-styles.mjs",
+    "check:layers": "node scripts/check-layers.mjs",
     "format": "prettier --write src angular.json package.json tsconfig.json tsconfig.app.json tsconfig.spec.json .prettierrc",
     "format:check": "prettier --check src angular.json package.json tsconfig.json tsconfig.app.json tsconfig.spec.json .prettierrc",
-    "analyze": "npm run lint && npm run check:styles && npm test -- --watch=false && npm run build"
+    "analyze": "npm run lint && npm run check:styles && npm run check:layers && npm test -- --watch=false && npm run build"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

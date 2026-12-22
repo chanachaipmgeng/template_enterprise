@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { SfTextboxComponent } from '../../sf/sf-textbox/sf-textbox';
 
 /** Search box for a header. `value` updates on every key; `searched` fires after a short pause. */
@@ -31,7 +31,6 @@ export class HeaderSearchComponent {
   readonly searched = output<string>();
 
   protected readonly defaultPlaceholder = computed(() => {
-    localeSignal();
     return t('headerSearch');
   });
 

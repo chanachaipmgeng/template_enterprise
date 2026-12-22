@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfTextboxComponent } from '../../../sf/sf-textbox/sf-textbox';
 import { ListFrameComponent } from '../list-frame';
 import { ListLeadComponent } from '../list-lead';
@@ -59,7 +59,6 @@ export class ListCountriesComponent {
     searchItems(this.items(), this.query(), (country) => [country.name, country.dial, country.code]),
   );
   protected readonly copy = computed(() => {
-    localeSignal();
     return { search: t('listSearch') };
   });
 }

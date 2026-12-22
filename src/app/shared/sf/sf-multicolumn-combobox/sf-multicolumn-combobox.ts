@@ -8,7 +8,7 @@ import {
   type MultiColumnComboBoxModel,
 } from '@syncfusion/ej2-angular-multicolumn-combobox';
 import type { Query } from '@syncfusion/ej2-data';
-import { SfListData, applySfModel, sfModelExtra, sfPick } from '../sf-pass';
+import { SfListData, applySfModel, sfModelExtra, sfOption } from '../sf-options';
 
 export type SfMultiColumn = ColumnModel;
 export type SfMultiColumnComboBoxOptions = Partial<MultiColumnComboBoxModel>;
@@ -85,7 +85,7 @@ export class SfMultiColumnComboBoxComponent {
 
   protected readonly view = computed(() => {
     const options = this.options();
-    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    const pick = <T>(key: string, fallback: T): T => sfOption(options, key, fallback);
     return {
       dataSource: pick('dataSource', this.data()),
       columns: pick('columns', this.columns()),

@@ -18,7 +18,7 @@ function isCatalogPath(url: string): boolean {
  * so only the demo pane runs routeEnter / routeLeave. The shell frame stays put.
  * `navigationId` keeps a superseded transition from clearing a newer one.
  */
-export function beginCatalogRouteMotion(navigationId: number, fromUrl: string, toUrl: string): void {
+function beginCatalogRouteMotion(navigationId: number, fromUrl: string, toUrl: string): void {
   const mine = ++catalogRouteSerial;
   catalogRouteToken.set(navigationId, mine);
   const stay = !prefersReducedMotion() && isCatalogPath(fromUrl) && isCatalogPath(toUrl);

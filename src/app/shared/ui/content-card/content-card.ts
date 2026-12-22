@@ -42,14 +42,14 @@ export type ContentCardLayout = 'stack' | 'split-start' | 'split-end';
   `,
   styles: `
     :host { display: block; min-width: 0; container-type: inline-size; }
-    :host(:focus-within) { position: relative; z-index: 5; }
+    :host(:focus-within) { position: relative; z-index: var(--z-focus); }
     .cc {
       --panel-pad: 0;
+      --lift-y: -2px;
       display: grid;
       height: 100%;
       overflow: hidden;
     }
-    .cc:hover { transform: translateY(-2px); }
     .cc-media:empty, .cc-head:empty, .cc-eyebrow:empty, .cc-foot:empty { display: none; }
     .cc-media { min-width: 0; }
     .cc-body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-4); }

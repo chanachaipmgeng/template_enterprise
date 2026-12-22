@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { MotionWrapperComponent } from '../../motion/motion-wrapper';
 
 export type EcosystemNodeTone = 'primary' | 'coral' | 'violet' | 'cyan' | 'emerald' | 'amber';
@@ -83,7 +83,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
     h2 span { color: var(--violet); }
     .eco__stage { position: relative; min-height: 240px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); }
     svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .eco__nodes { display: flex; flex-direction: column; gap: var(--space-3); z-index: 1; }
+    .eco__nodes { display: flex; flex-direction: column; gap: var(--space-3); z-index: var(--z-base); }
     .eco__node {
       text-align: left;
       border: 1px solid var(--border-glass);
@@ -97,7 +97,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
     .eco__node strong { display: block; }
     .eco__node span { color: var(--muted); font-size: var(--text-sm); }
     .eco__core {
-      z-index: 1;
+      z-index: var(--z-base);
       width: 132px;
       height: 132px;
       border-radius: var(--radius-pill);
@@ -135,7 +135,6 @@ export class EcosystemHubComponent {
   readonly nodeSelect = output<string>();
 
   protected readonly text = computed(() => {
-    localeSignal();
     return {
       headline: this.headline() || t('ecoHeadline'),
       accent: this.accentWord() || t('ecoAccent'),

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { type AssistViewModel, type ToolbarSettingsModel } from '@syncfusion/ej2-angular-interactive-chat';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfAiMockService } from '../sf-ai-mock/sf-ai-mock';
 import { SfAiAssistViewComponent, type SfAiAssistViewOptions } from './sf-ai-assistview';
 

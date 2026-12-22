@@ -10,7 +10,8 @@ import {
   RenderDayCellEventArgs,
 } from '@syncfusion/ej2-angular-calendars';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPick, watchSfOptions } from '../sf-pass';
+import { copyDate } from '../sf-model';
+import { sfOption, watchSfOptions } from '../sf-options';
 
 const OPEN_MIN = new Date(1900, 0, 1);
 const OPEN_MAX = new Date(2099, 11, 31);
@@ -91,18 +92,18 @@ export class SfCalendarComponent {
     watchSfOptions(this.calendar, this.options, BOUND);
   }
 
-  protected readonly resolvedValue = computed(() => copyDate(sfPick(this.options(), 'value', this.value())));
-  protected readonly resolvedValues = computed(() => copyDates(sfPick(this.options(), 'values', this.values())));
-  protected readonly resolvedMin = computed(() => copyDate(sfPick(this.options(), 'min', this.min())) ?? OPEN_MIN);
-  protected readonly resolvedMax = computed(() => copyDate(sfPick(this.options(), 'max', this.max())) ?? OPEN_MAX);
-  protected readonly resolvedEnabled = computed(() => sfPick(this.options(), 'enabled', this.enabled()));
-  protected readonly resolvedFirstDay = computed(() => sfPick(this.options(), 'firstDayOfWeek', this.firstDayOfWeek()));
-  protected readonly resolvedMode = computed(() => sfPick(this.options(), 'calendarMode', this.calendarMode()));
-  protected readonly resolvedStart = computed(() => sfPick(this.options(), 'start', this.start()));
-  protected readonly resolvedDepth = computed(() => sfPick(this.options(), 'depth', this.depth()));
-  protected readonly resolvedWeekNumber = computed(() => sfPick(this.options(), 'weekNumber', this.weekNumber()));
-  protected readonly resolvedToday = computed(() => sfPick(this.options(), 'showTodayButton', this.showTodayButton()));
-  protected readonly resolvedMulti = computed(() => sfPick(this.options(), 'isMultiSelection', this.isMultiSelection()));
+  protected readonly resolvedValue = computed(() => copyDate(sfOption(this.options(), 'value', this.value())));
+  protected readonly resolvedValues = computed(() => copyDates(sfOption(this.options(), 'values', this.values())));
+  protected readonly resolvedMin = computed(() => copyDate(sfOption(this.options(), 'min', this.min())) ?? OPEN_MIN);
+  protected readonly resolvedMax = computed(() => copyDate(sfOption(this.options(), 'max', this.max())) ?? OPEN_MAX);
+  protected readonly resolvedEnabled = computed(() => sfOption(this.options(), 'enabled', this.enabled()));
+  protected readonly resolvedFirstDay = computed(() => sfOption(this.options(), 'firstDayOfWeek', this.firstDayOfWeek()));
+  protected readonly resolvedMode = computed(() => sfOption(this.options(), 'calendarMode', this.calendarMode()));
+  protected readonly resolvedStart = computed(() => sfOption(this.options(), 'start', this.start()));
+  protected readonly resolvedDepth = computed(() => sfOption(this.options(), 'depth', this.depth()));
+  protected readonly resolvedWeekNumber = computed(() => sfOption(this.options(), 'weekNumber', this.weekNumber()));
+  protected readonly resolvedToday = computed(() => sfOption(this.options(), 'showTodayButton', this.showTodayButton()));
+  protected readonly resolvedMulti = computed(() => sfOption(this.options(), 'isMultiSelection', this.isMultiSelection()));
 
   protected onChange(event: ChangedEventArgs): void {
     this.options().change?.(event);
@@ -119,10 +120,6 @@ export class SfCalendarComponent {
     const disable = this.disableDay();
     if (disable && args.date && disable(args.date)) args.isDisabled = true;
   }
-}
-
-function copyDate(value: Date | null | undefined): Date | null {
-  return value ? new Date(value) : null;
 }
 
 function copyDates(value: readonly Date[] | null | undefined): Date[] {

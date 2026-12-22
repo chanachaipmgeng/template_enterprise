@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { TileGridComponent } from '../../tile/tile-grid';
 import { CardAuthorComponent } from '../card-author';
 import { CardMediaComponent } from '../card-media';
@@ -49,7 +49,6 @@ export class CardSplitComponent {
 
   protected readonly layout = computed<ContentCardLayout>(() => (this.side() === 'start' ? 'split-start' : 'split-end'));
   protected readonly copy = computed(() => {
-    localeSignal();
     return { viewDetails: t('cardViewDetails') };
   });
 

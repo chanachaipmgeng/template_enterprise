@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfButtonComponent, type SfButtonOptions, type SfButtonVariant } from './sf-button';
 
 const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: string }[] = [
@@ -33,7 +33,7 @@ const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: str
             (clicked)="clicks.update((count) => count + 1)"
           />
         </div>
-        <p class="fine">กด {{ clicks() }} ครั้ง · สถานะ {{ pressed() ? 'เลือก' : 'ปกติ' }}</p>
+        <p class="ui-note fine">กด {{ clicks() }} ครั้ง · สถานะ {{ pressed() ? 'เลือก' : 'ปกติ' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="รูปแบบ">
         <div class="row">
@@ -51,9 +51,7 @@ const SAMPLES: readonly { variant: SfButtonVariant; label: string; iconCss?: str
     </app-catalog-variants>
   `,
   styles: `
-    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }  `,
 })
 export class ButtonCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

@@ -260,7 +260,7 @@ export {
   type NotificationGlyphName,
   type NotificationItem,
   type NotificationTone,
-} from './notification/notification-model';
+} from '../../core/notification-model';
 
 export {
   GridBlockComponent,
@@ -297,7 +297,7 @@ export {
   type GridTicket,
 } from './grid-blocks/grid-model';
 
-export { ListGlyphComponent, LIST_GLYPHS, type ListGlyphName } from './list/list-glyph';
+export { ListGlyphComponent, type ListGlyphName } from './list/list-glyph';
 export { ListCheckComponent } from './list/list-check';
 export { ListActionComponent, type ListActionTone } from './list/list-action';
 export { ListMenuComponent, type ListMenuItem } from './list/list-menu';
@@ -351,7 +351,6 @@ export {
   inRange,
   nextVisible,
   priorityTone,
-  ticketTone,
   transactionTone,
   transactionTotal,
   uniqueValues,
@@ -475,7 +474,6 @@ export {
   attachmentsUsed,
   draftToMessage,
   emptyDraft,
-  escapeHtml,
   firstEmailError,
   folderCount,
   forwardSubject,
@@ -502,7 +500,7 @@ export {
 export { EMAIL_SENDERS, sampleEmails, type EmailSender } from './email/email-samples';
 export { EmailComposeModalComponent } from './email/variants/email-compose-modal';
 export { EmailInboxComponent } from './email/variants/email-inbox';
-export { ChatActionsComponent, copyText, type ChatActionEvent } from './ai-chat/chat-actions';
+export { ChatActionsComponent, type ChatActionEvent } from './ai-chat/chat-actions';
 export { ChatMessageComponent } from './ai-chat/chat-message';
 export { ChatComposerComponent, type ChatSubmit } from './ai-chat/chat-composer';
 export { ChatComponent, type ChatActivity, type ChatActivityType, type ChatToolId } from './ai-chat/chat';

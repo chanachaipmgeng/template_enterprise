@@ -14,12 +14,10 @@ import {
   type NotificationItem,
 } from '../../../shared/ui';
 import type { NotificationTab } from '../../../shared/ui/notification/notification-tabs';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
+import { MINUTE_MS, isoAgo } from '../../../core/time';
 
-interface NotificationCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
+interface NotificationCase extends ShowcaseCase {
   /** Fixed height of the stage for sidebars. */
   tall?: boolean;
 }
@@ -90,7 +88,7 @@ const CASES: readonly NotificationCase[] = [
 ];
 
 const NOW = Date.now();
-const ago = (minutes: number) => new Date(NOW - minutes * 60_000).toISOString();
+const ago = (minutes: number) => isoAgo(minutes, MINUTE_MS, NOW);
 
 const TABS_ITEMS: NotificationItem[] = [
   {
@@ -230,7 +228,7 @@ const TX_ITEMS: NotificationItem[] = [
 @Component({
   selector: 'app-showcase-notification-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     NotificationPanelTabsComponent,
     NotificationPanelProgressComponent,
     NotificationPanelChipsComponent,
@@ -250,12 +248,7 @@ const TX_ITEMS: NotificationItem[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="nb-case" [attr.aria-labelledby]="'nb-' + c.id">
-          <div class="nb-meta">
-            <h3 class="nb-title" [id]="'nb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="nb-demo" [class.is-tall]="c.tall">
             <!-- A block starts when it scrolls into view, so its rise is seen. -->
             @defer (on viewport) {
@@ -359,30 +352,16 @@ const TX_ITEMS: NotificationItem[] = [
               <div class="nb-hold"></div>
             }
           </div>
-
-          <p class="nb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="nb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .nb-gallery { --ui-gap: var(--space-6); }
-    .nb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .nb-meta { display: grid; gap: var(--space-0-5); }
-    .nb-title { margin: 0; font-size: var(--text-lg); }
     .nb-demo { min-width: 0; }
     .nb-demo.is-tall { height: 540px; max-width: 440px; }
     .nb-hold { min-height: 120px; }
-    .nb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .nb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseNotificationBlocksScreen {

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal, v
 import { ConfirmService } from '../../core/confirm.service';
 import { exportCsv } from '../../core/file-download';
 import { HasRoleDirective } from '../../core/has-role.directive';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
 import { ViewportService } from '../../core/viewport.service';
@@ -12,7 +12,6 @@ import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
 import { statusToneMap } from '../../shared/ui/badge';
 import { DateThaiPipe } from '../../shared/ui/date-format';
 import { RelativeTimePipe } from '../../shared/ui/relative-time';
-import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { DetailDrawerComponent } from '../../shared/ui/detail-drawer/detail-drawer';
 import { FilterChipOption, FilterChipsComponent } from '../../shared/ui/filter-chips/filter-chips';
 import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
@@ -44,7 +43,6 @@ import { RecordRow, RecordsStore } from './data';
     DetailDrawerComponent,
     DateThaiPipe,
     RelativeTimePipe,
-    StaggerDirective,
     HasRoleDirective,
   ],
   template: `
@@ -77,9 +75,9 @@ import { RecordRow, RecordsStore } from './data';
           (emptyActionClick)="openCreate()"
         >
           @if (viewport.isMobile()) {
-            <div class="record-cards" appStagger>
-              @for (row of store.filtered(); track row.id) {
-                <button type="button" class="record-card ui-panel ui-motion ui-lift ui-press" (click)="openRecord(row)">
+            <div class="record-cards">
+              @for (row of store.filtered(); track row.id; let i = $index) {
+                <button type="button" class="ui-focus record-card ui-panel ui-motion ui-lift ui-press ui-rise" [style.--i]="i" (click)="openRecord(row)">
                   <span class="record-card__code">{{ row.code }}</span>
                   <strong>{{ row.title }}</strong>
                   <span class="fine">{{ row.owner }}</span>
@@ -186,9 +184,7 @@ import { RecordRow, RecordsStore } from './data';
       cursor: pointer;
     }
     .record-card:hover,
-    .record-card:focus-visible { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }
-    .record-card:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .record-card__code { font-size: var(--text-sm); color: var(--muted); }
+    .record-card:focus-visible { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }    .record-card__code { font-size: var(--text-sm); color: var(--muted); }
     .record-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-3); }
   `,
 })
@@ -205,7 +201,6 @@ export class RecordsPage implements OnInit {
   private readonly createModal = viewChild(ModalComponent);
   protected readonly selectedId = signal<string | null>(null);
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       workspace: t('workspace'),
       recordsTitle: t('recordsTitle'),
@@ -239,7 +234,6 @@ export class RecordsPage implements OnInit {
   protected readonly canEdit = computed(() => this.session.hasRole(this.editorRoles));
 
   protected readonly titleError = computed(() => {
-    localeSignal();
     if (!this.titleTouched() && !this.submitted()) return '';
     const title = this.draftTitle().trim();
     if (!title) return t('recordsTitleRequired');
@@ -248,7 +242,6 @@ export class RecordsPage implements OnInit {
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       { field: 'code', headerText: t('recordsColCode'), width: 120, isPrimaryKey: true, cellType: 'code' },
       { field: 'title', headerText: t('recordsColTitle'), width: 260, cellType: 'title-sub', subtitleField: 'owner' },
@@ -276,7 +269,6 @@ export class RecordsPage implements OnInit {
 
   protected readonly chips = computed<FilterChipOption[]>(() => {
     const counts = this.store.statusCounts();
-    localeSignal();
     return [
       { id: 'ทั้งหมด', label: t('recordsStatusAll'), count: counts['ทั้งหมด'] ?? this.store.total() },
       { id: 'ร่าง', label: t('recordsStatusDraft'), count: counts['ร่าง'] ?? 0 },

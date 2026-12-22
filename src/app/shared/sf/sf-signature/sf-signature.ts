@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, input, output, viewChild } 
 import { SignatureComponent, SignatureModule } from '@syncfusion/ej2-angular-inputs';
 import type { SignatureFileType, SignatureModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfSignatureFormat = SignatureFileType;
 
@@ -76,7 +76,7 @@ export class SfSignatureComponent {
   }
 
   protected pick<K extends keyof SignatureModel>(key: K, fallback: SignatureModel[K]): SignatureModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected resolvedMin(): number {

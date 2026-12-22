@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, vi
 import { SliderComponent, SliderModule } from '@syncfusion/ej2-angular-inputs';
 import type { LimitDataModel, SliderModel, SliderOrientation, SliderType, TicksDataModel, TooltipDataModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export interface SfSliderOptions extends Partial<SliderModel> {
   motion?: MotionInput;
@@ -108,7 +108,7 @@ export class SfSliderComponent {
   }
 
   protected pick<K extends keyof SliderModel>(key: K, fallback: SliderModel[K]): SliderModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onChanged(event: { value?: number | number[] | null }): void {

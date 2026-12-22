@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions, sfCatalogPick } from '../sf-demo';
 import { SfCheckboxComponent, SfCheckboxOptions } from './sf-checkbox';
 import { SfCheckboxGroupComponent, SfCheckboxItem } from './sf-checkbox-group';
@@ -38,7 +38,7 @@ const MIXED: readonly SfCheckboxItem[] = [
             (valueChange)="selected.set($event)"
           />
         </div>
-        <p class="fine">เลือกอยู่: {{ checked() ? 'ใช่' : 'ไม่' }} · กลุ่ม: {{ selected().join(', ') || 'ไม่มี' }}</p>
+        <p class="ui-note fine">เลือกอยู่: {{ checked() ? 'ใช่' : 'ไม่' }} · กลุ่ม: {{ selected().join(', ') || 'ไม่มี' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ติ๊กแล้ว · ไม่แน่ใจ · ปิดใช้">
         <div class="row">
@@ -69,9 +69,7 @@ const MIXED: readonly SfCheckboxItem[] = [
   `,
   styles: `
     .stack { display: flex; flex-direction: column; gap: var(--space-3); }
-    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); }  `,
 })
 export class SfCheckboxDemo {
   protected readonly options = sfCatalogOptions<SfCheckboxOptions>();

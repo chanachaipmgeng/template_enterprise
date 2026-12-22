@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfSignatureComponent, SfSignatureOptions } from './sf-signature';
 
@@ -17,7 +17,7 @@ import { SfSignatureComponent, SfSignatureOptions } from './sf-signature';
           <button type="button" class="e-btn e-small e-outline" (click)="pad.clear()">ล้าง</button>
           <button type="button" class="e-btn e-small e-outline" (click)="pad.exportImage('Png')">ส่งออก PNG</button>
         </div>
-        <p class="fine">{{ image() ? 'ได้ภาพ base64 แล้ว' : 'เซ็นในกรอบ แล้วส่งออกเป็น base64' }}</p>
+        <p class="ui-note fine">{{ image() ? 'ได้ภาพ base64 แล้ว' : 'เซ็นในกรอบ แล้วส่งออกเป็น base64' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เส้นหนา · น้ำเงิน">
         <app-sf-signature #ink strokeColor="#1b6ef3" [strokeWidth]="4" backgroundColor="#fff8e7" />
@@ -34,9 +34,7 @@ import { SfSignatureComponent, SfSignatureOptions } from './sf-signature';
     </app-catalog-variants>
   `,
   styles: `
-    .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }  `,
 })
 export class SfSignatureDemo {
   protected readonly options = sfCatalogOptions<SfSignatureOptions>();

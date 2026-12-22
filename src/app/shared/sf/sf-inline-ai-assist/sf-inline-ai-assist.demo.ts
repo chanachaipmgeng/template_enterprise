@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SF_INLINE_AI_ASSIST_GAP, SfInlineAiAssistComponent, type SfInlineAiCommand } from './sf-inline-ai-assist';
 
 const COMMANDS: readonly SfInlineAiCommand[] = [

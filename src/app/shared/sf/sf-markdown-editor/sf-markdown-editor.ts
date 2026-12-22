@@ -131,7 +131,7 @@ export const SF_MARKDOWN_TOOLBAR = [
       border: 1px solid var(--border-glass);
       padding: var(--space-1) var(--space-2);
     }
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
       .sf-md--split {
         grid-template-columns: 1fr;
       }

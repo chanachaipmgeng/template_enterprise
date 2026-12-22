@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfButtonComponent } from '../../../sf/sf-button/sf-button';
 import { SfDatepickerComponent } from '../../../sf/sf-datepicker/sf-datepicker';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
@@ -105,7 +105,6 @@ export class HeaderNavResetComponent {
   readonly filtersReset = output<void>();
 
   protected readonly labels = computed(() => {
-    localeSignal();
     return { prev: t('headerPrev'), next: t('headerNext'), reset: t('headerReset') };
   });
 

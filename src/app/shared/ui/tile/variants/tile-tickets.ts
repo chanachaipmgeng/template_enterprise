@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { ListCheckComponent } from '../../list/list-check';
 import { ListGlyphComponent } from '../../list/list-glyph';
 import { ListMenuComponent, type ListMenuItem } from '../../list/list-menu';
@@ -81,7 +81,7 @@ const STATUS_TONE = { open: 'info', 'in-progress': 'warning', closed: 'success' 
           />
           <span head>{{ ticket.title }}</span>
           <span trail class="tt-trail">
-            <span class="tt-comments">
+            <span class="tabular-nums tt-comments">
               <app-list-glyph name="chat" />
               <span class="ui-visually-hidden">{{ copy().comments }}:</span>
               {{ ticket.comments }}
@@ -107,7 +107,7 @@ const STATUS_TONE = { open: 'info', 'in-progress': 'warning', closed: 'success' 
     :host { display: grid; gap: var(--space-4); min-width: 0; }
     .tt-create { display: inline-flex; gap: var(--space-2); align-items: center; }
     .tt-trail { display: inline-flex; gap: var(--space-2); align-items: center; }
-    .tt-comments { display: inline-flex; gap: var(--space-1); align-items: center; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .tt-comments { display: inline-flex; gap: var(--space-1); align-items: center; color: var(--muted); font-size: var(--text-sm); }
     .tt-date { display: inline-flex; gap: var(--space-1-5); align-items: center; color: var(--muted); }
     .tt-date-input { width: auto; font-size: var(--text-sm); }
     .tt-status { margin-inline-start: auto; }
@@ -136,7 +136,6 @@ export class TileTicketsComponent {
   );
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       create: t('tileCreateTicket'),
       showClosed: t('tileShowClosed'),
@@ -152,7 +151,6 @@ export class TileTicketsComponent {
   });
 
   protected readonly menu = computed<ListMenuItem[]>(() => {
-    localeSignal();
     return [
       { id: 'close', label: t('tileCloseTicket'), icon: 'check' },
       { id: 'remove', label: t('listRemove'), icon: 'trash', danger: true },
@@ -162,11 +160,9 @@ export class TileTicketsComponent {
   protected readonly categoryOptions = computed(() => this.toOptions(this.categories(), (ticket) => ticket.category));
   protected readonly assigneeOptions = computed(() => this.toOptions(this.assignees(), (ticket) => ticket.assignee));
   protected readonly priorityOptions = computed<TileOption[]>(() => {
-    localeSignal();
     return TILE_PRIORITIES.map((value) => ({ value, label: t(PRIORITY_KEY[value]) }));
   });
   protected readonly statusOptions = computed<TileOption[]>(() => {
-    localeSignal();
     return TILE_TICKET_STATUSES.map((value) => ({ value, label: t(STATUS_KEY[value]) }));
   });
 

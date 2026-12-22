@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { FilterFieldsComponent } from '../filter-fields';
 import { FilterFrameComponent } from '../filter-frame';
 import type { FilterFieldDef, FilterValues } from '../filter-model';
@@ -36,7 +36,6 @@ export class FilterPanelBasicComponent {
   protected readonly state = filterState(() => this.fields(), () => this.value());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('filterTitle'), apply: t('filterApply') };
   });
 }

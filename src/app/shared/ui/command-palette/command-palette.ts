@@ -11,10 +11,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { navForRole } from '../../../core/navigation';
 import { SessionService } from '../../../core/session';
-import { SHOWCASE_DEMOS } from '../../../features/showcase/demos';
+import { COMMAND_SOURCES } from './command-sources';
 
 export interface CommandItem {
   id: string;
@@ -27,7 +27,7 @@ export interface CommandItem {
   selector: 'app-command-palette',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <dialog #dlg class="palette" closedby="any" aria-labelledby="palette-title" (close)="onNativeClose()">
+    <dialog #dlg class="palette ui-dialog-motion" closedby="any" aria-labelledby="palette-title" (close)="onNativeClose()">
       <h2 id="palette-title">{{ copy().title }}</h2>
       <input
         #query
@@ -73,48 +73,6 @@ export interface CommandItem {
       color: var(--ink);
       box-shadow: var(--shadow-floating);
       overscroll-behavior: contain;
-      opacity: 0;
-      transition-property: opacity, transform, display, overlay;
-      transition-duration: calc(var(--ui-dur) * 1.2);
-      transition-timing-function: var(--ui-ease);
-      transition-behavior: allow-discrete;
-    }
-    .palette[open] {
-      opacity: 1;
-      @starting-style { opacity: 0; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      :host-context(html:not([data-motion='reduce'])) .palette { transform: translateY(10px) scale(0.98); }
-      :host-context(html:not([data-motion='reduce'])) .palette[open] {
-        transform: none;
-        @starting-style { transform: translateY(10px) scale(0.98); }
-      }
-    }
-    :host-context(html[data-motion='full']) .palette { transform: translateY(10px) scale(0.98); }
-    :host-context(html[data-motion='full']) .palette[open] {
-      transform: none;
-      @starting-style { transform: translateY(10px) scale(0.98); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      :host-context(html:not([data-motion='full'])) .palette,
-      :host-context(html:not([data-motion='full'])) .palette::backdrop {
-        transition-duration: var(--ui-dur-press);
-      }
-    }
-    .palette::backdrop {
-      background: color-mix(in srgb, var(--scrim) 0%, transparent);
-      overflow: hidden;
-      overscroll-behavior: contain;
-      transition-property: background-color, display, overlay;
-      transition-duration: calc(var(--ui-dur) * 1.2);
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
-    }
-    .palette[open]::backdrop {
-      background: color-mix(in srgb, var(--scrim) 55%, transparent);
-      @starting-style {
-        background: color-mix(in srgb, var(--scrim) 0%, transparent);
-      }
     }
     h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
     .palette__query {
@@ -163,6 +121,7 @@ export class CommandPaletteComponent {
 
   private readonly router = inject(Router);
   private readonly session = inject(SessionService);
+  private readonly sources = inject(COMMAND_SOURCES);
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dlg');
   private readonly queryInput = viewChild<ElementRef<HTMLInputElement>>('query');
 
@@ -170,7 +129,6 @@ export class CommandPaletteComponent {
   protected readonly activeIndex = signal(0);
   private readonly catalogItems = signal<CommandItem[]>([]);
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('commandPalette'),
       placeholder: t('palettePlaceholder'),
@@ -179,7 +137,6 @@ export class CommandPaletteComponent {
   });
 
   protected readonly items = computed<CommandItem[]>(() => {
-    localeSignal();
     const nav = navForRole(this.session.role()).flatMap((section) =>
       section.items.map((item) => ({
         id: `nav-${item.id}`,
@@ -188,7 +145,7 @@ export class CommandPaletteComponent {
         route: item.route,
       })),
     );
-    const showcase = SHOWCASE_DEMOS.map((demo) => ({
+    const showcase = this.sources.showcase.map((demo) => ({
       id: `show-${demo.id}`,
       label: demo.label,
       hint: t('paletteShowcase'),
@@ -251,9 +208,9 @@ export class CommandPaletteComponent {
 
   private async loadCatalog(): Promise<void> {
     if (this.catalogItems().length) return;
-    const registry = await import('../../../features/catalog/sf-catalog.registry');
+    const entries = await this.sources.catalog();
     this.catalogItems.set(
-      registry.SF_CATALOG.map((entry) => ({
+      entries.map((entry) => ({
         id: `cat-${entry.id}`,
         label: entry.label,
         hint: 'คอมโพเนนต์',

@@ -55,7 +55,7 @@ import {
             <details open class="cat-group">
               <summary>
                 <span>{{ group.label }}</span>
-                <span class="cat-group__count">{{ group.items.length }}</span>
+                <span class="tabular-nums cat-group__count">{{ group.items.length }}</span>
               </summary>
               <div class="cat-group__items">
                 @for (item of group.items; track item.id) {
@@ -66,7 +66,7 @@ import {
                     [attr.data-status]="item.status"
                   >
                     <span class="cat-dot" [attr.data-status]="item.status"></span>
-                    <span class="cat-item__label">{{ item.label }}</span>
+                    <span class="truncate cat-item__label">{{ item.label }}</span>
                     @if (item.preview) {
                       <span class="ui-tag">Preview</span>
                     }
@@ -94,9 +94,7 @@ import {
       letter-spacing: var(--tracking-label);
       text-transform: uppercase; color: var(--muted); list-style: none;
     }
-    .cat-group summary::-webkit-details-marker { display: none; }
-    .cat-group__count { font-variant-numeric: tabular-nums; }
-    .cat-group__items { display: flex; flex-direction: column; gap: var(--space-0-5); margin-top: var(--space-1-5); }
+    .cat-group summary::-webkit-details-marker { display: none; }    .cat-group__items { display: flex; flex-direction: column; gap: var(--space-0-5); margin-top: var(--space-1-5); }
     .cat-item {
       display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2) var(--space-2);
       border-radius: var(--radius-sm, 10px); color: var(--ink); text-decoration: none;
@@ -110,8 +108,9 @@ import {
       box-shadow: inset 3px 0 0 var(--primary-bright);
     }
     .cat-item__label {
-      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      font-size: var(--text-sm); font-weight: 600;
+      min-width: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
     }
     .cat-dot { width: 7px; height: 7px; border-radius: var(--radius-pill); flex: none; background: var(--muted); }
     .cat-dot[data-status='wrapped'] { background: var(--good); }

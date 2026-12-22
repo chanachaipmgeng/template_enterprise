@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { CatalogDemoContext } from '../catalog-demo.context';
+import { CatalogDemoContext } from '../../../shared/sf/catalog-demo/catalog-demo.context';
 
 @Component({
   selector: 'app-catalog-placeholder-demo',

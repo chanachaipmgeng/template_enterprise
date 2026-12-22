@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfGridColumn, SfGridComponent, listGridOptions } from '../../../sf/sf-grid/sf-grid';
 import { FilterChipsComponent } from '../../filter-chips/filter-chips';
 import { GridBlockComponent } from '../grid-block';
@@ -51,7 +51,6 @@ export class GridTicketsComponent {
   });
 
   protected readonly chips = computed(() => {
-    localeSignal();
     const counts = countBy(this.rows(), (row) => row.status);
     return [
       { id: ALL, label: t('gridAll'), count: this.rows().length },
@@ -60,7 +59,6 @@ export class GridTicketsComponent {
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       { field: 'code', headerText: t('gridTicketCode'), width: 110, cellType: 'code' },
       { field: 'summary', headerText: t('gridTicketSummary'), width: 260, cellType: 'title-sub', subtitleField: 'category' },

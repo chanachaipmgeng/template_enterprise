@@ -9,7 +9,7 @@ import {
   type FilteringEventArgs,
 } from '@syncfusion/ej2-angular-dropdowns';
 import type { Query } from '@syncfusion/ej2-data';
-import { SfListData, applySfModel, sfFields, sfModelExtra, sfPick } from '../sf-pass';
+import { SfListData, applySfModel, sfFields, sfModelExtra, sfOption } from '../sf-options';
 
 /**
  * Opt-in virtual scroll for DropDownList, ComboBox, AutoComplete, and MultiSelect.
@@ -101,7 +101,7 @@ export class SfDropdownComponent {
 
   protected readonly view = computed(() => {
     const options = this.options();
-    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    const pick = <T>(key: string, fallback: T): T => sfOption(options, key, fallback);
     return {
       dataSource: pick('dataSource', this.data()),
       fields: sfFields(this.fields(), options, this.groupBy(), this.disabledField()),

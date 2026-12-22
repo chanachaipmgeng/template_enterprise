@@ -48,7 +48,7 @@ let nextSessionId = 1;
                       [attr.aria-current]="session.id === activeId() ? 'true' : null"
                       (click)="open(session.id)"
                     >
-                      <span class="chh-title">{{ session.title }}</span>
+                      <span class="truncate chh-title">{{ session.title }}</span>
                       <span class="chh-time">{{ time(session.updatedAt) }}</span>
                     </button>
                     <button
@@ -80,7 +80,7 @@ let nextSessionId = 1;
           >
             <app-list-glyph name="chat" />{{ copy().toggle }}
           </button>
-          <h3 class="chh-name">{{ active().title }}</h3>
+          <h3 class="truncate chh-name">{{ active().title }}</h3>
         </header>
         @for (key of [activeId()]; track key) {
           <app-chat
@@ -121,9 +121,7 @@ let nextSessionId = 1;
     }
     .chh-row:hover { background: color-mix(in srgb, var(--primary-bright) 8%, transparent); }
     .chh-row:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 1px; }
-    .chh-row.is-active { border-color: color-mix(in srgb, var(--primary-bright) 45%, transparent); background: color-mix(in srgb, var(--primary-bright) 14%, transparent); }
-    .chh-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .chh-time { color: var(--muted); font-size: var(--text-xs); }
+    .chh-row.is-active { border-color: color-mix(in srgb, var(--primary-bright) 45%, transparent); background: color-mix(in srgb, var(--primary-bright) 14%, transparent); }    .chh-time { color: var(--muted); font-size: var(--text-xs); }
     .chh-del {
       position: absolute;
       inset-block-start: var(--space-2);
@@ -143,7 +141,7 @@ let nextSessionId = 1;
     .chh-none { margin: 0; color: var(--muted); }
     .chh-main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-2); }
     .chh-head { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
-    .chh-name { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); }
+    .chh-name { margin: 0; min-width: 0; font-size: var(--text-md); }
     .chh-toggle { display: none; align-items: center; gap: var(--space-1-5); }
     @container (max-width: 640px) {
       .chh { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: auto; }

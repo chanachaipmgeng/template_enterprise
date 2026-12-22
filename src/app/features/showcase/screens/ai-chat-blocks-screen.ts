@@ -6,15 +6,9 @@ import {
   ChatVisualComponent,
   type ChatActivity,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface ChatCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly ChatCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'basic',
     title: 'แชตพร้อมปุ่มจัดการคำตอบ',
@@ -44,7 +38,7 @@ const CASES: readonly ChatCase[] = [
 @Component({
   selector: 'app-showcase-ai-chat-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ChatBasicComponent, ChatVisualComponent, ChatHistoryComponent, ChatPanelComponent],
+  imports: [ShowcaseCaseComponent, ChatBasicComponent, ChatVisualComponent, ChatHistoryComponent, ChatPanelComponent],
   template: `
     <div class="ui-stack ab-gallery">
       <p class="ui-lead">
@@ -53,12 +47,7 @@ const CASES: readonly ChatCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="ab-case" [attr.aria-labelledby]="'ab-' + c.id">
-          <div class="ab-meta">
-            <h3 class="ab-title" [id]="'ab-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="ab-demo" [class.ab-stage]="c.id === 'panel'">
             @defer (on viewport) {
               @switch (c.id) {
@@ -80,31 +69,17 @@ const CASES: readonly ChatCase[] = [
               <div class="ab-hold"></div>
             }
           </div>
-
-          <p class="ab-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="ab-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .ab-gallery { --ui-gap: var(--space-6); }
-    .ab-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .ab-meta { display: grid; gap: var(--space-0-5); }
-    .ab-title { margin: 0; font-size: var(--text-lg); }
     .ab-demo { min-width: 0; }
     .ab-stage { display: grid; padding: var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius-lg); }
     .ab-page { margin: 0; color: var(--muted); }
     .ab-hold { min-height: 320px; }
-    .ab-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .ab-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseAiChatBlocksScreen {

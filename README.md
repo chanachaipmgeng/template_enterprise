@@ -36,6 +36,7 @@ npm run lint
 npm run check:styles
 npm run format
 npm run analyze
+npm run check:layers
 npm run catalog-coverage
 ```
 
@@ -48,11 +49,11 @@ npm run catalog-coverage
 - `src/environments` — ค่าคอนฟิกต่อสภาพแวดล้อม และสวิตช์ข้อมูลจำลอง
 - `src/app/core` — ธีม, เซสชัน, สิทธิ์, เมนู, การแจ้งเตือน, ยืนยันการทำลาย, ตัวตรวจไทย, ตัวดัก HTTP, ค่ากำหนดหน้าจอ
 - `src/app/layout` — แถบข้าง 244/64 (หรือแบบ 2 ชั้น `nested`), AppBar, แผงค้นหา, toast และ confirm host
-- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง ผิดพลาด หน้าสถานะ (`status-screen`) ส่วนหัวหน้า 13 แบบ (`page-header`) ช่องค้นหา 5 แบบ (`search`) การแบ่งหน้า (`pagination`) คะแนนและรีวิว 6 แบบ (`rating`) บล็อกกราฟ 7 แบบ (`chart`) บล็อกปฏิทิน 4 แบบ (`calendar`) บล็อกตาราง 6 แบบ (`grid-blocks`) บล็อกสถิติ 12 แบบ (`stat`) บล็อกแจ้งเตือน 10 แบบ (`notification`) บล็อกตัวกรอง 8 แบบ (`filter`) บล็อกรายการ 11 แบบ (`list`) บล็อกไทล์ 5 แบบ (`tile`) การ์ดเนื้อหา 15 แบบ (`content-card`) กล่องโต้ตอบ 11 แบบ (`modal`) คำถามที่พบบ่อย 6 แบบ (`faq`) อีเมล 4 แบบ (`email`) แชต AI 4 แบบ (`ai-chat`) กล่องโต้ตอบ AI 3 แบบ (`ai-dialog`) การ์ดพรอมต์ AI 4 แบบ (`ai-prompt-card`) ขนาดไฟล์ และเวลาสัมพันธ์
-- `src/styles` — โทเคนกลาง (`tokens/`), Tailwind 4 (`tailwind.css`) และคลาสกลาง `ui-*` (`patterns.css`)
-- `src/app/shared/motion` — spotlight, reveal, stagger, count-up
+- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง ผิดพลาด หน้าสถานะ (`status-screen`) ส่วนหัวหน้า 13 แบบ (`page-header`) ช่องค้นหา 5 แบบ (`search`) การแบ่งหน้า (`pagination`) คะแนนและรีวิว 6 แบบ (`rating`) บล็อกกราฟ 7 แบบ (`chart`) บล็อกปฏิทิน 4 แบบ (`calendar`) บล็อกตาราง 6 แบบ (`grid-blocks`) บล็อกสถิติ 12 แบบ (`stat`) บล็อกแจ้งเตือน 10 แบบ (`notification`) บล็อกตัวกรอง 8 แบบ (`filter`) บล็อกรายการ 11 แบบ (`list`) บล็อกไทล์ 5 แบบ (`tile`) การ์ดเนื้อหา 15 แบบ (`content-card`) กล่องโต้ตอบ 11 แบบ (`modal`) คำถามที่พบบ่อย 6 แบบ (`faq`) อีเมล 4 แบบ (`email`) แชต AI 4 แบบ (`ai-chat`) กล่องโต้ตอบ AI 3 แบบ (`ai-dialog`) การ์ดพรอมต์ AI 4 แบบ (`ai-prompt-card`) ขนาดไฟล์ และเวลาสัมพันธ์ (จำนวนแบบของแต่ละบล็อกนับที่บรรทัดนี้ที่เดียว ที่อื่นดูที่หน้า showcase ของบล็อกนั้น)
+- `src/styles` — โทเคนกลาง (`tokens/`), CSS ของเชลล์ (`shell/`), Tailwind 4 (`tailwind.css`) และคลาสกลาง `ui-*` (`patterns.css`)
+- `src/app/shared/motion` — motion-wrapper, count-up, spotlight
 - `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`
-- `src/app/features` — หน้า lazy: login, home, records, showcase, catalog, settings
+- `src/app/features` — หน้า lazy: auth (login, signed-out, locked), home, records, showcase, catalog, settings, coming-soon, errors
 - `.cursor/rules` และ `.cursor/skills` — กติกาและขั้นตอนสำหรับเอเจนต์
 
 หน้าแรกและรายการใช้ชั้น API ในโฟลเดอร์ฟีเจอร์ เมื่อ `useMockApi` เป็น `true` จะใช้ข้อมูลในเครื่อง เมื่อเป็น `false` จะเรียก `apiUrl`
@@ -62,7 +63,7 @@ npm run catalog-coverage
 - โหมดมืดเป็นค่าเริ่ม คลาสธีมคือ `e-dark-mode` / `e-light-mode`
 - ห้ามใส่ `:hover` แบบ `transform` บน `.e-btn`, `.e-card`, `.e-dialog`
 - สีหลักคงโทนน้ำเงิน `#2746b3` ถึง `#3154cc` คู่กับ violet สำหรับจุดเน้น
-- ข้อความหน้าจอหลักเป็นภาษาไทย ค่าเริ่มต้นของ `th` / `en` อยู่ใน `src/app/core/i18n.ts`
+- ข้อความหน้าจอหลักเป็นภาษาไทย ค่าเริ่มต้นของ `th` / `en` อยู่ใน `src/app/core/i18n/` (`th.ts` กับ `en.ts`)
 - คอมโพเนนต์ใช้ `OnPush`, `signal`, และ `@if` / `@for`
 
 ## เพิ่มฟีเจอร์ใหม่
@@ -73,6 +74,6 @@ npm run catalog-coverage
 4. ดึงข้อมูลผ่านไฟล์ `api.ts` ของฟีเจอร์ เพื่อสลับข้อมูลจำลองกับ HTTP ได้จาก `useMockApi`
 5. ใช้ `PageWorkspace`, `PageHead`, และ `PageStatus` เป็นโครงหน้า แล้วผูกสถานะโหลด ว่าง และผิดพลาด ถ้าต้องมีแท็บ ตัวกรอง หรือเส้นทางเหนือเนื้อหา ให้เลือกแบบจาก `shared/ui/page-header` (ดู `/showcase/headers`)
 6. จัดสไตล์ด้วยคลาส `ui-*` และโทเคน `var(--space-*)` / `var(--text-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:`
-7. รัน `npm run lint`, `npm run check:styles`, `npm test -- --watch=false`, และ `npm run build` ก่อนส่งงาน
+7. รัน `npm run lint`, `npm run check:styles`, `npm run check:layers`, `npm test -- --watch=false`, และ `npm run build` ก่อนส่งงาน
 
 ขั้นตอนละเอียดอยู่ใน [docs/adding-features.md](docs/adding-features.md)

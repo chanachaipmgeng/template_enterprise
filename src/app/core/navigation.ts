@@ -1,4 +1,4 @@
-import { localeSignal, t } from './i18n';
+import { t } from './i18n';
 import { AccessRole } from './session';
 
 export type SidebarSubItem = {
@@ -51,7 +51,7 @@ export type NavGroup = {
 
 export const COMING_SOON_ROUTE = '/coming-soon';
 
-export const NAV_SECTIONS: readonly SidebarSection[] = [
+const NAV_SECTIONS: readonly SidebarSection[] = [
   {
     id: 'workspace',
     label: 'พื้นที่ทำงาน',
@@ -101,7 +101,6 @@ const NAV_TEXT: Record<string, 'navHome' | 'navRecords' | 'navCatalog' | 'navSho
 };
 
 export function navForRole(role: AccessRole | null): SidebarSection[] {
-  localeSignal();
   return NAV_SECTIONS.map((section) => ({
     ...section,
     label: t('navWorkspace'),

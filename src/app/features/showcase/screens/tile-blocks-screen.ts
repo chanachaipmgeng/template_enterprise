@@ -12,15 +12,9 @@ import {
   type TileTicket,
   type TileTransaction,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface TileCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly TileCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'tickets',
     title: 'ตั๋วงาน',
@@ -62,7 +56,7 @@ const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_00
 @Component({
   selector: 'app-showcase-tile-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TileTicketsComponent, TileProductsComponent, TileTransactionsComponent, TileBusesComponent, TileJobsComponent],
+  imports: [ShowcaseCaseComponent, TileTicketsComponent, TileProductsComponent, TileTransactionsComponent, TileBusesComponent, TileJobsComponent],
   template: `
     <div class="ui-stack tv-gallery">
       <p class="ui-lead">
@@ -71,12 +65,7 @@ const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_00
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="tv-case" [attr.aria-labelledby]="'tv-' + c.id">
-          <div class="tv-meta">
-            <h3 class="tv-title" [id]="'tv-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="tv-demo">
             <!-- Tiles rise in when the block scrolls into view. -->
             @defer (on viewport) {
@@ -124,29 +113,15 @@ const daysAgo = (days: number): string => new Date(Date.now() - days * 86_400_00
               <div class="tv-hold"></div>
             }
           </div>
-
-          <p class="tv-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="tv-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .tv-gallery { --ui-gap: var(--space-6); }
-    .tv-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .tv-meta { display: grid; gap: var(--space-0-5); }
-    .tv-title { margin: 0; font-size: var(--text-lg); }
     .tv-demo { min-width: 0; }
     .tv-hold { min-height: 220px; }
-    .tv-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .tv-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseTileBlocksScreen {

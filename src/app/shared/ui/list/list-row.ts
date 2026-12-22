@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 /**
  * One row of a list. Put it inside `app-list` (the host has the `listitem` role).
@@ -30,9 +30,9 @@ import { localeSignal, t } from '../../../core/i18n';
         <div class="lr-head">
           @if (title()) {
             @if (interactive()) {
-              <button type="button" class="lr-title lr-link" (click)="activated.emit()">{{ title() }}</button>
+              <button type="button" class="truncate lr-title lr-link" (click)="activated.emit()">{{ title() }}</button>
             } @else {
-              <span class="lr-title">{{ title() }}</span>
+              <span class="truncate lr-title">{{ title() }}</span>
             }
           }
           @if (unread()) {
@@ -41,7 +41,7 @@ import { localeSignal, t } from '../../../core/i18n';
           }
           <ng-content select="[afterTitle]" />
           @if (meta()) {
-            <span class="lr-meta">{{ meta() }}</span>
+            <span class="tabular-nums lr-meta">{{ meta() }}</span>
           }
         </div>
         @if (subtitle()) {
@@ -58,7 +58,7 @@ import { localeSignal, t } from '../../../core/i18n';
   styles: `
     :host { display: block; min-width: 0; }
     /* A row menu opens inside this row, and each row is its own stacking context. Lift the focused row above its neighbours. */
-    :host(:focus-within) { position: relative; z-index: 5; }
+    :host(:focus-within) { position: relative; z-index: var(--z-focus); }
     .lr {
       display: flex;
       gap: var(--space-3);
@@ -86,13 +86,10 @@ import { localeSignal, t } from '../../../core/i18n';
     .lr-head { display: flex; gap: var(--space-2); align-items: center; min-width: 0; }
     .lr-title {
       min-width: 0;
-      overflow: hidden;
       color: var(--ink);
       font-size: var(--text-md);
       font-weight: 600;
       line-height: var(--leading-snug);
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
     .lr.is-unread .lr-title { font-weight: 800; }
     .lr-link {
@@ -111,7 +108,6 @@ import { localeSignal, t } from '../../../core/i18n';
       margin-inline-start: auto;
       color: var(--muted);
       font-size: var(--text-xs);
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .lr-sub, .lr-desc { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
@@ -151,7 +147,6 @@ export class ListRowComponent {
   readonly activated = output<void>();
 
   protected readonly newLabel = computed(() => {
-    localeSignal();
     return t('listNew');
   });
 }

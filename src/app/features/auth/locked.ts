@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { safeReturnUrl } from '../../core/return-url';
 import { SessionService } from '../../core/session';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
@@ -78,7 +78,6 @@ export class LockedPage {
   );
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('unlockTitle'),
       lead: t('unlockLead'),

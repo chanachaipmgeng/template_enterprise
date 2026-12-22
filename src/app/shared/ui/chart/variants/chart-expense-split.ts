@@ -39,7 +39,7 @@ export interface ChartExpenseCategory {
           <div class="es-ring">
             <app-sf-chart class="es-donut" [series]="ringSeries()" [options]="ringOptions" height="220px" motion="none" />
             <div class="es-center" aria-hidden="true">
-              <strong class="es-total">{{ total() }}</strong>
+              <strong class="tabular-nums es-total">{{ total() }}</strong>
               <span class="es-caption">{{ totalLabel() }}</span>
             </div>
           </div>
@@ -64,9 +64,9 @@ export interface ChartExpenseCategory {
       gap: 2px;
       pointer-events: none;
     }
-    .es-total { color: var(--ink); font-size: var(--text-xl); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .es-total { color: var(--ink); font-size: var(--text-xl); font-weight: 800; }
     .es-caption { color: var(--muted); font-size: var(--text-sm); }
-    @media (max-width: 720px) {
+    @media (max-width: 640px) {
       .es { grid-template-columns: 1fr; }
     }
   `,

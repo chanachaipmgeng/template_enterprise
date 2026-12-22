@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { searchItems } from '../../list/list-model';
 import { formatMoney } from '../../chart/chart-model';
 import { ListGlyphComponent } from '../../list/list-glyph';
@@ -111,7 +111,6 @@ export class TileBusesComponent {
   );
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       filter: t('tileFilter'),
       reviews: t('tileReviews'),

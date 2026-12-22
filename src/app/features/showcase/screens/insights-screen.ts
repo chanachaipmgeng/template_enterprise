@@ -293,7 +293,7 @@ const LOAD_SERIES = loadSeries(40);
     .split { grid-template-columns: 1.05fr 0.95fr; }
     .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .range-note, .gap { margin-top: var(--space-2); }
-    @media (max-width: 980px) {
+    @media (max-width: 900px) {
       .split, .mosaic { grid-template-columns: 1fr; }
     }
   `,

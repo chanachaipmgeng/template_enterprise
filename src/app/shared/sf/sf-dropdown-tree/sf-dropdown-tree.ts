@@ -8,7 +8,7 @@ import {
   type TreeSettingsModel,
 } from '@syncfusion/ej2-angular-dropdowns';
 import type { DataManager } from '@syncfusion/ej2-data';
-import { applySfModel, sfModelExtra, sfPick } from '../sf-pass';
+import { applySfModel, sfModelExtra, sfOption } from '../sf-options';
 
 export type SfDropdownTreeOptions = Partial<DropDownTreeModel>;
 
@@ -80,7 +80,7 @@ export class SfDropdownTreeComponent {
 
   protected readonly view = computed(() => {
     const options = this.options();
-    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    const pick = <T>(key: string, fallback: T): T => sfOption(options, key, fallback);
     return {
       fields: this.resolvedFields(),
       value: pick('value', this.value()),

@@ -33,8 +33,8 @@ export interface ImageRejection {
         <div class="iu-file ui-pop">
           <img class="iu-thumb" [src]="url()" [alt]="alt()" />
           <div class="iu-info">
-            <span class="iu-name">{{ picked.name }}</span>
-            <span class="iu-size">{{ size() }}</span>
+            <span class="truncate iu-name">{{ picked.name }}</span>
+            <span class="tabular-nums iu-size">{{ size() }}</span>
           </div>
           <button type="button" class="iu-remove ui-motion ui-press" [attr.aria-label]="copy().remove" [attr.title]="copy().remove" (click)="remove()">
             <app-list-glyph name="close" />
@@ -44,7 +44,7 @@ export interface ImageRejection {
         <span class="iu-icon" aria-hidden="true"><app-list-glyph name="image" /></span>
         <p class="iu-text">
           {{ copy().drop }}
-          <button type="button" class="iu-choose ui-motion" (click)="picker.click()">{{ copy().choose }}</button>
+          <button type="button" class="ui-btn-reset iu-choose ui-motion" (click)="picker.click()">{{ copy().choose }}</button>
         </p>
         <p class="iu-hint">{{ hint() }}</p>
       }
@@ -87,11 +87,7 @@ export interface ImageRejection {
     }
     .iu-text { margin: 0; font-size: var(--text-sm); }
     .iu-choose {
-      padding: 0;
-      border: 0;
-      background: transparent;
       color: var(--primary-bright);
-      font: inherit;
       font-weight: 700;
       text-decoration: underline;
       cursor: pointer;
@@ -101,8 +97,8 @@ export interface ImageRejection {
     .iu-file { display: flex; align-items: center; gap: var(--space-3); min-width: 0; text-align: start; }
     .iu-thumb { flex: none; width: 56px; height: 56px; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-glass); }
     .iu-info { display: grid; gap: var(--space-0-5); flex: 1; min-width: 0; }
-    .iu-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: var(--text-sm); }
-    .iu-size { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .iu-name { font-weight: 600; font-size: var(--text-sm); }
+    .iu-size { color: var(--muted); font-size: var(--text-xs); }
     .iu-remove {
       display: inline-grid;
       place-items: center;

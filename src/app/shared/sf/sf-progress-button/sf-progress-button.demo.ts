@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfProgressButtonComponent, type SfProgressButtonOptions } from './sf-progress-button';
 
 @Component({
@@ -23,7 +23,7 @@ import { SfProgressButtonComponent, type SfProgressButtonOptions } from './sf-pr
           (end)="phase.set('เสร็จ')"
           (fail)="phase.set('ไม่สำเร็จ')"
         />
-        <p class="fine">สถานะ: {{ phase() }}</p>
+        <p class="ui-note fine">สถานะ: {{ phase() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="สำเร็จ · เลื่อนขวา">
         <app-sf-progress-button
@@ -50,9 +50,7 @@ import { SfProgressButtonComponent, type SfProgressButtonOptions } from './sf-pr
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class ProgressButtonCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

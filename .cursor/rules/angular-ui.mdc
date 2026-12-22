@@ -11,7 +11,7 @@ alwaysApply: false
 - โครงหน้าใช้ `PageWorkspace`, `PageHead`, `PageStatus`
 - ฟอร์มหลักใช้ signals คู่กับ `app-form-field` แสดงข้อผิดพลาดหลัง blur หรือหลังส่ง
 - ปุ่มและการควบคุมในหน้าธุรกิจใช้ตัวห่อ `app-sf-*`
-- ข้อความที่สลับภาษาเรียก `t()` และอ่าน `localeSignal()` ใน `computed`
+- ข้อความที่สลับภาษาเรียก `t()` ใน `computed` หรือเทมเพลตได้เลย เพราะ `t()` อ่าน `localeSignal()` ให้เอง อ่าน `localeSignal()` ตรงๆ เฉพาะตอนส่งค่า locale เข้าฟังก์ชันจัดรูปแบบ
 - ห้ามใส่ `:hover` แบบ `transform` บน `.e-btn`, `.e-card`, `.e-dialog`
 
 ```ts

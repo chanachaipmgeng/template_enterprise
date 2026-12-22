@@ -3,6 +3,7 @@
  * Keep this file free of Syncfusion runtime imports so specs can load it.
  */
 import type { SfButtonVariant } from '../../sf/sf-button-style';
+import { startOfDay } from '../date-model';
 
 export interface HeaderTab {
   id: string;
@@ -111,10 +112,6 @@ export const DATE_RANGE_PRESETS: readonly DateRangePreset[] = [
   { id: 'lastMonth', label: 'เดือนที่แล้ว' },
   { id: 'custom', label: 'กำหนดเอง' },
 ];
-
-function startOfDay(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
 
 /** Range for a preset id, or `null` for `custom` and unknown ids. */
 export function resolveRangePreset(id: string, now: Date = new Date()): HeaderDateRange | null {

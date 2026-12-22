@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal, viewChild } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SF_GRID_SELECTION_PROVIDERS, SfGridColumn, SfGridComponent, listGridOptions } from '../../../sf/sf-grid/sf-grid';
 import { formatMoney } from '../../chart/chart-model';
 import { GridBlockComponent } from '../grid-block';
@@ -37,11 +37,11 @@ export interface GridLeadsBulk {
     </app-grid-block>
 
     <ng-template #nameCell let-row><app-grid-person [name]="row.name" [detail]="row.email" /></ng-template>
-    <ng-template #revenueCell let-row><span class="gl-money">{{ money(row.revenue) }}</span></ng-template>
+    <ng-template #revenueCell let-row><span class="tabular-nums gl-money">{{ money(row.revenue) }}</span></ng-template>
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .gl-money { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .gl-money { font-weight: 600; }
   `,
 })
 export class GridLeadsComponent {
@@ -64,7 +64,6 @@ export class GridLeadsComponent {
   });
 
   protected readonly columns = computed<SfGridColumn[]>(() => {
-    localeSignal();
     return [
       // `code` is the primary key so selected rows are kept across pages.
       { field: 'code', headerText: '', visible: false, isPrimaryKey: true },

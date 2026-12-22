@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { ShellNotice } from '../../core/shell-notice';
 import { thaiNationalIdError, thaiPhoneError } from '../../core/thai-validators';
 import { MotionPref, PreferencesService } from '../../core/preferences';
 import { SessionService } from '../../core/session';
-import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfInputMaskComponent } from '../../shared/sf/sf-input-mask/sf-input-mask';
 import { SfSwitchComponent } from '../../shared/sf/sf-switch/sf-switch';
@@ -28,7 +27,6 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
     FlashMessagesComponent,
     FormFieldComponent,
     AppearancePanelComponent,
-    StaggerDirective,
   ],
   template: `
     <app-page-workspace asideMode="none">
@@ -42,7 +40,7 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
       <div notices>
         <app-flash-messages [message]="copy().settingsSaved" tone="info" />
       </div>
-      <div main class="ui-grid-2 settings-grid" appStagger>
+      <div main class="ui-grid-2 settings-grid">
         <app-section-card [title]="copy().profile" [subtitle]="copy().profileLead" glowTone="primary">
           <dl class="meta">
             <div><dt>{{ copy().name }}</dt><dd>{{ session.user()?.name }}</dd></div>
@@ -157,15 +155,12 @@ export class SettingsPage {
   protected readonly phoneTouched = signal(false);
   protected readonly idTouched = signal(false);
   protected readonly phoneError = computed(() => {
-    localeSignal();
     return this.phoneTouched() ? thaiPhoneError(this.phone(), t('phoneInvalid')) : '';
   });
   protected readonly nationalIdError = computed(() => {
-    localeSignal();
     return this.idTouched() ? thaiNationalIdError(this.nationalId(), t('nationalIdInvalid')) : '';
   });
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       settingsTitle: t('settingsTitle'),
       settingsLead: t('settingsLead'),
@@ -199,7 +194,6 @@ export class SettingsPage {
     };
   });
   protected readonly motionOptions = computed(() => {
-    localeSignal();
     return [
       { id: 'system' as MotionPref, label: t('motionSystem') },
       { id: 'reduce' as MotionPref, label: t('motionReduce') },
@@ -208,7 +202,6 @@ export class SettingsPage {
   });
 
   protected roleLabel(): string {
-    localeSignal();
     const role = this.session.role();
     if (role === 'admin') return t('roleAdmin');
     if (role === 'lead') return t('roleLead');

@@ -11,15 +11,9 @@ import {
   type EmailDraft,
   type EmailMessage,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface EmailCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly EmailCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'compose',
     title: 'เขียนอีเมล',
@@ -58,7 +52,7 @@ let nextSentId = 1;
 @Component({
   selector: 'app-showcase-email-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [EmailComposeComponent, EmailComposeModalComponent, EmailInboxComponent],
+  imports: [ShowcaseCaseComponent, EmailComposeComponent, EmailComposeModalComponent, EmailInboxComponent],
   template: `
     <div class="ui-stack eb-gallery">
       <p class="ui-lead">
@@ -67,12 +61,7 @@ let nextSentId = 1;
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="eb-case" [attr.aria-labelledby]="'eb-' + c.id">
-          <div class="eb-meta">
-            <h3 class="eb-title" [id]="'eb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="eb-demo" [class.ui-panel]="c.id === 'modal'">
             @defer (on viewport) {
               @switch (c.id) {
@@ -95,29 +84,15 @@ let nextSentId = 1;
               <div class="eb-hold"></div>
             }
           </div>
-
-          <p class="eb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="eb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .eb-gallery { --ui-gap: var(--space-6); }
-    .eb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .eb-meta { display: grid; gap: var(--space-0-5); }
-    .eb-title { margin: 0; font-size: var(--text-lg); }
     .eb-demo { --panel-pad: var(--space-5); min-width: 0; }
     .eb-hold { min-height: 280px; }
-    .eb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .eb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseEmailBlocksScreen {

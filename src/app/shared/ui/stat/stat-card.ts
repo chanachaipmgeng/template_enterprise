@@ -52,7 +52,7 @@ let nextHintId = 0;
       </header>
 
       <div class="sc-figure">
-        <strong class="sc-value" [appCountUp]="value()" [countUpDuration]="900">{{ value() }}</strong>
+        <strong class="tabular-nums sc-value" [appCountUp]="value()" [countUpDuration]="900">{{ value() }}</strong>
         @if (unit()) {
           <span class="sc-unit">{{ unit() }}</span>
         }
@@ -131,7 +131,7 @@ let nextHintId = 0;
     .sc-hint:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 1px; }
     .sc-tip {
       position: absolute;
-      z-index: 5;
+      z-index: var(--z-focus);
       top: calc(100% + var(--space-1));
       inset-inline-start: 50%;
       display: none;
@@ -156,7 +156,6 @@ let nextHintId = 0;
       font-size: var(--text-2xl);
       font-weight: 800;
       line-height: 1.1;
-      font-variant-numeric: tabular-nums;
     }
     .sc-unit { color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
     .sc-caption {

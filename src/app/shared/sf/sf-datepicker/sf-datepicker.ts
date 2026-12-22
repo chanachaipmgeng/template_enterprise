@@ -9,7 +9,8 @@ import {
   IslamicService,
   MaskedDateTimeService,
 } from '@syncfusion/ej2-angular-calendars';
-import { sfPick, watchSfOptions } from '../sf-pass';
+import { copyDate } from '../sf-model';
+import { sfOption, watchSfOptions } from '../sf-options';
 
 const OPEN_MIN = new Date(1900, 0, 1);
 const OPEN_MAX = new Date(2099, 11, 31);
@@ -86,23 +87,23 @@ export class SfDatepickerComponent {
     watchSfOptions(this.picker, this.options, BOUND);
   }
 
-  protected readonly resolvedValue = computed(() => copyDate(sfPick(this.options(), 'value', this.value())));
-  protected readonly resolvedMin = computed(() => copyDate(sfPick(this.options(), 'min', this.min())) ?? OPEN_MIN);
-  protected readonly resolvedMax = computed(() => copyDate(sfPick(this.options(), 'max', this.max())) ?? OPEN_MAX);
-  protected readonly resolvedFormat = computed(() => sfPick(this.options(), 'format', this.format()));
-  protected readonly resolvedStrict = computed(() => sfPick(this.options(), 'strictMode', this.strictMode()));
+  protected readonly resolvedValue = computed(() => copyDate(sfOption(this.options(), 'value', this.value())));
+  protected readonly resolvedMin = computed(() => copyDate(sfOption(this.options(), 'min', this.min())) ?? OPEN_MIN);
+  protected readonly resolvedMax = computed(() => copyDate(sfOption(this.options(), 'max', this.max())) ?? OPEN_MAX);
+  protected readonly resolvedFormat = computed(() => sfOption(this.options(), 'format', this.format()));
+  protected readonly resolvedStrict = computed(() => sfOption(this.options(), 'strictMode', this.strictMode()));
   protected readonly resolvedEnabled = computed(() => {
     if (Object.prototype.hasOwnProperty.call(this.options(), 'enabled') && this.options().enabled !== undefined) {
       return this.options().enabled !== false;
     }
     return this.disabled() ? false : this.enabled();
   });
-  protected readonly resolvedClear = computed(() => sfPick(this.options(), 'showClearButton', this.showClearButton()));
-  protected readonly resolvedToday = computed(() => sfPick(this.options(), 'showTodayButton', this.showTodayButton()));
-  protected readonly resolvedFloat = computed(() => sfPick(this.options(), 'floatLabelType', this.floatLabelType()));
-  protected readonly resolvedMask = computed(() => sfPick(this.options(), 'enableMask', this.enableMask()));
-  protected readonly resolvedPlaceholder = computed(() => sfPick(this.options(), 'placeholder', this.placeholder()));
-  protected readonly resolvedWidth = computed(() => sfPick(this.options(), 'width', this.width()));
+  protected readonly resolvedClear = computed(() => sfOption(this.options(), 'showClearButton', this.showClearButton()));
+  protected readonly resolvedToday = computed(() => sfOption(this.options(), 'showTodayButton', this.showTodayButton()));
+  protected readonly resolvedFloat = computed(() => sfOption(this.options(), 'floatLabelType', this.floatLabelType()));
+  protected readonly resolvedMask = computed(() => sfOption(this.options(), 'enableMask', this.enableMask()));
+  protected readonly resolvedPlaceholder = computed(() => sfOption(this.options(), 'placeholder', this.placeholder()));
+  protected readonly resolvedWidth = computed(() => sfOption(this.options(), 'width', this.width()));
 
   protected onChange(event: ChangedEventArgs): void {
     this.options().change?.(event);
@@ -113,8 +114,4 @@ export class SfDatepickerComponent {
     this.options().cleared?.(event);
     this.valueChange.emit(null);
   }
-}
-
-function copyDate(value: Date | null | undefined): Date | null {
-  return value ? new Date(value) : null;
 }

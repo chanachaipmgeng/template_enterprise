@@ -1,7 +1,3 @@
-import { Observable } from 'rxjs';
-import { t } from './i18n';
-import { ShellNotice } from './shell-notice';
-
 export interface CsvColumn {
   field: string;
   headerText: string;
@@ -16,18 +12,6 @@ export function saveBlob(blob: Blob, fileName: string): void {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-}
-
-export function downloadBlob(blob$: Observable<Blob>, fileName: string, notice?: ShellNotice): void {
-  blob$.subscribe({
-    next: (blob) => {
-      saveBlob(blob, fileName);
-      notice?.success(t('downloadDone'));
-    },
-    error: () => {
-      notice?.error(t('downloadFail'));
-    },
-  });
 }
 
 export function exportCsv<T extends object>(

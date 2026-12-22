@@ -1,9 +1,6 @@
 /** Pure helpers for the list blocks. Components keep the state, these keep the rules. */
 
-/** Adds the id when it is missing and removes it when it is there. Keeps the order of the other ids. */
-export function toggleId(ids: readonly string[], id: string): string[] {
-  return ids.includes(id) ? ids.filter((current) => current !== id) : [...ids, id];
-}
+export { toggleId } from '../set-model';
 
 /** Moves one item to another index. Out-of-range targets are clamped, and the input array is never changed. */
 export function moveItem<T>(items: readonly T[], from: number, to: number): T[] {

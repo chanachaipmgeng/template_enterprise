@@ -39,7 +39,7 @@ export interface ChartSegment {
     }
     .cs-item {
       position: relative;
-      z-index: 1;
+      z-index: var(--z-base);
       padding: var(--space-1) var(--space-3);
       border: 0;
       border-radius: var(--radius-pill);

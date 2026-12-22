@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, vi
 import { SwitchComponent, SwitchModule } from '@syncfusion/ej2-angular-buttons';
 import type { SwitchModel } from '@syncfusion/ej2-buttons';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfSwitchSize = 'small' | 'medium' | 'large';
 
@@ -66,7 +66,7 @@ export class SfSwitchComponent {
   }
 
   protected pick<K extends keyof SwitchModel>(key: K, fallback: SwitchModel[K]): SwitchModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected resolvedSize(): SfSwitchSize {

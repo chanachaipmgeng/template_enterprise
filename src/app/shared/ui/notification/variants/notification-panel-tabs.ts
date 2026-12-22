@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import type { NotificationActionEvent } from '../notification-item';
 import { NotificationListComponent } from '../notification-list';
-import { countByTab, filterItems, unreadCount, type NotificationItem } from '../notification-model';
+import { countByTab, filterItems, unreadCount, type NotificationItem } from '../../../../core/notification-model';
 import { NotificationPanelComponent } from '../notification-panel';
 import { notificationState } from '../notification-state';
 import { NotificationTabsComponent, type NotificationTab } from '../notification-tabs';
@@ -66,12 +66,10 @@ export class NotificationPanelTabsComponent {
   private readonly state = notificationState(() => this.items());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('notifTitle'), viewAll: t('notifViewAll') };
   });
 
   protected readonly tabList = computed<NotificationTab[]>(() => {
-    localeSignal();
     const base = this.tabs() ?? [
       { id: 'all', label: t('notifTabAll') },
       { id: 'following', label: t('notifTabFollowing') },

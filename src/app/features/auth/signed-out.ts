@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { StatusScreenComponent } from '../../shared/ui/status-screen/status-screen';
 
 export const SIGNED_OUT_SECONDS = 5;
@@ -41,14 +41,10 @@ export const SIGNED_OUT_SECONDS = 5;
       stroke: var(--primary-bright);
       stroke-linecap: round;
       stroke-dasharray: 113.1;
-      transition: stroke-dashoffset 1s linear;
+      transition: stroke-dashoffset calc(1s * var(--ui-t)) linear;
     }
     .so-link { color: var(--primary-bright); font-weight: 700; text-decoration: none; }
     .so-link:hover, .so-link:focus-visible { text-decoration: underline; }
-    @media (prefers-reduced-motion: reduce) {
-      :host-context(html:not([data-motion='full'])) .so-ring__bar { transition: none; }
-    }
-    :host-context(html[data-motion='reduce']) .so-ring__bar { transition: none; }
   `,
 })
 export class SignedOutPage {
@@ -56,7 +52,6 @@ export class SignedOutPage {
   protected readonly remaining = signal(SIGNED_OUT_SECONDS);
   protected readonly dashOffset = computed(() => 113.1 * (1 - this.remaining() / SIGNED_OUT_SECONDS));
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       title: t('signedOutTitle'),
       lead: t('signedOutLead'),

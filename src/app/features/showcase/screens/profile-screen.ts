@@ -206,7 +206,7 @@ const ACTIVITY: Record<string, SfTimelineItem[]> = {
       border-radius: var(--radius-xs);
     }
     p { margin: var(--space-2) 0 0; }
-    @media (max-width: 800px) {
+    @media (max-width: 900px) {
       .profile-split { grid-template-columns: 1fr; }
     }
   `,

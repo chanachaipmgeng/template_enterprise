@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfBadgeComponent } from '../../../sf/sf-badge/sf-badge';
 import { BreadcrumbComponent, type BreadcrumbItem } from '../../breadcrumb/breadcrumb';
 import { formatMoney } from '../../chart/chart-model';
@@ -136,7 +136,6 @@ export class TileTransactionsComponent {
   protected readonly total = computed(() => transactionTotal(this.visible()));
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       add: t('tileAddTransaction'),
       pendingOnly: t('tilePendingOnly'),
@@ -149,12 +148,10 @@ export class TileTransactionsComponent {
   });
 
   protected readonly rangeOptions = computed<TileOption[]>(() => {
-    localeSignal();
     return (Object.keys(RANGE_KEY) as TileRange[]).map((value) => ({ value, label: t(RANGE_KEY[value]) }));
   });
 
   protected readonly menu = computed<ListMenuItem[]>(() => {
-    localeSignal();
     return [
       { id: 'details', label: t('tileViewDetails'), icon: 'doc' },
       { id: 'remove', label: t('listRemove'), icon: 'trash', danger: true },
@@ -166,7 +163,6 @@ export class TileTransactionsComponent {
   }
 
   protected statusText(status: TileTransactionStatus): string {
-    localeSignal();
     return t(STATUS_KEY[status]);
   }
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfRatingComponent, SfRatingOptions } from './sf-rating';
 
@@ -21,7 +21,7 @@ import { SfRatingComponent, SfRatingOptions } from './sf-rating';
           [options]="options()"
           (valueChange)="score.set($event)"
         />
-        <p class="fine">คะแนน: {{ score() }}</p>
+        <p class="ui-note fine">คะแนน: {{ score() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="สิบดวง · เต็ม">
         <app-sf-rating
@@ -41,9 +41,7 @@ import { SfRatingComponent, SfRatingOptions } from './sf-rating';
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class SfRatingDemo {
   protected readonly options = sfCatalogOptions<SfRatingOptions>();

@@ -1,3 +1,4 @@
+import { HOUR_MS, isoAgo } from '../../../core/time';
 import type { EmailMessage } from './email-model';
 
 /** Sample data for the showcase. Real pages pass their own sender addresses and messages. */
@@ -13,8 +14,7 @@ export const EMAIL_SENDERS: readonly EmailSender[] = [
   { id: 'billing@company.co.th', text: 'การเงิน <billing@company.co.th>' },
 ];
 
-const HOUR = 3_600_000;
-const ago = (hours: number): string => new Date(Date.now() - hours * HOUR).toISOString();
+const ago = (hours: number): string => isoAgo(hours, HOUR_MS);
 
 export function sampleEmails(): EmailMessage[] {
   return [

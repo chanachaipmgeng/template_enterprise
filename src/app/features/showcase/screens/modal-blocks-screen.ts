@@ -14,15 +14,9 @@ import {
   ModalTicketComponent,
   ModalTransactionsComponent,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface ModalCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly ModalCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'contact',
     title: 'ฟอร์มสองคอลัมน์',
@@ -94,7 +88,7 @@ const CASES: readonly ModalCase[] = [
 @Component({
   selector: 'app-showcase-modal-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     SfButtonComponent,
     ModalContactComponent,
     ModalPersonalComponent,
@@ -116,23 +110,10 @@ const CASES: readonly ModalCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="mb-case ui-panel" [attr.aria-labelledby]="'mb-' + c.id">
-          <div class="mb-meta">
-            <h3 class="mb-title" [id]="'mb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]" [panel]="true">
           <div class="mb-actions">
             <app-sf-button content="เปิดตัวอย่าง" variant="primary" [stateMotion]="true" (clicked)="show(c.id)" />
-          </div>
-          <p class="mb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="mb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+          </div>        </app-showcase-case>
       }
     </div>
 
@@ -151,12 +132,7 @@ const CASES: readonly ModalCase[] = [
   styles: `
     :host { display: block; min-width: 0; }
     .mb-gallery { --ui-gap: var(--space-4); }
-    .mb-case { --panel-pad: var(--space-4); display: grid; gap: var(--space-2-5); min-width: 0; }
-    .mb-meta { display: grid; gap: var(--space-0-5); }
-    .mb-title { margin: 0; font-size: var(--text-lg); }
     .mb-actions { display: flex; }
-    .mb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .mb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseModalBlocksScreen {

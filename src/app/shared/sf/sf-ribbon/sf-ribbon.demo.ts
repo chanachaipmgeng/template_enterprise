@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { BackStageMenuModel, RibbonContextualTabSettingsModel, RibbonModel, RibbonTabModel } from '@syncfusion/ej2-ribbon';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import {
   SF_RIBBON_BACKSTAGE_PROVIDERS,
   SF_RIBBON_CONTEXTUAL_TAB_PROVIDERS,

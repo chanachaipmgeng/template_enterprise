@@ -23,9 +23,9 @@ const TONE: Readonly<Record<StatAccent, SfProgressTone>> = {
     <article class="sg ui-panel ui-motion ui-rise" [style.--i]="index()" [attr.aria-label]="title()">
       <header class="sg-head">
         <h3 class="sg-title">{{ title() }}</h3>
-        <strong class="sg-percent" [appCountUp]="percentText()" [countUpDuration]="900">{{ percentText() }}</strong>
+        <strong class="tabular-nums sg-percent" [appCountUp]="percentText()" [countUpDuration]="900">{{ percentText() }}</strong>
       </header>
-      <p class="sg-line">
+      <p class="tabular-nums sg-line">
         <span class="sg-current">{{ currentText() }}</span>
         <span class="sg-of">{{ ofLabel() }} {{ targetText() }}</span>
       </p>
@@ -38,8 +38,8 @@ const TONE: Readonly<Record<StatAccent, SfProgressTone>> = {
     .sg:hover { box-shadow: var(--shadow-card-hover); border-color: var(--border-glow); }
     .sg-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
     .sg-title { margin: 0; color: var(--ink); font-size: var(--text-md); font-weight: 700; }
-    .sg-percent { color: var(--ink); font-size: var(--text-xl); font-weight: 800; font-variant-numeric: tabular-nums; }
-    .sg-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1); margin: 0; font-variant-numeric: tabular-nums; }
+    .sg-percent { color: var(--ink); font-size: var(--text-xl); font-weight: 800; }
+    .sg-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1); margin: 0; }
     .sg-current { color: var(--ink); font-size: var(--text-lg); font-weight: 700; }
     .sg-of { color: var(--muted); font-size: var(--text-sm); }
   `,

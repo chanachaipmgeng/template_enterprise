@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOn, sfCatalogOptions } from '../sf-demo';
 import { SfFileUploadComponent, SfFileUploadOptions } from './sf-file-upload';
 
@@ -24,7 +24,7 @@ import { SfFileUploadComponent, SfFileUploadOptions } from './sf-file-upload';
           (removed)="note.set('นำออกจำลอง: ' + $event)"
           (failed)="note.set('อัปโหลดไม่สำเร็จ')"
         />
-        <p class="fine">{{ note() }}</p>
+        <p class="ui-note fine">{{ note() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ไฟล์เดียว · อัปเอง">
         <div id="sf-upload-drop-single" class="drop">วางได้ครั้งละหนึ่งไฟล์</div>
@@ -39,7 +39,7 @@ import { SfFileUploadComponent, SfFileUploadOptions } from './sf-file-upload';
           (removed)="singleNote.set('นำออกจำลอง: ' + $event)"
           (failed)="singleNote.set('อัปโหลดไม่สำเร็จ')"
         />
-        <p class="fine">{{ singleNote() }}</p>
+        <p class="ui-note fine">{{ singleNote() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ปิดใช้">
         <app-sf-file-upload
@@ -59,9 +59,7 @@ import { SfFileUploadComponent, SfFileUploadOptions } from './sf-file-upload';
       border: 1px dashed var(--border-glass);
       border-radius: var(--radius-md);
       text-align: center;
-    }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    }  `,
 })
 export class SfFileUploadDemo {
   protected readonly options = sfCatalogOptions<SfFileUploadOptions>();

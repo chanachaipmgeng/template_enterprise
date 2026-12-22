@@ -12,6 +12,7 @@ import {
   type StatChangePlacement,
   type StatIconPosition,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
 interface StatItem {
   label: string;
@@ -36,11 +37,7 @@ interface StatItem {
   targetText?: string;
 }
 
-interface StatCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
+interface StatCase extends ShowcaseCase {
   kind: 'card' | 'spark' | 'goal';
   placement: StatChangePlacement;
   iconPosition: StatIconPosition;
@@ -225,7 +222,7 @@ const CASES: readonly StatCase[] = [
 @Component({
   selector: 'app-showcase-stat-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [StatCardComponent, StatGoalComponent, StatGridComponent, StatSparkComponent, SfButtonComponent],
+  imports: [ShowcaseCaseComponent, StatCardComponent, StatGoalComponent, StatGridComponent, StatSparkComponent, SfButtonComponent],
   template: `
     <div class="ui-stack sb-gallery">
       <p class="ui-lead">
@@ -234,12 +231,7 @@ const CASES: readonly StatCase[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="sb-case" [attr.aria-labelledby]="'sb-' + c.id">
-          <div class="sb-meta">
-            <h3 class="sb-title" [id]="'sb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="sb-demo">
             <!-- A block starts when it scrolls into view, so its count-up and rise are seen. -->
             @defer (on viewport) {
@@ -301,29 +293,15 @@ const CASES: readonly StatCase[] = [
               <div class="sb-hold"></div>
             }
           </div>
-
-          <p class="sb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="sb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .sb-gallery { --ui-gap: var(--space-6); }
-    .sb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .sb-meta { display: grid; gap: var(--space-0-5); }
-    .sb-title { margin: 0; font-size: var(--text-lg); }
     .sb-demo { min-width: 0; }
     .sb-hold { min-height: 150px; }
-    .sb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .sb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseStatBlocksScreen {

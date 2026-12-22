@@ -1,3 +1,4 @@
+import { escapeHtml } from '../../../core/escape';
 import { isEmail } from '../modal/modal-model';
 
 /** Pure helpers for the email blocks. Components keep the state, these keep the rules. */
@@ -216,10 +217,6 @@ export function selectionAfterRemoval(visible: readonly EmailMessage[], id: stri
 export function quoteMessage(message: Pick<EmailMessage, 'fromName' | 'body'>, header: string): string {
   const quoted = message.body.map((line) => `> ${line}`).join('\n');
   return `${header.replace('{name}', message.fromName)}\n${quoted}`;
-}
-
-export function escapeHtml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /** The original as HTML for a reply or forward body: an empty line to type in, the header, then the quoted lines. */

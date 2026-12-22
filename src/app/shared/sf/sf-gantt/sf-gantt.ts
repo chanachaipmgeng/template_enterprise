@@ -17,7 +17,7 @@ import {
   ToolbarService,
 } from '@syncfusion/ej2-angular-gantt';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfHas, sfPick, watchSfOptions } from '../sf-pass';
+import { sfHas, sfOption, watchSfOptions } from '../sf-options';
 
 const DEFAULT_COLUMNS: ColumnModel[] = [
   { field: 'id', width: 72 },
@@ -180,18 +180,18 @@ export class SfGanttComponent {
     watchSfOptions(this.gantt, this.options, BOUND);
   }
 
-  protected readonly resolvedWidth = computed(() => sfPick(this.options(), 'width', '100%'));
-  protected readonly resolvedHeight = computed(() => sfPick(this.options(), 'height', this.height()));
-  protected readonly resolvedTreeColumn = computed(() => sfPick(this.options(), 'treeColumnIndex', 1));
-  protected readonly resolvedSelection = computed(() => sfPick(this.options(), 'allowSelection', true));
-  protected readonly resolvedWeekends = computed(() => sfPick(this.options(), 'highlightWeekends', true));
-  protected readonly resolvedDateFormat = computed(() => sfPick(this.options(), 'dateFormat', 'dd MMM y'));
-  protected readonly resolvedBaseline = computed(() => sfPick(this.options(), 'renderBaseline', this.renderBaseline()));
-  protected readonly resolvedCriticalPath = computed(() => sfPick(this.options(), 'enableCriticalPath', this.enableCriticalPath()));
-  protected readonly resolvedExcel = computed(() => sfPick(this.options(), 'allowExcelExport', this.allowExcelExport()));
-  protected readonly resolvedPdf = computed(() => sfPick(this.options(), 'allowPdfExport', this.allowPdfExport()));
-  protected readonly resolvedResourceId = computed(() => sfPick(this.options(), 'resourceIDMapping', 'id'));
-  protected readonly resolvedResourceName = computed(() => sfPick(this.options(), 'resourceNameMapping', 'name'));
+  protected readonly resolvedWidth = computed(() => sfOption(this.options(), 'width', '100%'));
+  protected readonly resolvedHeight = computed(() => sfOption(this.options(), 'height', this.height()));
+  protected readonly resolvedTreeColumn = computed(() => sfOption(this.options(), 'treeColumnIndex', 1));
+  protected readonly resolvedSelection = computed(() => sfOption(this.options(), 'allowSelection', true));
+  protected readonly resolvedWeekends = computed(() => sfOption(this.options(), 'highlightWeekends', true));
+  protected readonly resolvedDateFormat = computed(() => sfOption(this.options(), 'dateFormat', 'dd MMM y'));
+  protected readonly resolvedBaseline = computed(() => sfOption(this.options(), 'renderBaseline', this.renderBaseline()));
+  protected readonly resolvedCriticalPath = computed(() => sfOption(this.options(), 'enableCriticalPath', this.enableCriticalPath()));
+  protected readonly resolvedExcel = computed(() => sfOption(this.options(), 'allowExcelExport', this.allowExcelExport()));
+  protected readonly resolvedPdf = computed(() => sfOption(this.options(), 'allowPdfExport', this.allowPdfExport()));
+  protected readonly resolvedResourceId = computed(() => sfOption(this.options(), 'resourceIDMapping', 'id'));
+  protected readonly resolvedResourceName = computed(() => sfOption(this.options(), 'resourceNameMapping', 'name'));
   protected readonly resolvedTaskFields = computed(() => ({ ...DEFAULT_TASK_FIELDS, ...this.options().taskFields }));
   protected readonly resolvedResourceFields = computed(() => ({
     ...DEFAULT_RESOURCE_FIELDS,

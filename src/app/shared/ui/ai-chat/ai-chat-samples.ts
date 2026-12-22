@@ -1,4 +1,5 @@
 import { Observable, concat, ignoreElements, timer } from 'rxjs';
+import { isoAgo } from '../../../core/time';
 import { prefersReducedMotion } from '../../motion/count-up';
 import { SfAiMockService } from '../../sf/sf-ai-mock/sf-ai-mock';
 import { revealCount } from '../faq/faq-model';
@@ -71,8 +72,7 @@ export const SAMPLE_CHAT_SUGGESTIONS: readonly string[] = [
   'ช่วยร่างข้อความทวงรูปหน้าปก',
 ];
 
-const MINUTE = 60_000;
-const ago = (minutes: number): string => new Date(Date.now() - minutes * MINUTE).toISOString();
+const ago = (minutes: number): string => isoAgo(minutes);
 
 /** An abstract room: a framed poster on a wall and a window. Colors are in the picture, not in styles. */
 const ROOM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(205 80% 78%)"/><stop offset="1" stop-color="hsl(40 90% 85%)"/></linearGradient></defs><rect width="320" height="200" fill="hsl(255 25% 24%)"/><rect y="150" width="320" height="50" fill="hsl(255 20% 17%)"/><rect x="220" y="28" width="72" height="104" rx="4" fill="hsl(255 15% 90%)"/><rect x="226" y="34" width="60" height="92" fill="url(#sky)"/><path d="M256 34v92M226 80h60" stroke="hsl(255 15% 90%)" stroke-width="4"/><rect x="62" y="36" width="104" height="84" rx="3" fill="hsl(40 30% 88%)" stroke="hsl(30 40% 40%)" stroke-width="5"/><path d="M92 98h44l-4 12h-36z" fill="hsl(15 60% 45%)"/><path d="M100 90c-4-6 4-8 0-14M114 90c-4-6 4-8 0-14M128 90c-4-6 4-8 0-14" fill="none" stroke="hsl(255 15% 45%)" stroke-width="3" stroke-linecap="round"/></svg>`;

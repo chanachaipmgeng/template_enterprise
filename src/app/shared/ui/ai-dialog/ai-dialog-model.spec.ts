@@ -4,7 +4,6 @@ import {
   checkImage,
   designIssues,
   designSvg,
-  hashString,
   shareUrl,
   svgFromDataUrl,
   toggleReason,
@@ -50,11 +49,6 @@ describe('ai-dialog-model', () => {
       expect(url.startsWith('data:image/svg+xml')).toBe(true);
       expect(svgFromDataUrl(url).startsWith('<svg')).toBe(true);
     });
-  });
-
-  it('hashString is stable and spreads different input', () => {
-    expect(hashString('abc')).toBe(hashString('abc'));
-    expect(hashString('abc')).not.toBe(hashString('abd'));
   });
 
   describe('designIssues', () => {

@@ -22,7 +22,7 @@ import { ContentCardComponent } from '../content-card';
         <app-content-card [index]="i" [title]="item.title" [text]="item.text" [level]="level()">
           <app-list-lead head [glyph]="item.glyph ?? 'star'" size="lg" shape="square" [tone]="tone(item, i)" />
           <app-card-avatars foot [names]="item.reviewers" [max]="max()" />
-          <span foot class="cr-score">
+          <span foot class="tabular-nums cr-score">
             <app-rating-stars [value]="item.rating" [readonly]="true" size="sm" />
             <strong class="cr-number" [appCountUp]="score(item)" [countUpDuration]="900">{{ score(item) }}</strong>
             <span class="cr-count" [appCountUp]="count(item)" [countUpDuration]="900">{{ count(item) }}</span>
@@ -33,7 +33,7 @@ import { ContentCardComponent } from '../content-card';
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .cr-score { display: inline-flex; gap: var(--space-1-5); align-items: center; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+    .cr-score { display: inline-flex; gap: var(--space-1-5); align-items: center; margin-inline-start: auto; }
     .cr-number { color: var(--ink); font-size: var(--text-md); }
     .cr-count { color: var(--muted); font-size: var(--text-sm); }
   `,

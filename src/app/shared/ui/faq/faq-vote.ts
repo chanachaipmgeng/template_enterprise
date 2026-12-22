@@ -14,10 +14,10 @@ import { ListGlyphComponent } from '../list/list-glyph';
     <div class="fv" role="group" [attr.aria-label]="copy().ask">
       @if (choice() === null) {
         <span class="fv-ask">{{ copy().ask }}</span>
-        <button type="button" class="fv-btn ui-motion ui-press" (click)="vote(true)">
+        <button type="button" class="ui-focus fv-btn ui-motion ui-press" (click)="vote(true)">
           <app-list-glyph name="thumbUp" />{{ copy().yes }}
         </button>
-        <button type="button" class="fv-btn ui-motion ui-press" (click)="vote(false)">
+        <button type="button" class="ui-focus fv-btn ui-motion ui-press" (click)="vote(false)">
           <app-list-glyph name="thumbDown" />{{ copy().no }}
         </button>
       } @else {
@@ -43,9 +43,7 @@ import { ListGlyphComponent } from '../list/list-glyph';
       font: inherit;
       cursor: pointer;
     }
-    .fv-btn:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .fv-btn:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .fv-thanks { display: inline-flex; align-items: center; gap: var(--space-1-5); color: var(--good); }
+    .fv-btn:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .fv-thanks { display: inline-flex; align-items: center; gap: var(--space-1-5); color: var(--good); }
   `,
 })
 export class FaqVoteComponent {

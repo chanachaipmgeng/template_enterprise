@@ -26,7 +26,7 @@ let nextFileId = 1;
       (drop)="onDrop($event)"
     >
       <div class="ea-bar">
-        <button type="button" class="ea-add ui-motion ui-press" (click)="picker.click()">
+        <button type="button" class="ui-focus ea-add ui-motion ui-press" (click)="picker.click()">
           <app-list-glyph name="attach" />{{ copy().attach }}
         </button>
         <span class="ea-hint">{{ hint() }}</span>
@@ -38,8 +38,8 @@ let nextFileId = 1;
           @for (file of files(); track file.id) {
             <li class="ea-file ui-pop" animate.leave="ui-leave">
               <span class="ea-icon" aria-hidden="true"><app-list-glyph name="doc" /></span>
-              <span class="ea-name">{{ file.name }}</span>
-              <span class="ea-size">{{ size(file.size) }}</span>
+              <span class="truncate ea-name">{{ file.name }}</span>
+              <span class="tabular-nums ea-size">{{ size(file.size) }}</span>
               <button type="button" class="ea-remove ui-motion" [attr.aria-label]="removeLabel(file.name)" (click)="remove(file.id)">
                 <app-list-glyph name="close" />
               </button>
@@ -75,9 +75,7 @@ let nextFileId = 1;
       font-size: var(--text-sm);
       cursor: pointer;
     }
-    .ea-add:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .ea-add:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .ea-hint { color: var(--muted); font-size: var(--text-sm); }
+    .ea-add:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .ea-hint { color: var(--muted); font-size: var(--text-sm); }
     .ea-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
     .ea-file {
       display: inline-flex;
@@ -91,8 +89,8 @@ let nextFileId = 1;
       font-size: var(--text-sm);
     }
     .ea-icon { display: inline-flex; color: var(--primary-bright); }
-    .ea-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16rem; }
-    .ea-size { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .ea-name { min-width: 0; max-width: 16rem; }
+    .ea-size { color: var(--muted); font-size: var(--text-xs); }
     .ea-remove {
       display: inline-grid;
       place-items: center;

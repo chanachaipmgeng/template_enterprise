@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { FilterFieldsComponent, type FilterFieldChange } from '../filter-fields';
 import { FilterFrameComponent } from '../filter-frame';
 import type { FilterFieldDef, FilterValues } from '../filter-model';
@@ -21,7 +21,7 @@ import { filterState } from '../filter-state';
         <button type="button" class="e-btn e-primary ui-press" (click)="applied.emit(state.values())">
           {{ applyLabel() || copy().apply }}
           @if (resultCount() !== null) {
-            <span class="fpch-n">({{ resultCount() }})</span>
+            <span class="tabular-nums fpch-n">({{ resultCount() }})</span>
           }
         </button>
       </ng-container>
@@ -29,7 +29,7 @@ import { filterState } from '../filter-state';
   `,
   styles: `
     :host { display: block; min-width: 0; height: 100%; }
-    .fpch-n { margin-inline-start: var(--space-1); font-variant-numeric: tabular-nums; }
+    .fpch-n { margin-inline-start: var(--space-1); }
   `,
 })
 export class FilterPanelChipsComponent {
@@ -50,7 +50,6 @@ export class FilterPanelChipsComponent {
   protected readonly state = filterState(() => this.fields(), () => this.value());
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { title: t('filterTitle'), apply: t('filterApply'), clear: t('filterClear') };
   });
 

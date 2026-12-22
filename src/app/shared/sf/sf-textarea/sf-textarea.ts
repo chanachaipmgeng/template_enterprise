@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, si
 import { TextAreaComponent, TextAreaModule } from '@syncfusion/ej2-angular-inputs';
 import type { FloatLabelType, TextAreaModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfTextAreaResize = 'Vertical' | 'Horizontal' | 'Both' | 'None';
 
@@ -48,13 +48,13 @@ const BOUND = [
         (change)="onValue($event)"
       />
       @if (resolvedMax() > 0) {
-        <p class="sf-count">{{ shown().length }}/{{ resolvedMax() }}</p>
+        <p class="tabular-nums sf-count">{{ shown().length }}/{{ resolvedMax() }}</p>
       }
     </app-motion-wrapper>
   `,
   styles: `
     :host { display: block; width: 100%; }
-    .sf-count { margin: var(--space-1) 0 0; text-align: end; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .sf-count { margin: var(--space-1) 0 0; text-align: end; font-size: var(--text-sm); }
   `,
 })
 export class SfTextAreaComponent {
@@ -93,7 +93,7 @@ export class SfTextAreaComponent {
   }
 
   protected pick<K extends keyof TextAreaModel>(key: K, fallback: TextAreaModel[K]): TextAreaModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onValue(event: { value?: string | null }): void {

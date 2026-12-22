@@ -13,7 +13,7 @@ import type { FaqTagCount } from './faq-model';
     <div class="ft" role="group" [attr.aria-label]="label() || copy().label">
       <button
         type="button"
-        class="ft-chip ui-motion ui-press"
+        class="ui-focus ft-chip ui-motion ui-press"
         [class.is-on]="selected() === ''"
         [attr.aria-pressed]="selected() === ''"
         (click)="selected.set('')"
@@ -23,14 +23,14 @@ import type { FaqTagCount } from './faq-model';
       @for (entry of tags(); track entry.tag) {
         <button
           type="button"
-          class="ft-chip ui-motion ui-press"
+          class="ui-focus ft-chip ui-motion ui-press"
           [class.is-on]="selected() === entry.tag"
           [attr.aria-pressed]="selected() === entry.tag"
           (click)="pick(entry.tag)"
         >
           {{ entry.tag }}
           @if (showCount()) {
-            <span class="ft-count">{{ entry.count }}</span>
+            <span class="tabular-nums ft-count">{{ entry.count }}</span>
           }
         </button>
       }
@@ -52,10 +52,8 @@ import type { FaqTagCount } from './faq-model';
       font-size: var(--text-sm);
       cursor: pointer;
     }
-    .ft-chip:hover { border-color: var(--primary-bright); }
-    .ft-chip:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .ft-chip.is-on { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 24%, transparent); font-weight: 600; }
-    .ft-count { color: var(--muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .ft-chip:hover { border-color: var(--primary-bright); }    .ft-chip.is-on { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 24%, transparent); font-weight: 600; }
+    .ft-count { color: var(--muted); font-size: var(--text-xs); }
     .is-on .ft-count { color: inherit; }
   `,
 })

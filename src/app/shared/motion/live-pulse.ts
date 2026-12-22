@@ -25,7 +25,7 @@ export type LivePulseTone = 'success' | 'primary' | 'warning' | 'danger' | 'info
       border-radius: var(--radius-pill);
       background: var(--pulse-color, var(--good));
       opacity: 0.45;
-      animation: liveSonar 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: liveSonar 2.1s var(--ease-crisp) infinite;
     }
     .live-pulse[data-tone='primary'] { --pulse-color: var(--primary-bright, #3b60dc); }
     .live-pulse[data-tone='success'] { --pulse-color: var(--good); }

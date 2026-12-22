@@ -29,7 +29,7 @@ import {
 } from '@syncfusion/ej2-angular-schedule';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { sfSurfaceMotionClass } from '../../motion/sf-surface-motion';
-import { sfHas, sfPick, watchSfOptions } from '../sf-pass';
+import { sfHas, sfOption, watchSfOptions } from '../sf-options';
 
 const DEFAULT_VIEWS: SfScheduleView[] = ['Day', 'Week', 'Month', 'Agenda'];
 
@@ -157,18 +157,18 @@ export class SfScheduleComponent {
   protected readonly surfaceClass = computed(() =>
     sfSurfaceMotionClass(this.stateMotion(), typeof this.options().cssClass === 'string' ? this.options().cssClass : ''),
   );
-  protected readonly resolvedWidth = computed(() => sfPick(this.options(), 'width', '100%'));
-  protected readonly resolvedHeight = computed(() => sfPick(this.options(), 'height', this.height()));
-  protected readonly resolvedSelectedDate = computed(() => new Date(sfPick(this.options(), 'selectedDate', this.selectedDate())));
-  protected readonly resolvedView = computed(() => sfPick(this.options(), 'currentView', this.currentView()));
-  protected readonly resolvedReadonly = computed(() => sfPick(this.options(), 'readonly', this.readonly()));
-  protected readonly resolvedFirstDay = computed(() => sfPick(this.options(), 'firstDayOfWeek', this.firstDayOfWeek()));
-  protected readonly resolvedDrag = computed(() => sfPick(this.options(), 'allowDragAndDrop', this.allowDragAndDrop()));
-  protected readonly resolvedResize = computed(() => sfPick(this.options(), 'allowResizing', this.allowResizing()));
-  protected readonly resolvedWorkHours = computed(() => sfPick(this.options(), 'workHours', this.workHours()));
-  protected readonly resolvedStartHour = computed(() => sfPick(this.options(), 'startHour', this.startHour()));
-  protected readonly resolvedEndHour = computed(() => sfPick(this.options(), 'endHour', this.endHour()));
-  protected readonly resolvedQuickInfoOn = computed(() => sfPick(this.options(), 'showQuickInfo', this.showQuickInfo()));
+  protected readonly resolvedWidth = computed(() => sfOption(this.options(), 'width', '100%'));
+  protected readonly resolvedHeight = computed(() => sfOption(this.options(), 'height', this.height()));
+  protected readonly resolvedSelectedDate = computed(() => new Date(sfOption(this.options(), 'selectedDate', this.selectedDate())));
+  protected readonly resolvedView = computed(() => sfOption(this.options(), 'currentView', this.currentView()));
+  protected readonly resolvedReadonly = computed(() => sfOption(this.options(), 'readonly', this.readonly()));
+  protected readonly resolvedFirstDay = computed(() => sfOption(this.options(), 'firstDayOfWeek', this.firstDayOfWeek()));
+  protected readonly resolvedDrag = computed(() => sfOption(this.options(), 'allowDragAndDrop', this.allowDragAndDrop()));
+  protected readonly resolvedResize = computed(() => sfOption(this.options(), 'allowResizing', this.allowResizing()));
+  protected readonly resolvedWorkHours = computed(() => sfOption(this.options(), 'workHours', this.workHours()));
+  protected readonly resolvedStartHour = computed(() => sfOption(this.options(), 'startHour', this.startHour()));
+  protected readonly resolvedEndHour = computed(() => sfOption(this.options(), 'endHour', this.endHour()));
+  protected readonly resolvedQuickInfoOn = computed(() => sfOption(this.options(), 'showQuickInfo', this.showQuickInfo()));
   protected readonly resolvedQuickInfo = computed(() => {
     if (sfHas(this.options(), 'quickInfoTemplates')) return this.options().quickInfoTemplates;
     return this.quickInfoTemplates() ?? undefined;

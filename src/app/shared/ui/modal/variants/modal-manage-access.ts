@@ -62,8 +62,8 @@ const STATUS_TONE: Record<MemberStatus, string> = { active: 'var(--good)', invit
                 <app-list-check [label]="member.name" [checked]="selected().includes(member.id)" (checkedChange)="pick(member.id, $event)" />
                 <app-person-avatar [personId]="member.id" [name]="member.name" size="sm" />
                 <span class="mac-who">
-                  <span class="mac-name">{{ member.name }}</span>
-                  <span class="mac-mail">{{ member.email }}</span>
+                  <span class="truncate mac-name">{{ member.name }}</span>
+                  <span class="truncate mac-mail">{{ member.email }}</span>
                 </span>
                 <span class="ui-tag mac-status" [style.--tag-tone]="tone(member.status)">{{ statusLabel(member.status) }}</span>
                 <select class="e-input mac-role" [attr.aria-label]="'บทบาทของ ' + member.name" [disabled]="!selected().includes(member.id)" (change)="setRole(member.id, $any($event.target).value)">
@@ -103,8 +103,8 @@ const STATUS_TONE: Record<MemberStatus, string> = { active: 'var(--good)', invit
     }
     .mac-row.is-picked { border-color: var(--border-glass); background: color-mix(in srgb, var(--primary-bright) 8%, transparent); }
     .mac-who { display: grid; flex: 1; min-width: 0; }
-    .mac-name { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-    .mac-mail { overflow: hidden; color: var(--muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+    .mac-name { font-weight: 600; }
+    .mac-mail { color: var(--muted); font-size: var(--text-xs); }
     .mac-role { width: auto; min-width: 104px; }
     .mac-empty { padding: var(--space-4); color: var(--muted); text-align: center; }
     @media (max-width: 640px) {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOn, sfCatalogOptions } from '../sf-demo';
 import { SfTextboxComponent, SfTextboxOptions } from './sf-textbox';
 
@@ -22,7 +22,7 @@ import { SfTextboxComponent, SfTextboxOptions } from './sf-textbox';
             (blur)="focused.set(false)"
           />
         </div>
-        <p class="fine">ค่า: {{ value() || 'ว่าง' }} · โฟกัส: {{ focused() ? 'ใช่' : 'ไม่' }}</p>
+        <p class="ui-note fine">ค่า: {{ value() || 'ว่าง' }} · โฟกัส: {{ focused() ? 'ใช่' : 'ไม่' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="ป้ายลอย · ล้างค่า">
         <div class="field">
@@ -50,9 +50,7 @@ import { SfTextboxComponent, SfTextboxOptions } from './sf-textbox';
   styles: `
     .field { max-width: 360px; }
     .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-    .row .field { flex: 1 1 200px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .row .field { flex: 1 1 200px; }  `,
 })
 export class SfTextboxDemo {
   protected readonly options = sfCatalogOptions<SfTextboxOptions>();

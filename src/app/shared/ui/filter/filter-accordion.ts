@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { FilterFieldsComponent, type FilterFieldChange } from './filter-fields';
 import { activeCount, type FilterSection, type FilterValues } from './filter-model';
 
@@ -28,15 +28,15 @@ let nextUid = 0;
             >
               <span class="fa-label">{{ section.label }}</span>
               @if (chosen(section) > 0) {
-                <span class="fa-badge" [attr.aria-label]="chosen(section) + ' ' + copy().active">{{ chosen(section) }}</span>
+                <span class="tabular-nums fa-badge" [attr.aria-label]="chosen(section) + ' ' + copy().active">{{ chosen(section) }}</span>
               }
-              <svg class="fa-chev" viewBox="0 0 20 20" aria-hidden="true">
+              <svg class="fa-chev ui-chevron" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
           </h3>
           <div
-            class="fa-panel"
+            class="fa-panel ui-collapse"
             role="region"
             [id]="uid + '-p-' + section.id"
             [attr.aria-labelledby]="uid + '-b-' + section.id"
@@ -83,13 +83,10 @@ let nextUid = 0;
       font-size: var(--text-xs);
       line-height: 20px;
       text-align: center;
-      font-variant-numeric: tabular-nums;
     }
-    .fa-chev { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform var(--ui-dur) var(--ui-ease); }
-    .is-open .fa-chev { transform: rotate(180deg); }
-    .fa-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--ui-dur) var(--ui-ease), visibility 0s linear var(--ui-dur); }
-    .is-open .fa-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
-    .fa-inner { min-height: 0; overflow: hidden; }
+    .fa-chev { flex: none; width: 18px; height: 18px; color: var(--muted); }
+    .fa-panel { visibility: hidden; transition: grid-template-rows var(--ui-dur) var(--ui-ease), visibility 0s linear var(--ui-dur); }
+    .is-open .fa-panel { visibility: visible; transition-delay: 0s; }
     .fa-inner > * { display: block; padding: 0 var(--space-1) var(--space-3); }
   `,
 })
@@ -106,7 +103,6 @@ export class FilterAccordionComponent {
   private readonly open = linkedSignal<string[]>(() => this.sections().filter((section) => section.open).map((section) => section.id));
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { active: t('filterActive') };
   });
 

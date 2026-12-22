@@ -25,15 +25,9 @@ import {
   type ListShortMessage,
   type ListTask,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface ListCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly ListCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'tasks-check',
     title: 'งานพร้อมช่องติ๊ก',
@@ -126,7 +120,7 @@ const COUNTRIES: readonly ListCountry[] = [
 @Component({
   selector: 'app-showcase-list-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     ListTasksCheckComponent,
     ListInboxComponent,
     ListDirectMessagesComponent,
@@ -147,12 +141,7 @@ const COUNTRIES: readonly ListCountry[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="lb-case" [attr.aria-labelledby]="'lb-' + c.id">
-          <div class="lb-meta">
-            <h3 class="lb-title" [id]="'lb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="lb-demo">
             <!-- Rows rise in when the block scrolls into view. -->
             @defer (on viewport) {
@@ -203,29 +192,15 @@ const COUNTRIES: readonly ListCountry[] = [
               <div class="lb-hold"></div>
             }
           </div>
-
-          <p class="lb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="lb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .lb-gallery { --ui-gap: var(--space-6); }
-    .lb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .lb-meta { display: grid; gap: var(--space-0-5); }
-    .lb-title { margin: 0; font-size: var(--text-lg); }
     .lb-demo { min-width: 0; max-width: 720px; }
     .lb-hold { min-height: 180px; }
-    .lb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .lb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseListBlocksScreen {

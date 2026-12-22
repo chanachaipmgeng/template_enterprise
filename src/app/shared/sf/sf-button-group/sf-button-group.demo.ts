@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import {
   SfButtonGroupComponent,
   type SfButtonGroupItem,
@@ -27,7 +27,7 @@ const ITEMS: readonly SfButtonGroupItem[] = [
           [options]="options()"
           (valueChange)="value.set($event)"
         />
-        <p class="fine">ค่าที่เลือก: {{ label() }}</p>
+        <p class="ui-note fine">ค่าที่เลือก: {{ label() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เลือกหลายค่า">
         <app-sf-button-group
@@ -36,7 +36,7 @@ const ITEMS: readonly SfButtonGroupItem[] = [
           mode="multiple"
           (valueChange)="many.set($event)"
         />
-        <p class="fine">ค่าที่เลือก: {{ manyLabel() }}</p>
+        <p class="ui-note fine">ค่าที่เลือก: {{ manyLabel() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="แนวตั้ง">
         <app-sf-button-group
@@ -56,9 +56,7 @@ const ITEMS: readonly SfButtonGroupItem[] = [
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class ButtonGroupCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

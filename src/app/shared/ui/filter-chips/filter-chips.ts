@@ -38,7 +38,7 @@ export interface FilterChipOption {
       @for (opt of options(); track opt.id) {
         <button
           type="button"
-          class="chip-pill-btn"
+          class="chip-pill-btn ui-press"
           [class.is-active]="value() === opt.id"
           [attr.aria-pressed]="value() === opt.id"
           [attr.title]="opt.hint || null"
@@ -72,7 +72,7 @@ export interface FilterChipOption {
       position: absolute;
       top: 0;
       left: 0;
-      z-index: 0;
+      z-index: var(--z-flat);
       border-radius: var(--radius-pill);
       background: var(--primary);
       box-shadow: var(--shadow-pill);
@@ -89,7 +89,7 @@ export interface FilterChipOption {
     }
     .chip-pill-btn {
       position: relative;
-      z-index: 1;
+      z-index: var(--z-base);
       display: inline-flex;
       align-items: center;
       gap: var(--space-1);
@@ -102,12 +102,12 @@ export interface FilterChipOption {
       font-size: var(--text-sm);
       font-weight: 600;
       cursor: pointer;
+      --press-scale: 0.97;
       transition:
         color calc(var(--ui-dur) * 1.2) var(--ui-ease),
         transform var(--ui-dur) var(--ui-ease);
     }
     .chip-pill-btn:hover:not(.is-active) { color: var(--ink); }
-    .chip-pill-btn:active { transform: scale(0.97); transition-duration: var(--ui-dur-press); }
     .chip-pill-btn.is-active { color: var(--on-primary); }
   `,
 })

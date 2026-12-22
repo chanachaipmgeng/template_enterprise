@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 
 /** Toggle for a permission cell. The mark pops each time the value changes. */
 @Component({
@@ -8,7 +8,7 @@ import { localeSignal, t } from '../../../core/i18n';
   template: `
     <button
       type="button"
-      class="gc ui-motion ui-press"
+      class="ui-focus gc ui-motion ui-press"
       role="switch"
       [class.is-on]="checked()"
       [attr.aria-checked]="checked()"
@@ -40,9 +40,7 @@ import { localeSignal, t } from '../../../core/i18n';
       border-color: transparent;
       background: color-mix(in srgb, var(--good) 18%, transparent);
       color: var(--good);
-    }
-    .gc:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .gc:disabled { cursor: default; opacity: 0.6; }
+    }    .gc:disabled { cursor: default; opacity: 0.6; }
     .gc-mark { font-size: var(--text-xs); }
   `,
 })
@@ -54,7 +52,6 @@ export class GridCheckCellComponent {
   readonly toggled = output<boolean>();
 
   protected readonly stateText = computed(() => {
-    localeSignal();
     return this.checked() ? t('gridPermissionOn') : t('gridPermissionOff');
   });
 

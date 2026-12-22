@@ -219,7 +219,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
     }
     .choice-row--liquid .choice {
       position: relative;
-      z-index: 1;
+      z-index: var(--z-base);
       border-color: transparent;
       background: transparent;
       box-shadow: none;
@@ -266,7 +266,6 @@ export class AppearancePanelComponent {
   protected readonly appearance = inject(AppearanceService);
   protected readonly theme = inject(ThemeService);
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       appearance: t('appearance'),
       appearanceLead: t('appearanceLead'),
@@ -285,7 +284,6 @@ export class AppearancePanelComponent {
     };
   });
   protected readonly palettes = computed(() => {
-    localeSignal();
     const labels: Record<ShellTemplate, string> = {
       royal: t('templateRoyal'),
       ocean: t('templateOcean'),
@@ -297,7 +295,6 @@ export class AppearancePanelComponent {
     return SHELL_TEMPLATES.map((item) => ({ id: item.id, label: labels[item.id] }));
   });
   protected readonly modes = computed(() => {
-    localeSignal();
     const labels: Record<ShellMode, string> = {
       modern: t('modeModern'),
       classic: t('modeClassic'),
@@ -306,7 +303,6 @@ export class AppearancePanelComponent {
     return SHELL_MODES.map((id) => ({ id, label: labels[id] }));
   });
   protected readonly layouts = computed(() => {
-    localeSignal();
     const labels: Record<ShellLayout, string> = {
       sidebar: t('layoutSidebar'),
       rail: t('layoutRail'),

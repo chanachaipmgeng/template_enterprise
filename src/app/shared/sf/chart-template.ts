@@ -2,8 +2,8 @@ import type { AxisModel, LegendSettingsModel, TooltipSettingsModel } from '@sync
 
 export const CHART_FONT = 'Sarabun, Tahoma, sans-serif';
 
-export const CHART_PALETTE_LIGHT = ['#2746b3', '#0d9488', '#d97706', '#7c3aed', '#059669', '#e11d48', '#0284c7', '#ea580c'];
-export const CHART_PALETTE_DARK = ['#6382f6', '#2dd4bf', '#fbbf24', '#a78bfa', '#34d399', '#fb7185', '#38bdf8', '#fb923c'];
+const CHART_PALETTE_LIGHT = ['#2746b3', '#0d9488', '#d97706', '#7c3aed', '#059669', '#e11d48', '#0284c7', '#ea580c'];
+const CHART_PALETTE_DARK = ['#6382f6', '#2dd4bf', '#fbbf24', '#a78bfa', '#34d399', '#fb7185', '#38bdf8', '#fb923c'];
 
 const COLUMN_CORNER = { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 };
 const BAR_CORNER = { topLeft: 0, topRight: 8, bottomLeft: 0, bottomRight: 8 };

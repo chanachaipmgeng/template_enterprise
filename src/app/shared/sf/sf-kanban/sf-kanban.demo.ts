@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { type DragEventArgs } from '@syncfusion/ej2-angular-kanban';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfKanbanComponent, type SfKanbanCard, type SfKanbanColumn } from './sf-kanban';
 

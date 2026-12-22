@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { localeSignal, t } from '../../core/i18n';
+import { t } from '../../core/i18n';
 import { PreferencesService } from '../../core/preferences';
 import { safeReturnUrl } from '../../core/return-url';
 import { AccessRole, SessionService } from '../../core/session';
@@ -126,7 +126,7 @@ import { environment } from '../../../environments/environment';
     }
 
     /* Backdrop: blurred fields in our palette, plus a vignette that keeps the card readable. */
-    .login-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .login-backdrop { position: absolute; inset: 0; z-index: var(--z-below); pointer-events: none; }
     .login-backdrop::after {
       content: '';
       position: absolute;
@@ -283,7 +283,7 @@ import { environment } from '../../../environments/environment';
     @media (pointer: coarse) {
       .role-option { min-height: 52px; }
     }
-    @media (max-width: 30rem) {
+    @media (max-width: 640px) {
       .login-card { padding: var(--space-5) var(--space-4); }
       .login-blob { filter: blur(44px); }
     }
@@ -298,7 +298,6 @@ export class LoginPage {
   protected readonly role = signal<AccessRole>('admin');
   protected readonly productMark = environment.productMark;
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       productName: t('productName'),
       lightMode: t('lightMode'),
@@ -315,7 +314,6 @@ export class LoginPage {
     };
   });
   protected readonly accounts = computed(() => {
-    localeSignal();
     return [
       { role: 'admin' as const, mark: t('roleAdmin').slice(0, 1), label: t('roleAdmin'), name: t('roleAdminName') },
       { role: 'lead' as const, mark: t('roleLead').slice(0, 1), label: t('roleLead'), name: t('roleLeadName') },

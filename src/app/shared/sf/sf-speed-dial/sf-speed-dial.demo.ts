@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfSpeedDialComponent, type SfSpeedDialItem, type SfSpeedDialOptions } from './sf-speed-dial';
 
 const ITEMS: readonly SfSpeedDialItem[] = [
@@ -27,7 +27,7 @@ const ITEMS: readonly SfSpeedDialItem[] = [
           [options]="options()"
           (itemClick)="picked.set($event.item?.text ?? '')"
         />
-        <p class="fine">รายการ: {{ picked() || '—' }}</p>
+        <p class="ui-note fine">รายการ: {{ picked() || '—' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="รัศมี">
         <app-sf-speed-dial
@@ -63,9 +63,7 @@ const ITEMS: readonly SfSpeedDialItem[] = [
     </app-catalog-variants>
   `,
   styles: `
-    .sd-item { padding: 0 var(--space-2); font-size: var(--text-sm); white-space: nowrap; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .sd-item { padding: 0 var(--space-2); font-size: var(--text-sm); white-space: nowrap; }  `,
 })
 export class SpeedDialCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

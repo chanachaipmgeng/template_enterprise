@@ -49,7 +49,7 @@ import {
     .pw-kpi:has(> :only-child:empty),
     .pw-tabs:has(> :only-child:empty),
     .pw-notices:has(> :only-child:empty) { display: none; }
-    /* The routed page host gets height: 100% from styles.scss; short or narrow windows keep the flowing page. */
+    /* The routed page host gets height: 100% from styles/app/_route-motion.scss; short or narrow windows keep the flowing page. */
     @media (min-width: 1100px) and (min-height: 560px) {
       :host([data-fit]) { height: 100%; }
       :host([data-fit]) .pw-shell { height: 100%; }

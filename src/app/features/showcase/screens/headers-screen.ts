@@ -24,15 +24,9 @@ import { HeaderTabsChoicesComponent } from '../../../shared/ui/page-header/varia
 import { HeaderTabsNavComponent } from '../../../shared/ui/page-header/variants/header-tabs-nav';
 import { HeaderTabsRefineComponent } from '../../../shared/ui/page-header/variants/header-tabs-refine';
 import { HeaderTabsSearchComponent } from '../../../shared/ui/page-header/variants/header-tabs-search';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface HeaderCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly HeaderCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'tabs-nav',
     title: 'แท็บนำทาง',
@@ -229,7 +223,7 @@ const NAV_FILTERS: readonly HeaderFilter[] = [
 @Component({
   selector: 'app-showcase-headers-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     HeaderTabsNavComponent,
     HeaderSectionComponent,
     HeaderTabsSearchComponent,
@@ -250,12 +244,7 @@ const NAV_FILTERS: readonly HeaderFilter[] = [
         ส่วนหัวหน้า 13 แบบจาก <code>shared/ui/page-header</code> ใช้ซ้ำได้ทันที ส่งข้อมูลเข้าทาง input และรับการเปลี่ยนแปลงทาง output
       </p>
       @for (c of cases; track c.id) {
-        <section class="hd-case" [attr.aria-labelledby]="'hd-' + c.id">
-          <div class="hd-meta">
-            <h3 class="hd-title" [id]="'hd-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           @switch (c.id) {
             @case ('tabs-nav') {
               <app-header-tabs-nav
@@ -411,27 +400,13 @@ const NAV_FILTERS: readonly HeaderFilter[] = [
               />
             }
           }
-
-          <p class="hd-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="hd-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .hd-gallery { --ui-gap: var(--space-5); }
-    .hd-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .hd-meta { display: grid; gap: var(--space-0-5); }
-    .hd-title { margin: 0; font-size: var(--text-lg); }
-    .hd-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .hd-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseHeadersScreen {

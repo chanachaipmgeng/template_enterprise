@@ -25,7 +25,7 @@ import { catalogCounts, catalogGroupSummaries } from './sf-catalog.registry';
 
     <div class="cat-cards">
       @for (group of groups; track group.id) {
-        <a class="cat-card ui-panel ui-motion ui-lift ui-press" [routerLink]="['/catalog', group.firstId]">
+        <a class="ui-focus cat-card ui-panel ui-motion ui-lift ui-press" [routerLink]="['/catalog', group.firstId]">
           <h2>{{ group.label }}</h2>
           <p>{{ group.total }} รายการ</p>
           <p class="cat-card__stats">
@@ -48,9 +48,7 @@ import { catalogCounts, catalogGroupSummaries } from './sf-catalog.registry';
     .cat-totals dd { margin: var(--space-0-5) 0 0; font-size: var(--text-xl); font-weight: 700; }
     .cat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-4); }
     .cat-card { display: flex; flex-direction: column; gap: var(--space-1-5); text-decoration: none; }
-    .cat-card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }
-    .cat-card:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .cat-card h2 { margin: 0; font-size: var(--text-lg); }
+    .cat-card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }    .cat-card h2 { margin: 0; font-size: var(--text-lg); }
     .cat-card p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .cat-card__stats { display: flex; flex-wrap: wrap; gap: var(--space-1-5); align-items: center; }
     .cat-card__stats span[data-status] {

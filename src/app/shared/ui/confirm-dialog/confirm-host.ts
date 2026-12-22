@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ConfirmService } from '../../../core/confirm.service';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { ConfirmDialogComponent } from './confirm-dialog';
 
 @Component({
@@ -22,7 +22,6 @@ import { ConfirmDialogComponent } from './confirm-dialog';
 export class ConfirmHostComponent {
   protected readonly confirm = inject(ConfirmService);
   protected readonly copy = computed(() => {
-    localeSignal();
     const pending = this.confirm.pending();
     return {
       title: pending?.title || t('confirmOk'),

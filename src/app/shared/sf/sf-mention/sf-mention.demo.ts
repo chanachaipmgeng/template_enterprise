@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import type { SelectEventArgs } from '@syncfusion/ej2-angular-dropdowns';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SfMentionComponent, type SfMentionOptions } from './sf-mention';
 
@@ -32,7 +32,7 @@ const PEOPLE = [
             <textarea rows="4" placeholder="พิมพ์ @ แล้วเลือกชื่อ"></textarea>
           </app-sf-mention>
         </div>
-        <p class="fine">เลือกล่าสุด: {{ picked() || 'ยังไม่เลือก' }}</p>
+        <p class="ui-note fine">เลือกล่าสุด: {{ picked() || 'ยังไม่เลือก' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="แฮช · แสดงเครื่องหมาย">
         <div class="field">
@@ -70,9 +70,7 @@ const PEOPLE = [
       min-height: 96px;
       box-sizing: border-box;
       resize: vertical;
-    }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    }  `,
 })
 export class SfMentionCatalogDemo {
   protected readonly people = PEOPLE;

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, model } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { scoreTone } from './rating-model';
 
 export type RatingChoiceKind = 'emoji' | 'number';
@@ -35,7 +35,7 @@ const EMOJI = ['\u{1F621}', '\u{1F620}', '\u{1F615}', '\u{1F604}', '\u{1F929}'] 
           (click)="choose(option.value)"
           (keydown)="onKey($event)"
         >
-          <span class="rc-face" aria-hidden="true">{{ kind() === 'emoji' ? option.emoji : option.value }}</span>
+          <span class="tabular-nums rc-face" aria-hidden="true">{{ kind() === 'emoji' ? option.emoji : option.value }}</span>
           @if (kind() === 'emoji') {
             <span class="rc-caption" aria-hidden="true">{{ option.label }}</span>
           }
@@ -76,7 +76,6 @@ const EMOJI = ['\u{1F621}', '\u{1F620}', '\u{1F615}', '\u{1F604}', '\u{1F929}'] 
       color: var(--ink);
       font-size: var(--text-md);
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       transition:
         background-color var(--ui-dur) var(--ui-ease),
         box-shadow var(--ui-dur) var(--ui-ease),
@@ -110,7 +109,7 @@ const EMOJI = ['\u{1F621}', '\u{1F620}', '\u{1F615}', '\u{1F604}', '\u{1F929}'] 
       opacity: 1;
       transform: scale(1.14);
     }
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
       .rc--emoji { flex-wrap: nowrap; gap: var(--space-1); }
       .rc--emoji .rc-btn { min-width: 0; flex: 1 1 0; }
     }
@@ -131,7 +130,6 @@ export class RatingChoiceComponent {
   readonly label = input('');
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       choose: t('ratingChoose'),
       labels: [t('ratingPoor'), t('ratingUnhappy'), t('ratingAverage'), t('ratingGood'), t('ratingExcellent')],

@@ -204,7 +204,7 @@ type CalendarBag = {
 };
 
 /** Thai month/day names on Syncfusion's built-in en-US calendar skeleton. */
-export function buildThaiCldr(): { main: { th: CalendarBag } } {
+function buildThaiCldr(): { main: { th: CalendarBag } } {
   const base = JSON.parse(JSON.stringify(IntlBase.defaultObject)) as CalendarBag;
   const gregorian = base.dates.calendars.gregorian;
   const months = { abbreviated: byMonth(MONTHS_ABBR), narrow: byMonth(MONTHS_ABBR), wide: byMonth(MONTHS_WIDE) };

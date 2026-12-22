@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { type DatePickerModel } from '@syncfusion/ej2-angular-calendars';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import { SF_DATEPICKER_MASK_PROVIDERS, SfDatepickerComponent } from './sf-datepicker';
 
@@ -25,7 +25,7 @@ import { SF_DATEPICKER_MASK_PROVIDERS, SfDatepickerComponent } from './sf-datepi
             (valueChange)="value.set($event)"
           />
         </div>
-        <p class="fine">ค่า: {{ label() }}</p>
+        <p class="ui-note fine">ค่า: {{ label() }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="มาสก์ · โหมดเข้มงวด">
         <div class="field">
@@ -59,9 +59,7 @@ import { SF_DATEPICKER_MASK_PROVIDERS, SfDatepickerComponent } from './sf-datepi
     </app-catalog-variants>
   `,
   styles: `
-    .field { max-width: 280px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .field { max-width: 280px; }  `,
 })
 export class SfDatepickerDemo {
   protected readonly options = sfCatalogOptions<Partial<DatePickerModel>>();

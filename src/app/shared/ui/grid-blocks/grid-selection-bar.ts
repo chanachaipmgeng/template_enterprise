@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { CountUpDirective } from '../../motion/count-up';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 
@@ -67,7 +67,6 @@ export class GridSelectionBarComponent {
   readonly action = output<string>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { selected: t('gridSelected'), clear: t('gridClearSelection') };
   });
 }

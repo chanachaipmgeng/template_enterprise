@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { type ScheduleModel } from '@syncfusion/ej2-angular-schedule';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOn, sfCatalogOptions, sfCatalogPick } from '../sf-demo';
 import {
   SF_SCHEDULE_EDIT_PROVIDERS,

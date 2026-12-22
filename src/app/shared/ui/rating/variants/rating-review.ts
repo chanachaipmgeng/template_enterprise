@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SfButtonComponent } from '../../../sf/sf-button/sf-button';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { RatingStarsComponent } from '../rating-stars';
@@ -17,7 +17,7 @@ import { RatingStarsComponent } from '../rating-stars';
       <header class="rv-head">
         <app-person-avatar [personId]="personId()" [name]="name()" [avatarUrl]="avatarUrl()" size="md" />
         <div class="rv-who">
-          <span class="rv-name">{{ name() }}</span>
+          <span class="truncate rv-name">{{ name() }}</span>
           @if (joined()) {
             <span class="rv-sub">{{ joined() }}</span>
           }
@@ -41,7 +41,7 @@ import { RatingStarsComponent } from '../rating-stars';
       @if (long()) {
         <button
           type="button"
-          class="rv-more ui-press"
+          class="ui-focus ui-btn-reset rv-more ui-press"
           [attr.aria-expanded]="expanded()"
           [attr.aria-controls]="bodyId"
           (click)="expanded.set(!expanded())"
@@ -73,7 +73,7 @@ import { RatingStarsComponent } from '../rating-stars';
     }
     .rv-head { display: flex; align-items: center; gap: var(--space-3); }
     .rv-who { display: grid; min-width: 0; flex: 1; }
-    .rv-name { overflow: hidden; color: var(--ink); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .rv-name { color: var(--ink); font-weight: 700; }
     .rv-sub { color: var(--muted); font-size: var(--text-sm); }
     .rv-tag {
       padding: 2px var(--space-2);
@@ -97,19 +97,13 @@ import { RatingStarsComponent } from '../rating-stars';
     }
     .rv-more {
       justify-self: start;
-      padding: 0;
-      border: 0;
-      background: transparent;
       color: var(--primary-bright);
-      font: inherit;
       font-size: var(--text-sm);
       font-weight: 600;
       cursor: pointer;
       border-radius: var(--radius-xs);
     }
-    .rv-more:hover { text-decoration: underline; }
-    .rv-more:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .rv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+    .rv-more:hover { text-decoration: underline; }    .rv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
     .rv-count { color: var(--muted); font-size: var(--text-sm); }
     .rv-actions { display: inline-flex; align-items: center; gap: var(--space-2); }
   `,
@@ -143,7 +137,6 @@ export class RatingReviewComponent {
   protected readonly shownCount = computed(() => this.helpfulCount() + (this.marked() ? 1 : 0));
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       helpful: t('ratingHelpful'),
       report: t('ratingReport'),

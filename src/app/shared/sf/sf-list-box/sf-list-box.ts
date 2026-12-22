@@ -9,7 +9,7 @@ import {
   type SelectionSettingsModel,
   type ToolbarSettingsModel,
 } from '@syncfusion/ej2-angular-dropdowns';
-import { SfListData, applySfModel, sfModelExtra, sfPick, sfStringList } from '../sf-pass';
+import { SfListData, applySfModel, sfModelExtra, sfOption, sfStringList } from '../sf-options';
 
 export type SfListBoxOptions = Partial<ListBoxModel>;
 
@@ -107,7 +107,7 @@ export class SfListBoxComponent {
 
   protected readonly view = computed(() => {
     const options = this.options();
-    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    const pick = <T>(key: string, fallback: T): T => sfOption(options, key, fallback);
     const dual = this.targetData() != null;
     const selectionSettings: SelectionSettingsModel = pick('selectionSettings', {
       mode: this.selection(),

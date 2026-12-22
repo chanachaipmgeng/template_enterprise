@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { NotificationGlyphComponent } from './notification-glyph';
 
 /**
@@ -23,7 +23,7 @@ import { NotificationGlyphComponent } from './notification-glyph';
         <h2 class="np-title">
           {{ title() }}
           @if (unread() > 0) {
-            <span class="np-unread" [attr.aria-label]="unread() + ' ' + copy().unread">{{ unread() }}</span>
+            <span class="tabular-nums np-unread" [attr.aria-label]="unread() + ' ' + copy().unread">{{ unread() }}</span>
           }
         </h2>
         <div class="np-tools">
@@ -75,7 +75,6 @@ import { NotificationGlyphComponent } from './notification-glyph';
       font-weight: 700;
       line-height: 22px;
       text-align: center;
-      font-variant-numeric: tabular-nums;
     }
     .np-tools { display: inline-flex; align-items: center; gap: var(--space-1); }
     .np-icon {
@@ -128,7 +127,6 @@ export class NotificationPanelComponent {
   readonly footerClick = output<void>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { markAll: t('notifMarkAll'), close: t('notifClose'), unread: t('notifUnread') };
   });
 }

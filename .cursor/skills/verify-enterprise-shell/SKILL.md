@@ -10,6 +10,8 @@ description: Verify enterprise-shell changes with lint, unit tests, production b
 ```powershell
 npm run lint
 npm run check:styles
+npm run check:layers
+npm run catalog-coverage
 npm test -- --watch=false
 npm run build
 ```
@@ -33,6 +35,6 @@ npm run build
 
 ## เกณฑ์ผ่าน
 
-- lint, check:styles, test, build ผ่าน
+- lint, check:styles, check:layers, catalog-coverage, test, build ผ่าน
 - โฟลว์หลักของงานใช้ได้จริงในเบราว์เซอร์
 - ไม่มีคีย์ Syncfusion หรือ `.env` ในไฟล์ที่จะคอมมิต

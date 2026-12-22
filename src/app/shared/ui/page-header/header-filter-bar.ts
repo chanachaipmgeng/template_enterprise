@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
 import { SfChipsComponent, type SfChip } from '../../sf/sf-chips/sf-chips';
 import { HeaderActionsComponent } from './header-actions';
@@ -73,7 +73,6 @@ export class HeaderFilterBarComponent {
   readonly filtersReset = output<void>();
 
   protected readonly defaultResetLabel = computed(() => {
-    localeSignal();
     return t('headerReset');
   });
 

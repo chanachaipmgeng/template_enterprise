@@ -98,7 +98,7 @@ const SUGGESTIONS = ['สรุปสถานะคำขอ R-204', 'ใคร
       border-radius: var(--radius-pill);
       object-fit: cover;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .assist-split { grid-template-columns: 1fr; }
     }
   `,

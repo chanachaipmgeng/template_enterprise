@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, input, output, viewChild } 
 import { OtpInputComponent, OtpInputModule } from '@syncfusion/ej2-angular-inputs';
 import type { OtpInputModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfOtpType = 'number' | 'text' | 'password';
 export type SfOtpStyle = 'outlined' | 'underlined' | 'filled';
@@ -74,7 +74,7 @@ export class SfOtpInputComponent {
   }
 
   protected pick<K extends keyof OtpInputModel>(key: K, fallback: OtpInputModel[K]): OtpInputModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onValue(event: { value?: string | number | null }): void {

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { DataManager, type Query } from '@syncfusion/ej2-data';
 import { type ColumnsModel, type RuleModel } from '@syncfusion/ej2-angular-querybuilder';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfGridComponent, type SfGridColumn, type SfGridOptions } from '../sf-grid/sf-grid';
 import {
   SF_QUERY_BUILDER_LIBRARY_PROVIDERS,

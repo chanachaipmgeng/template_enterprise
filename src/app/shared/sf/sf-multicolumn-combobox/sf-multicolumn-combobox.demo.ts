@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { sfCatalogOptions } from '../sf-demo';
 import {
   SfMultiColumnComboBoxComponent,
@@ -54,7 +54,7 @@ const COLUMNS: SfMultiColumn[] = [
             (valueChange)="value.set($event)"
           />
         </div>
-        <p class="fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
+        <p class="ui-note fine">ค่า: {{ value() || 'ยังไม่เลือก' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เส้นขอบ · ล้างค่า">
         <div class="field">
@@ -105,9 +105,7 @@ const COLUMNS: SfMultiColumn[] = [
   styles: `
     .field { max-width: 360px; }
     .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-    .row .field { flex: 1 1 200px; }
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+    .row .field { flex: 1 1 200px; }  `,
 })
 export class SfMultiColumnComboBoxCatalogDemo {
   protected readonly columns = COLUMNS;

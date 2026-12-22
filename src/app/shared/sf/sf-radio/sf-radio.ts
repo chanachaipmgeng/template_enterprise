@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
 import type { RadioButtonModel } from '@syncfusion/ej2-buttons';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPick } from '../sf-option';
+import { sfPickOption } from '../sf-options';
 
 export interface SfRadioItem {
   value: string;
@@ -68,7 +68,7 @@ export class SfRadioGroupComponent {
   }
 
   protected pick<K extends keyof RadioButtonModel>(key: K, fallback: RadioButtonModel[K]): RadioButtonModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onChange(value: string, event: { value?: string | null }): void {

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, input, output, viewChild } 
 import { ColorPickerComponent, ColorPickerModule } from '@syncfusion/ej2-angular-inputs';
 import type { ColorPickerMode, ColorPickerModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export interface SfColorPickerOptions extends Partial<ColorPickerModel> {
   motion?: MotionInput;
@@ -74,7 +74,7 @@ export class SfColorPickerComponent {
   }
 
   protected pick<K extends keyof ColorPickerModel>(key: K, fallback: ColorPickerModel[K]): ColorPickerModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onChange(event: { value?: string | null }): void {

@@ -32,7 +32,7 @@ import {
 } from '@syncfusion/ej2-angular-richtexteditor';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { registerEditorThai } from '../sf-editor-l10n';
-import { applyUnboundOptions } from '../sf-model';
+import { applyUnboundOptions } from '../sf-options';
 
 registerEditorThai();
 

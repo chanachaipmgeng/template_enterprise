@@ -114,7 +114,4 @@ export function sumAmounts(rows: readonly { amount: number }[]): number {
   return Math.round(rows.reduce((total, row) => total + row.amount, 0) * 100) / 100;
 }
 
-/** `฿1,279.00`, the format `appCountUp` expects. */
-export function formatBaht(value: number): string {
-  return `฿${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
+export { formatBaht } from '../format';

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, input, output, viewChild } 
 import { RatingComponent, RatingModule } from '@syncfusion/ej2-angular-inputs';
 import type { RatingModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfRatingPrecision = 'Full' | 'Half' | 'Quarter' | 'Exact';
 
@@ -80,7 +80,7 @@ export class SfRatingComponent {
   }
 
   protected pick<K extends keyof RatingModel>(key: K, fallback: RatingModel[K]): RatingModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onValue(event: { value?: number | null }): void {

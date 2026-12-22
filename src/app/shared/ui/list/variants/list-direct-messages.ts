@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { PersonAvatarComponent } from '../../person-avatar/person-avatar';
 import { ListActionComponent } from '../list-action';
 import { ListFrameComponent } from '../list-frame';
@@ -54,12 +54,10 @@ export class ListDirectMessagesComponent {
   readonly removed = output<ListDirectMessage>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { reply: t('listReply'), markRead: t('listMarkRead') };
   });
 
   protected readonly menu = computed<ListMenuItem[]>(() => {
-    localeSignal();
     return [
       { id: 'unread', label: t('listMarkUnread'), icon: 'mail' },
       { id: 'remove', label: t('listRemove'), icon: 'trash', danger: true },

@@ -53,7 +53,7 @@ const TONES: Record<LeaveStatus, BadgeTone> = { approved: 'success', pending: 'w
                   <span class="lt-node" aria-hidden="true"></span>
                   <div class="lt-main">
                     <div class="lt-line1">
-                      <strong class="lt-date">{{ row.range }}</strong>
+                      <strong class="tabular-nums lt-date">{{ row.range }}</strong>
                       <app-sf-badge [text]="row.statusText" [tone]="row.tone" />
                     </div>
                     <span class="lt-type">{{ row.leave.type }}</span>
@@ -117,7 +117,7 @@ const TONES: Record<LeaveStatus, BadgeTone> = { approved: 'success', pending: 'w
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--node) 40%, transparent);
     }
     .lt-line1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
-    .lt-date { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .lt-date { color: var(--ink); }
     .lt-type { color: var(--ink); font-size: var(--text-md); }
     .lt-note { color: var(--muted); font-size: var(--text-sm); }
   `,

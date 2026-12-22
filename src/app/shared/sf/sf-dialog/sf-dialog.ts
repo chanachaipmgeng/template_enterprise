@@ -25,6 +25,11 @@ export type SfDialogOptions = Partial<DialogModel>;
 
 const DIALOG_ANIMATION: AnimationSettingsModel = { effect: 'Fade', duration: 180 };
 const DIALOG_POSITION: PositionDataModel = { X: 'center', Y: 'center' };
+/**
+ * Syncfusion takes `zIndex` as a number it writes inline, so it cannot read the `--z-*` tokens.
+ * 1000 sits above `--z-sticky` and below `--z-drawer`, the same layer Syncfusion's own popups use.
+ */
+const DIALOG_Z_INDEX = 1000;
 
 @Component({
   selector: 'app-sf-dialog',
@@ -137,7 +142,7 @@ export class SfDialogComponent {
   protected readonly resolvedPosition = computed(() => this.options().position ?? this.position() ?? DIALOG_POSITION);
   protected readonly resolvedAnimation = computed(() => this.options().animationSettings ?? DIALOG_ANIMATION);
   protected readonly resolvedMinHeight = computed(() => this.options().minHeight ?? this.minHeight());
-  protected readonly resolvedZIndex = computed(() => this.options().zIndex ?? this.zIndex() ?? 1000);
+  protected readonly resolvedZIndex = computed(() => this.options().zIndex ?? this.zIndex() ?? DIALOG_Z_INDEX);
 
   private readonly fullscreenActive = computed(
     () => this.fullscreen() || (this.fullscreenOnMobile() && this.viewport.isMobile()),

@@ -77,7 +77,7 @@ interface Shot {
       gap: var(--space-3);
       align-items: start;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
       .files-split { grid-template-columns: 1fr; }
     }
   `,

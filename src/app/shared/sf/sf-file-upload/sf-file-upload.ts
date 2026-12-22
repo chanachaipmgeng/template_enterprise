@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, vi
 import { UploaderComponent, UploaderModule } from '@syncfusion/ej2-angular-inputs';
 import type { AsyncSettingsModel, UploaderModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 import { SF_FILE_UPLOAD_MOCK_REMOVE, SF_FILE_UPLOAD_MOCK_SAVE, retainSfFileUploadMock } from './sf-file-upload-mock';
 
 export interface SfFileUploadOptions extends Partial<UploaderModel> {
@@ -107,7 +107,7 @@ export class SfFileUploadComponent {
   }
 
   protected pick<K extends keyof UploaderModel>(key: K, fallback: UploaderModel[K]): UploaderModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected resolvedDrop(): string | HTMLElement | undefined {

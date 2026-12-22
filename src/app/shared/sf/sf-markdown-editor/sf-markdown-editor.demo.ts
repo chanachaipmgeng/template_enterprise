@@ -7,8 +7,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { type RichTextEditorModel } from '@syncfusion/ej2-angular-richtexteditor';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { catalogOn, catalogPick, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SfMarkdownEditorComponent, SF_MARKDOWN_TOOLBAR_PROVIDERS } from './sf-markdown-editor';
 

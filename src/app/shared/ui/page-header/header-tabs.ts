@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, model } from '@angular/core';
-import { localeSignal, t } from '../../../core/i18n';
+import { t } from '../../../core/i18n';
 import { HeaderTab, isTabNavKey, nextTabIndex } from './header-model';
 
 /**
@@ -113,7 +113,6 @@ export class HeaderTabsComponent {
   readonly label = input('');
 
   protected readonly defaultLabel = computed(() => {
-    localeSignal();
     return t('headerTabs');
   });
 

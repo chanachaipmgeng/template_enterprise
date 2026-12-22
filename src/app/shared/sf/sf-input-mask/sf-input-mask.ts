@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output, vi
 import { MaskedTextBoxComponent, MaskedTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import type { FloatLabelType, MaskedTextBoxModel } from '@syncfusion/ej2-inputs';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export type SfInputMaskPreset = 'custom' | 'thaiPhone' | 'thaiId';
 
@@ -92,7 +92,7 @@ export class SfInputMaskComponent {
   }
 
   protected pick<K extends keyof MaskedTextBoxModel>(key: K, fallback: MaskedTextBoxModel[K]): MaskedTextBoxModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onChange(event: { value?: string | null; maskedValue?: string | null }): void {

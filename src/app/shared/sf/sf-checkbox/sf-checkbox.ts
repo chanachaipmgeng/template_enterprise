@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, input, output, viewChild } 
 import { CheckBoxComponent, CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import type { CheckBoxModel } from '@syncfusion/ej2-buttons';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
-import { sfPassThrough, sfPick } from '../sf-option';
+import { sfPassThrough, sfPickOption } from '../sf-options';
 
 export interface SfCheckboxOptions extends Partial<CheckBoxModel> {
   motion?: MotionInput;
@@ -54,7 +54,7 @@ export class SfCheckboxComponent {
   }
 
   protected pick<K extends keyof CheckBoxModel>(key: K, fallback: CheckBoxModel[K]): CheckBoxModel[K] {
-    return sfPick(this.options(), key, fallback);
+    return sfPickOption(this.options(), key, fallback);
   }
 
   protected onChange(event: { checked?: boolean }): void {

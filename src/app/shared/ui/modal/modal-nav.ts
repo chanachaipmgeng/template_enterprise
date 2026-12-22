@@ -32,9 +32,9 @@ let nextNavId = 1;
         <div class="mn-user">
           <app-person-avatar [personId]="userId()" [name]="userName()" size="md" />
           <span class="mn-who">
-            <span class="mn-name">{{ userName() }}</span>
+            <span class="truncate mn-name">{{ userName() }}</span>
             @if (userEmail()) {
-              <span class="mn-mail">{{ userEmail() }}</span>
+              <span class="truncate mn-mail">{{ userEmail() }}</span>
             }
           </span>
         </div>
@@ -70,8 +70,8 @@ let nextNavId = 1;
     .mn { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4) var(--space-3); }
     .mn-user { display: flex; align-items: center; gap: var(--space-2-5); padding: 0 var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
     .mn-who { display: grid; min-width: 0; }
-    .mn-name { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-    .mn-mail { overflow: hidden; color: var(--muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+    .mn-name { font-weight: 700; }
+    .mn-mail { color: var(--muted); font-size: var(--text-xs); }
     .mn-tabs { display: grid; gap: var(--space-0-5); }
     .mn-group { margin: var(--space-2) var(--space-2) var(--space-1); }
     .mn-group:first-child { margin-top: 0; }

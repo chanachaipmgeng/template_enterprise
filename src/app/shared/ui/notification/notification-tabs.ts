@@ -29,7 +29,7 @@ export interface NotificationTab {
         >
           {{ tab.label }}
           @if (tab.count) {
-            <span class="ntab-count">{{ tab.count }}</span>
+            <span class="tabular-nums ntab-count">{{ tab.count }}</span>
           }
         </button>
       }
@@ -67,7 +67,6 @@ export interface NotificationTab {
       font-weight: 700;
       line-height: 18px;
       text-align: center;
-      font-variant-numeric: tabular-nums;
     }
   `,
 })

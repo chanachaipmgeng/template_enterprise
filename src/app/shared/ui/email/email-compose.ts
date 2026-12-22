@@ -103,22 +103,22 @@ const NO_ERRORS: EmailErrors = { from: '', to: '', cc: '', bcc: '', subject: '',
                 </app-form-field>
                 <div class="ec-toggles">
                   @if (!showCc()) {
-                    <button type="button" class="ec-toggle ui-motion ui-press" (click)="showCc.set(true)">{{ copy().addCc }}</button>
+                    <button type="button" class="ui-focus ec-toggle ui-motion ui-press" (click)="showCc.set(true)">{{ copy().addCc }}</button>
                   }
                   @if (!showBcc()) {
-                    <button type="button" class="ec-toggle ui-motion ui-press" (click)="showBcc.set(true)">{{ copy().addBcc }}</button>
+                    <button type="button" class="ui-focus ec-toggle ui-motion ui-press" (click)="showBcc.set(true)">{{ copy().addBcc }}</button>
                   }
                 </div>
               </div>
 
-              <div class="ec-fold" [class.is-open]="showCc()" [attr.inert]="showCc() ? null : ''">
+              <div class="ec-fold ui-collapse" [class.is-open]="showCc()" [attr.inert]="showCc() ? null : ''">
                 <div class="ec-fold-inner" data-field="cc">
                   <app-form-field label="Cc" [error]="shown().cc" [controlId]="id + '-cc'">
                     <app-email-recipients [inputId]="id + '-cc'" label="Cc" [error]="shown().cc" [value]="draft().cc" (valueChange)="patch({ cc: $event })" />
                   </app-form-field>
                 </div>
               </div>
-              <div class="ec-fold" [class.is-open]="showBcc()" [attr.inert]="showBcc() ? null : ''">
+              <div class="ec-fold ui-collapse" [class.is-open]="showBcc()" [attr.inert]="showBcc() ? null : ''">
                 <div class="ec-fold-inner" data-field="bcc">
                   <app-form-field label="Bcc" [error]="shown().bcc" [controlId]="id + '-bcc'">
                     <app-email-recipients [inputId]="id + '-bcc'" label="Bcc" [error]="shown().bcc" [value]="draft().bcc" (valueChange)="patch({ bcc: $event })" />
@@ -183,11 +183,7 @@ const NO_ERRORS: EmailErrors = { from: '', to: '', cc: '', bcc: '', subject: '',
       font-size: var(--text-sm);
       cursor: pointer;
     }
-    .ec-toggle:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .ec-toggle:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-    .ec-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows calc(var(--ui-dur) * 1.5) var(--ui-ease); }
-    .ec-fold.is-open { grid-template-rows: 1fr; }
-    .ec-fold-inner { min-height: 0; overflow: hidden; padding-top: 0; }
+    .ec-toggle:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .ec-fold-inner { padding-top: 0; }
     .ec-fold.is-open .ec-fold-inner { padding-top: var(--space-3-5); }
     .ec-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
     .ec-status { display: inline-flex; align-items: center; gap: var(--space-1-5); margin: 0; min-height: 1.4em; color: var(--muted); font-size: var(--text-sm); }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
 import { catalogNumber, catalogOneOf, type SfCatalogToggleSource } from '../sf-catalog-demo';
 import { SF_SANKEY_GAP, SfSankeyComponent, type SfSankeyLink, type SfSankeyLinkColor, type SfSankeyNode } from './sf-sankey';
 
@@ -36,9 +36,9 @@ const LINKS: SfSankeyLink[] = [
       height="220px"
       motion="none"
     />
-    <p class="fine">{{ gap.package }} {{ gap.checkedVersion }} · {{ nodes.length }} โหนด · {{ links.length }} เส้น</p>
+    <p class="ui-note fine">{{ gap.package }} {{ gap.checkedVersion }} · {{ nodes.length }} โหนด · {{ links.length }} เส้น</p>
   `,
-  styles: `.fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }`,
+  styles: ``,
 })
 export class SfSankeyCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext, { optional: true }) as SfCatalogToggleSource | null;

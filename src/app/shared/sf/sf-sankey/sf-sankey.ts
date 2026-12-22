@@ -46,7 +46,7 @@ export const SF_SANKEY_GAP = {
       align-content: center;
       gap: var(--space-1-5);
       padding: var(--space-4);
-      border: 1px dashed var(--border, rgba(148, 163, 184, 0.5));
+      border: 1px dashed var(--line);
       border-radius: var(--radius-sm);
     }
     .sf-sankey-gap p { margin: 0; font: 13px/1.4 Sarabun, Tahoma, sans-serif; }

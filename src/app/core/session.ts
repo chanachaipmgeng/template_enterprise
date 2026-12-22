@@ -10,7 +10,7 @@ export interface SessionUser {
   token: string;
 }
 
-export const DEMO_ACCOUNTS: readonly { role: AccessRole; name: string; label: string; email: string }[] = [
+const DEMO_ACCOUNTS: readonly { role: AccessRole; name: string; label: string; email: string }[] = [
   { role: 'admin', name: 'ผู้ดูแลระบบ', label: 'ผู้ดูแล', email: 'admin@demo.local' },
   { role: 'lead', name: 'หัวหน้าทีม', label: 'หัวหน้าทีม', email: 'lead@demo.local' },
   { role: 'member', name: 'สมาชิกทีม', label: 'สมาชิก', email: 'member@demo.local' },

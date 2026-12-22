@@ -15,6 +15,7 @@ import {
   type ToolbarSettingsModel,
 } from '@syncfusion/ej2-angular-interactive-chat';
 import { type BeforeUploadEventArgs } from '@syncfusion/ej2-inputs';
+import { escapeHtml } from '../../../core/escape';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { type SfAiStreamChunk } from '../sf-ai-mock/sf-ai-mock';
 import { bindSfOptions, sfOption } from '../sf-options';
@@ -183,7 +184,7 @@ export class SfAiAssistViewComponent {
     this.streamSub?.unsubscribe();
     this.streamSub = assist(args.prompt ?? '')
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((chunk) => this.addPromptResponse(escapeHtml(chunk.text), chunk.final));
+      .subscribe((chunk) => this.addPromptResponse(responseHtml(chunk.text), chunk.final));
   }
 
   protected onStop(args: StopRespondingEventArgs): void {
@@ -193,6 +194,7 @@ export class SfAiAssistViewComponent {
   }
 }
 
-function escapeHtml(value: string): string {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('\n', '<br>');
+/** Escapes the text, then turns line breaks into `<br>` because the AssistView renders the reply as HTML. */
+function responseHtml(value: string): string {
+  return escapeHtml(value).replaceAll('\n', '<br>');
 }

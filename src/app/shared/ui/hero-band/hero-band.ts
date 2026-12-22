@@ -4,8 +4,6 @@ import { CountUpDirective } from '../../motion/count-up';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { BreadcrumbComponent, BreadcrumbItem } from '../breadcrumb/breadcrumb';
 
-export type HeroBandAccent = 'primary' | 'teal' | 'violet' | 'amber' | 'emerald' | 'rose' | 'cyan';
-
 export interface HeroBandMetric {
   label: string;
   value: string | number;

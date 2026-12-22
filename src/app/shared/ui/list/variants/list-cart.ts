@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { formatMoney } from '../../chart/chart-model';
 import { ListActionComponent } from '../list-action';
 import { ListFrameComponent } from '../list-frame';
@@ -96,7 +96,6 @@ export class ListCartComponent {
 
   protected readonly totals = computed(() => cartTotals(this.items()));
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       qty: t('listQty'),
       add1: t('listAddOne'),

@@ -16,15 +16,9 @@ import {
   type ChartRevenueRow,
   type ChartTrendPoint,
 } from '../../../shared/ui';
+import { ShowcaseCaseComponent, type ShowcaseCase } from '../shared/showcase-case';
 
-interface ChartCase {
-  id: string;
-  title: string;
-  description: string;
-  snippet: string;
-}
-
-const CASES: readonly ChartCase[] = [
+const CASES: readonly ShowcaseCase[] = [
   {
     id: 'revenue',
     title: 'แท่งรายได้พร้อมตัวเลขหลัก',
@@ -146,7 +140,7 @@ const CLUSTERS: ChartCluster[] = [
 @Component({
   selector: 'app-showcase-chart-blocks-screen',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
+  imports: [ShowcaseCaseComponent, 
     ChartRevenueBarComponent,
     ChartExpenseSplitComponent,
     ChartActivityBarComponent,
@@ -163,12 +157,7 @@ const CLUSTERS: ChartCluster[] = [
       </p>
 
       @for (c of cases; track c.id) {
-        <section class="cb-case" [attr.aria-labelledby]="'cb-' + c.id">
-          <div class="cb-meta">
-            <h3 class="cb-title" [id]="'cb-' + c.id">{{ c.title }}</h3>
-            <p class="ui-header-sub">{{ c.description }}</p>
-          </div>
-
+        <app-showcase-case [case]="c" [lastEvent]="events()[c.id]">
           <div class="cb-demo">
             <!-- A block starts when it scrolls into view, so its count-up and rise are seen. -->
             @defer (on viewport) {
@@ -255,29 +244,15 @@ const CLUSTERS: ChartCluster[] = [
               <div class="cb-hold"></div>
             }
           </div>
-
-          <p class="cb-last" aria-live="polite">
-            <span class="ui-eyebrow">เหตุการณ์ล่าสุด</span>
-            {{ events()[c.id] || 'ยังไม่มี' }}
-          </p>
-          <details class="cb-code">
-            <summary>วิธีใช้</summary>
-            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
-          </details>
-        </section>
+        </app-showcase-case>
       }
     </div>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .cb-gallery { --ui-gap: var(--space-6); }
-    .cb-case { display: grid; gap: var(--space-2); min-width: 0; }
-    .cb-meta { display: grid; gap: var(--space-0-5); }
-    .cb-title { margin: 0; font-size: var(--text-lg); }
     .cb-demo { min-width: 0; }
     .cb-hold { min-height: 380px; }
-    .cb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .cb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
   `,
 })
 export class ShowcaseChartBlocksScreen {

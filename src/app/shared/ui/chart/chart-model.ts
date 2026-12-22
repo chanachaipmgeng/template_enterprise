@@ -23,27 +23,7 @@ export function deltaOf(current: number, previous: number): Delta {
   return { percent, direction: percent > 0 ? 'up' : percent < 0 ? 'down' : 'flat' };
 }
 
-/** Short number: 1,250 becomes "1.3K", 2,400,000 becomes "2.4M". Small numbers stay whole. */
-export function formatCompact(value: number): string {
-  if (!Number.isFinite(value)) return '0';
-  const abs = Math.abs(value);
-  const sign = value < 0 ? '-' : '';
-  if (abs >= 1_000_000_000) return `${sign}${trim(abs / 1_000_000_000)}B`;
-  if (abs >= 1_000_000) return `${sign}${trim(abs / 1_000_000)}M`;
-  if (abs >= 1_000) return `${sign}${trim(abs / 1_000)}K`;
-  return `${sign}${trim(abs)}`;
-}
-
-function trim(value: number): string {
-  return String(Math.round(value * 10) / 10);
-}
-
-/** Money with thousands separators and a fixed number of decimals, for example "$1,278.45". */
-export function formatMoney(value: number, symbol = '$', digits = 2): string {
-  const safe = Number.isFinite(value) ? value : 0;
-  const body = Math.abs(safe).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  return `${safe < 0 ? '-' : ''}${symbol}${body}`;
-}
+export { formatCompact, formatMoney } from '../format';
 
 /** Share of each value in the total, in percent rounded to whole numbers. All zero for an empty total. */
 export function shareOf(values: readonly number[]): number[] {

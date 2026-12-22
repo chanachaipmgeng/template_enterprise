@@ -5,7 +5,6 @@ import { SessionService } from '../../core/session';
 import { CountUpDirective } from '../../shared/motion/count-up';
 import { BentoSpotlightDirective } from '../../shared/motion/bento-spotlight.directive';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
-import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { LivePulseComponent } from '../../shared/motion/live-pulse';
 import { KpiStatCardComponent } from '../../shared/ui/kpi-stat/kpi-stat';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
@@ -35,7 +34,6 @@ import { HomeStore } from './data';
     BentoSpotlightDirective,
     CountUpDirective,
     MotionWrapperComponent,
-    StaggerDirective,
     LivePulseComponent,
     RouterLink,
   ],
@@ -50,7 +48,7 @@ import { HomeStore } from './data';
           <app-live-pulse [label]="copy().homeReady" />
         </app-page-head>
       </div>
-      <div kpi class="pw-kpi-grid-4" appStagger>
+      <div kpi class="pw-kpi-grid-4">
         <app-kpi-stat [title]="copy().homeOpen" [value]="store.openCount()" [hint]="copy().homeOpenHint" accent="info" layout="icon-end" iconCss="e-icons e-edit" trendValue="+3" trendDirection="up" [trendLabel]="copy().homeVsLastWeek" [progress]="48" [sparklineData]="openSpark" [delay]="0" />
         <app-kpi-stat [title]="copy().homeDone" [value]="store.doneCount()" [hint]="copy().homeDoneHint" accent="success" layout="icon-end" iconCss="e-icons e-check" [badge]="copy().homeTarget" badgeTone="success" trendValue="+6" trendDirection="up" [progress]="76" [sparklineData]="doneSpark" [delay]="45" />
         <app-kpi-stat [title]="copy().homeReview" [value]="store.reviewCount()" [hint]="copy().homeReviewHint" accent="warning" layout="icon-start" iconCss="e-icons e-clock" trendValue="-1" trendDirection="down" [progress]="22" [sparklineData]="reviewSpark" sparklineType="Line" [delay]="90" />
@@ -180,7 +178,7 @@ import { HomeStore } from './data';
       .home-span-8 { grid-column: span 12; }
       .home-span-4 { grid-column: span 6; }
     }
-    @media (max-width: 700px) {
+    @media (max-width: 640px) {
       .home-span-4 { grid-column: span 12; }
     }
   `,
@@ -189,7 +187,6 @@ export class HomePage implements OnInit {
   protected readonly store = inject(HomeStore);
   protected readonly toneMap = statusToneMap;
   protected readonly copy = computed(() => {
-    localeSignal();
     return {
       workspace: t('workspace'),
       homeTitle: t('homeTitle'),
@@ -222,7 +219,6 @@ export class HomePage implements OnInit {
   private readonly session = inject(SessionService);
   /** Time-of-day greeting with the signed-in name, like the Sylva overview heading. */
   protected readonly greeting = computed(() => {
-    localeSignal();
     const hour = new Date().getHours();
     const hello = hour < 12 ? t('homeGreetMorning') : hour < 17 ? t('homeGreetAfternoon') : t('homeGreetEvening');
     const name = this.session.user()?.name;
@@ -239,7 +235,6 @@ export class HomePage implements OnInit {
     return `${date} · ${t('homeReview')} ${this.store.reviewCount()} · ${t('homeOpen')} ${this.store.openCount()}`;
   });
   protected readonly breakdown = computed(() => {
-    localeSignal();
     const rows = [
       { id: 'open', label: t('homeOpen'), value: this.store.openCount(), tone: 'info' },
       { id: 'done', label: t('homeDone'), value: this.store.doneCount(), tone: 'success' },
@@ -256,7 +251,6 @@ export class HomePage implements OnInit {
     this.store.activities().map((item) => ({ id: item.id, text: item.title, tooltip: item.when })),
   );
   protected readonly chartSeries = computed<SfChartSeriesConfig[]>(() => {
-    localeSignal();
     return [
       { type: 'Column', dataSource: this.store.chart(), xName: 'x', yName: 'opened', name: t('homeOpened'), fill: '#3154cc' },
       { type: 'Spline', dataSource: this.store.chart(), xName: 'x', yName: 'closed', name: t('homeClosed'), fill: '#14b8a6' },

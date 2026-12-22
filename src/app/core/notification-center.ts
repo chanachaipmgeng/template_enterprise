@@ -8,8 +8,9 @@ import {
   resolveItem,
   unreadCount,
   type NotificationItem,
-} from '../shared/ui/notification/notification-model';
+} from './notification-model';
 import { t } from './i18n';
+import { MINUTE_MS, isoAgo } from './time';
 
 const STORAGE_KEY = 'es-notices';
 
@@ -78,7 +79,7 @@ function save(items: readonly NotificationItem[]): void {
 }
 
 function seed(now: number): NotificationItem[] {
-  const ago = (minutes: number) => new Date(now - minutes * 60_000).toISOString();
+  const ago = (minutes: number) => isoAgo(minutes, MINUTE_MS, now);
   return [
     {
       id: 'seed-leave',

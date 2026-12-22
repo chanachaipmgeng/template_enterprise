@@ -1,4 +1,5 @@
 import { type ConnectorModel, type NodeModel } from '@syncfusion/ej2-angular-diagrams';
+import { escapeHtml } from '../../core/escape';
 
 export type OrgDept = 'exec' | 'tech' | 'ops' | 'sales' | 'finance' | 'hr';
 export type OrgOrientation = 'TopToBottom' | 'BottomToTop' | 'LeftToRight' | 'RightToLeft';
@@ -65,7 +66,7 @@ export const ORG_PEOPLE: readonly OrgPerson[] = [
   { id: 'p31', name: 'นภัสสร อุดมพร', role: 'เจ้าหน้าที่ฝึกอบรม', dept: 'hr', parentId: 'p6' },
 ];
 
-export const ORG_SIZE: Record<OrgDensity, { width: number; height: number }> = {
+const ORG_SIZE: Record<OrgDensity, { width: number; height: number }> = {
   full: { width: 244, height: 76 },
   compact: { width: 196, height: 54 },
   minimal: { width: 160, height: 38 },
@@ -99,10 +100,6 @@ function firstLetter(word: string): string {
 export function orgInitials(name: string): string {
   const [first = '', second = ''] = name.split(/\s+/).filter(Boolean);
   return `${firstLetter(first)}${firstLetter(second)}`;
-}
-
-function escapeHtml(text: string): string {
-  return text.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 }
 
 /** Direct reports of a person, assistants included. */

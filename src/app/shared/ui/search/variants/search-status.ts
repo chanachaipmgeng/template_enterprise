@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { localeSignal, t } from '../../../../core/i18n';
+import { t } from '../../../../core/i18n';
 import { SearchPopupComponent } from '../search-popup';
 import { filterSearch, type SearchItem } from '../search-model';
 
@@ -57,15 +57,12 @@ export class SearchStatusComponent {
     return q ? filterSearch(this.items(), q, { limit: this.limit() }) : [];
   });
   protected readonly title = computed(() => {
-    localeSignal();
     return this.emptyTitle() || t('searchNoResultTitle');
   });
   protected readonly hint = computed(() => {
-    localeSignal();
     return this.emptyHint() || t('searchNoResultHint');
   });
   protected readonly actionLabel = computed(() => {
-    localeSignal();
     return t('searchNoResultAction');
   });
 }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { CatalogDemoContext } from '../../../features/catalog/catalog-demo.context';
-import { CatalogVariant, CatalogVariants } from '../../../features/catalog/catalog-variants';
+import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
+import { CatalogVariant, CatalogVariants } from '../catalog-demo/catalog-variants';
 import { SfChipsComponent, type SfChip, type SfChipsOptions } from './sf-chips';
 
 const INITIAL: readonly SfChip[] = [
@@ -30,7 +30,7 @@ function copyChips(): SfChip[] {
           (valueChange)="value.set($event)"
           (chipsChange)="chips.set($event)"
         />
-        <p class="fine">ค่า: {{ value().join(', ') || '—' }}</p>
+        <p class="ui-note fine">ค่า: {{ value().join(', ') || '—' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="เลือกหลายค่า">
         <app-sf-chips
@@ -41,7 +41,7 @@ function copyChips(): SfChip[] {
           (valueChange)="many.set($event)"
           (chipsChange)="manyChips.set($event)"
         />
-        <p class="fine">ค่า: {{ many().join(', ') || '—' }}</p>
+        <p class="ui-note fine">ค่า: {{ many().join(', ') || '—' }}</p>
       </app-catalog-variant>
       <app-catalog-variant label="แสดงอย่างเดียว">
         <app-sf-chips [chips]="staticChips" selection="None" [deletable]="false" />
@@ -51,9 +51,7 @@ function copyChips(): SfChip[] {
       </app-catalog-variant>
     </app-catalog-variants>
   `,
-  styles: `
-    .fine { margin: var(--space-2) 0 0; color: var(--muted); font-size: var(--text-sm); }
-  `,
+  styles: `  `,
 })
 export class ChipsCatalogDemo {
   private readonly ctx = inject(CatalogDemoContext);

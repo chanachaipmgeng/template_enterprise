@@ -3,7 +3,7 @@ import { localeSignal, t } from '../../../core/i18n';
 import { PersonAvatarComponent } from '../person-avatar/person-avatar';
 import { formatRelativeTime } from '../relative-time';
 import { NotificationGlyphComponent, TONE_GLYPH } from './notification-glyph';
-import type { NotificationAction, NotificationItem } from './notification-model';
+import type { NotificationAction, NotificationItem } from '../../../core/notification-model';
 
 export interface NotificationActionEvent {
   item: NotificationItem;
@@ -22,7 +22,7 @@ export interface NotificationActionEvent {
   host: { role: 'listitem', '[class.is-unread]': '!item().read' },
   template: `
     <div class="ni ui-motion ui-rise" [attr.data-tone]="tone()" [style.--i]="index()">
-      <button type="button" class="ni-main ui-press" (click)="opened.emit(item())">
+      <button type="button" class="ui-btn-reset ni-main ui-press" (click)="opened.emit(item())">
         <span class="ni-lead">
           @if (item().person) {
             <app-person-avatar [name]="item().person" [personId]="item().person" size="sm" />
@@ -37,15 +37,15 @@ export interface NotificationActionEvent {
           }
         </span>
         <span class="ni-side">
-          <time class="ni-time">{{ time() }}</time>
+          <time class="tabular-nums ni-time">{{ time() }}</time>
           @if (!item().read) {
             <span class="ni-dot" aria-hidden="true"></span>
-            <span class="ni-hidden">{{ copy().unread }}</span>
+            <span class="ui-visually-hidden">{{ copy().unread }}</span>
           }
         </span>
       </button>
       @if (item().link) {
-        <button type="button" class="ni-link" (click)="linkClick.emit(item())">{{ item().link }}</button>
+        <button type="button" class="ui-btn-reset ni-link" (click)="linkClick.emit(item())">{{ item().link }}</button>
       }
       @if (item().actions?.length) {
         <div class="ni-actions">
@@ -84,11 +84,7 @@ export interface NotificationActionEvent {
       gap: var(--space-3);
       align-items: start;
       width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
       color: inherit;
-      font: inherit;
       text-align: start;
       cursor: pointer;
     }
@@ -108,17 +104,12 @@ export interface NotificationActionEvent {
     :host(.is-unread) .ni-title { font-weight: 800; }
     .ni-text { color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-snug); overflow-wrap: anywhere; }
     .ni-side { display: inline-flex; align-items: center; gap: var(--space-2); }
-    .ni-time { color: var(--muted); font-size: var(--text-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ni-time { color: var(--muted); font-size: var(--text-xs); white-space: nowrap; }
     .ni-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--primary-bright); }
-    .ni-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .ni-link {
       justify-self: start;
       margin-inline-start: calc(36px + var(--space-3));
-      padding: 0;
-      border: 0;
-      background: transparent;
       color: var(--primary-bright);
-      font: inherit;
       font-size: var(--text-sm);
       font-weight: 600;
       cursor: pointer;
@@ -138,7 +129,6 @@ export class NotificationItemComponent {
   readonly actionClick = output<NotificationActionEvent>();
 
   protected readonly copy = computed(() => {
-    localeSignal();
     return { unread: t('notifUnread') };
   });
 

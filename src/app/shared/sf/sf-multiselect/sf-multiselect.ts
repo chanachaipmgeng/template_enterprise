@@ -9,7 +9,7 @@ import {
   type MultiSelectModel,
 } from '@syncfusion/ej2-angular-dropdowns';
 import type { Query } from '@syncfusion/ej2-data';
-import { SfListData, applySfModel, sfFields, sfModelExtra, sfPick, sfStringList } from '../sf-pass';
+import { SfListData, applySfModel, sfFields, sfModelExtra, sfOption, sfStringList } from '../sf-options';
 
 export { SF_DROPDOWN_VIRTUAL_PROVIDERS } from '../sf-dropdown/sf-dropdown';
 
@@ -119,7 +119,7 @@ export class SfMultiSelectComponent {
 
   protected readonly view = computed(() => {
     const options = this.options();
-    const pick = <T>(key: string, fallback: T): T => sfPick(options, key, fallback);
+    const pick = <T>(key: string, fallback: T): T => sfOption(options, key, fallback);
     return {
       dataSource: pick('dataSource', this.items()),
       fields: sfFields(this.fields(), options, this.groupBy()),
