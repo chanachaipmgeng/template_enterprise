@@ -41,6 +41,7 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'filter-blocks', label: 'บล็อกตัวกรอง', description: 'แผงตัวกรอง 8 แบบ รายการเลือก เงื่อนไขขั้นสูง แบ่งกลุ่ม แท็บ ช่องติ๊ก ค้นหา ชิป และส่วนพับเก็บ', icon: 'e-icons e-filter' },
   { id: 'list-blocks', label: 'บล็อกรายการ', description: 'รายการ 11 แบบ งาน กล่องข้อความ แชต ตะกร้าสินค้า รหัสประเทศ จัดลำดับช่องด้วยการลากหรือคีย์บอร์ด และไฟล์', icon: 'e-icons e-list-unordered' },
   { id: 'tile-blocks', label: 'บล็อกไทล์', description: 'ไทล์ 5 แบบ ตั๋วงาน สินค้า ธุรกรรม จองรถโดยสาร และค้นหางาน พร้อมแถบค้นหาและตัวกรอง', icon: 'e-icons e-view-side' },
+  { id: 'card-blocks', label: 'บล็อกการ์ด', description: 'การ์ด 15 แบบ ภาพปก ผู้เขียน ข้อดี ป้ายหมวด ภาพแยกซ้ายขวา คะแนนรีวิว และปุ่มดูเพิ่มเติม พร้อมแอนิเมชันเข้า ยก และกด', icon: 'e-icons e-image-caption' },
 ];
 
 const DEMO_IDS = new Set(SHOWCASE_DEMOS.map((demo) => demo.id));

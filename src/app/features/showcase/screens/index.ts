@@ -26,3 +26,4 @@ export { ShowcaseNotificationBlocksScreen } from './notification-blocks-screen';
 export { ShowcaseFilterBlocksScreen } from './filter-blocks-screen';
 export { ShowcaseListBlocksScreen } from './list-blocks-screen';
 export { ShowcaseTileBlocksScreen } from './tile-blocks-screen';
+export { ShowcaseCardBlocksScreen } from './card-blocks-screen';
