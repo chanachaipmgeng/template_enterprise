@@ -312,6 +312,49 @@
 - ข้อความอยู่ในคีย์ `aiCard*` ของ `core/i18n` ตรรกะล้วน (`toggleChoice` `filterPrompts` `toggleSaved` `bumpUses` `savedCount` `fillText`) อยู่ใน `ai-prompt-card-model.ts` พร้อมสเปก ไอคอนใหม่ (`video` `audio` `code`) เพิ่มใน `list/list-glyph.ts`
 - ไม่มีอะไรออกจากเบราว์เซอร์ หน้าที่ต่อบริการจริงทำเองเมื่อรับ `picked` `used` และ `copied`
 
+### บล็อกไฮไลต์ประกาศและกิจกรรม (spotlight blocks)
+
+อยู่ใน `src/app/shared/ui/spotlight` ดูทุกแบบที่ `/showcase/spotlight-blocks` (ขั้นตอนการใช้งาน กิจกรรมที่กำลังจะมาถึง ประกาศ และประกาศแบบกะทัดรัด) เป็นสองแผง รายการซ้ายกับการ์ดสื่อขวา ประกอบจาก `app-spotlight`
+
+```html
+<app-spotlight-steps [(active)]="step" [autoplayMs]="6000" (ctaClicked)="start($event)" />
+<app-spotlight-events [items]="events" (ctaClicked)="register($event)" />
+<app-spotlight-notices [items]="notices" [autoplayMs]="0" (ctaClicked)="read($event)" (picked)="log($event)" />
+<app-spotlight-compact [items]="notices" (ctaClicked)="read($event)" />
+```
+
+- ข้อมูลของทุกแบบคือ `SpotlightItem` (`id` `title` `summary` `badge` `caption` `mediaTitle` `ctaLabel` และ `tone` `date` `category` `pinned` `unread` `meta`) ถ้าไม่ส่งจะใช้ตัวอย่างภาษาไทยจาก `spotlight-samples.ts` ทุกแบบรับ `loading` (ตัวหน่วงพร้อมข้อความสถานะ) และ `items` ว่างจะแสดงข้อความว่าง
+- ประกอบเองได้ด้วย `app-spotlight` (`kind: 'steps' | 'events' | 'notices'` ตัวกำหนดเครื่องหมายหน้าแถว: เลขสองหลัก บล็อกวันที่ หรือไอคอนกับป้ายหมวด) ใช้ `media=false` เพื่อตัดการ์ดสื่อ
+- เล่นอัตโนมัติ: แถบความคืบหน้าใต้รายการมีหนึ่งช่วงต่อหนึ่งข้อ ช่วงที่ใช้งานเต็มด้วย CSS ตาม `autoplayMs` (0 = ปิด ค่าเริ่มต้น 6000) แล้วเลื่อนข้อถัดไปและวนกลับข้อแรก หยุดเมื่อเอาเมาส์ชี้ เมื่อโฟกัสคีย์บอร์ดอยู่ในบล็อก และเมื่อบล็อกพ้นจอ ปุ่มหยุดเล่นใช้ `aria-pressed` ปิดเองเมื่อลดการเคลื่อนไหว (ค่าในแอปหรือของระบบ ตามเปลี่ยนแบบสด) หรือมีรายการเดียว
+- ตัวนับ `01 / 03` เป็น `aria-live="polite"` เฉพาะตอนไม่ได้เล่นอัตโนมัติ `picked` ส่งเฉพาะที่ผู้ใช้เลือก (คลิกหรือคีย์บอร์ด) ส่วน `activeChange` ของ `[(active)]` ส่งทุกครั้งรวมถึงตอนเล่นอัตโนมัติ
+- การ์ดสื่อวาดจากไล่สีตาม `tone` กับ `ui-grain` (เม็ดเกรนจากสัญญาณรบกวน SVG: ใส่ `<span class="ui-grain" aria-hidden="true">` เป็นลูกคนสุดท้ายของกล่อง `position: relative; overflow: hidden` ปรับความเข้มด้วย `--grain-opacity`) ไม่ใช้รูปจากภายนอก ลูกศรกลมส่ง `ctaClicked` ตั้งชื่อด้วย `ctaLabel` แล้วหน้าตัดสินใจเองว่าจะทำอะไร (เดโมแสดง `ShellNotice`)
+- แบบประกาศเรียงปักหมุดก่อนแล้วใหม่ไปเก่าด้วย `sortNotices` เขียนวันที่เผยแพร่เป็นป้ายตามภาษา (`formatSpotlightDate`) และนับเป็นอ่านแล้วเมื่อกดลูกศร ส่วนแบบกิจกรรมใช้ `date` ทำบล็อกวันที่ (`eventDateParts`)
+- ข้อความอยู่ในคีย์ `spot*` ของ `core/i18n` ตรรกะล้วนอยู่ใน `spotlight-model.ts` พร้อมสเปก ไอคอนใหม่ (`chevron` `pause` `play`) เพิ่มใน `list/list-glyph.ts`
+- ไม่มีอะไรออกจากเบราว์เซอร์ หน้าที่ต่อบริการจริงทำเองเมื่อรับ `ctaClicked`
+
+### บล็อกการ์ดเลือกและสรุปงบ (budget board)
+
+อยู่ใน `src/app/shared/ui/budget-board` ดูทุกแบบที่ `/showcase/budget-board-blocks` (การ์ดเลือก แผงสรุป และบอร์ดที่ประกอบสองอย่างเข้าด้วยกัน) ใช้เมื่อผู้ใช้ต้องกดเลือกหลายตัวเลือกแล้วเห็นยอดรวมกับสัดส่วนเปลี่ยนทันที
+
+```html
+<app-budget-board [items]="items" [base]="45000" [(selected)]="selected" (toggled)="log($event)">
+  <button boardTools>เลือกทั้งหมด</button>
+  <app-breakdown-action boardAction label="ส่งออก" (pressed)="export()" />
+  <p boardNote>ตัวเลขตัวอย่าง</p>
+</app-budget-board>
+
+<app-toggle-card-grid label="โมดูล">
+  <app-toggle-card itemId="cms" label="CMS" [value]="12000" [selected]="on" (toggled)="set($event)" />
+</app-toggle-card-grid>
+<app-breakdown-panel [lines]="lines" [selected]="selected()" [base]="0" />
+```
+
+- ข้อมูลคือ `BudgetCardItem` (`id` `label` `description` `amount` `tone` `icon`) ถ้าไม่ส่งจะใช้ตัวอย่างภาษาไทยจาก `budget-board-samples.ts` `app-toggle-card` เป็นปุ่ม `aria-pressed` ที่ควบคุมจากหน้า (รับ `selected` ส่ง `toggled` เป็น `{ id, selected }`) มีเครื่องหมายถูกหรือบวกกับข้อความ "เลือกแล้ว" หรือ "ไม่ได้เลือก" ที่ซ่อนจากสายตา จึงไม่ใช้สีอย่างเดียว ใช้ `itemId` ไม่ใช่ `id` เพราะ `id` ชนกับแอตทริบิวต์ของ DOM
+- `app-breakdown-panel` พื้น `--surface-ink` ใช้ `--on-ink` และ `--on-ink-muted` ห้ามใช้ `--nav-ink` เพราะเป็นสีเข้มในเลย์เอาต์ `floating` ยอดรวมนับขึ้นด้วย `appCountUp` แถวที่ไม่ได้เลือกแสดง "—" ผู้ใช้โปรแกรมอ่านหน้าจอได้ยินเฉพาะค่าสุดท้าย (หน่วง 450ms) ส่วนช่อง `panelAction` กับ `panelNote` ใส่ปุ่มกับหมายเหตุ
+- การเลือกเก็บใน URL ได้ด้วย `parseSelection` กับ `serializeSelection` (null คือค่าเริ่มต้น ข้อความว่างคือไม่เลือกเลย) ให้เขียน URL ด้วย `Location.replaceState` ไม่ใช้ `router.navigate` เพราะ view transition ของเราเตอร์จะครอบทั้งหน้าทุกครั้งที่สลับและค้างอินพุต ตัวอย่างอยู่ที่ `features/dashboard/dashboard.ts`
+- ซ่อนชุดข้อมูลของกราฟที่ไม่ได้เลือกด้วยการตัดออกจาก `series` ไม่ตั้ง `visible: false`
+- ข้อความอยู่ในคีย์ `bud*` ของ `core/i18n` ตรรกะล้วน (`toggleSelected` `totalOf` `shareOf` `segmentsOf` `countText` `formatBudget`) อยู่ใน `budget-board-model.ts` พร้อมสเปก ไม่มีอะไรออกจากเบราว์เซอร์ หน้าที่ต่อบริการจริงทำเองเมื่อรับ `toggled`
+
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง

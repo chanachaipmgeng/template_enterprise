@@ -583,3 +583,48 @@ export {
   type PromptCardItem,
 } from './ai-prompt-card/ai-prompt-card-model';
 export { PROMPT_COMPACT, PROMPT_SAVED, PROMPT_TOPICS, PROMPT_VISUAL } from './ai-prompt-card/ai-prompt-card-samples';
+export { SpotlightComponent } from './spotlight/spotlight';
+export { SpotlightMarkerComponent } from './spotlight/spotlight-marker';
+export { SpotlightStepsComponent } from './spotlight/variants/spotlight-steps';
+export { SpotlightEventsComponent } from './spotlight/variants/spotlight-events';
+export { SpotlightNoticesComponent } from './spotlight/variants/spotlight-notices';
+export { SpotlightCompactComponent } from './spotlight/variants/spotlight-compact';
+export {
+  counterText,
+  eventDateParts,
+  formatSpotlightDate,
+  indexOfId,
+  keyToIndex,
+  nextIndex,
+  pad2,
+  prevIndex,
+  shouldAutoplay,
+  sortNotices,
+  type AutoplayState,
+  type EventDateParts,
+  type SpotlightItem,
+  type SpotlightKind,
+} from './spotlight/spotlight-model';
+export { SPOTLIGHT_EVENTS, SPOTLIGHT_NOTICES, SPOTLIGHT_STEPS } from './spotlight/spotlight-samples';
+export { ToggleCardComponent, type ToggleCardChange } from './budget-board/toggle-card';
+export { ToggleCardGridComponent } from './budget-board/toggle-card-grid';
+export { BreakdownPanelComponent } from './budget-board/breakdown-panel';
+export { BreakdownActionComponent } from './budget-board/breakdown-action';
+export { BudgetBoardComponent } from './budget-board/budget-board';
+export {
+  countText,
+  formatAdd,
+  formatBudget,
+  parseSelection,
+  safeAmount,
+  sameSelection,
+  segmentsOf,
+  serializeSelection,
+  shareOf as budgetShareOf,
+  toggleSelected,
+  totalOf as budgetTotalOf,
+  type BudgetCardItem,
+  type BudgetLine,
+  type BudgetSegment,
+} from './budget-board/budget-board-model';
+export { BUDGET_SAMPLE_BASE, BUDGET_SAMPLE_ITEMS } from './budget-board/budget-board-samples';

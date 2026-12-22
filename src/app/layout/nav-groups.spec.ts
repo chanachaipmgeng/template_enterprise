@@ -21,6 +21,13 @@ describe('navGroupsForRole', () => {
     expect(groups.find((group) => group.id === 'showcase')?.items.length).toBe(SHOWCASE_DEMOS.length);
   });
 
+  it('lists the budget dashboard in the workspace group for every role', () => {
+    for (const role of ['admin', 'lead', 'member'] as const) {
+      const workspace = navGroupsForRole(role).find((group) => group.id === 'workspace');
+      expect(workspace?.items.some((item) => item.id === 'hub-dashboard' && item.route === '/dashboard')).toBe(true);
+    }
+  });
+
   it('keeps leaf ids unique', () => {
     const ids = navGroupsForRole('admin').flatMap((group) => group.items.map((item) => item.id));
     expect(new Set(ids).size).toBe(ids.length);
@@ -33,6 +40,7 @@ describe('activeNavIds', () => {
   it('maps plain routes', () => {
     expect(activeNavIds('/home', groups)).toEqual({ groupId: 'workspace', itemId: 'hub-home' });
     expect(activeNavIds('/records?page=2', groups)).toEqual({ groupId: 'workspace', itemId: 'hub-records' });
+    expect(activeNavIds('/dashboard?cats=people,travel', groups)).toEqual({ groupId: 'workspace', itemId: 'hub-dashboard' });
     expect(activeNavIds('/settings', groups)).toEqual({ groupId: 'settings', itemId: 'hub-settings' });
   });
 

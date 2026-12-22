@@ -28,6 +28,8 @@ import {
   ShowcaseAiDialogBlocksScreen,
   ShowcaseAiPromptCardBlocksScreen,
   ShowcaseFaqBlocksScreen,
+  ShowcaseSpotlightBlocksScreen,
+  ShowcaseBudgetBoardBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
   ShowcaseFilesScreen,
@@ -91,6 +93,8 @@ import {
     ShowcaseAiDialogBlocksScreen,
     ShowcaseAiPromptCardBlocksScreen,
     ShowcaseFaqBlocksScreen,
+    ShowcaseSpotlightBlocksScreen,
+    ShowcaseBudgetBoardBlocksScreen,
   ],
   template: `
     <app-page-workspace
@@ -229,6 +233,12 @@ import {
           }
           @case ('faq-blocks') {
             <app-showcase-faq-blocks-screen />
+          }
+          @case ('spotlight-blocks') {
+            <app-showcase-spotlight-blocks-screen />
+          }
+          @case ('budget-board-blocks') {
+            <app-showcase-budget-board-blocks-screen />
           }
         }
         </div>

@@ -57,12 +57,12 @@ interface RoleView {
       </header>
 
       <main class="login-stage">
-        <!-- One grain-textured gradient per role. They cross-fade as the tab changes. -->
+        <!-- One grain-textured gradient per role (ui-grain, patterns.css). They cross-fade as the tab changes. -->
         <div class="login-art" aria-hidden="true">
           @for (r of roles; track r) {
             <span class="login-art__layer ui-motion" [class]="'art-' + r" [class.is-on]="role() === r"></span>
           }
-          <span class="login-art__grain"></span>
+          <span class="ui-grain"></span>
         </div>
 
         <app-motion-wrapper class="login-card-wrap" variant="scale-glass" [borderBeam]="true" [delay]="80">
@@ -266,15 +266,6 @@ interface RoleView {
         radial-gradient(54% 60% at 18% 78%, color-mix(in srgb, var(--ai-accent) 66%, transparent), transparent 70%),
         radial-gradient(46% 48% at 86% 90%, color-mix(in srgb, var(--brand-2) 60%, transparent), transparent 72%);
     }
-    /* Film grain from SVG noise, so the gradients feel printed instead of flat. No image file is loaded. */
-    .login-art__grain {
-      position: absolute;
-      inset: 0;
-      opacity: 0.55;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
     .login-card-wrap {
       grid-area: 1 / 1;
       justify-self: start;

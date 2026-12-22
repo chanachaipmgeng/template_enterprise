@@ -291,6 +291,21 @@
 }
 
 /*
+ * Film grain for gradient artwork (login, spotlight). Put an empty <span class="ui-grain" aria-hidden="true"> as the
+ * last child of a `position: relative; overflow: hidden` box that holds the gradients and it lays SVG noise over them
+ * (no image file is loaded), so the colour reads as printed instead of flat. It never takes the pointer.
+ * Tune with --grain-opacity (default 0.55). Keep content above it with z-index: var(--z-base).
+ */
+@utility ui-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity, 0.55);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
  * Surfaces. There are three glass surfaces and each has one job:
  *   ui-glass-card        a single centered hero card on its own screen (login, status screens). Stronger glass, floating shadow.
  *   ui-panel             the content panel inside a page (below). Use this unless you are building a hero card.

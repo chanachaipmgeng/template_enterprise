@@ -64,6 +64,13 @@ const NAV_SECTIONS: readonly SidebarSection[] = [
         exact: true,
       },
       {
+        id: 'hub-dashboard',
+        text: 'แดชบอร์ดงบประมาณ',
+        iconCss: 'e-icons e-chart',
+        route: '/dashboard',
+        roles: ['admin', 'lead', 'member'],
+      },
+      {
         id: 'hub-records',
         text: 'รายการ',
         iconCss: 'e-icons e-table',
@@ -92,8 +99,9 @@ const NAV_SECTIONS: readonly SidebarSection[] = [
   },
 ];
 
-const NAV_TEXT: Record<string, 'navHome' | 'navRecords' | 'navCatalog' | 'navShowcase' | 'navSettings'> = {
+const NAV_TEXT: Record<string, 'navHome' | 'navDashboard' | 'navRecords' | 'navCatalog' | 'navShowcase' | 'navSettings'> = {
   'hub-home': 'navHome',
+  'hub-dashboard': 'navDashboard',
   'hub-records': 'navRecords',
   'hub-catalog': 'navCatalog',
   'hub-showcase': 'navShowcase',

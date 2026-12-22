@@ -33,3 +33,5 @@ export { ShowcaseEmailBlocksScreen } from './email-blocks-screen';
 export { ShowcaseAiChatBlocksScreen } from './ai-chat-blocks-screen';
 export { ShowcaseAiDialogBlocksScreen } from './ai-dialog-blocks-screen';
 export { ShowcaseAiPromptCardBlocksScreen } from './ai-prompt-card-blocks-screen';
+export { ShowcaseSpotlightBlocksScreen } from './spotlight-blocks-screen';
+export { ShowcaseBudgetBoardBlocksScreen } from './budget-board-blocks-screen';

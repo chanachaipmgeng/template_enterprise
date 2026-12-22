@@ -46,6 +46,10 @@ html.e-dark-mode {
   --surface-glass-strong: rgba(13, 16, 30, 0.94);
   --surface-glass-hover: color-mix(in srgb, var(--ai-accent) 8%, transparent);
   --surface-track: rgba(255, 255, 255, 0.06);
+  /* Deep "ink" panel that stays dark in both modes (light mode does not redeclare --on-ink). Text on it is --on-ink / --on-ink-muted. */
+  --surface-ink: color-mix(in srgb, var(--brand-0) 34%, var(--paper));
+  --on-ink: #f1f5ff;
+  --on-ink-muted: color-mix(in srgb, var(--on-ink) 72%, transparent);
   --border-glass: rgba(148, 163, 255, 0.2);
   --border-glow: color-mix(in srgb, var(--ai-accent) 34%, transparent);
   --color-bg-subtle: rgba(17, 21, 38, 0.72);
@@ -131,6 +135,7 @@ html.e-light-mode {
   --surface-glass-strong: rgba(255, 255, 255, 0.96);
   --surface-glass-hover: color-mix(in srgb, var(--primary) 4.5%, transparent);
   --surface-track: rgba(20, 43, 80, 0.06);
+  --surface-ink: color-mix(in srgb, var(--brand-0) 50%, var(--ink));
   --border-glass: color-mix(in srgb, var(--primary) 17%, transparent);
   --border-glow: color-mix(in srgb, var(--ai-accent) 22%, transparent);
   --blur-glass: blur(18px) saturate(155%);
