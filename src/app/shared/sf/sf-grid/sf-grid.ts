@@ -813,10 +813,8 @@ export class SfGridComponent {
   }
 
   protected progressGradient(value: unknown): string {
-    const pct = this.clampPct(value);
-    if (pct >= 85) return 'linear-gradient(90deg, #059669, #10b981)';
-    if (pct >= 60) return 'linear-gradient(90deg, #d97706, #f59e0b)';
-    return 'linear-gradient(90deg, #e11d48, #fb7185)';
+    const tone = this.progressColor(value);
+    return `linear-gradient(90deg, color-mix(in srgb, ${tone} 78%, var(--scrim)), ${tone})`;
   }
 
   /** Clears the row selection. */

@@ -101,7 +101,7 @@ export const SF_MARKDOWN_TOOLBAR = [
       min-height: 280px;
       padding: var(--space-3);
       overflow: auto;
-      border: 1px solid var(--border-glass, #d7dbe7);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-sm);
       background: var(--surface, transparent);
     }
@@ -109,7 +109,7 @@ export const SF_MARKDOWN_TOOLBAR = [
       margin: 0 0 var(--space-2);
       font-size: var(--text-sm);
       font-weight: 700;
-      color: var(--muted, #5c6578);
+      color: var(--muted);
     }
     :host ::ng-deep .sf-md__html :is(h1, h2, h3) {
       margin: 0 0 var(--space-2);
@@ -128,7 +128,7 @@ export const SF_MARKDOWN_TOOLBAR = [
     }
     :host ::ng-deep .sf-md__html td,
     :host ::ng-deep .sf-md__html th {
-      border: 1px solid var(--border-glass, #d7dbe7);
+      border: 1px solid var(--border-glass);
       padding: var(--space-1) var(--space-2);
     }
     @media (max-width: 800px) {

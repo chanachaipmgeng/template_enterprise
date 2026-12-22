@@ -4,11 +4,11 @@ export type PersonAvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 const AVATAR_GRADIENTS = [
   'linear-gradient(135deg, var(--brand-1) 0%, var(--brand-3) 100%)',
-  'linear-gradient(135deg, var(--teal) 0%, color-mix(in srgb, var(--teal) 70%, #fff) 100%)',
+  'linear-gradient(135deg, var(--teal) 0%, color-mix(in srgb, var(--teal) 70%, var(--on-primary)) 100%)',
   'linear-gradient(135deg, var(--violet) 0%, var(--ai-accent) 100%)',
   'linear-gradient(135deg, var(--amber) 0%, var(--coral) 100%)',
-  'linear-gradient(135deg, var(--rose) 0%, color-mix(in srgb, var(--rose) 70%, #fff) 100%)',
-  'linear-gradient(135deg, var(--cyan) 0%, color-mix(in srgb, var(--cyan) 65%, #fff) 100%)',
+  'linear-gradient(135deg, var(--rose) 0%, color-mix(in srgb, var(--rose) 70%, var(--on-primary)) 100%)',
+  'linear-gradient(135deg, var(--cyan) 0%, color-mix(in srgb, var(--cyan) 65%, var(--on-primary)) 100%)',
 ] as const;
 
 function hashIndex(seed: string): number {
@@ -76,7 +76,7 @@ export class PersonAvatarComponent {
 
   protected readonly fallbackBg = computed(() => {
     if (this.isUnassigned()) {
-      return 'linear-gradient(135deg, #64748b 0%, #94a3b8 100%)';
+      return 'linear-gradient(135deg, var(--muted) 0%, color-mix(in srgb, var(--muted) 65%, var(--on-primary)) 100%)';
     }
     const seed = this.personId()?.trim() || this.displayName() || 'user';
     return AVATAR_GRADIENTS[hashIndex(seed)];

@@ -95,6 +95,7 @@ app-shell (auth)
   - สีของธีมใช้ได้เป็น `text-ink`, `bg-primary`, `border-line` และ `dark:` ตามคลาส `.e-dark-mode`
   - breakpoint ตรงกับ `--bp-*` (`sm` 640, `md` 900, `lg` 1100, `xl` 1280)
 - `src/styles/patterns.css` คลาสกลาง `ui-glass-card`, `ui-panel`, `ui-tag`, `ui-chip`, `ui-pill`, `ui-brand-mark`, `ui-eyebrow`, `ui-heading-1/2`, `ui-lead`, `ui-gradient-text`, `ui-stack`, `ui-cluster`, `ui-grid-2/3`, `ui-form-grid`, `ui-header-*` (บาร์ แถว กลุ่ม ชื่อ และช่องของส่วนหัวหน้า) อยู่ใน layer `utilities` จึงใช้ร่วมกับตัวปรับ `md:` `dark:` ได้ และ CSS ในคอมโพเนนต์ยังทับได้
+- ตัวช่วยเล็ก `ui-fade` `ui-spin` `ui-visually-hidden` `ui-code` และโทเคน `--scrim` (ฟิล์มมืดหลังลิ้นชัก) อยู่ที่ไฟล์เดียวกันกับ `src/styles/tokens/_scale.scss` ป๊อปอัป Syncfusion เป็นกระจกจาก `src/styles/sf/_components.scss` และการเคลื่อนไหวของเชลล์ใช้ `--ui-dur-layout` กับ `--ui-ease-layout`
 - CSS ในคอมโพเนนต์เก็บเฉพาะส่วนที่ซับซ้อนหรือเฉพาะหน้า ค่าตัวเลขให้ใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)`
 - `npm run check:styles` กันสี hex ใหม่ใน `styles:` (ฐานเดิมอยู่ใน `scripts/style-hex-baseline.json`) และ `scripts/tokenize-styles.ps1` ใช้ปรับค่าตัวเลขเดิมเป็นโทเคนเป็นชุด
 

@@ -453,32 +453,32 @@ interface PillRect {
       overflow: hidden;
       /* Expanding: the rail widens first, the labels fade in after (see .shell-nav__text). */
       transition:
-        width var(--dur-slow) var(--ease-nordic),
-        flex-basis var(--dur-slow) var(--ease-nordic),
-        padding var(--dur-slow) var(--ease-nordic),
-        transform var(--dur-slow) var(--ease-nordic),
-        opacity var(--dur-base) var(--ease-nordic),
-        visibility var(--dur-base) linear,
-        border-radius var(--dur-base) var(--ease-nordic),
-        border-color var(--dur-base) var(--ease-nordic),
-        box-shadow var(--dur-base) var(--ease-nordic),
-        background var(--dur-slow) var(--ease-crisp);
+        width var(--ui-dur-layout) var(--ui-ease-layout),
+        flex-basis var(--ui-dur-layout) var(--ui-ease-layout),
+        padding var(--ui-dur-layout) var(--ui-ease-layout),
+        transform var(--ui-dur-layout) var(--ui-ease-layout),
+        opacity var(--ui-dur-layout) var(--ui-ease-layout),
+        visibility var(--ui-dur-layout) linear,
+        border-radius var(--ui-dur-layout) var(--ui-ease-layout),
+        border-color var(--ui-dur-layout) var(--ui-ease-layout),
+        box-shadow var(--ui-dur-layout) var(--ui-ease-layout),
+        background var(--ui-dur-layout) var(--ui-ease-layout);
     }
     .shell.is-collapsed .shell-nav {
       width: var(--shell-nav-collapsed);
       flex-basis: var(--shell-nav-collapsed);
       /* Collapsing: labels fade out first, then the rail narrows. */
       transition:
-        width var(--dur-slow) var(--ease-nordic) 100ms,
-        flex-basis var(--dur-slow) var(--ease-nordic) 100ms,
-        padding var(--dur-slow) var(--ease-nordic) 100ms,
-        transform var(--dur-slow) var(--ease-nordic),
-        opacity var(--dur-base) var(--ease-nordic),
-        visibility var(--dur-base) linear,
-        border-radius var(--dur-base) var(--ease-nordic),
-        border-color var(--dur-base) var(--ease-nordic),
-        box-shadow var(--dur-base) var(--ease-nordic),
-        background var(--dur-slow) var(--ease-crisp);
+        width var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
+        flex-basis var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
+        padding var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
+        transform var(--ui-dur-layout) var(--ui-ease-layout),
+        opacity var(--ui-dur-layout) var(--ui-ease-layout),
+        visibility var(--ui-dur-layout) linear,
+        border-radius var(--ui-dur-layout) var(--ui-ease-layout),
+        border-color var(--ui-dur-layout) var(--ui-ease-layout),
+        box-shadow var(--ui-dur-layout) var(--ui-ease-layout),
+        background var(--ui-dur-layout) var(--ui-ease-layout);
     }
     .shell-brand {
       display: flex;
@@ -497,16 +497,16 @@ interface PillRect {
       padding-left: var(--space-1-5);
       padding-right: var(--space-8);
       transition:
-        height var(--dur-slow) var(--ease-nordic),
-        padding var(--dur-slow) var(--ease-nordic);
+        height var(--ui-dur-layout) var(--ui-ease-layout),
+        padding var(--ui-dur-layout) var(--ui-ease-layout);
     }
     .shell.is-collapsed .shell-brand.has-toggle {
       height: 68px;
       padding-left: var(--space-3);
       padding-right: var(--space-3);
       transition:
-        height var(--dur-slow) var(--ease-nordic) 100ms,
-        padding var(--dur-slow) var(--ease-nordic) 100ms;
+        height var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
+        padding var(--ui-dur-layout) var(--ui-ease-layout) 100ms;
     }
     .shell-nav__toggle {
       position: absolute;
@@ -524,22 +524,22 @@ interface PillRect {
       background: color-mix(in srgb, var(--nav-ink) 8%, transparent);
       cursor: pointer;
       transition:
-        top var(--dur-slow) var(--ease-nordic),
-        left var(--dur-slow) var(--ease-nordic),
-        color 180ms var(--ease-nordic),
-        background-color 180ms var(--ease-nordic);
+        top var(--ui-dur-layout) var(--ui-ease-layout),
+        left var(--ui-dur-layout) var(--ui-ease-layout),
+        color var(--ui-dur) var(--ui-ease-layout),
+        background-color var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-nav__toggle .e-icons {
-      transition: transform var(--dur-slow) var(--ease-nordic);
+      transition: transform var(--ui-dur-layout) var(--ui-ease-layout);
     }
     .shell.is-collapsed .shell-nav__toggle {
       top: 40px;
       left: calc(50% - 14px);
       transition:
-        top var(--dur-slow) var(--ease-nordic) 100ms,
-        left var(--dur-slow) var(--ease-nordic) 100ms,
-        color 180ms var(--ease-nordic),
-        background-color 180ms var(--ease-nordic);
+        top var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
+        left var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
+        color var(--ui-dur) var(--ui-ease-layout),
+        background-color var(--ui-dur) var(--ui-ease-layout);
     }
     .shell.is-collapsed .shell-nav__toggle .e-icons { transform: rotate(180deg); }
     .shell-nav__toggle:hover {
@@ -559,9 +559,9 @@ interface PillRect {
       margin-left: var(--space-2-5);
       opacity: 1;
       transition:
-        max-width var(--dur-slow) var(--ease-nordic),
-        margin-left var(--dur-slow) var(--ease-nordic),
-        opacity var(--dur-base) var(--ease-nordic) 160ms;
+        max-width var(--ui-dur-layout) var(--ui-ease-layout),
+        margin-left var(--ui-dur-layout) var(--ui-ease-layout),
+        opacity var(--ui-dur-layout) var(--ui-ease-layout) 160ms;
     }
     .shell.is-collapsed .shell-brand__text,
     .shell.is-collapsed .shell-nav__text {
@@ -569,9 +569,9 @@ interface PillRect {
       margin-left: 0;
       opacity: 0;
       transition:
-        max-width var(--dur-base) var(--ease-nordic) 140ms,
-        margin-left var(--dur-base) var(--ease-nordic) 140ms,
-        opacity 140ms var(--ease-nordic);
+        max-width var(--ui-dur-layout) var(--ui-ease-layout) 140ms,
+        margin-left var(--ui-dur-layout) var(--ui-ease-layout) 140ms,
+        opacity var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-brand__mark {
       width: 32px;
@@ -583,7 +583,7 @@ interface PillRect {
       color: var(--nav-brand-mark-ink);
       font-weight: 700;
       font-size: var(--text-xs);
-      box-shadow: 0 6px 16px -8px color-mix(in srgb, #000 55%, transparent);
+      box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--scrim) 60%, transparent);
     }
     .shell-nav__label {
       margin: var(--space-2) var(--space-2) var(--space-1-5);
@@ -594,18 +594,18 @@ interface PillRect {
       letter-spacing: var(--tracking-label);
       opacity: 0.75;
       transition:
-        max-height var(--dur-base) var(--ease-nordic),
-        margin var(--dur-base) var(--ease-nordic),
-        opacity var(--dur-base) var(--ease-nordic) 160ms;
+        max-height var(--ui-dur-layout) var(--ui-ease-layout),
+        margin var(--ui-dur-layout) var(--ui-ease-layout),
+        opacity var(--ui-dur-layout) var(--ui-ease-layout) 160ms;
     }
     .shell.is-collapsed .shell-nav__label {
       max-height: 0;
       margin-block: 0;
       opacity: 0;
       transition:
-        max-height var(--dur-base) var(--ease-nordic) 140ms,
-        margin var(--dur-base) var(--ease-nordic) 140ms,
-        opacity 140ms var(--ease-nordic);
+        max-height var(--ui-dur-layout) var(--ui-ease-layout) 140ms,
+        margin var(--ui-dur-layout) var(--ui-ease-layout) 140ms,
+        opacity var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-nav__list {
       position: relative;
@@ -634,15 +634,15 @@ interface PillRect {
       transition:
         transform 520ms var(--ease-spring-soft),
         height 520ms var(--ease-spring-soft),
-        opacity 160ms ease;
+        opacity var(--ui-dur) ease;
     }
     .shell-nav__indicator.is-ready.is-stretch {
       transition:
         transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
         height 220ms cubic-bezier(0.3, 0.7, 0.2, 1),
-        opacity 160ms ease;
+        opacity var(--ui-dur) ease;
     }
-    .shell-nav__indicator.is-ready.is-tracking { transition: opacity 160ms ease; }
+    .shell-nav__indicator.is-ready.is-tracking { transition: opacity var(--ui-dur) ease; }
     .shell-nav__item {
       position: relative;
       z-index: 1;
@@ -654,7 +654,7 @@ interface PillRect {
       padding: var(--space-2) var(--space-2-5);
       border-radius: var(--radius-nested);
       margin-bottom: var(--space-1);
-      transition: color 220ms var(--ease-nordic), background-color 220ms var(--ease-nordic);
+      transition: color var(--ui-dur) var(--ui-ease-layout), background-color var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-nav__item:hover {
       color: var(--nav-ink);
@@ -686,18 +686,18 @@ interface PillRect {
       overflow: hidden;
       white-space: nowrap;
       transition:
-        max-height var(--dur-base) var(--ease-nordic),
-        margin var(--dur-base) var(--ease-nordic),
-        opacity var(--dur-base) var(--ease-nordic) 160ms;
+        max-height var(--ui-dur-layout) var(--ui-ease-layout),
+        margin var(--ui-dur-layout) var(--ui-ease-layout),
+        opacity var(--ui-dur-layout) var(--ui-ease-layout) 160ms;
     }
     .shell.is-collapsed .shell-nav__who {
       max-height: 0;
       margin-bottom: calc(var(--space-2) * -1);
       opacity: 0;
       transition:
-        max-height var(--dur-base) var(--ease-nordic) 140ms,
-        margin var(--dur-base) var(--ease-nordic) 140ms,
-        opacity 140ms var(--ease-nordic);
+        max-height var(--ui-dur-layout) var(--ui-ease-layout) 140ms,
+        margin var(--ui-dur-layout) var(--ui-ease-layout) 140ms,
+        opacity var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-nav__foot .fine { opacity: 0.75; font-size: var(--text-xs); }
 
@@ -743,8 +743,8 @@ interface PillRect {
       opacity: 1;
       transform: none;
       transition:
-        opacity var(--dur-base) var(--ease-nordic) 160ms,
-        transform var(--dur-slow) var(--ease-nordic) 100ms,
+        opacity var(--ui-dur-layout) var(--ui-ease-layout) 160ms,
+        transform var(--ui-dur-layout) var(--ui-ease-layout) 100ms,
         visibility 0s linear 0s;
     }
     .shell[data-layout='nested']:not(.is-mobile).is-collapsed .shell-nav__panel {
@@ -753,8 +753,8 @@ interface PillRect {
       visibility: hidden;
       pointer-events: none;
       transition:
-        opacity 140ms var(--ease-nordic),
-        transform var(--dur-base) var(--ease-nordic),
+        opacity var(--ui-dur) var(--ui-ease-layout),
+        transform var(--ui-dur-layout) var(--ui-ease-layout),
         visibility 0s linear 160ms;
     }
     /* The whole panel fades as one, so its rows keep their open shape while the rail narrows. */
@@ -786,7 +786,7 @@ interface PillRect {
     .shell[data-layout='nested']:not(.is-mobile) .shell-nav__who { max-height: none; }
     /* Layer-2 links cross-fade in when the group changes (opacity only, so pill measuring stays exact). */
     .nest-swap {
-      animation: nest-swap var(--dur-base) var(--ease-nordic) both;
+      animation: nest-swap var(--ui-dur-layout) var(--ui-ease-layout) both;
       animation-delay: min(calc(var(--i, 0) * 18ms), 240ms);
     }
     @keyframes nest-swap {
@@ -798,7 +798,7 @@ interface PillRect {
     }
     :host-context(html[data-motion='reduce']) .nest-swap { animation: none; }
     :host-context(html[data-motion='full']) .nest-swap {
-      animation: nest-swap var(--dur-base) var(--ease-nordic) both;
+      animation: nest-swap var(--ui-dur-layout) var(--ui-ease-layout) both;
       animation-delay: min(calc(var(--i, 0) * 18ms), 240ms);
     }
     /*
@@ -809,8 +809,8 @@ interface PillRect {
     .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav {
       transition:
         margin-right var(--dur-flow) var(--ease-inout-soft),
-        transform 600ms var(--ease-sylva),
-        opacity 360ms var(--ease-sylva) 80ms,
+        transform 600ms var(--ui-ease),
+        opacity 360ms var(--ui-ease) 80ms,
         visibility 0s linear 0s;
     }
     .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav__item,
@@ -818,9 +818,9 @@ interface PillRect {
     .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-brand,
     .shell:is([data-layout='inset'], [data-layout='floating']):not(.is-mobile) .shell-nav__foot {
       transition:
-        opacity 320ms var(--ease-sylva) calc(140ms + var(--i, 0) * 24ms),
-        color 220ms var(--ease-nordic),
-        background-color 220ms var(--ease-nordic);
+        opacity 320ms var(--ui-ease) calc(140ms + var(--i, 0) * 24ms),
+        color var(--ui-dur) var(--ui-ease-layout),
+        background-color var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-nav__foot { --i: 8; }
     .shell.is-folded .shell-nav {
@@ -831,8 +831,8 @@ interface PillRect {
       pointer-events: none;
       transition:
         margin-right var(--dur-flow) var(--ease-inout-soft),
-        transform 600ms var(--ease-sylva) 120ms,
-        opacity 380ms var(--ease-sylva) 240ms,
+        transform 600ms var(--ui-ease) 120ms,
+        opacity 380ms var(--ui-ease) 240ms,
         visibility 0s linear 620ms;
     }
     .shell.is-folded .shell-nav__item,
@@ -841,9 +841,9 @@ interface PillRect {
     .shell.is-folded .shell-nav__foot {
       opacity: 0;
       transition:
-        opacity 220ms var(--ease-sylva) calc(var(--i, 0) * 18ms),
-        color 220ms var(--ease-nordic),
-        background-color 220ms var(--ease-nordic);
+        opacity var(--ui-dur) var(--ui-ease) calc(var(--i, 0) * 18ms),
+        color var(--ui-dur) var(--ui-ease-layout),
+        background-color var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-dock {
       position: absolute;
@@ -868,7 +868,7 @@ interface PillRect {
       transform: translate(-36px, -50%);
       transition:
         transform 900ms var(--ease-out-expo),
-        opacity 260ms var(--ease-sylva),
+        opacity 260ms var(--ui-ease),
         visibility 0s linear 900ms;
     }
     .shell-dock.is-visible {
@@ -878,7 +878,7 @@ interface PillRect {
       transform: translate(0, -50%);
       transition:
         transform 900ms var(--ease-out-expo) 260ms,
-        opacity 500ms var(--ease-sylva) 260ms,
+        opacity 500ms var(--ui-ease) 260ms,
         visibility 0s linear 0s;
     }
     .shell-dock__btn {
@@ -896,7 +896,7 @@ interface PillRect {
       background: transparent;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 180ms var(--ease-sylva), color 180ms var(--ease-sylva);
+      transition: background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur) var(--ui-ease);
     }
     .shell-dock__btn:hover,
     .shell-dock__btn:focus-visible {
@@ -935,12 +935,14 @@ interface PillRect {
       font-weight: 600;
       white-space: nowrap;
       color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
+      background: var(--surface-glass-strong);
+      -webkit-backdrop-filter: var(--blur-glass);
+      backdrop-filter: var(--blur-glass);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-floating);
       pointer-events: none;
       opacity: 0;
-      transition: opacity 180ms var(--ease-sylva);
+      transition: opacity var(--ui-dur) var(--ui-ease);
     }
     .shell-dock__tip kbd { margin-left: var(--space-1); font: inherit; opacity: 0.6; }
     .shell-dock__btn:hover .shell-dock__tip,
@@ -979,9 +981,9 @@ interface PillRect {
       font: inherit;
       cursor: pointer;
       transition:
-        border-color var(--dur-fast) var(--ease-nordic),
-        background-color var(--dur-fast) var(--ease-nordic),
-        box-shadow var(--dur-fast) var(--ease-nordic);
+        border-color var(--ui-dur) var(--ui-ease-layout),
+        background-color var(--ui-dur) var(--ui-ease-layout),
+        box-shadow var(--ui-dur) var(--ui-ease-layout);
     }
     .shell-search:hover,
     .shell-search:focus-visible {
@@ -1224,14 +1226,14 @@ interface PillRect {
       position: fixed;
       inset: 0;
       border: 0;
-      background: color-mix(in srgb, #000 45%, transparent);
+      background: color-mix(in srgb, var(--scrim) 50%, transparent);
       z-index: calc(var(--z-nav) - 10);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition:
-        opacity var(--dur-slow) var(--ease-nordic),
-        visibility var(--dur-slow) linear;
+        opacity var(--ui-dur-layout) var(--ui-ease-layout),
+        visibility var(--ui-dur-layout) linear;
     }
     .shell-backdrop.is-visible {
       opacity: 1;

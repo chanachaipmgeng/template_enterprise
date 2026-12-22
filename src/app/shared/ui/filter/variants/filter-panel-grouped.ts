@@ -32,7 +32,7 @@ import { filterState } from '../filter-state';
     :host { display: block; min-width: 0; height: 100%; }
     .fpg { display: grid; gap: var(--space-2); padding-block: var(--space-2); }
     .fpg + .fpg { border-top: 1px solid var(--border-glass); }
-    .fpg-h { margin: 0; color: var(--muted); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .fpg-h { margin: 0; color: var(--muted); font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
   `,
 })
 export class FilterPanelGroupedComponent {

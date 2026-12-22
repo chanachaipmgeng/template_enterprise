@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ThemeService } from '../../../core/theme.service';
+import { chartPalette } from '../../sf/chart-template';
 import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
 import { SfProgressBarComponent, SfProgressTone } from '../../sf/sf-progress-bar/sf-progress-bar';
 import { SfSparklineComponent } from '../../sf/sf-sparkline/sf-sparkline';
@@ -14,15 +16,16 @@ export type KpiSparklineType = 'Line' | 'Area' | 'Column' | 'WinLoss';
 export type KpiSparklinePoint = { x: string | number; y: number };
 export type KpiSparklineData = number[] | readonly KpiSparklinePoint[];
 
-const ACCENT_SPARK: Record<KpiAccent, string> = {
-  default: '#4c68e5',
-  success: '#10b981',
-  warning: '#f59e0b',
-  danger: '#f43f5e',
-  info: '#0ea5e9',
-  teal: '#14b8a6',
-  violet: '#8b5cf6',
-  coral: '#f97316',
+/** Index into the chart palette, so the trend line follows the same colors as the charts. */
+const ACCENT_PALETTE: Record<KpiAccent, number> = {
+  default: 0,
+  success: 4,
+  warning: 2,
+  danger: 5,
+  info: 6,
+  teal: 1,
+  violet: 3,
+  coral: 7,
 };
 
 @Component({
@@ -136,6 +139,7 @@ const ACCENT_SPARK: Record<KpiAccent, string> = {
   `,
 })
 export class KpiStatCardComponent {
+  private readonly theme = inject(ThemeService);
   readonly title = input('');
   readonly value = input<string | number>('');
   readonly hint = input('');
@@ -176,9 +180,10 @@ export class KpiStatCardComponent {
   }
 
   protected sparkFill(): string {
-    if (this.trendDirection() === 'up') return '#34d399';
-    if (this.trendDirection() === 'down') return '#fb7185';
-    return ACCENT_SPARK[this.accent()];
+    const palette = chartPalette(this.theme.isDark());
+    if (this.trendDirection() === 'up') return palette[ACCENT_PALETTE.success];
+    if (this.trendDirection() === 'down') return palette[ACCENT_PALETTE.danger];
+    return palette[ACCENT_PALETTE[this.accent()]];
   }
 
   protected readonly trendTone = computed<BadgeTone>(() =>

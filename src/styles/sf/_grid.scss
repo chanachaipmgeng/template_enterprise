@@ -21,11 +21,11 @@
 }
 
 .sf-grid-host .e-grid .e-gridheader .e-headercell {
-  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
   color: var(--muted);
   font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   border-color: transparent;
   transition:
@@ -34,7 +34,7 @@
 }
 
 .sf-grid-host .e-grid .e-gridheader .e-headercell:hover {
-  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 11%, transparent);
   color: var(--ink);
 }
 
@@ -116,7 +116,7 @@
 /* Group rows and summary footer */
 .sf-grid-host .e-grid .e-groupcaption,
 .sf-grid-host .e-grid .e-groupheadercell {
-  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
   color: var(--ink);
   font-weight: 700;
 }
@@ -128,7 +128,7 @@
 }
 
 .sf-grid-host .e-grid .e-summarycell {
-  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
   color: var(--ink);
   font-weight: 700;
   font-variant-numeric: tabular-nums;

@@ -366,7 +366,7 @@ const TX_ITEMS: NotificationItem[] = [
           </p>
           <details class="nb-code">
             <summary>วิธีใช้</summary>
-            <pre><code>{{ c.snippet }}</code></pre>
+            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
           </details>
         </section>
       }
@@ -383,15 +383,6 @@ const TX_ITEMS: NotificationItem[] = [
     .nb-hold { min-height: 120px; }
     .nb-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .nb-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
-    .nb-code pre {
-      margin: var(--space-2) 0 0;
-      padding: var(--space-3);
-      overflow-x: auto;
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
-      background: color-mix(in oklab, var(--surface-glass) 88%, transparent);
-      font-size: var(--text-sm);
-    }
   `,
 })
 export class ShowcaseNotificationBlocksScreen {

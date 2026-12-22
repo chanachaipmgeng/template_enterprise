@@ -42,7 +42,7 @@ import { dayHeading, groupByDay, type NotificationItem } from './notification-mo
       color: var(--muted);
       font-size: var(--text-xs);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: var(--tracking-label);
       text-transform: uppercase;
     }
     .nl-list { display: grid; gap: 2px; }

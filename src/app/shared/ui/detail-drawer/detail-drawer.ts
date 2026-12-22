@@ -26,7 +26,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
     >
       <header class="detail-drawer__head">
         <div class="detail-drawer__titles">
-          <h1 id="detail-drawer-title">{{ title() }}</h1>
+          <h1 id="detail-drawer-title">{{ resolvedTitle() }}</h1>
           @if (subtitle()) {
             <p>{{ subtitle() }}</p>
           }
@@ -64,7 +64,9 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       padding: 0;
       border: 0;
       border-left: 1px solid var(--border-glass);
-      background: var(--surface);
+      background: var(--surface-glass-strong);
+      -webkit-backdrop-filter: var(--blur-glass);
+      backdrop-filter: var(--blur-glass);
       color: var(--ink);
       box-shadow: var(--shadow-floating);
       display: none;
@@ -73,7 +75,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
       transition-duration: calc(var(--ui-dur) * 1.33);
-      transition-timing-function: var(--ease-nordic, ease);
+      transition-timing-function: var(--ui-ease);
       transition-behavior: allow-discrete;
     }
     .detail-drawer[open] {
@@ -102,7 +104,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       }
     }
     .detail-drawer::backdrop {
-      background: color-mix(in srgb, #020617 0%, transparent);
+      background: color-mix(in srgb, var(--scrim) 0%, transparent);
       backdrop-filter: blur(2px);
       overflow: hidden;
       overscroll-behavior: contain;
@@ -112,9 +114,9 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       transition-behavior: allow-discrete;
     }
     .detail-drawer[open]::backdrop {
-      background: color-mix(in srgb, #020617 60%, transparent);
+      background: color-mix(in srgb, var(--scrim) 60%, transparent);
       @starting-style {
-        background: color-mix(in srgb, #020617 0%, transparent);
+        background: color-mix(in srgb, var(--scrim) 0%, transparent);
       }
     }
     .detail-drawer__head,
@@ -159,12 +161,16 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
 })
 export class DetailDrawerComponent {
   readonly open = input(false);
-  readonly title = input('รายละเอียด');
+  readonly title = input('');
   readonly subtitle = input('');
   readonly width = input('580px');
   readonly closed = output<void>();
 
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dlg');
+  protected readonly resolvedTitle = () => {
+    localeSignal();
+    return this.title() || t('detailTitle');
+  };
   protected readonly closeLabel = () => {
     localeSignal();
     return t('close');

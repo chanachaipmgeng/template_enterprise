@@ -48,7 +48,7 @@ let nextId = 0;
       color: var(--muted);
       font-size: var(--text-xs);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: var(--tracking-label);
       text-transform: uppercase;
     }
   `,

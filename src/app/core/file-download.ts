@@ -1,4 +1,5 @@
 import { Observable } from 'rxjs';
+import { t } from './i18n';
 import { ShellNotice } from './shell-notice';
 
 export interface CsvColumn {
@@ -21,10 +22,10 @@ export function downloadBlob(blob$: Observable<Blob>, fileName: string, notice?:
   blob$.subscribe({
     next: (blob) => {
       saveBlob(blob, fileName);
-      notice?.success('ดาวน์โหลดไฟล์แล้ว');
+      notice?.success(t('downloadDone'));
     },
     error: () => {
-      notice?.error('ดาวน์โหลดไฟล์ไม่สำเร็จ');
+      notice?.error(t('downloadFail'));
     },
   });
 }

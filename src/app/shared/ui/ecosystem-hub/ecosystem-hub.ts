@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { localeSignal, t } from '../../../core/i18n';
 import { MotionWrapperComponent } from '../../motion/motion-wrapper';
 
 export type EcosystemNodeTone = 'primary' | 'coral' | 'violet' | 'cyan' | 'emerald' | 'amber';
@@ -28,8 +29,8 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
     <section class="eco" [class.is-showcase]="mode() === 'showcase'">
       @if (mode() === 'showcase' && showHeader()) {
         <header>
-          <h2>{{ headline() }} <span>{{ accentWord() }}</span></h2>
-          <p class="fine">{{ subtitle() }}</p>
+          <h2>{{ text().headline }} <span>{{ text().accent }}</span></h2>
+          <p class="fine">{{ text().subtitle }}</p>
         </header>
       }
       <div class="eco__stage">
@@ -61,7 +62,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
           }
         </div>
         <div class="eco__core cosmic-border-beam">
-          <span>{{ centerLabel() }}</span>
+          <span>{{ text().center }}</span>
           <strong>{{ centerBrand() }}</strong>
         </div>
         <div class="eco__nodes eco__nodes--right">
@@ -78,7 +79,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
   `,
   styles: `
     .eco { position: relative; }
-    h2 { margin: 0 0 var(--space-1-5); font-size: 22px; }
+    h2 { margin: 0 0 var(--space-1-5); font-size: var(--text-xl); }
     h2 span { color: var(--violet); }
     .eco__stage { position: relative; min-height: 240px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); }
     svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -106,7 +107,7 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
       background: radial-gradient(
         circle at 30% 20%,
         color-mix(in srgb, var(--primary-bright) 35%, transparent),
-        color-mix(in srgb, var(--surface) 92%, #000)
+        color-mix(in srgb, var(--surface) 92%, var(--scrim))
       );
       border: 1px solid var(--border-glow);
       box-shadow: 0 0 28px color-mix(in srgb, var(--ai-accent) 28%, transparent);
@@ -124,14 +125,24 @@ export const DEFAULT_ECOSYSTEM_NODES: readonly EcosystemHubNode[] = [
 })
 export class EcosystemHubComponent {
   readonly mode = input<'showcase' | 'live'>('showcase');
-  readonly headline = input('พื้นที่ทำงานที่ต่อกันได้');
-  readonly accentWord = input('เริ่มจากโครงเดียวกัน');
-  readonly subtitle = input('กล่องงาน เอกสาร ทีม และรายงานไหลเข้าศูนย์กลางเดียวกัน');
-  readonly centerLabel = input('ศูนย์กลาง');
+  readonly headline = input('');
+  readonly accentWord = input('');
+  readonly subtitle = input('');
+  readonly centerLabel = input('');
   readonly centerBrand = input('Enterprise');
   readonly showHeader = input(true);
   readonly nodes = input<readonly EcosystemHubNode[]>(DEFAULT_ECOSYSTEM_NODES);
   readonly nodeSelect = output<string>();
+
+  protected readonly text = computed(() => {
+    localeSignal();
+    return {
+      headline: this.headline() || t('ecoHeadline'),
+      accent: this.accentWord() || t('ecoAccent'),
+      subtitle: this.subtitle() || t('ecoSubtitle'),
+      center: this.centerLabel() || t('ecoCenter'),
+    };
+  });
 
   protected readonly leftNodes = computed(() => this.nodes().filter((n) => n.side === 'left'));
   protected readonly rightNodes = computed(() => this.nodes().filter((n) => n.side === 'right'));

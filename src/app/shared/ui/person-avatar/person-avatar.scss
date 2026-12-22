@@ -7,7 +7,7 @@
 .person-av-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -19,7 +19,7 @@
   flex: none;
   border-radius: var(--radius-pill);
   overflow: hidden;
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 700;
   letter-spacing: -0.02em;
   border: 1.5px solid color-mix(in srgb, var(--primary-bright) 28%, transparent);
@@ -34,7 +34,7 @@
     object-fit: cover;
     display: block;
     opacity: 0;
-    transition: opacity 120ms ease;
+    transition: opacity var(--ui-dur) var(--ui-ease);
   }
 
   .person-av__img.is-loaded {
@@ -82,7 +82,7 @@
 
 .person-av__initials {
   line-height: 1;
-  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--scrim) 35%, transparent);
 }
 
 .person-av__copy {
@@ -100,8 +100,8 @@
 }
 
 .person-av__sub {
-  font-size: 11.5px;
-  color: var(--muted, #94a3b8);
+  font-size: var(--text-xs);
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -73,7 +73,7 @@ const TONES: Record<LeaveStatus, BadgeTone> = { approved: 'success', pending: 'w
     :host { display: block; min-width: 0; }
     .lt { display: grid; gap: var(--space-4); min-width: 0; }
     .lt-group { display: grid; gap: var(--space-2); }
-    .lt-month { margin: 0; color: var(--muted); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.02em; }
+    .lt-month { margin: 0; color: var(--muted); font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-label); }
     .lt-list { position: relative; display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
     .lt-list::before {
       content: '';

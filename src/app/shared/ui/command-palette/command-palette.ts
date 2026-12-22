@@ -67,14 +67,16 @@ export interface CommandItem {
       padding: var(--space-4);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-panel, 24px);
-      background: var(--surface);
+      background: var(--surface-glass-strong);
+      -webkit-backdrop-filter: var(--blur-glass);
+      backdrop-filter: var(--blur-glass);
       color: var(--ink);
       box-shadow: var(--shadow-floating);
       overscroll-behavior: contain;
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
       transition-duration: calc(var(--ui-dur) * 1.2);
-      transition-timing-function: var(--ease-nordic, ease);
+      transition-timing-function: var(--ui-ease);
       transition-behavior: allow-discrete;
     }
     .palette[open] {
@@ -100,7 +102,7 @@ export interface CommandItem {
       }
     }
     .palette::backdrop {
-      background: color-mix(in srgb, #020617 0%, transparent);
+      background: color-mix(in srgb, var(--scrim) 0%, transparent);
       overflow: hidden;
       overscroll-behavior: contain;
       transition-property: background-color, display, overlay;
@@ -109,9 +111,9 @@ export interface CommandItem {
       transition-behavior: allow-discrete;
     }
     .palette[open]::backdrop {
-      background: color-mix(in srgb, #020617 55%, transparent);
+      background: color-mix(in srgb, var(--scrim) 55%, transparent);
       @starting-style {
-        background: color-mix(in srgb, #020617 0%, transparent);
+        background: color-mix(in srgb, var(--scrim) 0%, transparent);
       }
     }
     h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); }

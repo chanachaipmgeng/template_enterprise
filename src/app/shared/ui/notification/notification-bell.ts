@@ -51,7 +51,7 @@ import { NotificationGlyphComponent } from './notification-glyph';
       border-radius: var(--radius-pill);
       background: var(--bad);
       color: var(--on-primary);
-      font-size: 10px;
+      font-size: var(--text-xs);
       font-weight: 700;
       line-height: 16px;
       text-align: center;

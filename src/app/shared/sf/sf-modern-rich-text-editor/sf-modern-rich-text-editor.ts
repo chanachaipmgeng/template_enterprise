@@ -59,8 +59,8 @@ export interface SfModernRichTextEditorOptions {
       gap: var(--space-2);
       padding: var(--space-3-5);
       border-radius: var(--radius-sm);
-      border: 1px dashed var(--border-glass, #d7dbe7);
-      background: var(--surface, transparent);
+      border: 1px dashed var(--border-glass);
+      background: var(--surface-glass);
     }
     .sf-modern-gap__chip {
       align-self: flex-start;
@@ -68,8 +68,8 @@ export interface SfModernRichTextEditorOptions {
       padding: var(--space-0-5) var(--space-2);
       font-size: var(--text-xs);
       font-weight: 700;
-      color: #1a1400;
-      background: #ffe14a;
+      color: var(--scrim);
+      background: var(--amber);
     }
     .sf-modern-gap__title {
       margin: 0;
@@ -78,7 +78,7 @@ export interface SfModernRichTextEditorOptions {
     .sf-modern-gap__gap {
       margin: 0;
       font-size: var(--text-sm);
-      color: var(--muted, #5c6578);
+      color: var(--muted);
     }
     dl {
       display: grid;
@@ -93,7 +93,7 @@ export interface SfModernRichTextEditorOptions {
     }
     dt {
       margin: 0;
-      color: var(--muted, #5c6578);
+      color: var(--muted);
     }
     dd {
       margin: 0;

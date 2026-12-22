@@ -70,6 +70,53 @@
   animation-delay: calc(min(var(--i, 0), 8) * var(--ui-step));
 }
 
+/* Opacity-only swap for content that changes in place (nested menu panel, route-free tab bodies). Reduced motion zeroes --ui-dur. */
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@utility ui-fade {
+  animation: ui-fade var(--ui-dur) var(--ui-ease) both;
+}
+
+/* Looping spinner for busy buttons and loaders. It keeps turning in reduced motion on purpose: a still spinner reads as frozen. */
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility ui-spin {
+  animation: ui-spin 0.8s linear infinite;
+}
+
+/* Text that only screen readers see (a label for an icon button, a "required" hint). */
+@utility ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The "วิธีใช้" snippet block under a showcase demo: a glass box around a <pre>. */
+@utility ui-code {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--surface-glass) 88%, transparent);
+  font-size: var(--text-sm);
+}
+
 /* Surfaces */
 @utility ui-glass-card {
   transition-property: background-color, border-color, color, box-shadow, opacity, transform;
@@ -325,9 +372,11 @@
   padding: var(--space-1);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-card);
-  background: var(--surface);
+  background: var(--surface-glass-strong);
   color: var(--ink);
   box-shadow: var(--shadow-floating);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
   overscroll-behavior: contain;
   animation: ui-pop var(--ui-dur) var(--ui-ease) both;
 }

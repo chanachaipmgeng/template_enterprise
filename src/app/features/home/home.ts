@@ -149,7 +149,7 @@ import { HomeStore } from './data';
       box-shadow: var(--shadow-card);
     }
     .home-next__eyebrow { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
-    .home-next h3 { margin: 0; font-size: var(--text-lg, 18px); line-height: var(--leading-tight); }
+    .home-next h3 { margin: 0; font-size: var(--text-lg); line-height: var(--leading-tight); }
     .home-next p { margin: 0; }
     .home-next__metric { display: flex; align-items: baseline; gap: var(--space-2); margin-top: auto; }
     .home-next__metric strong { font-size: var(--text-2xl); line-height: 1.1; }

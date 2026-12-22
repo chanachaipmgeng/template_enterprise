@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, retry, throwError, timer } from 'rxjs';
+import { t } from './i18n';
 import { SKIP_GLOBAL_ERROR_TOAST } from './http-context';
 import { PreferencesService } from './preferences';
 import { safeReturnUrl } from './return-url';
@@ -54,9 +55,9 @@ function shouldRetryGet(method: string, error: unknown): boolean {
 }
 
 function httpErrorText(error: HttpErrorResponse): string {
-  if (error.status === 0) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้';
-  if (error.status === 403) return 'ไม่มีสิทธิ์ทำรายการนี้';
-  if (error.status === 404) return 'ไม่พบข้อมูลที่ขอ';
-  if (error.status >= 500) return 'เซิร์ฟเวอร์ขัดข้อง ลองใหม่ภายหลัง';
-  return 'คำขอล้มเหลว';
+  if (error.status === 0) return t('httpNetwork');
+  if (error.status === 403) return t('httpForbidden');
+  if (error.status === 404) return t('httpNotFound');
+  if (error.status >= 500) return t('httpServer');
+  return t('httpFailed');
 }

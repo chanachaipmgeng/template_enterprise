@@ -164,7 +164,7 @@ const LEAVES: CalendarLeave[] = [
           </p>
           <details class="cal-code">
             <summary>วิธีใช้</summary>
-            <pre><code>{{ c.snippet }}</code></pre>
+            <pre class="ui-code"><code>{{ c.snippet }}</code></pre>
           </details>
         </section>
       }
@@ -180,15 +180,6 @@ const LEAVES: CalendarLeave[] = [
     .cal-hold { min-height: 420px; }
     .cal-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .cal-code summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
-    .cal-code pre {
-      margin: var(--space-2) 0 0;
-      padding: var(--space-3);
-      overflow-x: auto;
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
-      background: color-mix(in oklab, var(--surface-glass) 88%, transparent);
-      font-size: var(--text-sm);
-    }
   `,
 })
 export class ShowcaseCalendarBlocksScreen {

@@ -82,9 +82,9 @@ export interface FilterChipOption {
     .chip-pill-indicator.is-visible { opacity: 1; }
     .chip-pill-indicator.is-animated {
       transition:
-        transform calc(var(--ui-dur) * 1.8) var(--ease-nordic),
-        width calc(var(--ui-dur) * 1.8) var(--ease-nordic),
-        height calc(var(--ui-dur) * 1.2) var(--ease-nordic),
+        transform calc(var(--ui-dur) * 1.8) var(--ui-ease),
+        width calc(var(--ui-dur) * 1.8) var(--ui-ease),
+        height calc(var(--ui-dur) * 1.2) var(--ui-ease),
         opacity var(--ui-dur) ease;
     }
     .chip-pill-btn {
@@ -103,8 +103,8 @@ export interface FilterChipOption {
       font-weight: 600;
       cursor: pointer;
       transition:
-        color calc(var(--ui-dur) * 1.2) var(--ease-nordic),
-        transform var(--ui-dur) var(--ease-nordic);
+        color calc(var(--ui-dur) * 1.2) var(--ui-ease),
+        transform var(--ui-dur) var(--ui-ease);
     }
     .chip-pill-btn:hover:not(.is-active) { color: var(--ink); }
     .chip-pill-btn:active { transform: scale(0.97); transition-duration: var(--ui-dur-press); }

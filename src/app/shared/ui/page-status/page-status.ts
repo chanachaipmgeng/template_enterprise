@@ -11,7 +11,7 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
   template: `
     @if (loading()) {
       <div class="status" aria-busy="true" aria-live="polite" animate.leave="page-status__leave">
-        <span class="visually-hidden">{{ copy().loading }}</span>
+        <span class="ui-visually-hidden">{{ copy().loading }}</span>
         <app-loading-skeleton [variant]="skeleton()" [count]="skeletonCount()" />
       </div>
     } @else if (error()) {
@@ -19,7 +19,7 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
     } @else if (empty()) {
       <app-empty-state [title]="emptyTitle() || copy().emptyTitle" [description]="emptyDescription()" [actionLabel]="emptyAction()" (action)="emptyActionClick.emit()" />
     } @else {
-      <div class="page-status__fade"><ng-content /></div>
+      <div class="page-status__fade ui-fade"><ng-content /></div>
     }
   `,
   styles: `
@@ -30,27 +30,13 @@ import { LoadingSkeletonComponent, LoadingSkeletonVariant } from '../loading-ske
       position: absolute;
       inset: 0 0 auto 0;
       pointer-events: none;
-      animation: pageStatusOut var(--dur-fast, 180ms) var(--ease-nordic, ease) both;
+      animation: pageStatusOut var(--ui-dur) var(--ui-ease) both;
     }
-    .page-status__fade { min-width: 0; animation: pageStatusIn var(--dur-base, 260ms) var(--ease-nordic, ease) backwards; }
+    .page-status__fade { min-width: 0; }
     @keyframes pageStatusOut { to { opacity: 0; } }
-    @keyframes pageStatusIn { from { opacity: 0; } to { opacity: 1; } }
-    :host-context(html[data-motion='reduce']) .page-status__leave,
-    :host-context(html[data-motion='reduce']) .page-status__fade { animation: none; }
+    :host-context(html[data-motion='reduce']) .page-status__leave { animation: none; }
     @media (prefers-reduced-motion: reduce) {
-      :host-context(html:not([data-motion='full'])) .page-status__leave,
-      :host-context(html:not([data-motion='full'])) .page-status__fade { animation: none; }
-    }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      :host-context(html:not([data-motion='full'])) .page-status__leave { animation: none; }
     }
   `,
 })

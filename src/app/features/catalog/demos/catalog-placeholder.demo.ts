@@ -22,8 +22,8 @@ import { CatalogDemoContext } from '../catalog-demo.context';
   `,
   styles: `
     .ph { display: flex; flex-direction: column; gap: var(--space-1-5); max-width: 62ch; }
-    .ph-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
-    h2 { margin: 0; font-size: 18px; }
+    .ph-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--amber); }
+    h2 { margin: 0; font-size: var(--text-lg); }
     p { margin: 0; color: var(--muted); }
   `,
 })

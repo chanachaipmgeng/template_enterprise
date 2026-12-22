@@ -263,7 +263,7 @@ const ASSISTANT_NAMES = [
     .oc-canvas .e-diagram [id$='_backgroundLayerSvg'],
     .oc-canvas .e-diagram [id$='_backgroundImageLayer'],
     .oc-canvas .e-diagram [id$='_gridline_svg'] { background: transparent !important; }
-    .oc-canvas app-sf-diagram { animation: ocCanvasIn 650ms var(--ease-sylva) both; }
+    .oc-canvas app-sf-diagram { animation: ocCanvasIn calc(var(--ui-dur) * 3.5) var(--ui-ease) both; }
     @keyframes ocCanvasIn {
       from { opacity: 0; transform: scale(0.97); }
       to { opacity: 1; transform: none; }
@@ -283,7 +283,7 @@ const ASSISTANT_NAMES = [
       border: 1px solid var(--line);
       background: color-mix(in srgb, var(--surface) 82%, transparent);
       backdrop-filter: blur(14px);
-      box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--scrim) 55%, transparent);
     }
     .oc-zoom .oc-zoom__slider { display: block; flex: none; width: 120px; height: 28px; }
     .oc-zoom .oc-zoom__slider .e-slider-container { height: 28px; min-height: 0; margin: 0; padding: 0; }
@@ -320,7 +320,7 @@ const ASSISTANT_NAMES = [
 
     .oc-panel { display: grid; gap: var(--space-3-5); min-width: 0; }
     .oc-group { display: grid; gap: var(--space-2); }
-    .oc-group h4 { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.02em; opacity: 0.7; }
+    .oc-group h4 { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-label); opacity: 0.7; }
     .oc-group--row { grid-auto-flow: column; justify-content: space-between; align-items: center; font-size: var(--text-sm); }
 
     .oc-pick {
@@ -391,7 +391,7 @@ const ASSISTANT_NAMES = [
       font-size: var(--text-sm);
       cursor: pointer;
       opacity: 0.75;
-      transition: opacity 200ms ease;
+      transition: opacity var(--ui-dur) var(--ui-ease);
     }
     .oc-seg__btn:hover { opacity: 1; }
     .oc-seg__btn.is-active { opacity: 1; font-weight: 700; }
@@ -426,8 +426,8 @@ const ASSISTANT_NAMES = [
       background: color-mix(in srgb, var(--surface) 92%, var(--ink) 5%);
       color: var(--ink);
       font-family: inherit;
-      box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
-      transition: opacity 280ms var(--ease-sylva), filter 280ms var(--ease-sylva), box-shadow 280ms var(--ease-sylva), border-color 280ms var(--ease-sylva);
+      box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--scrim) 55%, transparent);
+      transition: opacity var(--ui-dur) var(--ui-ease), filter var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease);
     }
     .oc-card::before {
       content: '';

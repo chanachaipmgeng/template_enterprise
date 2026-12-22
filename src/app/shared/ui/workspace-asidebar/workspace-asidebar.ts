@@ -12,6 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { localeSignal, t } from '../../../core/i18n';
 import { TabScrollerDirective } from '../../motion/tab-scroller.directive';
 import { SfBadgeComponent } from '../../sf/sf-badge/sf-badge';
 import { SfButtonComponent } from '../../sf/sf-button/sf-button';
@@ -49,7 +50,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       [style.--ws-pane-h]="paneHeight() ? paneHeight() + 'px' : null"
     >
       @if (resolvedMode() === 'left-nav') {
-        <aside class="ws-subnav" [attr.aria-label]="asideTitle() || 'หมวดย่อย'">
+        <aside class="ws-subnav" [attr.aria-label]="asideTitle() || tx().subnav">
           @if (asideTitle()) {
             <div class="ws-subnav__head">
               <span class="ws-subnav__title">{{ asideTitle() }}</span>
@@ -96,20 +97,20 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
 
       @if (resolvedMode() === 'right') {
         @if (collapsible() && asideCollapsed()) {
-          <button type="button" class="ws-aside__expand-tab" (click)="toggleAside()" [attr.aria-label]="'เปิดแผงด้านข้าง ' + (asideTitle() || '')">
+          <button type="button" class="ws-aside__expand-tab" (click)="toggleAside()" [attr.aria-label]="tx().openPanel + ' ' + (asideTitle() || '')">
             <span class="e-icons e-chevron-left" aria-hidden="true"></span>
-            <span>{{ asideTitle() || 'แผงข้าง' }}</span>
+            <span>{{ asideTitle() || tx().short }}</span>
           </button>
         }
-        <aside class="ws-aside__panel" [class.is-collapsed]="asideCollapsed()" [class.is-mobile-expanded]="mobileExpanded()" [attr.aria-label]="asideTitle() || 'แผงข้อมูลเสริม'">
+        <aside class="ws-aside__panel" [class.is-collapsed]="asideCollapsed()" [class.is-mobile-expanded]="mobileExpanded()" [attr.aria-label]="asideTitle() || tx().label">
           <button type="button" class="ws-aside__mobile-bar" [attr.aria-expanded]="mobileExpanded()" (click)="mobileExpanded.update((open) => !open)">
             <span class="ws-aside__mobile-titles">
-              <strong>{{ asideTitle() || 'ข้อมูลเสริม' }}</strong>
+              <strong>{{ asideTitle() || tx().extra }}</strong>
               @if (asideSubtitle()) {
                 <span>{{ asideSubtitle() }}</span>
               }
             </span>
-            <span class="ws-aside__mobile-pill">{{ mobileExpanded() ? 'ซ่อน' : 'ดูเพิ่ม' }}</span>
+            <span class="ws-aside__mobile-pill">{{ mobileExpanded() ? tx().hide : tx().more }}</span>
           </button>
           @if (asideTitle() || collapsible()) {
             <header class="ws-aside__panel-head">
@@ -124,13 +125,13 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
               <div class="ws-aside__panel-actions">
                 <ng-content select="[asideActions]" />
                 @if (collapsible()) {
-                  <app-sf-tooltip content="พับแผง" position="BottomCenter">
+                  <app-sf-tooltip [content]="tx().collapse" position="BottomCenter">
                     <app-sf-button
                       variant="flat"
                       cssClass="e-round e-small e-icon-btn"
                       iconCss="e-icons e-chevron-right"
-                      aria-label="พับแผงด้านข้าง"
-                      title="พับแผงด้านข้าง"
+                      [attr.aria-label]="tx().collapseLong"
+                      [title]="tx().collapseLong"
                       [stateMotion]="true"
                       (clicked)="toggleAside()"
                     />
@@ -345,6 +346,21 @@ export class WorkspaceAsidebarComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly mode = input<WorkspaceAsideMode>('split');
+  protected readonly tx = computed(() => {
+    localeSignal();
+    return {
+      subnav: t('asideSubnav'),
+      openPanel: t('asideOpenPanel'),
+      short: t('asideShort'),
+      label: t('asideLabel'),
+      extra: t('asideExtra'),
+      hide: t('asideHide'),
+      more: t('asideMore'),
+      collapse: t('asideCollapse'),
+      collapseLong: t('asideCollapseLong'),
+    };
+  });
+
   readonly asideTitle = input('');
   readonly asideSubtitle = input('');
   readonly asideWidth = input<number | string>(280);

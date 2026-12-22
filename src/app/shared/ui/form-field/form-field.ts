@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { localeSignal, t } from '../../../core/i18n';
 
 let nextFieldId = 1;
 
@@ -12,7 +13,7 @@ let nextFieldId = 1;
           {{ label() }}
           @if (required()) {
             <span class="field__req" aria-hidden="true">*</span>
-            <span class="visually-hidden">จำเป็น</span>
+            <span class="ui-visually-hidden">{{ requiredLabel() }}</span>
           }
         </label>
       }
@@ -33,25 +34,18 @@ let nextFieldId = 1;
   styles: `
     .field { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
     .field__label { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
-    .field__req { color: var(--bad, var(--bad)); margin-left: var(--space-0-5); }
-    .field__error { font-size: var(--text-sm); color: var(--bad, var(--bad)); }
+    .field__req { color: var(--bad); margin-left: var(--space-0-5); }
+    .field__error { font-size: var(--text-sm); color: var(--bad); }
     .field__control {
-      border-radius: var(--radius-sm, 10px);
+      border-radius: var(--radius-sm);
       transition: outline-color var(--ui-dur) var(--ui-ease);
       outline: 2px solid transparent;
       outline-offset: 2px;
     }
     .field.is-invalid .field__control {
-      outline: 2px solid color-mix(in srgb, var(--bad, var(--bad)) 55%, transparent);
+      outline: 2px solid color-mix(in srgb, var(--bad) 55%, transparent);
       outline-offset: 2px;
-      border-radius: var(--radius-sm, 10px);
-    }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
+      border-radius: var(--radius-sm);
     }
   `,
 })
@@ -61,6 +55,8 @@ export class FormFieldComponent {
   readonly error = input('');
   readonly required = input(false);
   readonly controlId = input('');
+
+  protected readonly requiredLabel = computed(() => (localeSignal(), t('fieldRequired')));
 
   private readonly autoId = `field-${nextFieldId++}`;
 

@@ -61,10 +61,6 @@ export interface SfButtonOptions extends Partial<ButtonModel> {
       box-sizing: border-box;
       display: inline-block;
       font-size: 0;
-      animation: sf-btn-spin 0.7s linear infinite;
-    }
-    @keyframes sf-btn-spin {
-      to { transform: rotate(360deg); }
     }
   `,
 })
@@ -96,7 +92,7 @@ export class SfButtonComponent {
     () => (this.options().disabled ?? this.disabled()) || this.resolvedLoading(),
   );
   protected readonly resolvedIconCss = computed(() =>
-    this.resolvedLoading() ? 'sf-btn-spin' : (this.options().iconCss ?? this.iconCss()),
+    this.resolvedLoading() ? 'sf-btn-spin ui-spin' : (this.options().iconCss ?? this.iconCss()),
   );
   protected readonly resolvedIconPosition = computed(
     () => (this.options().iconPosition as SfButtonIconPosition | undefined) ?? this.iconPosition(),

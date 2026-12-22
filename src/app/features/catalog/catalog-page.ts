@@ -91,7 +91,7 @@ import {
     .cat-group summary {
       display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
       cursor: pointer; font-size: var(--text-xs, 11px); font-weight: 700;
-      letter-spacing: var(--tracking-label, 0.04em);
+      letter-spacing: var(--tracking-label);
       text-transform: uppercase; color: var(--muted); list-style: none;
     }
     .cat-group summary::-webkit-details-marker { display: none; }
@@ -101,8 +101,8 @@ import {
       display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: var(--space-2) var(--space-2);
       border-radius: var(--radius-sm, 10px); color: var(--ink); text-decoration: none;
       transition:
-        background-color var(--dur-fast, 180ms) var(--ease-crisp, ease),
-        color var(--dur-fast, 180ms) var(--ease-crisp, ease);
+        background-color var(--ui-dur) var(--ui-ease),
+        color var(--ui-dur) var(--ui-ease);
     }
     .cat-item:hover { background: var(--surface-glass-hover); }
     .cat-item.is-active {

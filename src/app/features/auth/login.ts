@@ -74,7 +74,7 @@ import { environment } from '../../../environments/environment';
                     [style.--i]="i + 2"
                   >
                     <input
-                      class="visually-hidden"
+                      class="ui-visually-hidden"
                       type="radio"
                       name="role"
                       [value]="account.role"
@@ -209,7 +209,7 @@ import { environment } from '../../../environments/environment';
       color: var(--primary-bright);
       font-size: var(--text-xs);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: var(--tracking-label);
       text-transform: uppercase;
     }
     .login-heading { display: grid; gap: var(--space-1); }
@@ -254,7 +254,7 @@ import { environment } from '../../../environments/environment';
       place-items: center;
       border-radius: var(--radius-sm);
       background: color-mix(in oklab, var(--primary) 16%, transparent);
-      color: var(--primary-bright, var(--primary));
+      color: var(--primary-bright);
       font-weight: 700;
     }
     .role-option__copy { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
@@ -269,7 +269,7 @@ import { environment } from '../../../environments/environment';
       border-radius: var(--radius-pill);
       background: var(--primary);
       color: var(--on-primary);
-      font-size: 11px;
+      font-size: var(--text-xs);
     }
 
     .login-submit app-sf-button { display: block; }
@@ -280,13 +280,6 @@ import { environment } from '../../../environments/environment';
       font-weight: 700;
     }
     .login-note { margin: 0; text-align: center; }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
     @media (pointer: coarse) {
       .role-option { min-height: 52px; }
     }

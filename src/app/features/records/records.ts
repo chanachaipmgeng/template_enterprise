@@ -272,11 +272,11 @@ export class RecordsPage implements OnInit {
     localeSignal();
     return [
       { id: 'ทั้งหมด', label: t('recordsStatusAll'), count: counts['ทั้งหมด'] ?? this.store.total() },
-      { id: 'ร่าง', label: 'ร่าง', count: counts['ร่าง'] ?? 0 },
-      { id: 'กำลังทำ', label: 'กำลังทำ', count: counts['กำลังทำ'] ?? 0 },
-      { id: 'รอตรวจ', label: 'รอตรวจ', count: counts['รอตรวจ'] ?? 0 },
-      { id: 'เสร็จ', label: 'เสร็จ', count: counts['เสร็จ'] ?? 0 },
-      { id: 'ระงับ', label: 'ระงับ', count: counts['ระงับ'] ?? 0 },
+      { id: 'ร่าง', label: t('recordsStatusDraft'), count: counts['ร่าง'] ?? 0 },
+      { id: 'กำลังทำ', label: t('recordsStatusDoing'), count: counts['กำลังทำ'] ?? 0 },
+      { id: 'รอตรวจ', label: t('recordsStatusReview'), count: counts['รอตรวจ'] ?? 0 },
+      { id: 'เสร็จ', label: t('recordsStatusDone'), count: counts['เสร็จ'] ?? 0 },
+      { id: 'ระงับ', label: t('recordsStatusHold'), count: counts['ระงับ'] ?? 0 },
     ];
   });
 
@@ -326,13 +326,13 @@ export class RecordsPage implements OnInit {
     this.store.add({
       code: `ES-${1100 + (this.store.statusCounts()['ทั้งหมด'] ?? this.store.total())}`,
       title,
-      owner: this.session.user()?.name ?? 'ผู้ใช้เดโม',
+      owner: this.session.user()?.name ?? t('recordsNewOwner'),
       status: 'ร่าง',
       progress: 0,
       active: true,
       updatedOn: new Date().toISOString(),
-      description: 'รายการใหม่ที่สร้างจากเทมเพลต',
-      history: [{ at: new Date().toISOString(), text: 'สร้างรายการ' }],
+      description: t('recordsNewDescription'),
+      history: [{ at: new Date().toISOString(), text: t('recordsNewHistory') }],
     });
     this.createOpen.set(false);
     this.notice.success(t('recordsSaved'));
@@ -361,12 +361,12 @@ export class RecordsPage implements OnInit {
         exportCsv(
           rows,
           [
-            { field: 'code', headerText: 'รหัส' },
-            { field: 'title', headerText: 'ชื่อรายการ' },
-            { field: 'owner', headerText: 'ผู้รับผิดชอบ' },
-            { field: 'status', headerText: 'สถานะ' },
-            { field: 'progress', headerText: 'ความคืบหน้า' },
-            { field: 'updatedOn', headerText: 'อัปเดต' },
+            { field: 'code', headerText: t('recordsColCode') },
+            { field: 'title', headerText: t('recordsColTitle') },
+            { field: 'owner', headerText: t('recordsOwner') },
+            { field: 'status', headerText: t('recordsColStatus') },
+            { field: 'progress', headerText: t('recordsColProgress') },
+            { field: 'updatedOn', headerText: t('recordsColUpdated') },
           ],
           'records',
         );

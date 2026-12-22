@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { localeSignal, t } from '../../../core/i18n';
 import { CountUpDirective } from '../../motion/count-up';
 import { MotionInput, MotionWrapperComponent } from '../../motion/motion-wrapper';
 import { BreadcrumbComponent, BreadcrumbItem } from '../breadcrumb/breadcrumb';
@@ -18,7 +19,7 @@ export interface HeroBandMetric {
   imports: [CountUpDirective, MotionWrapperComponent, BreadcrumbComponent],
   template: `
     <app-motion-wrapper [config]="motion()" variant="slide-in" [refreshKey]="refreshSignature()">
-    <section class="hero-band" [attr.aria-label]="ariaLabel()">
+    <section class="hero-band" [attr.aria-label]="resolvedLabel()">
       <div class="hero-band__copy">
         @if (crumbs().length) {
           <app-breadcrumb class="hero-band__crumb" [items]="crumbs()" />
@@ -80,7 +81,7 @@ export interface HeroBandMetric {
       box-shadow:
         0 18px 38px -18px color-mix(in srgb, var(--brand-3) 60%, transparent),
         inset 0 1px 0 color-mix(in srgb, var(--on-primary) 30%, transparent);
-      transition: background calc(var(--ui-dur) * 1.8) var(--ease-crisp, ease);
+      transition: background calc(var(--ui-dur) * 1.8) var(--ui-ease);
     }
     .hero-band__crumb { margin: 0 0 var(--space-1); opacity: 0.82; font-size: var(--text-sm, 12px); display: block; }
     .hero-band__title-row { display: flex; align-items: center; gap: var(--space-2); }
@@ -97,7 +98,7 @@ export interface HeroBandMetric {
       font-size: var(--text-sm, 12px);
       padding: var(--space-0-5) var(--space-2);
       border-radius: var(--radius-pill);
-      background: color-mix(in srgb, #fff 16%, transparent);
+      background: color-mix(in srgb, var(--on-primary) 16%, transparent);
     }
     .fine { color: color-mix(in srgb, var(--on-primary) 82%, transparent); }
     .hero-band__metrics { display: flex; gap: var(--space-4); }
@@ -133,8 +134,10 @@ export class HeroBandComponent {
   readonly crumb = input('');
   readonly crumbs = input<readonly BreadcrumbItem[]>([]);
   readonly metrics = input<readonly HeroBandMetric[]>([]);
-  readonly ariaLabel = input('หัวหน้าและดัชนี');
+  readonly ariaLabel = input('');
   readonly motion = input<MotionInput>('slide-in');
+
+  protected readonly resolvedLabel = computed(() => this.ariaLabel() || (localeSignal(), t('heroBandLabel')));
 
   protected readonly refreshSignature = computed(
     () => `${this.title()}:${this.badge()}:${this.metrics().map((metric) => metric.value).join('|')}`,

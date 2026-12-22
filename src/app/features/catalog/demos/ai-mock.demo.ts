@@ -44,7 +44,7 @@ const SUGGEST_SETTINGS: SfAiChatSettings = {
   `,
   styles: `
     .ai-mock { display: flex; flex-direction: column; gap: var(--space-2); max-width: 640px; }
-    .ai-mock__kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); }
+    .ai-mock__kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--amber); }
     h2, p { margin: 0; }
     p { color: var(--muted); }
     label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }

@@ -185,7 +185,7 @@ const ACTIVITY: Record<string, SfTimelineItem[]> = {
     }
     .person-pick span { font-size: var(--text-sm); text-align: center; }
     .person-pick.is-on {
-      border-color: var(--border-glass, #d7dbe7);
+      border-color: var(--border-glass);
       background: var(--paper, transparent);
     }
     .people-stack { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
@@ -202,7 +202,7 @@ const ACTIVITY: Record<string, SfTimelineItem[]> = {
       align-items: center;
       min-height: 32px;
       padding: 0 var(--space-3);
-      border: 1px solid var(--border-glass, #d7dbe7);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-xs);
     }
     p { margin: var(--space-2) 0 0; }

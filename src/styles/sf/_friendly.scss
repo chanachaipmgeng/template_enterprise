@@ -15,7 +15,7 @@ body.e-light-mode {
 
 .e-control,
 .e-css {
-  font-family: var(--e-font-family);
+  font-family: var(--font-sans);
   letter-spacing: 0.01em;
 }
 
@@ -25,7 +25,7 @@ body.e-light-mode {
 }
 
 .e-btn:not(.e-small):not(.e-icon-btn):not(.e-round) {
-  padding: var(--space-2, 8px) 14px;
+  padding: var(--space-2, 8px) var(--space-3-5);
   border-radius: var(--radius-sm, 10px);
 }
 
@@ -97,22 +97,22 @@ body.e-light-mode {
 
 .e-btn.e-btn-teal:not(.e-outline):not(:disabled) {
   background: var(--teal);
-  border-color: color-mix(in srgb, var(--teal) 80%, #000);
-  color: #fff;
+  border-color: color-mix(in srgb, var(--teal) 80%, var(--scrim));
+  color: var(--on-primary);
 }
 
 .e-btn.e-btn-teal:not(.e-outline):not(:disabled):hover {
-  background: color-mix(in srgb, var(--teal) 85%, #000);
+  background: color-mix(in srgb, var(--teal) 85%, var(--scrim));
 }
 
 .e-btn.e-btn-violet:not(.e-outline):not(:disabled) {
   background: var(--violet);
-  border-color: color-mix(in srgb, var(--violet) 80%, #000);
-  color: #fff;
+  border-color: color-mix(in srgb, var(--violet) 80%, var(--scrim));
+  color: var(--on-primary);
 }
 
 .e-btn.e-btn-violet:not(.e-outline):not(:disabled):hover {
-  background: color-mix(in srgb, var(--violet) 85%, #000);
+  background: color-mix(in srgb, var(--violet) 85%, var(--scrim));
 }
 
 .e-btn.e-outline.e-btn-teal:not(:disabled) {
@@ -126,7 +126,7 @@ body.e-light-mode {
 }
 
 .e-chip-list .e-chip.e-active {
-  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
   border-color: color-mix(in srgb, var(--primary) 35%, transparent);
 }
 

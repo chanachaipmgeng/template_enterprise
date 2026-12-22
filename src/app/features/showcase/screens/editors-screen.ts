@@ -223,7 +223,7 @@ const BLOCKS: readonly BlockModel[] = [
       margin: 0;
       padding: var(--space-3);
       border-radius: var(--radius-md);
-      border: 1px dashed var(--border-glass, #d7dbe7);
+      border: 1px dashed var(--border-glass);
       background: var(--paper, transparent);
     }
     textarea {
@@ -234,7 +234,7 @@ const BLOCKS: readonly BlockModel[] = [
       font: inherit;
       padding: var(--space-2) var(--space-2-5);
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-glass, #d7dbe7);
+      border: 1px solid var(--border-glass);
       background: var(--paper, transparent);
       color: inherit;
     }

@@ -11,6 +11,40 @@
 }
 
 /*
+ * Popups that float over the page (dropdown lists, date pickers, context and dropdown menus, tooltips, dialogs)
+ * are glass like every other panel, so the aurora shows through. The bundled theme paints them opaque.
+ */
+.e-popup.e-popup-open,
+.e-dropdown-popup,
+.e-contextmenu-wrapper,
+.e-menu-popup,
+.e-tooltip-wrap,
+.e-dialog {
+  border: 1px solid var(--border-glass) !important;
+  background: var(--surface-glass-strong) !important;
+  color: var(--ink);
+  box-shadow: var(--shadow-floating) !important;
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+/* The inner layers of those popups must not paint over the glass. */
+.e-popup.e-popup-open :is(.e-content, .e-list-parent, .e-dropdownbase, .e-ul),
+.e-contextmenu-wrapper .e-contextmenu,
+.e-dialog :is(.e-dlg-header-content, .e-dlg-content, .e-footer-content) {
+  background: transparent !important;
+  color: var(--ink);
+}
+
+/* A toast keeps its tone color; it only gains the same edge, shadow and blur. */
+.e-toast {
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-floating);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+/*
  * Every card is the same glass panel, so an app-sf-card beside an app-section-card reads as one family.
  * KPI tiles (.kpi-stat) paint their own tinted glass in styles.scss.
  */

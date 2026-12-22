@@ -75,7 +75,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
           @for (item of modes(); track item.id) {
             <label class="choice" [class.is-active]="appearance.mode() === item.id">
               <input
-                class="visually-hidden"
+                class="ui-visually-hidden"
                 type="radio"
                 [name]="group() + '-mode'"
                 [value]="item.id"
@@ -95,7 +95,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
           @for (item of layouts(); track item.id) {
             <label class="choice" [class.is-active]="appearance.layout() === item.id">
               <input
-                class="visually-hidden"
+                class="ui-visually-hidden"
                 type="radio"
                 [name]="group() + '-layout'"
                 [value]="item.id"
@@ -173,20 +173,20 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
     </div>
   `,
   styles: `
-    .appearance-panel { display: grid; gap: 16px; }
-    .appearance-panel__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .appearance-panel { display: grid; gap: var(--space-4); }
+    .appearance-panel__head { display: flex; justify-content: space-between; gap: var(--space-3); align-items: flex-start; }
     h2, h3 { margin: 0; }
-    h2 { font-size: 18px; }
-    h3 { font-size: 13px; margin-bottom: 8px; }
-    .fine { margin: 4px 0 8px; }
+    h2 { font-size: var(--text-lg); }
+    h3 { font-size: var(--text-sm); margin-bottom: var(--space-2); }
+    .fine { margin: var(--space-1) 0 var(--space-2); }
     section { min-width: 0; }
-    .choice-row, .tone-row, .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-row, .tone-row, .swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .choice, .tone, .swatch {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-2);
       min-height: 40px;
-      padding: 8px 10px;
+      padding: var(--space-2) var(--space-2-5);
       border-radius: var(--radius-sm);
       border: 1px solid var(--line);
       background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -211,8 +211,8 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
     }
     /* Segmented rows: the liquid indicator carries the active surface, labels stay transparent on top of it. */
     .choice-row--liquid {
-      gap: 2px;
-      padding: 4px;
+      gap: var(--space-0-5);
+      padding: var(--space-1);
       border: 1px solid var(--line);
       border-radius: calc(var(--radius-sm) + 4px);
       background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -223,7 +223,7 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
       border-color: transparent;
       background: transparent;
       box-shadow: none;
-      transition: color calc(var(--ui-dur) * 1.4) var(--ease-sylva);
+      transition: color calc(var(--ui-dur) * 1.4) var(--ui-ease);
     }
     .choice-row--liquid .choice:hover { border-color: transparent; box-shadow: none; background: color-mix(in srgb, var(--primary) 8%, transparent); }
     .choice-row--liquid .choice.is-active { border-color: transparent; box-shadow: none; background: transparent; color: var(--primary-bright, var(--primary)); }
@@ -258,13 +258,6 @@ import { SfButtonComponent } from '../../sf/sf-button/sf-button';
     .tone[data-tone='cool'] { --swatch-a: #d7eef6; --swatch-b: #67a3b8; }
     .tone[data-tone='glass'] { --swatch-a: color-mix(in srgb, var(--surface) 40%, transparent); --swatch-b: var(--primary); }
     .tone[data-tone='solid'] { --swatch-a: var(--surface); --swatch-b: var(--line); }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
   `,
 })
 export class AppearancePanelComponent {

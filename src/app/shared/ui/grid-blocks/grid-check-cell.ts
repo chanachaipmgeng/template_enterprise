@@ -43,7 +43,7 @@ import { localeSignal, t } from '../../../core/i18n';
     }
     .gc:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
     .gc:disabled { cursor: default; opacity: 0.6; }
-    .gc-mark { font-size: 11px; }
+    .gc-mark { font-size: var(--text-xs); }
   `,
 })
 export class GridCheckCellComponent {

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { localeSignal, t } from '../../../core/i18n';
 
 export interface BreadcrumbItem {
   label: string;
@@ -11,7 +12,7 @@ export interface BreadcrumbItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink],
   template: `
-    <nav class="crumb" aria-label="เส้นทางหน้า">
+    <nav class="crumb" [attr.aria-label]="label()">
       <ol>
         @for (item of items(); track item.label; let last = $last) {
           <li>
@@ -46,5 +47,6 @@ export interface BreadcrumbItem {
   `,
 })
 export class BreadcrumbComponent {
+  protected readonly label = computed(() => (localeSignal(), t('headerCrumbs')));
   readonly items = input<readonly BreadcrumbItem[]>([]);
 }

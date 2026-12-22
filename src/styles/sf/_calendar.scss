@@ -61,11 +61,11 @@
   font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--tracking-label);
 }
 
 .e-calendar .e-content td.e-cell {
-  padding: 2px;
+  padding: var(--space-0-5);
 }
 
 .e-calendar .e-content td.e-cell span.e-day {

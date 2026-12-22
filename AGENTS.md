@@ -45,6 +45,8 @@
 - ตัวเลขตัวชี้วัดใช้ `appCountUp` (รับค่าที่จัดรูปแล้ว เช่น `92%` `฿1,279.00`) การ์ดหรือแถวที่ไล่เข้าทีละใบใช้ `ui-rise` กับ `[style.--i]` และบล็อกที่เล่นแอนิเมชันตอนแสดงครั้งแรกให้ห่อด้วย `@defer (on viewport)`
 - motion ของคอมโพเนนต์ใช้คลาส `ui-motion` `ui-lift` `ui-press` `ui-pop` และโทเคน `--ui-dur` `--ui-ease` `--ui-dur-press` แทนการเขียนค่า `transition:` เอง โหมดลดการเคลื่อนไหวตั้ง `--ui-dur` เป็น 0ms ให้เองจึงไม่ต้องเพิ่มรายการยกเว้น
 - แผงหรือบล็อกกระจกที่ไม่ใช่ Syncfusion ใช้คลาส `ui-panel` (ปรับ padding ด้วย `--panel-pad`) ป้ายเล็กอย่าง Preview ใช้ `ui-tag` ช่องกรอกแบบเนทีฟใช้ `class="e-input"` และปุ่ม `e-btn` แทนการเขียนสไตล์เอง ส่วน `e-card` ของ Syncfusion เป็นกระจกให้เองจาก `src/styles/sf/_components.scss`
+- ตัวช่วยเล็กใน `patterns.css`: `ui-fade` (เลือนเข้า) `ui-spin` (หมุนโหลด) `ui-visually-hidden` (ซ่อนจากสายตาแต่ให้โปรแกรมอ่านหน้าจออ่านได้) และ `ui-code` (กล่องโค้ดตัวอย่างในจอ showcase) ใช้แทนการเขียน `@keyframes` `.visually-hidden` หรือกล่อง `pre` เอง ฟิล์มมืดหลังลิ้นชักกับพาเลตใช้โทเคน `--scrim` ผ่าน `color-mix(in srgb, var(--scrim) 55%, transparent)` ห้ามเขียน `#000` `#fff` หรือ `rgba()` ตรงๆ
+- ป๊อปอัป Syncfusion (รายการเลือก ปฏิทินเลือกวัน เมนู ทูลทิป กล่องโต้ตอบ) เป็นกระจกให้เองจาก `src/styles/sf/_components.scss` โทสต์คงสีตามประเภทไว้และได้เฉพาะขอบ เงา และเบลอ ส่วนแผงที่ไม่ใช่ Syncfusion ใช้ `ui-panel`
 - อย่าย้าย auth ของ MyHR, ngx-translate, ธีม M3, หรือ `BaseCrudListComponent` เข้ามาทั้งก้อน
 - ยังไม่เปิด PWA จนกว่าจะมีโฮสต์จริง
 - Signal Forms ใช้ได้กับฟอร์มสั้นบน Angular 22 แต่ฟอร์มหลักยังเป็น signals + `app-form-field`

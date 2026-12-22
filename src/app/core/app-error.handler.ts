@@ -1,4 +1,5 @@
 import { ErrorHandler, Injectable, inject } from '@angular/core';
+import { t } from './i18n';
 import { PreferencesService } from './preferences';
 import { ShellNotice } from './shell-notice';
 
@@ -10,7 +11,7 @@ export class AppErrorHandler implements ErrorHandler {
   handleError(error: unknown): void {
     console.error(error);
     if (this.prefs.noticesEnabled()) {
-      this.notice.error('เกิดข้อผิดพลาดในแอป ลองรีเฟรชหน้านี้');
+      this.notice.error(t('errUnexpected'));
     }
   }
 }

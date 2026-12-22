@@ -121,7 +121,7 @@ export interface NestedRailLabels {
       transform: translateY(calc(var(--i, 0) * var(--nest-row)));
       transition:
         transform 520ms var(--ease-spring-soft),
-        opacity var(--dur-fast) ease;
+        opacity var(--ui-dur) ease;
     }
     .nest-rail__list.is-lit .nest-rail__pill { opacity: 1; }
     .nest-rail__btn {
@@ -138,7 +138,7 @@ export interface NestedRailLabels {
       color: var(--nav-ink-muted);
       background: transparent;
       cursor: pointer;
-      transition: color var(--dur-fast) var(--ease-nordic), background-color var(--dur-fast) var(--ease-nordic);
+      transition: color var(--ui-dur) var(--ui-ease-layout), background-color var(--ui-dur) var(--ui-ease-layout);
     }
     .nest-rail__btn:hover { color: var(--nav-ink); background: color-mix(in srgb, var(--nav-ink) 8%, transparent); }
     .nest-rail__btn.is-browsed { color: var(--nav-ink); background: transparent; }
@@ -168,7 +168,7 @@ export interface NestedRailLabels {
       width: calc(var(--nest-btn) + var(--space-3));
     }
     .nest-rail__btn.is-tool { font-size: var(--text-md); }
-    .nest-rail__toggle .e-icons { transition: transform var(--dur-slow) var(--ease-nordic); }
+    .nest-rail__toggle .e-icons { transition: transform var(--ui-dur-layout) var(--ui-ease-layout); }
     .nest-rail__toggle.is-collapsed .e-icons { transform: rotate(180deg); }
     @media (prefers-reduced-motion: reduce) {
       .nest-rail__pill, .nest-rail__toggle .e-icons { transition: none; }

@@ -52,7 +52,7 @@ const DEFAULT_COMMANDS: readonly SfInlineAiCommand[] = [
         </button>
         <p class="sf-inline-ai__gap">ตัวห่อจำลอง — Interactive Chat 32.2.9 ยังไม่มี Inline AI Assist</p>
         @if (open()) {
-          <div class="sf-inline-ai__popup" role="dialog" aria-label="ตัวช่วย AI" [style.top.px]="popupTop()" [style.left.px]="popupLeft()">
+          <div class="sf-inline-ai__popup ui-panel ui-pop" role="dialog" aria-label="ตัวช่วย AI" [style.top.px]="popupTop()" [style.left.px]="popupLeft()">
             <div class="sf-inline-ai__commands">
               @for (command of commands(); track command.id) {
                 <button type="button" class="e-btn e-small" [disabled]="pending()" (click)="run(command.prompt ?? command.label)">
@@ -61,7 +61,7 @@ const DEFAULT_COMMANDS: readonly SfInlineAiCommand[] = [
               }
             </div>
             <label class="sf-inline-ai__prompt">
-              <span class="sf-visually-hidden">คำสั่ง</span>
+              <span class="ui-visually-hidden">คำสั่ง</span>
               <input
                 [value]="draft()"
                 [placeholder]="placeholder()"
@@ -88,10 +88,10 @@ const DEFAULT_COMMANDS: readonly SfInlineAiCommand[] = [
     .sf-inline-ai { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
     .sf-inline-ai__gap { margin: 0; font-size: var(--text-sm); color: var(--muted); }
     .sf-inline-ai__popup {
+      --panel-pad: var(--space-3);
       position: fixed; z-index: 20; width: min(360px, calc(100vw - 16px));
-      display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3);
-      border-radius: var(--radius-sm); border: 1px solid var(--border-glass);
-      background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink);
+      display: flex; flex-direction: column; gap: var(--space-2);
+      box-shadow: var(--shadow-floating);
     }
     .sf-inline-ai__commands { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
     .sf-inline-ai__prompt { display: flex; gap: var(--space-1-5); }
@@ -101,10 +101,6 @@ const DEFAULT_COMMANDS: readonly SfInlineAiCommand[] = [
     }
     .sf-inline-ai__responses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); max-height: 180px; overflow: auto; }
     .sf-inline-ai__responses p { margin: var(--space-0-5) 0 0; font-size: var(--text-sm); }
-    .sf-visually-hidden {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
-      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
   `,
 })
 export class SfInlineAiAssistComponent {

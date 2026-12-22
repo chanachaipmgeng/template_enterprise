@@ -1,40 +1,7 @@
 {
-  "features/catalog/catalog-demo-shell.ts": [
-    "#1a1400",
-    "#ffe14a"
-  ],
-  "features/catalog/catalog-overview.ts": [
-    "#1a1400",
-    "#ffe14a"
-  ],
-  "features/catalog/catalog-page.ts": [
-    "#1a1400"
-  ],
-  "features/showcase/screens/editors-screen.ts": [
-    "#d7dbe7"
-  ],
-  "features/showcase/screens/profile-screen.ts": [
-    "#d7dbe7"
-  ],
-  "layout/app-shell.ts": [
-    "#000"
-  ],
   "shared/motion/live-pulse.ts": [
     "#38bdf8",
     "#3b60dc"
-  ],
-  "shared/sf/sf-markdown-editor/sf-markdown-editor.ts": [
-    "#5c6578",
-    "#d7dbe7"
-  ],
-  "shared/sf/sf-modern-rich-text-editor/sf-modern-rich-text-editor.ts": [
-    "#1a1400",
-    "#5c6578",
-    "#d7dbe7",
-    "#ffe14a"
-  ],
-  "shared/sf/sf-signature/sf-signature.ts": [
-    "#d0d7de"
   ],
   "shared/ui/appearance-panel/appearance-panel.ts": [
     "#047857",
@@ -63,20 +30,5 @@
     "#f7f1e8",
     "#f8fafc",
     "#fb7185"
-  ],
-  "shared/ui/command-palette/command-palette.ts": [
-    "#020617"
-  ],
-  "shared/ui/detail-drawer/detail-drawer.ts": [
-    "#020617"
-  ],
-  "shared/ui/ecosystem-hub/ecosystem-hub.ts": [
-    "#000"
-  ],
-  "shared/ui/error-state/error-state.ts": [
-    "#e11d48"
-  ],
-  "shared/ui/hero-band/hero-band.ts": [
-    "#fff"
   ]
 }
