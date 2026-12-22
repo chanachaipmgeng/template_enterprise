@@ -44,6 +44,16 @@ export class SessionService {
     writeStored(user);
   }
 
+  /** Changes the display name of the signed-in user and keeps it for the rest of the browser session. Blank names are ignored. */
+  rename(name: string): void {
+    const user = this._user();
+    const next = name.trim();
+    if (!user || !next || next === user.name) return;
+    const updated: SessionUser = { ...user, name: next };
+    this._user.set(updated);
+    writeStored(updated);
+  }
+
   signOut(): void {
     this._user.set(null);
     this.setLocked(false);

@@ -37,6 +37,8 @@ import { CommandPaletteComponent } from '../shared/ui/command-palette/command-pa
 import { ConfirmHostComponent } from '../shared/ui/confirm-dialog/confirm-host';
 import { NotificationBellComponent } from '../shared/ui/notification/notification-bell';
 import { NotificationPanelTabsComponent } from '../shared/ui/notification/variants/notification-panel-tabs';
+import { ModalAccountComponent } from '../shared/ui/modal/variants/modal-account';
+import { ModalFeedbackComponent } from '../shared/ui/modal/variants/modal-feedback';
 import { NotificationCenter } from '../core/notification-center';
 import type { NotificationActionEvent } from '../shared/ui/notification/notification-item';
 
@@ -53,7 +55,7 @@ interface PillRect {
 @Component({
   selector: 'app-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, NestedRail, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent, NotificationBellComponent, NotificationPanelTabsComponent],
+  imports: [RouterOutlet, RouterLink, NestedRail, ToastModule, SfAppBarComponent, SfButtonComponent, CommandPaletteComponent, ConfirmHostComponent, AppearancePanelComponent, NotificationBellComponent, NotificationPanelTabsComponent, ModalAccountComponent, ModalFeedbackComponent],
   template: `
     <a class="skip-link" href="#shell-main" (click)="focusMain($event)">{{ skipLabel }}</a>
     <div
@@ -186,6 +188,12 @@ interface PillRect {
             <div class="shell-usercard">
               @if (userMenuOpen()) {
                 <div class="shell-usermenu ui-pop" role="menu" [attr.aria-label]="copy().userMenu">
+                  <button type="button" role="menuitem" class="shell-usermenu__item" (click)="openAccount()">
+                    <span class="e-icons e-user" aria-hidden="true"></span>{{ copy().account }}
+                  </button>
+                  <button type="button" role="menuitem" class="shell-usermenu__item" (click)="openFeedback()">
+                    <span class="e-icons e-comment-show" aria-hidden="true"></span>{{ copy().feedback }}
+                  </button>
                   <button type="button" role="menuitem" class="shell-usermenu__item" (click)="userMenuOpen.set(false); lockSession()">
                     <span class="e-icons e-lock" aria-hidden="true"></span>{{ lockLabel }}
                   </button>
@@ -209,6 +217,17 @@ interface PillRect {
             <span class="fine">{{ roleLabel() }}</span>
           </div>
           @if (!nestedMode()) {
+            <app-sf-button
+              [content]="copy().account"
+              variant="outline"
+              size="small"
+              [cssClass]="navCollapsed() ? 'shell-logout is-compact' : 'shell-logout'"
+              [iconCss]="navCollapsed() ? 'e-icons e-user' : ''"
+              [ariaLabel]="copy().account"
+              [title]="copy().account"
+              [stateMotion]="true"
+              (clicked)="openAccount()"
+            />
             <app-sf-button
               [content]="lockLabel"
               variant="outline"
@@ -406,6 +425,8 @@ interface PillRect {
         <app-appearance-panel group="shell" />
       </div>
     }
+    <app-modal-account [(open)]="accountOpen" (lockRequested)="lockSession()" (signOutRequested)="logout()" />
+    <app-modal-feedback [(open)]="feedbackOpen" (saved)="onFeedbackSaved()" />
     <app-confirm-host />
     <ejs-toast #toast position="toastPosition" [showCloseButton]="true" />
   `,
@@ -1290,6 +1311,8 @@ export class AppShell implements AfterViewInit {
   /** Floating (Sylva overview): glass sidebar, transparent header, content straight on the aurora. */
   protected readonly floatingMode = computed(() => this.appearance.layout() === 'floating');
   protected readonly userMenuOpen = signal(false);
+  protected readonly accountOpen = signal(false);
+  protected readonly feedbackOpen = signal(false);
   protected readonly dockMode = computed(() => {
     const layout = this.appearance.layout();
     return !this.viewport.isMobile() && (layout === 'inset' || layout === 'floating');
@@ -1370,6 +1393,8 @@ export class AppShell implements AfterViewInit {
       userMenu: t('userMenu'),
       signOut: t('signOut'),
       lockSession: t('lockSession'),
+      account: t('modalAccountOpen'),
+      feedback: t('modalFeedbackTitle'),
       openMenu: t('openMenu'),
       collapseMenu: t('collapseMenu'),
       expandMenu: t('expandMenu'),
@@ -1737,6 +1762,20 @@ export class AppShell implements AfterViewInit {
       const target = this.collapsed() ? '.shell-dock__expand' : '.shell-nav__toggle';
       setTimeout(() => document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true }), 80);
     }
+  }
+
+  protected openAccount(): void {
+    this.userMenuOpen.set(false);
+    this.accountOpen.set(true);
+  }
+
+  protected openFeedback(): void {
+    this.userMenuOpen.set(false);
+    this.feedbackOpen.set(true);
+  }
+
+  protected onFeedbackSaved(): void {
+    this.notice.success(t('modalFeedbackSent'));
   }
 
   protected lockSession(): void {

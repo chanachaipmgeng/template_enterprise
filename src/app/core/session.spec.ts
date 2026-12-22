@@ -26,6 +26,16 @@ describe('SessionService', () => {
     expect(session.role()).toBeNull();
   });
 
+  it('renames the signed-in user and keeps the name in storage', () => {
+    const session = TestBed.inject(SessionService);
+    session.signInDemo('lead');
+    session.rename('  สมหญิง ใจงาม ');
+    expect(session.user()?.name).toBe('สมหญิง ใจงาม');
+    expect(JSON.parse(sessionStorage.getItem('es-session') ?? '{}').name).toBe('สมหญิง ใจงาม');
+    session.rename('   ');
+    expect(session.user()?.name).toBe('สมหญิง ใจงาม');
+  });
+
   it('keeps the demo email on the signed-in user', () => {
     const session = TestBed.inject(SessionService);
     session.signInDemo('lead');

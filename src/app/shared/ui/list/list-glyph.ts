@@ -59,6 +59,14 @@ const PATHS = {
   landmark: 'M3 10l9-6 9 6 M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5',
+  lock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 15v2',
+  sliders: 'M4 7h9 M17 7h3 M15 5v4 M4 17h3 M11 17h9 M9 15v4 M4 12h16',
+  upload: 'M12 16V4 M7 9l5-5 5 5 M5 20h14',
+  download: 'M12 4v12 M7 11l5 5 5-5 M5 20h14',
+  key: 'M8 15a4 4 0 1 1 3.9-4.9L21 10v3h-3v3h-3v-2.5h-2.1A4 4 0 0 1 8 15z M7 11h.01',
+  logout: 'M10 4H5v16h5 M15 8l4 4-4 4 M19 12H9',
+  palette: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01',
+  close: 'M6 6l12 12 M18 6L6 18',
 } as const;
 
 export type ListGlyphName = keyof typeof PATHS;

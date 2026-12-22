@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal, viewChild } from '@angular/core';
 import { ConfirmService } from '../../core/confirm.service';
 import { exportCsv } from '../../core/file-download';
 import { HasRoleDirective } from '../../core/has-role.directive';
@@ -7,7 +7,6 @@ import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
 import { ViewportService } from '../../core/viewport.service';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
-import { SfDialogComponent } from '../../shared/sf/sf-dialog/sf-dialog';
 import { SfGridColumn, SfGridComponent, listGridOptions } from '../../shared/sf/sf-grid/sf-grid';
 import { SfTextboxComponent } from '../../shared/sf/sf-textbox/sf-textbox';
 import { statusToneMap } from '../../shared/ui/badge';
@@ -17,6 +16,9 @@ import { StaggerDirective } from '../../shared/motion/stagger.directive';
 import { DetailDrawerComponent } from '../../shared/ui/detail-drawer/detail-drawer';
 import { FilterChipOption, FilterChipsComponent } from '../../shared/ui/filter-chips/filter-chips';
 import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
+import { ModalActionsComponent } from '../../shared/ui/modal/modal-actions';
+import { ModalFormComponent } from '../../shared/ui/modal/modal-form';
+import { ModalComponent } from '../../shared/ui/modal/modal';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageStatusComponent } from '../../shared/ui/page-status/page-status';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
@@ -32,7 +34,9 @@ import { RecordRow, RecordsStore } from './data';
     PageStatusComponent,
     FilterChipsComponent,
     SfGridComponent,
-    SfDialogComponent,
+    ModalComponent,
+    ModalActionsComponent,
+    ModalFormComponent,
     SfTextboxComponent,
     SfButtonComponent,
     FormFieldComponent,
@@ -147,23 +151,25 @@ import { RecordRow, RecordsStore } from './data';
       </div>
     </app-detail-drawer>
 
-    <app-sf-dialog [header]="copy().recordsCreate" width="520px" [visible]="createOpen()" (closed)="createOpen.set(false)">
-      <app-form-field [label]="copy().recordsTitleLabel" [hint]="copy().recordsTitleHint" [required]="true" [error]="titleError()" controlId="record-title">
-        <app-sf-textbox
-          [value]="draftTitle()"
-          [placeholder]="copy().recordsTitleLabel"
-          (valueChange)="onTitleInput($event)"
-          (blur)="titleTouched.set(true)"
-        />
-      </app-form-field>
-      <div class="dialog-actions">
-        <app-sf-button [content]="copy().recordsCancel" [stateMotion]="true" (clicked)="createOpen.set(false)" />
-        <app-sf-button [content]="copy().recordsSave" variant="primary" [stateMotion]="true" (clicked)="saveDraft()" />
-      </div>
-    </app-sf-dialog>
+    <app-modal #createModal [(open)]="createOpen" [title]="copy().recordsCreate" size="sm">
+      @if (createModal.mounted()) {
+        <app-modal-form>
+          <app-form-field [label]="copy().recordsTitleLabel" [hint]="copy().recordsTitleHint" [required]="true" [error]="titleError()" controlId="record-title">
+            <app-sf-textbox
+              [value]="draftTitle()"
+              [placeholder]="copy().recordsTitleLabel"
+              (valueChange)="onTitleInput($event)"
+              (blur)="titleTouched.set(true)"
+            />
+          </app-form-field>
+        </app-modal-form>
+      }
+      @if (createModal.mounted()) {
+        <app-modal-actions footer [cancelLabel]="copy().recordsCancel" [submitLabel]="copy().recordsSave" (cancelled)="createOpen.set(false)" (submitted)="saveDraft()" />
+      }
+    </app-modal>
   `,
   styles: `
-    .dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
     .detail-grid { margin: var(--space-2) 0 0; }
     .detail-grid dt { font-size: var(--text-sm); color: var(--muted); }
     .detail-grid dd { margin: var(--space-0-5) 0 0; }
@@ -196,6 +202,7 @@ export class RecordsPage implements OnInit {
   protected readonly editorRoles = ['admin', 'lead'] as const;
   protected readonly drawerOpen = signal(false);
   protected readonly createOpen = signal(false);
+  private readonly createModal = viewChild(ModalComponent);
   protected readonly selectedId = signal<string | null>(null);
   protected readonly copy = computed(() => {
     localeSignal();
@@ -320,6 +327,7 @@ export class RecordsPage implements OnInit {
   protected saveDraft(): void {
     this.submitted.set(true);
     if (this.titleError()) {
+      this.createModal()?.reject();
       return;
     }
     const title = this.draftTitle().trim();

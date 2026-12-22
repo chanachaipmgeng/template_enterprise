@@ -15,6 +15,12 @@
   color: var(--ink);
 }
 
+/* A date popup is shrink-to-fit, so a 100% wide calendar would stretch it across the viewport. */
+.e-datepicker .e-calendar,
+.e-datetimepicker .e-calendar {
+  width: 18.5rem;
+}
+
 .e-calendar .e-header {
   padding-inline: var(--space-1);
 }

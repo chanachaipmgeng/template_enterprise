@@ -106,6 +106,64 @@
   animation: ui-fade var(--ui-dur) var(--ui-ease) both;
 }
 
+/*
+ * Side-to-side nudge for a form that was refused (a modal submit with a missing field). Toggle the class on the
+ * element, then remove it on animationend. It has no fill, so nothing stays pinned. Reduced motion zeroes --ui-dur.
+ */
+@keyframes ui-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  20% {
+    transform: translateX(-7px);
+  }
+
+  40% {
+    transform: translateX(6px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@utility ui-shake {
+  animation: ui-shake calc(var(--ui-dur) * 2.5) var(--ui-ease);
+}
+
+/*
+ * Form body of a modal: a grid whose direct children rise in one after another (up to 8 steps) each time the modal opens.
+ * Add ui-modal-full to a child that spans every column of a two-column form.
+ */
+@utility ui-modal-stack {
+  display: grid;
+  gap: var(--space-3-5);
+  min-width: 0;
+
+  & > * {
+    min-width: 0;
+    animation: ui-rise calc(var(--ui-dur) * 3) var(--ui-ease) both;
+  }
+
+  & > :nth-child(2) { animation-delay: calc(1 * var(--ui-step)); }
+  & > :nth-child(3) { animation-delay: calc(2 * var(--ui-step)); }
+  & > :nth-child(4) { animation-delay: calc(3 * var(--ui-step)); }
+  & > :nth-child(5) { animation-delay: calc(4 * var(--ui-step)); }
+  & > :nth-child(6) { animation-delay: calc(5 * var(--ui-step)); }
+  & > :nth-child(7) { animation-delay: calc(6 * var(--ui-step)); }
+  & > :nth-child(n + 8) { animation-delay: calc(7 * var(--ui-step)); }
+}
+
+@utility ui-modal-full {
+  grid-column: 1 / -1;
+}
+
 /* Looping spinner for busy buttons and loaders. It keeps turning in reduced motion on purpose: a still spinner reads as frozen. */
 @keyframes ui-spin {
   to {

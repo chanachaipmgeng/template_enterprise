@@ -186,6 +186,40 @@
 <app-filter-panel-basic [fields]="fields" (applied)="onApply($event)" (closed)="close()" />
 <app-filter-panel-chips [fields]="jobFields" [resultCount]="count()" (changed)="recount($event)" (applied)="onApply($event)" />
 ```
+
+### บล็อกรายการ
+
+อยู่ใน `src/app/shared/ui/list` ดูครบ 11 แบบที่ `/showcase/list-blocks` ประกอบจาก `app-list` กับ `app-list-row` (แถวมีช่องติ๊ก ดาว อวาตาร์ ปุ่มตอบกลับ จำนวนที่ยังไม่อ่าน ตะกร้าสินค้า ค้นหาแล้วเลือก หรือจัดลำดับ) แถวเลือกมีแถบหน้าแถว ยังไม่อ่านเป็นตัวหนาพร้อมจุด การจัดลำดับด้วยการลากต้องมีทางคีย์บอร์ดและปุ่มสำหรับจอสัมผัสคู่กันเสมอ รายการข้อมูลธรรมดายังใช้ `app-sf-listview`
+
+### บล็อกไทล์
+
+อยู่ใน `src/app/shared/ui/tile` ดูครบ 5 แบบที่ `/showcase/tile-blocks` (ตั๋วงานที่แก้ในไทล์ได้ สินค้าพร้อมใส่ตะกร้า ธุรกรรม จองรถโดยสาร ค้นหางานแบบโหลดเพิ่ม) ประกอบจาก `app-tile` กับ `app-tile-grid` และ `app-tile-toolbar` ตัวเลือกในไทล์ใช้ `app-tile-select` (select เนทีฟ) ป้ายสถานะต้องมีตัวอักษรกำกับ ไม่ใช้รูปจากภายนอก และปุ่มลบส่ง `removeRequested` ให้หน้าถามยืนยันผ่าน `ConfirmService`
+
+### บล็อกการ์ดเนื้อหา
+
+อยู่ใน `src/app/shared/ui/content-card` ดูครบ 15 แบบที่ `/showcase/card-blocks` (บทความ สถานที่ ผู้เขียน ข้อดีพร้อมปุ่ม คะแนนรีวิว ภาพแยกซ้ายขวา) ประกอบจาก `app-content-card` กับ `app-card-media` `app-card-author` `app-card-avatars` `app-card-benefits` และ `app-card-link` ภาพปกเป็นแผ่นสีกับไอคอน ปุ่มทุกปุ่มส่งเหตุการณ์กลับให้หน้า วาง `ui-rise` ที่ตัวห่อการ์ดและ `ui-lift` ที่พื้นผิวด้านใน ส่วน `app-section-card` ใช้กับแผงแดชบอร์ด และ `app-profile-card` ใช้กับข้อมูลบุคคล
+
+### บล็อกกล่องโต้ตอบ (modal blocks)
+
+อยู่ใน `src/app/shared/ui/modal` ดูครบ 11 แบบที่ `/showcase/modal-blocks` กรอบ `app-modal` ห่อ `app-sf-dialog` (ไม่ใช้ `<dialog>` เนทีฟ เพราะรายการเลือกและปฏิทินของ Syncfusion จะไปอยู่หลังกล่อง) รับ `[(open)]` `title` `subtitle` และ `size` (`sm` `md` `lg` `xl`) ท้ายกล่องวาง `app-modal-actions` ด้วย `footer`
+
+```html
+<app-modal #m [(open)]="open" title="เพิ่มรายการ" size="sm">
+  @if (m.mounted()) {
+    <app-modal-form>...</app-modal-form>
+  }
+  @if (m.mounted()) {
+    <app-modal-actions footer (cancelled)="m.close()" (submitted)="save(m)" />
+  }
+</app-modal>
+```
+
+- เนื้อหาสร้างเมื่อเปิดครั้งแรกผ่าน `m.mounted()` และเริ่มใหม่ทุกครั้งที่เปิด แต่ละแบบรีเซ็ตสัญญาณของตัวเองเมื่อ `open()` เป็นจริง
+- ส่งไม่ผ่านให้เรียก `m.reject()` (สั่น `ui-shake` แล้วโฟกัสช่องแรกที่ผิด)
+- การกระทำที่ทำลายข้อมูล (เช่น ออกจากระบบ) ถามผ่าน `ConfirmService`
+- แบบที่ผูกกับระบบจริง: `app-modal-account` (บัญชีของฉัน ผูก `SessionService.rename` `ThemeService` `PreferencesService`) และ `app-modal-feedback` เปิดจากเมนูผู้ใช้ใน `app-shell` ส่วนฟอร์มสร้างรายการใน `records` ก็ใช้ `app-modal`
+- ตัวช่วยบริสุทธิ์ (ตรวจอีเมล รวมยอด กรองสมาชิก ติ๊กทั้งหมด) อยู่ใน `modal-model.ts` พร้อมสเปก ข้อความอยู่ในคีย์ `modal*` ของ `i18n.ts`
+- จอแคบ (≤640px) กล่องเป็นแผ่นล่าง โหมดลดการเคลื่อนไหวปิดแอนิเมชันเข้าออกให้เอง
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง
@@ -198,6 +232,8 @@
 | แผง เมนู ข้อความที่โผล่ขึ้นมา | `ui-pop` |
 | การ์ดหรือแถวรายการที่ไล่เข้าทีละใบ | `ui-rise` กับ `[style.--i]="index"` |
 | ตัวเลขตัวชี้วัดที่นับขึ้น | `appCountUp` |
+| กล่องที่ส่งไม่ผ่านต้องสั่นเตือน | `ui-shake` (ตั้งแล้วถอดออกเมื่อ `animationend`) |
+| ช่องในกล่องโต้ตอบที่ไล่เข้าทีละช่อง | `ui-modal-stack` (ลูกขึ้นเป็นขั้น 8 ขั้น) |
 
 - ระยะเวลามาจาก `--ui-dur`, `--ui-dur-press` และ `--ui-ease` ใน `src/styles/tokens/_scale.scss` ใน `styles:` ของคอมโพเนนต์ให้ใช้ `transition: color var(--ui-dur) var(--ui-ease)` หรือ `calc(var(--ui-dur) * 1.5)` เมื่อต้องการช้ากว่า
 - โหมดลดการเคลื่อนไหว (`data-motion='reduce'` หรือ `prefers-reduced-motion` ที่ไม่ได้บังคับ `full`) ตั้ง `--ui-dur` เป็น 0ms ที่ `tokens/_appearance.scss` จึงไม่ต้องเขียนข้อยกเว้นเอง

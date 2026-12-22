@@ -114,3 +114,47 @@
     width: calc(100vw - 16px) !important;
   }
 }
+
+/*
+ * Form modals (app-modal over app-sf-dialog). The modal draws its own title row, so the stock header is hidden
+ * and the content is a flex column the modal fills (title row, scrolling body, footer). The overlay is a blurred
+ * scrim that fades in. On a phone the dialog docks to the bottom edge as a sheet.
+ */
+.e-dialog.ui-modal {
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+}
+
+.e-dialog.ui-modal .e-dlg-header-content {
+  display: none;
+}
+
+.e-dialog.ui-modal .e-dlg-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.e-dlg-container:has(> .e-dialog.ui-modal) > .e-dlg-overlay {
+  opacity: 1;
+  background: color-mix(in srgb, var(--scrim) 55%, transparent) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: ui-fade calc(var(--ui-dur) * 1.5) var(--ui-ease) both;
+}
+
+@media (max-width: 640px) {
+  .e-dlg-container:has(> .e-dialog.ui-modal) {
+    align-items: flex-end;
+  }
+
+  .e-dialog.ui-modal {
+    width: 100vw !important;
+    max-width: 100vw;
+    max-height: 92dvh;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+}
