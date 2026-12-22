@@ -31,6 +31,20 @@ const PATHS = {
   slides: 'M3 5h18v11H3z M12 16v4 M8 20h8',
   text: 'M6 4h12v16H6z M9 9h6 M9 13h6 M9 17h3',
   form: 'M5 4h14v16H5z M8 9l1.5 1.5L12 8 M14 9.5h2.5 M8 15l1.5 1.5L12 14 M14 15.5h2.5',
+  tag: 'M3 12V4h8l10 10-8 8L3 12z M7.5 8h.01',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0',
+  location: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  briefcase: 'M4 8h16v12H4z M9 8V5h6v3 M4 13h16',
+  building: 'M5 21V4h9v17 M14 9h5v12 M8 8h3 M8 12h3 M8 16h3',
+  heart: 'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',
+  bus: 'M5 4h14v13H5z M5 11h14 M8 17v3 M16 17v3 M8.5 14h.01 M15.5 14h.01',
+  seat: 'M8 4a2 2 0 0 1 2 2v7h7a2 2 0 0 1 2 2v3H8V4z M6 20h14',
+  wallet: 'M3 7a2 2 0 0 1 2-2h13v4 M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z M16 14.5h.01',
+  filter: 'M4 5h16l-6 8v6l-4-2v-4L4 5z',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8 M13.7 20a2 2 0 0 1-3.4 0',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  cart: 'M3 4h3l2.5 11h10L21 8H7 M10 20h.01 M17 20h.01',
+  money: 'M3 6h18v12H3z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 9h.01 M18 15h.01',
 } as const;
 
 export type ListGlyphName = keyof typeof PATHS;

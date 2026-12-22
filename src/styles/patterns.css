@@ -70,6 +70,27 @@
   animation-delay: calc(min(var(--i, 0), 8) * var(--ui-step));
 }
 
+/*
+ * Exit for an item that leaves a list. Use it as `animate.leave="ui-leave"` on the repeated element.
+ * It shrinks and fades while the neighbours stay put, then Angular removes the node. Reduced motion zeroes --ui-dur.
+ */
+@keyframes ui-leave {
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(-6px);
+  }
+}
+
+@utility ui-leave {
+  pointer-events: none;
+  animation: ui-leave calc(var(--ui-dur) * 1.5) var(--ui-ease) both;
+
+  /* Beats the entrance animation when the same element carries ui-rise. */
+  &.ui-rise {
+    animation: ui-leave calc(var(--ui-dur) * 1.5) var(--ui-ease) both;
+  }
+}
+
 /* Opacity-only swap for content that changes in place (nested menu panel, route-free tab bodies). Reduced motion zeroes --ui-dur. */
 @keyframes ui-fade {
   from {

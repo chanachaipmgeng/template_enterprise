@@ -333,3 +333,36 @@ export { ListCountriesComponent, type ListCountry } from './list/variants/list-c
 export { ListFieldsReorderComponent, type ListField } from './list/variants/list-fields-reorder';
 export { ListTasksIconsComponent, type ListIconTask } from './list/variants/list-tasks-icons';
 export { ListFilesComponent, type ListFile, type ListFileKind } from './list/variants/list-files';
+
+export { TileComponent } from './tile/tile-card';
+export { TileGridComponent, type TileLayout } from './tile/tile-grid';
+export { TileToolbarComponent } from './tile/tile-toolbar';
+export { TileMetaComponent, type TileFact } from './tile/tile-meta';
+export { TileSelectComponent, type TileOption } from './tile/tile-select';
+export { TileSearchComponent, TileSwitchComponent } from './tile/tile-controls';
+export {
+  TILE_PRIORITIES,
+  TILE_TICKET_STATUSES,
+  discountPercent,
+  filterJobs,
+  filterProducts,
+  filterTickets,
+  filterTransactions,
+  inRange,
+  nextVisible,
+  priorityTone,
+  ticketTone,
+  transactionTone,
+  transactionTotal,
+  uniqueValues,
+  visibleSlice,
+  type TilePriority,
+  type TileRange,
+  type TileTicketStatus,
+  type TileTransactionStatus,
+} from './tile/tile-model';
+export { TileTicketsComponent, type TileTicket } from './tile/variants/tile-tickets';
+export { TileProductsComponent, type TileProduct, type TileProductAdd } from './tile/variants/tile-products';
+export { TileTransactionsComponent, type TileTransaction } from './tile/variants/tile-transactions';
+export { TileBusesComponent, type TileBus } from './tile/variants/tile-buses';
+export { TileJobsComponent, type TileJob } from './tile/variants/tile-jobs';

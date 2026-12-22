@@ -25,3 +25,4 @@ export { ShowcaseStatBlocksScreen } from './stat-blocks-screen';
 export { ShowcaseNotificationBlocksScreen } from './notification-blocks-screen';
 export { ShowcaseFilterBlocksScreen } from './filter-blocks-screen';
 export { ShowcaseListBlocksScreen } from './list-blocks-screen';
+export { ShowcaseTileBlocksScreen } from './tile-blocks-screen';
