@@ -220,6 +220,23 @@
 - แบบที่ผูกกับระบบจริง: `app-modal-account` (บัญชีของฉัน ผูก `SessionService.rename` `ThemeService` `PreferencesService`) และ `app-modal-feedback` เปิดจากเมนูผู้ใช้ใน `app-shell` ส่วนฟอร์มสร้างรายการใน `records` ก็ใช้ `app-modal`
 - ตัวช่วยบริสุทธิ์ (ตรวจอีเมล รวมยอด กรองสมาชิก ติ๊กทั้งหมด) อยู่ใน `modal-model.ts` พร้อมสเปก ข้อความอยู่ในคีย์ `modal*` ของ `i18n.ts`
 - จอแคบ (≤640px) กล่องเป็นแผ่นล่าง โหมดลดการเคลื่อนไหวปิดแอนิเมชันเข้าออกให้เอง
+
+### บล็อกคำถามที่พบบ่อย (FAQ blocks)
+
+อยู่ใน `src/app/shared/ui/faq` ดูครบ 6 แบบที่ `/showcase/faq-blocks` ทุกแบบรับ `FaqItem[]` (`id` `question` `answer` `category` `tags`) ทาง `input` ประกอบจากรายการอะคอร์เดียน `app-faq-list` (ตัวต่อข้อคือ `app-faq-item`) ช่องค้นหา `app-faq-search` ชิปแท็ก `app-faq-tags` แถวโหวต `app-faq-vote` และคำตอบของผู้ช่วย `app-faq-ai-answer`
+
+```html
+<app-faq-search-tags [items]="faq" (filtered)="onFiltered($event)" />
+<app-faq-ai-ask [items]="faq" (asked)="onAsked($event)" />
+<app-faq-support [items]="faq" (voted)="onVote($event)" (contactRequested)="openContact()" />
+```
+
+- `app-faq-list` ถือ `[(openIds)]` ตั้ง `multi` ให้เปิดค้างหลายข้อ ตั้ง `numbered` ใส่เลขหน้าข้อ `votable` เพิ่มแถวโหวต และ `columns="2"` แบ่งสองคอลัมน์บนจอกว้าง ลูกศรขึ้นลง Home และ End เลื่อนระหว่างคำถาม
+- คำตอบที่ปิดเป็น `inert` จึงไม่รับโฟกัส ส่วนข้อที่ตัวกรองตัดออกใช้ `animate.leave="ui-leave"`
+- ตัวช่วยบริสุทธิ์ใน `faq-model.ts`: `filterFaq` กรองด้วยคำค้น แท็ก หมวด `tagCounts` `categoryCounts` นับ `faqHighlight` แบ่งข้อความเพื่อขีดคำค้น `rankFaq` จัดอันดับคำถามจากประโยคอิสระ และ `toggleOpenId`
+- ผู้ช่วย AI จับคู่ในเครื่องด้วยคู่ตัวอักษร (`bigrams`) ไม่เรียกบริการภายนอก ถ้าต่อโมเดลจริง ให้คงสัญญา `answer` กับ `sources` ของ `app-faq-ai-answer` แล้วเปลี่ยนเฉพาะตัวหาคำตอบ
+- ข้อความของส่วนประกอบอยู่ในคีย์ `faq*` ของ `i18n.ts` ส่วนเนื้อหาคำถามมาจากหน้าที่เรียกใช้
+
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง

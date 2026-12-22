@@ -433,3 +433,34 @@ export { ModalSettingsTabsComponent, type SettingsTabsValue } from './modal/vari
 export { ModalTicketComponent, TICKET_DESCRIPTION_MAX, type TicketValue } from './modal/variants/modal-ticket';
 export { ModalAccountComponent } from './modal/variants/modal-account';
 export { ModalFeedbackComponent, type FeedbackValue } from './modal/variants/modal-feedback';
+export { FaqItemComponent } from './faq/faq-item';
+export { FaqListComponent, type FaqVote } from './faq/faq-list';
+export { FaqSearchComponent } from './faq/faq-search';
+export { FaqTagsComponent } from './faq/faq-tags';
+export { FaqVoteComponent } from './faq/faq-vote';
+export { FaqAiAnswerComponent } from './faq/faq-ai-answer';
+export {
+  bigrams,
+  categoryCounts,
+  faqScore,
+  filterFaq,
+  faqHighlight,
+  matchesQuery,
+  rankFaq,
+  revealCount,
+  tagCounts,
+  toggleOpenId,
+  type FaqCategoryCount,
+  type FaqFilter,
+  type FaqItem,
+  type FaqPart,
+  type FaqRanked,
+  type FaqTagCount,
+} from './faq/faq-model';
+export { SAMPLE_FAQ, SAMPLE_FAQ_PROMPTS } from './faq/faq-samples';
+export { FaqBasicComponent } from './faq/variants/faq-basic';
+export { FaqSearchTagsComponent } from './faq/variants/faq-search-tags';
+export { FaqCategoriesComponent } from './faq/variants/faq-categories';
+export { FaqAiAskComponent, type FaqAsked } from './faq/variants/faq-ai-ask';
+export { FaqSupportComponent } from './faq/variants/faq-support';
+export { FaqColumnsComponent } from './faq/variants/faq-columns';

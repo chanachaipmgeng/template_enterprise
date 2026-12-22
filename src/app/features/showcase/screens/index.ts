@@ -28,3 +28,4 @@ export { ShowcaseListBlocksScreen } from './list-blocks-screen';
 export { ShowcaseTileBlocksScreen } from './tile-blocks-screen';
 export { ShowcaseCardBlocksScreen } from './card-blocks-screen';
 export { ShowcaseModalBlocksScreen } from './modal-blocks-screen';
+export { ShowcaseFaqBlocksScreen } from './faq-blocks-screen';
