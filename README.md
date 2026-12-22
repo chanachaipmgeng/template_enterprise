@@ -48,7 +48,7 @@ npm run catalog-coverage
 - `src/environments` — ค่าคอนฟิกต่อสภาพแวดล้อม และสวิตช์ข้อมูลจำลอง
 - `src/app/core` — ธีม, เซสชัน, สิทธิ์, เมนู, การแจ้งเตือน, ยืนยันการทำลาย, ตัวตรวจไทย, ตัวดัก HTTP, ค่ากำหนดหน้าจอ
 - `src/app/layout` — แถบข้าง 244/64 (หรือแบบ 2 ชั้น `nested`), AppBar, แผงค้นหา, toast และ confirm host
-- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง ผิดพลาด หน้าสถานะ (`status-screen`) ส่วนหัวหน้า 13 แบบ (`page-header`) ช่องค้นหา 5 แบบ (`search`) การแบ่งหน้า (`pagination`) คะแนนและรีวิว 6 แบบ (`rating`) บล็อกกราฟ 7 แบบ (`chart`) บล็อกปฏิทิน 4 แบบ (`calendar`) บล็อกตาราง 6 แบบ (`grid-blocks`) บล็อกสถิติ 12 แบบ (`stat`) บล็อกแจ้งเตือน 10 แบบ (`notification`) บล็อกตัวกรอง 8 แบบ (`filter`) บล็อกรายการ 11 แบบ (`list`) บล็อกไทล์ 5 แบบ (`tile`) การ์ดเนื้อหา 15 แบบ (`content-card`) กล่องโต้ตอบ 11 แบบ (`modal`) คำถามที่พบบ่อย 6 แบบ (`faq`) ขนาดไฟล์ และเวลาสัมพันธ์
+- `src/app/shared/ui` — คอมโพเนนต์กลาง รวมสถานะโหลด ว่าง ผิดพลาด หน้าสถานะ (`status-screen`) ส่วนหัวหน้า 13 แบบ (`page-header`) ช่องค้นหา 5 แบบ (`search`) การแบ่งหน้า (`pagination`) คะแนนและรีวิว 6 แบบ (`rating`) บล็อกกราฟ 7 แบบ (`chart`) บล็อกปฏิทิน 4 แบบ (`calendar`) บล็อกตาราง 6 แบบ (`grid-blocks`) บล็อกสถิติ 12 แบบ (`stat`) บล็อกแจ้งเตือน 10 แบบ (`notification`) บล็อกตัวกรอง 8 แบบ (`filter`) บล็อกรายการ 11 แบบ (`list`) บล็อกไทล์ 5 แบบ (`tile`) การ์ดเนื้อหา 15 แบบ (`content-card`) กล่องโต้ตอบ 11 แบบ (`modal`) คำถามที่พบบ่อย 6 แบบ (`faq`) อีเมล 4 แบบ (`email`) ขนาดไฟล์ และเวลาสัมพันธ์
 - `src/styles` — โทเคนกลาง (`tokens/`), Tailwind 4 (`tailwind.css`) และคลาสกลาง `ui-*` (`patterns.css`)
 - `src/app/shared/motion` — spotlight, reveal, stagger, count-up
 - `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`

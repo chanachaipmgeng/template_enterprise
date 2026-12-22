@@ -29,3 +29,4 @@ export { ShowcaseTileBlocksScreen } from './tile-blocks-screen';
 export { ShowcaseCardBlocksScreen } from './card-blocks-screen';
 export { ShowcaseModalBlocksScreen } from './modal-blocks-screen';
 export { ShowcaseFaqBlocksScreen } from './faq-blocks-screen';
+export { ShowcaseEmailBlocksScreen } from './email-blocks-screen';

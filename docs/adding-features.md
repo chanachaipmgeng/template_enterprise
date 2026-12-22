@@ -237,6 +237,25 @@
 - ผู้ช่วย AI จับคู่ในเครื่องด้วยคู่ตัวอักษร (`bigrams`) ไม่เรียกบริการภายนอก ถ้าต่อโมเดลจริง ให้คงสัญญา `answer` กับ `sources` ของ `app-faq-ai-answer` แล้วเปลี่ยนเฉพาะตัวหาคำตอบ
 - ข้อความของส่วนประกอบอยู่ในคีย์ `faq*` ของ `i18n.ts` ส่วนเนื้อหาคำถามมาจากหน้าที่เรียกใช้
 
+### บล็อกอีเมล (Email blocks)
+
+อยู่ใน `src/app/shared/ui/email` ดูครบ 4 แบบที่ `/showcase/email-blocks` (ฟอร์มเปล่า ฟอร์มตอบกลับที่เติมค่า หน้าต่างข้อความใหม่ และกล่องจดหมาย) ประกอบจากช่องผู้รับแบบชิป `app-email-recipients` ไฟล์แนบ `app-email-attachments` และฟอร์ม `app-email-compose`
+
+```html
+<app-email-compose (sent)="onSent($event)" (discarded)="onDiscarded()" />
+<app-email-compose [initial]="{ to: [m.fromEmail], subject: replySubject(m.subject), body: quoteHtml(m, '{name} เขียนว่า:') }" />
+<app-email-compose-modal [(open)]="open" [initial]="draft()" (sent)="onSent($event)" />
+<app-email-inbox [(messages)]="messages" (composeRequested)="openComposer($event)" />
+```
+
+- `app-email-compose` ส่ง `EmailDraft` ออกทาง `sent` (`from` `to` `cc` `bcc` `subject` `body` เป็น HTML จากตัวแก้ไข และ `attachments`) และส่ง `discarded` เมื่อทิ้งร่าง ค่าใน `initial` เริ่มฟอร์มใหม่จากค่านั้น `embedded` ตัดแผงและหัวข้อออกเมื่ออยู่ในกล่องโต้ตอบ
+- ผู้ส่งมาจาก input `senders` (`{ id, text }` ตัวแรกเป็นค่าเริ่มต้น) ดูตัวอย่างที่ `EMAIL_SENDERS`
+- ผู้รับกลายเป็นชิปเมื่อกด Enter คอมมา เซมิโคลอน วรรค หรือออกจากช่อง วางรายการยาวได้ ชิปที่ไม่ใช่อีเมลอยู่ต่อพร้อมคำว่า "อีเมลไม่ถูกต้อง" และกดส่งไม่ได้จนกว่าจะแก้หรือลบ
+- ฟอร์มตรวจเมื่อกดส่ง (`validateDraft`) ถ้ามีช่องไม่ผ่านจะสั่นด้วย `ui-shake` แล้วย้ายโฟกัสไปช่องแรกที่ต้องแก้ ตัวแก้ไข rich text ส่งค่ากลับตอนเสียโฟกัส จึงต้องพาโฟกัสออกก่อนส่งเสมอ ซึ่งการกดปุ่มส่งทำให้เองอยู่แล้ว
+- ไฟล์แนบเก็บแค่ชื่อกับขนาด รวมกันไม่เกิน `EMAIL_ATTACH_LIMIT` (10 MB) ไฟล์ที่เกินถูกปฏิเสธพร้อมแจ้งชื่อ การอ่านเนื้อไฟล์และอัปโหลดเป็นงานของหน้าที่ใช้บล็อก
+- ร่างที่มีเนื้อหา "บันทึก" ให้เห็นเป็นข้อความสถานะหลังพิมพ์ครู่หนึ่ง (ในเครื่อง ไม่มีเซิร์ฟเวอร์) และทิ้งร่างถามผ่าน `ConfirmService`
+- `app-email-inbox` ถือ `[(messages)]` เพื่อให้หน้าเพิ่มข้อความที่ส่งเข้าโฟลเดอร์ส่งแล้ว ปุ่มเขียนอีเมลและส่งต่อส่ง `composeRequested` ให้หน้าเลือกวิธีแสดงฟอร์ม ส่วนตอบกลับในกล่องใต้ข้อความส่งเองในที่ ใต้ 600px แสดงรายการหรืออีเมลทีละอย่าง
+- ตัวแก้ไข `app-sf-rich-text-editor` ต้องมี `providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_RTE_SOURCE_PROVIDERS]` ในคอมโพเนนต์ที่ใช้ มีแค่ toolbar ตัวแก้ไขจะไม่แสดง (สูง 2px และมีข้อผิดพลาด "The renderer Content is not found")
 ## Motion ของคอมโพเนนต์
 
 เพิ่มความนุ่มนวลด้วยคลาสกลางใน `src/styles/patterns.css` แทนการเขียน `transition:` เอง

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, model, output, si
 import { localeSignal, t } from '../../../../core/i18n';
 import { SfDatepickerComponent } from '../../../sf/sf-datepicker/sf-datepicker';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
-import { SfRichTextEditorComponent, SF_RTE_TOOLBAR_PROVIDERS } from '../../../sf/sf-rich-text-editor/sf-rich-text-editor';
+import { SfRichTextEditorComponent, SF_RTE_SOURCE_PROVIDERS, SF_RTE_TOOLBAR_PROVIDERS } from '../../../sf/sf-rich-text-editor/sf-rich-text-editor';
 import { SfTextboxComponent } from '../../../sf/sf-textbox/sf-textbox';
 import { FormFieldComponent } from '../../form-field/form-field';
 import { ModalActionsComponent } from '../modal-actions';
@@ -27,7 +27,7 @@ export const TICKET_DESCRIPTION_MAX = 500;
 @Component({
   selector: 'app-modal-ticket',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [...SF_RTE_TOOLBAR_PROVIDERS],
+  providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_RTE_SOURCE_PROVIDERS],
   imports: [ModalComponent, ModalActionsComponent, ModalFormComponent, FormFieldComponent, SfTextboxComponent, SfDropdownComponent, SfDatepickerComponent, SfRichTextEditorComponent],
   template: `
     <app-modal #m [(open)]="open" title="สร้างตั๋วแจ้งปัญหา" subtitle="อธิบายปัญหาให้ชัด ทีมจะตอบกลับทางอีเมล" size="md">

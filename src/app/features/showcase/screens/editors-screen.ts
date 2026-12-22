@@ -14,6 +14,7 @@ import { SfModernRichTextEditorComponent } from '../../../shared/sf/sf-modern-ri
 import { SF_PREVIEW_ENABLED } from '../../../shared/sf/sf-preview';
 import { SfRibbonComponent } from '../../../shared/sf/sf-ribbon/sf-ribbon';
 import {
+  SF_RTE_SOURCE_PROVIDERS,
   SF_RTE_TOOLBAR_PROVIDERS,
   SfRichTextEditorComponent,
   type SfRteMention,
@@ -142,7 +143,7 @@ const BLOCKS: readonly BlockModel[] = [
     SfMentionComponent,
     SfInlineAiAssistComponent,
   ],
-  providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_MARKDOWN_TOOLBAR_PROVIDERS],
+  providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_RTE_SOURCE_PROVIDERS, ...SF_MARKDOWN_TOOLBAR_PROVIDERS],
   template: `
     <div class="notes">
       <app-section-card title="บันทึกการประชุม" subtitle="คำขอ R-204 · 11 ธ.ค. 2026" badge="ร่าง" badgeTone="info">

@@ -23,6 +23,7 @@ import {
   ShowcaseTileBlocksScreen,
   ShowcaseCardBlocksScreen,
   ShowcaseModalBlocksScreen,
+  ShowcaseEmailBlocksScreen,
   ShowcaseFaqBlocksScreen,
   ShowcaseDrawerScreen,
   ShowcaseEditorsScreen,
@@ -82,8 +83,8 @@ import {
     ShowcaseTileBlocksScreen,
     ShowcaseCardBlocksScreen,
     ShowcaseModalBlocksScreen,
+    ShowcaseEmailBlocksScreen,
     ShowcaseFaqBlocksScreen,
-  ShowcaseFaqBlocksScreen,
   ],
   template: `
     <app-page-workspace
@@ -207,6 +208,9 @@ import {
           }
           @case ('modal-blocks') {
             <app-showcase-modal-blocks-screen />
+          }
+          @case ('email-blocks') {
+            <app-showcase-email-blocks-screen />
           }
           @case ('faq-blocks') {
             <app-showcase-faq-blocks-screen />

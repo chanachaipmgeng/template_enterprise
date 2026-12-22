@@ -464,3 +464,41 @@ export { FaqCategoriesComponent } from './faq/variants/faq-categories';
 export { FaqAiAskComponent, type FaqAsked } from './faq/variants/faq-ai-ask';
 export { FaqSupportComponent } from './faq/variants/faq-support';
 export { FaqColumnsComponent } from './faq/variants/faq-columns';
+export { EmailRecipientsComponent } from './email/email-recipients';
+export { EmailAttachmentsComponent } from './email/email-attachments';
+export { EmailComposeComponent } from './email/email-compose';
+export {
+  EMAIL_ATTACH_LIMIT,
+  EMAIL_FOLDERS,
+  addAttachments,
+  attachmentsSize,
+  attachmentsUsed,
+  draftToMessage,
+  emptyDraft,
+  escapeHtml,
+  firstEmailError,
+  folderCount,
+  forwardSubject,
+  hasEmailErrors,
+  htmlToText,
+  isDraftDirty,
+  messagesIn,
+  parseRecipients,
+  patchMessage,
+  quoteHtml,
+  quoteMessage,
+  replySubject,
+  selectionAfterRemoval,
+  validateDraft,
+  type AttachResult,
+  type EmailAttachment,
+  type EmailDraft,
+  type EmailErrorCopy,
+  type EmailErrors,
+  type EmailFolder,
+  type EmailMessage,
+  type ParsedRecipients,
+} from './email/email-model';
+export { EMAIL_SENDERS, sampleEmails, type EmailSender } from './email/email-samples';
+export { EmailComposeModalComponent } from './email/variants/email-compose-modal';
+export { EmailInboxComponent } from './email/variants/email-inbox';

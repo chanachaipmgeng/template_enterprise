@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, model, output, si
 import { localeSignal, t } from '../../../../core/i18n';
 import { SfCheckboxComponent } from '../../../sf/sf-checkbox/sf-checkbox';
 import { SfDropdownComponent } from '../../../sf/sf-dropdown/sf-dropdown';
-import { SfRichTextEditorComponent, SF_RTE_TOOLBAR_PROVIDERS } from '../../../sf/sf-rich-text-editor/sf-rich-text-editor';
+import { SfRichTextEditorComponent, SF_RTE_SOURCE_PROVIDERS, SF_RTE_TOOLBAR_PROVIDERS } from '../../../sf/sf-rich-text-editor/sf-rich-text-editor';
 import { FormFieldComponent } from '../../form-field/form-field';
 import { RatingStarsComponent } from '../../rating/rating-stars';
 import { ModalActionsComponent } from '../modal-actions';
@@ -24,7 +24,7 @@ const MAX = 600;
 @Component({
   selector: 'app-modal-feedback',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [...SF_RTE_TOOLBAR_PROVIDERS],
+  providers: [...SF_RTE_TOOLBAR_PROVIDERS, ...SF_RTE_SOURCE_PROVIDERS],
   imports: [ModalComponent, ModalActionsComponent, ModalFormComponent, FormFieldComponent, RatingStarsComponent, SfDropdownComponent, SfRichTextEditorComponent, SfCheckboxComponent],
   template: `
     <app-modal #m [(open)]="open" [title]="copy().title" [subtitle]="copy().subtitle" size="md">

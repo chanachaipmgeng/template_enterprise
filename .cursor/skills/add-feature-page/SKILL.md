@@ -13,7 +13,7 @@ description: Add a lazy feature page to the enterprise-shell Angular template, i
 4. ถ้าจำกัดบทบาท ใส่ `canActivate: [roleGuard([...])]` และ `roles` ในเมนู คู่กับ `*appHasRole` ที่ปุ่มในหน้า
 5. ใช้ `PageWorkspace`, `PageHead`, `PageStatus` ผูกโหลด ว่าง และผิดพลาด
 6. ถ้าต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา เลือกส่วนหัวจาก `src/app/shared/ui/page-header` (13 แบบ ดูที่ `/showcase/headers` และหัวข้อ "ส่วนหัวหน้า" ใน `docs/adding-features.md`) แทนการเขียนแถบเอง
-7. ถ้าต้องมีรายการ ไทล์ การ์ด กล่องโต้ตอบ (ฟอร์มสร้าง/แก้ รายละเอียด ตั้งค่า) หรือหน้าคำถามที่พบบ่อย เลือกจาก `shared/ui/list` `tile` `content-card` `modal` `faq` (ดูที่ `/showcase/list-blocks` `/showcase/tile-blocks` `/showcase/card-blocks` `/showcase/modal-blocks` `/showcase/faq-blocks`) แทนการเขียนเอง กล่องโต้ตอบใช้ `app-modal` ไม่ผูก `app-sf-dialog` ตรง
+7. ถ้าต้องมีรายการ ไทล์ การ์ด กล่องโต้ตอบ (ฟอร์มสร้าง/แก้ รายละเอียด ตั้งค่า) หน้าคำถามที่พบบ่อย หรือหน้าอีเมล เลือกจาก `shared/ui/list` `tile` `content-card` `modal` `faq` `email` (ดูที่ `/showcase/list-blocks` `/showcase/tile-blocks` `/showcase/card-blocks` `/showcase/modal-blocks` `/showcase/faq-blocks` `/showcase/email-blocks`) แทนการเขียนเอง กล่องโต้ตอบใช้ `app-modal` ไม่ผูก `app-sf-dialog` ตรง
 8. สไตล์ใช้คลาส `ui-*` จาก `src/styles/patterns.css` และโทเคน `var(--space-*)`, `var(--text-*)`, `var(--radius-*)` ห้ามเพิ่มสี hex ใหม่ใน `styles:`
 9. ข้อความที่สลับภาษาใส่คีย์ใน `src/app/core/i18n.ts` ทั้งไทยและอังกฤษ
 10. ตรวจด้วย `npm run lint`, `npm run check:styles`, `npm test -- --watch=false`, `npm run build` แล้วเปิดหน้าในเบราว์เซอร์
