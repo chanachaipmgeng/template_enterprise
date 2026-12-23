@@ -14,7 +14,7 @@
 | --- | --- |
 | `src/app/core` | session, guards, interceptor, i18n, notice, confirm, validators |
 | `src/app/layout` | เชลล์ เมนู (รวมแถบข้าง 2 ชั้น `nested` และ `nav-groups.ts`) toast และ confirm host |
-| `src/app/features` | หน้า lazy ของผลิตภัณฑ์ (auth, home, dashboard, records, catalog, showcase, settings, coming-soon, errors) |
+| `src/app/features` | หน้า lazy ของผลิตภัณฑ์ (auth, home, portal, dashboard, records, catalog, showcase, settings, coming-soon, errors) |
 | `src/app/shared/sf` | ตัวห่อ Syncfusion |
 | `src/app/shared/motion` | motion-wrapper, count-up, spotlight, ตัวเลื่อนแท็บ |
 | `src/app/shared/ui` | ชิ้นส่วนหน้า เช่น form-field, page-status, confirm dialog |

@@ -13,6 +13,7 @@ export function navGroupsForRole(role: AccessRole | null): NavGroup[] {
       iconCss: 'e-icons e-home',
       items: [
         { id: 'hub-home', text: t('navHome'), route: '/home', iconCss: 'e-icons e-home' },
+        { id: 'hub-portal', text: t('navPortal'), route: '/portal', iconCss: 'e-icons e-user' },
         { id: 'hub-dashboard', text: t('navDashboard'), route: '/dashboard', iconCss: 'e-icons e-chart' },
         { id: 'hub-records', text: t('navRecords'), route: '/records', iconCss: 'e-icons e-table' },
       ],

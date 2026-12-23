@@ -53,7 +53,7 @@ npm run catalog-coverage
 - `src/styles` — โทเคนกลาง (`tokens/`), CSS ของเชลล์ (`shell/`), Tailwind 4 (`tailwind.css`) และคลาสกลาง `ui-*` (`patterns.css`)
 - `src/app/shared/motion` — motion-wrapper, count-up, spotlight
 - `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`
-- `src/app/features` — หน้า lazy: auth (login, signed-out, locked), home, dashboard, records, showcase, catalog, settings, coming-soon, errors
+- `src/app/features` — หน้า lazy: auth (login, signed-out, locked), home, portal, dashboard, records, showcase, catalog, settings, coming-soon, errors
 - `.cursor/rules` และ `.cursor/skills` — กติกาและขั้นตอนสำหรับเอเจนต์
 
 หน้าแรกและรายการใช้ชั้น API ในโฟลเดอร์ฟีเจอร์ เมื่อ `useMockApi` เป็น `true` จะใช้ข้อมูลในเครื่อง เมื่อเป็น `false` จะเรียก `apiUrl`

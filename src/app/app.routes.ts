@@ -26,6 +26,7 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'home' },
       { path: 'home', loadChildren: () => import('./features/home/routes').then((m) => m.HOME_ROUTES) },
+      { path: 'portal', loadChildren: () => import('./features/portal/routes').then((m) => m.PORTAL_ROUTES) },
       { path: 'dashboard', loadChildren: () => import('./features/dashboard/routes').then((m) => m.DASHBOARD_ROUTES) },
       { path: 'records', loadChildren: () => import('./features/records/routes').then((m) => m.RECORDS_ROUTES) },
       { path: 'showcase', loadChildren: () => import('./features/showcase/routes').then((m) => m.SHOWCASE_ROUTES) },

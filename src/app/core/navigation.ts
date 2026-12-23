@@ -64,6 +64,13 @@ const NAV_SECTIONS: readonly SidebarSection[] = [
         exact: true,
       },
       {
+        id: 'hub-portal',
+        text: 'โต๊ะทำงาน',
+        iconCss: 'e-icons e-user',
+        route: '/portal',
+        roles: ['admin', 'lead', 'member'],
+      },
+      {
         id: 'hub-dashboard',
         text: 'แดชบอร์ดงบประมาณ',
         iconCss: 'e-icons e-chart',
@@ -99,8 +106,9 @@ const NAV_SECTIONS: readonly SidebarSection[] = [
   },
 ];
 
-const NAV_TEXT: Record<string, 'navHome' | 'navDashboard' | 'navRecords' | 'navCatalog' | 'navShowcase' | 'navSettings'> = {
+const NAV_TEXT: Record<string, 'navHome' | 'navPortal' | 'navDashboard' | 'navRecords' | 'navCatalog' | 'navShowcase' | 'navSettings'> = {
   'hub-home': 'navHome',
+  'hub-portal': 'navPortal',
   'hub-dashboard': 'navDashboard',
   'hub-records': 'navRecords',
   'hub-catalog': 'navCatalog',

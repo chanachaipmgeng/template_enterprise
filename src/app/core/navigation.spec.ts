@@ -13,11 +13,12 @@ describe('navForRole', () => {
 });
 
 describe('navForRole dashboard', () => {
-  it('shows the budget dashboard to every signed-in role, right after home', () => {
+  it('shows the desk and the budget dashboard to every signed-in role, right after home', () => {
     for (const role of ['admin', 'lead', 'member'] as const) {
       const routes = navForRole(role).flatMap((section) => section.items).map((item) => item.route);
       expect(routes.includes('/dashboard')).toBe(true);
-      expect(routes.indexOf('/dashboard')).toBe(routes.indexOf('/home') + 1);
+      expect(routes.indexOf('/portal')).toBe(routes.indexOf('/home') + 1);
+      expect(routes.indexOf('/dashboard')).toBe(routes.indexOf('/portal') + 1);
     }
   });
 

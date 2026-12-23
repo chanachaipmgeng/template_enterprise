@@ -10,6 +10,7 @@ signed-out (guest)
 locked (เซสชันที่ถูกล็อก)
 app-shell (auth)
   ├─ home
+  ├─ portal
   ├─ dashboard
   ├─ records
   ├─ catalog
