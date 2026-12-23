@@ -5,10 +5,11 @@ import { PreferencesService } from '../../core/preferences';
 import { safeReturnUrl } from '../../core/return-url';
 import { AccessRole, SessionService } from '../../core/session';
 import { ThemeService } from '../../core/theme.service';
+import { CountUpDirective } from '../../shared/motion/count-up';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { environment } from '../../../environments/environment';
-import { LOGIN_ROLES, roleCounter, roleForKey, stepRole } from './login-roles';
+import { LOGIN_ROLES, roleCounter, roleForKey, roleIndex, stepRole } from './login-roles';
 
 interface RoleView {
   readonly label: string;
@@ -20,7 +21,7 @@ interface RoleView {
 @Component({
   selector: 'app-login-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MotionWrapperComponent, SfButtonComponent],
+  imports: [CountUpDirective, MotionWrapperComponent, SfButtonComponent],
   template: `
     <div class="login-shell">
       <!-- Soft blurred color fields behind the card. They drift slowly and stop when motion is reduced. -->
@@ -58,7 +59,7 @@ interface RoleView {
 
       <main class="login-stage">
         <!-- One grain-textured gradient per role (ui-grain, patterns.css). They cross-fade as the tab changes. -->
-        <div class="login-art" aria-hidden="true">
+        <div class="login-art ui-rise" aria-hidden="true">
           @for (r of roles; track r) {
             <span class="login-art__layer ui-motion" [class]="'art-' + r" [class.is-on]="role() === r"></span>
           }
@@ -95,41 +96,49 @@ interface RoleView {
             </div>
 
             <div class="login-panel" id="login-panel" role="tabpanel" [attr.aria-labelledby]="'login-tab-' + role()">
-              <!-- Tracking the role recreates the body, so the rise animation plays on every tab change. -->
-              @for (r of [role()]; track r) {
-                <div class="login-panel__body ui-rise">
-                  <p class="ui-eyebrow">{{ current().label }}</p>
-                  <h1 class="login-title">{{ current().title }}</h1>
-                  <p class="login-lead">{{ current().lead }}</p>
-                  <div class="login-actions">
-                    <app-sf-button
-                      [content]="copy().loginAction"
-                      variant="primary"
-                      [stateMotion]="true"
-                      (clicked)="enter($event)"
-                    />
-                    <button
-                      type="button"
-                      class="login-link ui-btn-reset ui-motion ui-focus"
-                      aria-controls="login-perks"
-                      [attr.aria-expanded]="perksOpen()"
-                      (click)="perksOpen.set(!perksOpen())"
-                    >
-                      {{ perksOpen() ? copy().perksHide : copy().perksShow }}
-                    </button>
+              <!-- Each role keeps its own slot, so changing tabs recreates the body and the rise plays again. -->
+              @for (r of roles; track r) {
+                @if (role() === r) {
+                  <div class="login-panel__body">
+                    <p class="ui-eyebrow ui-rise">{{ current().label }}</p>
+                    <h1 class="login-title ui-rise" style="--i: 1">{{ current().title }}</h1>
+                    <p class="login-lead ui-rise" style="--i: 2">{{ current().lead }}</p>
+                    <div class="login-actions ui-rise" style="--i: 3">
+                      <app-sf-button
+                        [content]="copy().loginAction"
+                        variant="primary"
+                        [stateMotion]="true"
+                        (clicked)="enter($event)"
+                      />
+                      <button
+                        type="button"
+                        class="login-link ui-btn-reset ui-motion ui-focus"
+                        aria-controls="login-perks"
+                        [attr.aria-expanded]="perksOpen()"
+                        (click)="perksOpen.set(!perksOpen())"
+                      >
+                        {{ perksOpen() ? copy().perksHide : copy().perksShow }}
+                      </button>
+                    </div>
+                    @if (perksOpen()) {
+                      <p id="login-perks" class="login-perks ui-fade">{{ current().perks }}</p>
+                    }
                   </div>
-                  @if (perksOpen()) {
-                    <p id="login-perks" class="login-perks ui-fade">{{ current().perks }}</p>
-                  }
-                </div>
+                }
               }
             </div>
-            <p class="fine login-note">{{ copy().loginDemoNote }}</p>
+            <p class="fine login-note ui-fade">{{ copy().loginDemoNote }}</p>
           </form>
         </app-motion-wrapper>
 
-        <div class="login-pager">
-          <span class="login-counter" aria-live="polite">{{ counter() }}</span>
+        <div class="login-pager ui-rise" style="--i: 2">
+          <span class="login-counter">
+            <span class="ui-visually-hidden" aria-live="polite">{{ counter() }}</span>
+            <span aria-hidden="true">
+              <span class="tabular-nums" [appCountUp]="rolePad()" [countUpDuration]="520">{{ rolePad() }}</span>
+              / 03
+            </span>
+          </span>
           <button
             type="button"
             class="login-arrow ui-btn-reset ui-motion ui-press ui-focus"
@@ -411,6 +420,7 @@ export class LoginPage {
   protected readonly perksOpen = signal(false);
   protected readonly productMark = environment.productMark;
   protected readonly counter = computed(() => roleCounter(this.role()));
+  protected readonly rolePad = computed(() => String(roleIndex(this.role()) + 1).padStart(2, '0'));
   protected readonly copy = computed(() => {
     return {
       productName: t('productName'),

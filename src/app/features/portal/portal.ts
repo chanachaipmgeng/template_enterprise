@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { localeSignal, t, type MessageKey } from '../../core/i18n';
 import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
+import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import {
   CalendarLeaveTimelineComponent,
   CalendarQuickViewComponent,
@@ -11,6 +13,7 @@ import {
   ChartAreaGradientComponent,
   ChartRevenueBarComponent,
   ContentCardComponent,
+  CountUpDirective,
   HeaderProfileTabsComponent,
   ListChatsComponent,
   ListFilesComponent,
@@ -53,6 +56,7 @@ const GREETING_KEY = {
   selector: 'app-portal-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    MotionWrapperComponent,
     PageWorkspaceComponent,
     PageStatusComponent,
     HeaderProfileTabsComponent,
@@ -72,43 +76,76 @@ const GREETING_KEY = {
     SectionCardComponent,
     ContentCardComponent,
     CardMediaComponent,
+    CountUpDirective,
   ],
   template: `
     <app-page-workspace>
-      <div head>
-        <app-header-profile-tabs
-          [name]="greeting()"
-          [subtitle]="subtitle()"
-          [personId]="session.user()?.id ?? ''"
-          [tabs]="tabs()"
-          [(tab)]="tab"
-          [actions]="actions()"
-          (action)="onAction($event)"
-        />
-      </div>
       <div main>
-        <app-page-status
-          [loading]="store.loading()"
-          [error]="store.error()"
-          skeleton="card"
-          [skeletonCount]="4"
-          (retry)="store.load()"
-        >
-          <div class="portal-bento">
-            @if (tab() === 'home') {
+        <div class="portal ui-split-box">
+          <div class="portal-stage">
+            <div class="portal-backdrop" aria-hidden="true">
+              <span class="portal-blob portal-blob--a"></span>
+              <span class="portal-blob portal-blob--b"></span>
+              <span class="portal-blob portal-blob--c"></span>
+            </div>
+
+            <div class="portal-hero">
+              <div class="portal-art">
+                <span class="portal-art__wash" aria-hidden="true"></span>
+                <span class="ui-grain" aria-hidden="true"></span>
+                <div class="portal-brand ui-rise">
+                  <span class="ui-brand-mark ui-pop" aria-hidden="true">{{ productMark }}</span>
+                  <span>
+                    <strong>{{ productName }}</strong>
+                    <span class="portal-kicker">{{ copy().desk }}</span>
+                  </span>
+                </div>
+                <p class="ui-eyebrow ui-rise" style="--i: 1">{{ copy().desk }}</p>
+                <h1 class="ui-heading-1 ui-rise" style="--i: 2">{{ greeting() }}</h1>
+                @if (subtitle()) {
+                  <p class="ui-lead ui-rise" style="--i: 3">{{ subtitle() }}</p>
+                }
+              </div>
+
+              <app-motion-wrapper class="portal-glass-wrap" variant="scale-glass" [borderBeam]="true" [delay]="80">
+                <div class="portal-glass ui-glass-card">
+                  <app-header-profile-tabs
+                    [name]="greeting()"
+                    [subtitle]="subtitle()"
+                    [personId]="session.user()?.id ?? ''"
+                    [tabs]="tabs()"
+                    [(tab)]="tab"
+                    [actions]="actions()"
+                    (action)="onAction($event)"
+                  />
+                </div>
+              </app-motion-wrapper>
+            </div>
+
+            <app-page-status
+              [loading]="store.loading()"
+              [error]="store.error()"
+              skeleton="card"
+              [skeletonCount]="4"
+              (retry)="store.load()"
+            >
+              @for (pane of panes; track pane) {
+              @if (tab() === pane) {
+              <div class="portal-bento">
+            @if (pane === 'home') {
               <app-spotlight-events
                 class="portal-span-12"
                 [items]="store.banners()"
                 [heading]="copy().banner"
                 (ctaClicked)="openNotice($event)"
               />
-              <h2 class="portal-span-12 portal-heading">{{ copy().todaySummary }}</h2>
+              <h2 class="portal-span-12 portal-heading ui-rise">{{ copy().todaySummary }}</h2>
               <app-stat-card class="portal-span-4" [label]="copy().leaveToday" [value]="leaveTodayText()" [detail]="copy().leaveTodayDetail" icon="e-icons e-user" accent="violet" [index]="0" />
               <app-stat-card class="portal-span-4" [label]="copy().clockToday" [value]="clockTodayText()" [detail]="copy().clockTodayDetail" icon="e-icons e-clock" accent="teal" [index]="1" />
               <app-stat-card class="portal-span-4" [label]="copy().pendingToday" [value]="pendingText()" [detail]="copy().pendingTodayDetail" icon="e-icons e-edit" accent="amber" [index]="2" />
 
               <section class="portal-span-8 portal-news-block">
-                <h2 class="portal-heading">{{ copy().news }} <span class="tabular-nums">{{ store.news().length }}</span></h2>
+                <h2 class="portal-heading ui-rise">{{ copy().news }} <span class="tabular-nums" [appCountUp]="store.news().length" [countUpDuration]="700">{{ store.news().length }}</span></h2>
                 <div class="portal-news">
                   @for (story of store.news(); track story.id; let i = $index) {
                     <app-content-card [title]="story.title" [text]="story.text" [index]="i">
@@ -140,8 +177,8 @@ const GREETING_KEY = {
               }
               <app-section-card class="portal-span-4" [title]="copy().menu" [subtitle]="copy().menuLead">
                 <div class="portal-links">
-                  @for (link of homeMenu(); track link.id) {
-                    <button type="button" class="e-btn ui-press" (click)="openShortcut(link.route)">{{ link.label }}</button>
+                  @for (link of homeMenu(); track link.id; let i = $index) {
+                    <button type="button" class="e-btn ui-press ui-rise" [style.--i]="i" (click)="openShortcut(link.route)">{{ link.label }}</button>
                   }
                 </div>
               </app-section-card>
@@ -156,7 +193,7 @@ const GREETING_KEY = {
               />
             }
 
-            @if (tab() === 'overview') {
+            @if (pane === 'overview') {
             @for (kpi of store.kpis(); track kpi.id; let i = $index) {
               <app-stat-card
                 class="portal-span-2"
@@ -173,7 +210,7 @@ const GREETING_KEY = {
             }
             }
 
-            @if (tab() === 'overview' || tab() === 'leave') {
+            @if (pane === 'overview' || pane === 'leave') {
               <app-calendar-leave-timeline
                 class="portal-span-8"
                 [title]="copy().leaveTitle"
@@ -181,7 +218,7 @@ const GREETING_KEY = {
                 [leaves]="store.leaves()"
                 [(selected)]="day"
               />
-              @if (tab() === 'leave') {
+              @if (pane === 'leave') {
                 <app-calendar-todo-list
                   class="portal-span-4"
                   [title]="copy().todoTitle"
@@ -199,7 +236,7 @@ const GREETING_KEY = {
               }
             }
 
-            @if (tab() === 'overview') {
+            @if (pane === 'overview') {
               <app-section-card class="portal-span-4" [title]="copy().chats" [subtitle]="copy().chatsLead">
                 <app-list-chats [label]="copy().chats" [(items)]="store.chats" [(activeId)]="chatId" />
               </app-section-card>
@@ -246,11 +283,11 @@ const GREETING_KEY = {
               </app-content-card>
             }
 
-            @if (tab() === 'docs') {
+            @if (pane === 'docs') {
               <app-section-card class="portal-span-12" [title]="copy().shortcuts" [subtitle]="copy().shortcutsLead">
                 <div class="portal-links">
-                  @for (link of shortcuts(); track link.id) {
-                    <button type="button" class="e-btn ui-press" (click)="openShortcut(link.route)">{{ link.label }}</button>
+                  @for (link of shortcuts(); track link.id; let i = $index) {
+                    <button type="button" class="e-btn ui-press ui-rise" [style.--i]="i" (click)="openShortcut(link.route)">{{ link.label }}</button>
                   }
                 </div>
               </app-section-card>
@@ -261,13 +298,136 @@ const GREETING_KEY = {
                 <app-list-tasks-icons [label]="copy().formsTitle" [items]="store.forms()" (opened)="openForm($event)" />
               </app-section-card>
             }
+              </div>
+              }
+              }
+            </app-page-status>
           </div>
-        </app-page-status>
+        </div>
       </div>
     </app-page-workspace>
   `,
   styles: `
     :host { display: block; min-width: 0; }
+    .portal { min-width: 0; }
+    .portal-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      gap: var(--space-4);
+      min-width: 0;
+      padding: var(--space-5);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-panel);
+      background: color-mix(in srgb, var(--surface-glass) 82%, transparent);
+    }
+    .portal-backdrop { position: absolute; inset: 0; z-index: var(--z-below); pointer-events: none; }
+    .portal-backdrop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 28%, transparent 36%, color-mix(in srgb, var(--paper) 48%, transparent) 100%);
+    }
+    .portal-blob {
+      position: absolute;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.9;
+      animation: portal-float var(--atmosphere-drift, 46s) ease-in-out infinite alternate;
+    }
+    .portal-blob--a {
+      top: -10rem;
+      left: -8rem;
+      background: radial-gradient(circle, color-mix(in srgb, var(--brand-2) 46%, transparent), transparent 66%);
+    }
+    .portal-blob--b {
+      right: -9rem;
+      top: 2rem;
+      background: radial-gradient(circle, color-mix(in srgb, var(--ai-accent) 40%, transparent), transparent 66%);
+      animation-duration: calc(var(--atmosphere-drift, 46s) * 0.8);
+      animation-direction: alternate-reverse;
+    }
+    .portal-blob--c {
+      bottom: -12rem;
+      left: 28%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--coral) 30%, transparent), transparent 66%);
+      animation-duration: calc(var(--atmosphere-drift, 46s) * 1.15);
+    }
+    @keyframes portal-float {
+      from { transform: translate3d(-4%, -3%, 0) scale(1); }
+      to { transform: translate3d(5%, 4%, 0) scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :host-context(html:not([data-motion='full'])) .portal-blob { animation: none; }
+    }
+    :host-context(html[data-motion='reduce']) .portal-blob { animation: none; }
+
+    .portal-hero, .portal-stage > app-page-status { position: relative; z-index: var(--z-base); min-width: 0; }
+    .portal-hero { display: grid; }
+    .portal-art {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
+      min-width: 0;
+      min-height: 16rem;
+      padding: var(--space-5);
+      padding-bottom: calc(var(--space-8) + var(--space-7));
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-rail);
+      background: color-mix(in srgb, var(--surface) 72%, var(--brand-2) 10%);
+      box-shadow: var(--shadow-floating);
+    }
+    .portal-art__wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(62% 70% at 22% 74%, color-mix(in srgb, var(--brand-2) 72%, transparent), transparent 70%),
+        radial-gradient(56% 62% at 84% 24%, color-mix(in srgb, var(--ai-accent) 66%, transparent), transparent 70%),
+        radial-gradient(48% 48% at 64% 92%, color-mix(in srgb, var(--coral) 52%, transparent), transparent 72%);
+      filter: saturate(1.25);
+    }
+    .portal-brand, .portal-art .ui-eyebrow, .portal-art .ui-heading-1, .portal-art .ui-lead {
+      position: relative;
+      z-index: var(--z-base);
+    }
+    .portal-brand { display: flex; align-items: center; gap: var(--space-2-5); }
+    .portal-brand span:last-child { display: grid; line-height: var(--leading-tight); }
+    .portal-kicker {
+      color: var(--primary-bright);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+    }
+    .portal-art .ui-heading-1, .portal-art .ui-lead, .portal-art .ui-eyebrow { margin: 0; }
+    .portal-glass-wrap {
+      position: relative;
+      z-index: var(--z-raised);
+      width: auto;
+      height: auto;
+      margin-top: calc(var(--space-8) * -1);
+      margin-inline: var(--space-5);
+    }
+    .portal-glass {
+      width: 100%;
+      padding: var(--space-4);
+      background: color-mix(in srgb, var(--surface) 74%, transparent);
+    }
+    :host ::ng-deep .portal-glass .ui-header-bar {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    :host ::ng-deep .portal-glass .e-btn.e-btn:not(.e-small):not(.e-icon-btn):not(.e-round) {
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
     .portal-bento {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -300,6 +460,20 @@ const GREETING_KEY = {
       font-size: var(--text-sm);
     }
     .portal-facts strong { color: var(--ink); }
+    @container (max-width: 44rem) {
+      .portal-stage { padding: var(--space-3); }
+      .portal-art {
+        min-height: 10.5rem;
+        padding: var(--space-4);
+        padding-bottom: calc(var(--space-8) + var(--space-5));
+        border-radius: var(--radius-panel);
+      }
+      .portal-art .ui-lead { display: none; }
+      .portal-glass-wrap {
+        margin-top: calc(var(--space-8) * -1);
+        margin-inline: var(--space-2);
+      }
+    }
     @media (max-width: 640px) {
       .portal-news { grid-template-columns: 1fr; }
     }
@@ -317,11 +491,14 @@ const GREETING_KEY = {
   `,
 })
 export class PortalPage implements OnInit {
+  protected readonly productMark = environment.productMark;
+  protected readonly productName = environment.productName;
   protected readonly store = inject(PortalStore);
   protected readonly session = inject(SessionService);
   private readonly notice = inject(ShellNotice);
   private readonly router = inject(Router);
 
+  protected readonly panes = ['home', 'overview', 'leave', 'docs'] as const;
   protected readonly tab = signal<string>('home');
   protected readonly day = signal<Date | null>(startOfDay(new Date()));
   protected readonly chatId = signal<string | null>(null);
@@ -359,6 +536,7 @@ export class PortalPage implements OnInit {
   });
 
   protected readonly copy = computed(() => (localeSignal(), {
+    desk: t('navPortal'),
     leaveTitle: t('portalLeaveTitle'),
     leaveLead: t('portalLeaveLead'),
     todoTitle: t('portalTodoTitle'),
