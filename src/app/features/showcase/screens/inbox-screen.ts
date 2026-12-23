@@ -76,11 +76,11 @@ let nextId = 1;
         [actions]="actions()"
         (action)="onHeader($event)"
       />
-      <p class="inbox-lead">{{ summary() }}</p>
+      <p class="ui-lead">{{ summary() }}</p>
 
-      <div class="inbox-split" [attr.data-pane]="selected() && pane() === 'read' ? 'read' : 'list'">
+      <div class="inbox-split ui-split ui-pane" [attr.data-pane]="selected() && pane() === 'read' ? 'read' : 'list'">
         <div class="inbox-list ui-panel">
-          <div class="inbox-tools">
+          <div class="inbox-tools ui-toolbar">
             <label class="inbox-search">
               <app-list-glyph name="search" />
               <input
@@ -269,19 +269,15 @@ let nextId = 1;
     </app-modal>
   `,
   styles: `
-    :host { display: block; min-width: 0; }
-    .inbox { display: grid; gap: var(--space-3); min-width: 0; min-height: min(42rem, calc(var(--ws-pane-h, 100dvh) - var(--space-6))); }
-    .inbox-lead { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+    :host { display: block; min-width: 0; container-type: inline-size; }
+    .inbox { display: grid; gap: var(--space-3); min-width: 0; }
     .inbox-split {
-      display: grid;
-      grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-      gap: var(--space-3);
-      min-width: 0;
-      min-height: 0;
-      flex: 1;
+      --ui-split-start: minmax(16rem, 22rem);
+      --ui-split-end: minmax(0, 1fr);
+      min-height: min(42rem, calc(var(--ws-pane-h, 100dvh) - var(--space-6)));
     }
     .inbox-list, .inbox-reader { min-width: 0; min-height: 0; overflow: auto; }
-    .inbox-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+    .inbox-tools { margin-bottom: var(--space-3); }
     .inbox-search { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 12rem; min-width: 0; color: var(--muted); }
     .inbox-search input { width: 100%; }
     .inbox-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
@@ -334,7 +330,6 @@ let nextId = 1;
     .inbox-empty { margin: 0; color: var(--muted); }
     .inbox-back { display: none; justify-self: start; }
     @media (max-width: 900px) {
-      .inbox-split { grid-template-columns: minmax(0, 1fr); }
       .inbox-split[data-pane='list'] .inbox-reader { display: none; }
       .inbox-split[data-pane='read'] .inbox-list { display: none; }
       .inbox-back { display: inline-flex; }

@@ -8,6 +8,7 @@
     "prebuild": "node scripts/write-license.mjs && node scripts/build-sf-themes.mjs",
     "build": "ng build",
     "catalog-coverage": "node scripts/catalog-coverage-check.mjs",
+    "showcase-coverage": "node scripts/showcase-coverage-check.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",

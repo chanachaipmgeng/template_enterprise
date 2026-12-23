@@ -488,6 +488,71 @@
   min-width: 0;
 }
 
+/* Toolbar row that wraps instead of overflowing. */
+@utility ui-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/*
+ * Two columns that collapse to one when the box is narrow.
+ * Override the tracks with --ui-split-start and --ui-split-end.
+ */
+@utility ui-split {
+  display: grid;
+  grid-template-columns: var(--ui-split-start, minmax(0, 1fr)) var(--ui-split-end, minmax(0, 1fr));
+  gap: var(--ui-gap, var(--space-3));
+  min-width: 0;
+}
+
+/* An element cannot query its own container, so the collapse lives on the parent box. */
+@utility ui-split-box {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+@container (max-width: 44rem) {
+  .ui-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Card heading: title, optional subtitle, and a tools slot on the right. */
+@utility ui-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@utility ui-card-head-copy {
+  display: grid;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+@utility ui-card-head-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+@utility ui-card-head-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Pane that fills the workspace column height set by --ws-pane-h. */
+@utility ui-pane {
+  min-width: 0;
+  min-height: var(--ws-pane-h, auto);
+}
+
 /* Equal columns that collapse to one on narrow containers. */
 @utility ui-grid-2 {
   display: grid;

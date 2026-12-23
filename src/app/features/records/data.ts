@@ -1,6 +1,7 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { t } from '../../core/i18n';
 import { ListQuery } from '../../core/list-query';
+import { ListStore } from '../../core/list-store';
 import { RecordsApi } from './api';
 
 export interface RecordHistoryItem {
@@ -142,34 +143,25 @@ const DEFAULT_QUERY: ListQuery = { status: 'ทั้งหมด', page: 1, pag
 @Injectable({ providedIn: 'root' })
 export class RecordsStore {
   private readonly api = inject(RecordsApi);
-  private readonly rows = signal<RecordRow[]>([]);
-  readonly query = signal<ListQuery>({ ...DEFAULT_QUERY });
-  readonly loading = signal(false);
-  readonly error = signal('');
-  readonly loaded = signal(false);
-  readonly total = signal(0);
-  readonly statusCounts = signal<Record<string, number>>({ ทั้งหมด: 0 });
+  private readonly list = new ListStore<RecordRow>((query) => this.api.list(query));
+  readonly query = this.list.query;
+  readonly loading = this.list.loading;
+  readonly error = this.list.error;
+  readonly loaded = this.list.loaded;
+  readonly total = this.list.total;
+  readonly statusCounts = this.list.statusCounts;
 
-  readonly all = this.rows.asReadonly();
-  readonly filtered = this.rows.asReadonly();
-  readonly pageCount = computed(() => Math.max(1, Math.ceil(this.total() / (this.query().pageSize ?? 8))));
+  readonly all = this.list.items.asReadonly();
+  readonly filtered = this.list.items.asReadonly();
+  readonly pageCount = this.list.pageCount;
+
+  constructor() {
+    this.query.set({ ...DEFAULT_QUERY });
+    this.statusCounts.set({ ทั้งหมด: 0 });
+  }
 
   load(): void {
-    this.loading.set(true);
-    this.error.set('');
-    this.api.list(this.query()).subscribe({
-      next: (page) => {
-        this.rows.set(page.items);
-        this.total.set(page.total);
-        this.statusCounts.set(page.statusCounts ?? { ทั้งหมด: page.total });
-        this.loaded.set(true);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set(t('recordsLoadError'));
-        this.loading.set(false);
-      },
-    });
+    this.list.load(t('recordsLoadError'));
   }
 
   setStatus(status: string): void {
@@ -217,7 +209,7 @@ export class RecordsStore {
   }
 
   byId(id: string): RecordRow | undefined {
-    return this.rows().find((row) => row.id === id);
+    return this.list.items().find((row) => row.id === id);
   }
 
   matching() {

@@ -1,7 +1,12 @@
 import { inject } from '@angular/core';
 import { type CanActivateFn, Router, type Routes, RedirectCommand } from '@angular/router';
 import { catalogEntryById } from '../catalog/sf-catalog.registry';
-import { isComposedShowcaseDemo, SHOWCASE_DEMOS, resolveShowcaseDemo } from './demos';
+import {
+  firstShowcaseDemo,
+  isComposedShowcaseDemo,
+  isShowcaseGroup,
+  resolveShowcaseDemo,
+} from './demos';
 
 /**
  * Composed showcase panels stay on /showcase/:demo.
@@ -15,11 +20,24 @@ const showcaseDemoGuard: CanActivateFn = (route) => {
   }
   // e.g. old /showcase/schedule stays; unknown ids fall back to the first composed screen
   const fallback = resolveShowcaseDemo(raw);
-  return new RedirectCommand(inject(Router).parseUrl(`/showcase/${fallback}`));
+  const group = route.queryParamMap.get('group');
+  const query = isShowcaseGroup(group) ? `?group=${encodeURIComponent(group)}` : '';
+  return new RedirectCommand(inject(Router).parseUrl(`/showcase/${fallback}${query}`));
 };
 
 export const SHOWCASE_ROUTES: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: SHOWCASE_DEMOS[0]!.id },
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: ({ queryParams }) => {
+      const raw = queryParams['group'];
+      const group = typeof raw === 'string' ? raw : '';
+      const first = firstShowcaseDemo(group);
+      return isShowcaseGroup(group)
+        ? `/showcase/${first.id}?group=${encodeURIComponent(group)}`
+        : `/showcase/${first.id}`;
+    },
+  },
   {
     path: ':demo',
     canActivate: [showcaseDemoGuard],

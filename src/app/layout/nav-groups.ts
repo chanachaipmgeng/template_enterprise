@@ -2,7 +2,7 @@ import { t } from '../core/i18n';
 import type { NavGroup } from '../core/navigation';
 import type { AccessRole } from '../core/session';
 import { SF_CATALOG_GROUPS, catalogEntryById } from '../features/catalog/sf-catalog.registry';
-import { SHOWCASE_DEMOS } from '../features/showcase/demos';
+import { SHOWCASE_GROUPS, isShowcaseGroup, showcaseDemoById } from '../features/showcase/demos';
 
 /** Layer-1 / layer-2 data for the nested sidebar. Other layouts keep using `navForRole`. */
 export function navGroupsForRole(role: AccessRole | null): NavGroup[] {
@@ -36,12 +36,16 @@ export function navGroupsForRole(role: AccessRole | null): NavGroup[] {
       id: 'showcase',
       text: t('navShowcase'),
       iconCss: 'e-icons e-description',
-      items: SHOWCASE_DEMOS.map((demo) => ({
-        id: `showcase:${demo.id}`,
-        text: demo.label,
-        route: `/showcase/${demo.id}`,
-        iconCss: demo.icon,
-      })),
+      items: [
+        { id: 'showcase:all', text: t('navAll'), route: '/showcase' },
+        ...SHOWCASE_GROUPS.map((group) => ({
+          id: `showcase:${group.id}`,
+          text: t(group.labelKey),
+          route: '/showcase',
+          queryParams: { group: group.id },
+          iconCss: group.icon,
+        })),
+      ],
     },
     {
       id: 'settings',
@@ -79,8 +83,11 @@ export function activeNavIds(url: string, groups: readonly NavGroup[]): ActiveNa
 
   if (path === '/showcase' || path.startsWith('/showcase/')) {
     const demoId = path.startsWith('/showcase/') ? decodeURIComponent(path.slice('/showcase/'.length)) : '';
-    const itemId = `showcase:${demoId || SHOWCASE_DEMOS[0].id}`;
-    return has(itemId) ? { groupId: 'showcase', itemId } : NONE;
+    const fromQuery = new URLSearchParams(query).get('group');
+    const fromDemo = demoId ? showcaseDemoById(demoId)?.group : undefined;
+    const group = isShowcaseGroup(fromQuery) ? fromQuery : fromDemo;
+    const candidate = `showcase:${group ?? 'all'}`;
+    return has('showcase:all') ? { groupId: 'showcase', itemId: has(candidate) ? candidate : 'showcase:all' } : NONE;
   }
 
   let best: { group: NavGroup; itemId: string; length: number } | undefined;

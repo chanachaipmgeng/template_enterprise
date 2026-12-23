@@ -17,7 +17,7 @@
 
 ทำตามหน้า `records`:
 
-- store ถือ `ListQuery` และเรียก `api.list(query)`
+- store ใช้ `ListStore` จาก `src/app/core/list-store.ts` ถือ `ListQuery` และรับฟังก์ชันโหลดที่เรียก `api.list(query)`
 - กริดเปิด `serverPaging: true` และส่ง `totalCount` กับ `page`
 - รับ `stateChange` แล้วเรียก `applyGridState`
 - ส่งออก CSV ผ่าน `exportCsv` ซึ่งใส่ UTF-8 BOM
@@ -40,6 +40,17 @@
 - ใส่ข้อความไทยของแพ็กเกจใน `src/app/core/syncfusion-th.ts`
 
 หน้าธุรกิจเรียกตัวห่อ แคตตาล็อกและ showcase เท่านั้นที่ประเมินของใหม่โดยตรงได้
+
+## จอตัวอย่างใหม่
+
+เพิ่มที่ทะเบียนจุดเดียว อย่าไล่แก้ `@switch` ในหน้า
+
+1. ใส่แถวใน `SHOWCASE_DEMOS` ที่ `src/app/features/showcase/demos.ts` พร้อม `group` เป็น `screens`, `blocks` หรือ `ai`
+2. ส่งออกหน้าจอจาก `src/app/features/showcase/screens/index.ts`
+3. เพิ่มตัวโหลดใน `src/app/features/showcase/screens/loaders.ts`
+4. รัน `npm run showcase-coverage` ให้ทุก id มีกลุ่ม ตัวโหลด และ export และไม่ชนรหัสแคตตาล็อก
+
+แถบข้างของ `/showcase` อ่านกลุ่มจากรายการนี้ และกรองด้วย `?group=` เหมือนแคตตาล็อก ชั้น 2 ของเมนูซ้อนแสดงกลุ่ม ไม่ใช่ทุกจอ ป้ายเดโม่ยังเป็นภาษาไทย ส่วนชื่อกลุ่มและช่องค้นหาใส่ทั้ง `th` และ `en`
 
 ## ส่วนหัวหน้า (page headers)
 

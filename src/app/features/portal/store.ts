@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { t } from '../../core/i18n';
+import { RequestState } from '../../core/request-state';
 import type { CalendarTask } from '../../shared/ui/calendar/calendar-model';
 import type { ListChat } from '../../shared/ui/list/variants/list-chats';
 import { PortalApi } from './api';
@@ -8,8 +9,10 @@ import type { PortalPunch, PortalSnapshot } from './portal.data';
 @Injectable({ providedIn: 'root' })
 export class PortalStore {
   private readonly api = inject(PortalApi);
-  readonly loading = signal(false);
-  readonly error = signal('');
+  private readonly request = new RequestState();
+  readonly loading = this.request.loading;
+  readonly error = this.request.error;
+  readonly loaded = this.request.loaded;
   readonly snapshot = signal<PortalSnapshot | null>(null);
   readonly tasks = signal<CalendarTask[]>([]);
   readonly chats = signal<ListChat[]>([]);
@@ -34,20 +37,11 @@ export class PortalStore {
   readonly leaveToday = computed(() => this.snapshot()?.leaveToday ?? 0);
 
   load(): void {
-    this.loading.set(true);
-    this.error.set('');
-    this.api.load().subscribe({
-      next: (snapshot) => {
-        this.snapshot.set(snapshot);
-        this.tasks.set([...snapshot.tasks]);
-        this.chats.set([...snapshot.chats]);
-        this.punches.set([...snapshot.punches]);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set(t('portalLoadError'));
-        this.loading.set(false);
-      },
+    this.request.run(this.api.load(), t('portalLoadError'), (snapshot) => {
+      this.snapshot.set(snapshot);
+      this.tasks.set([...snapshot.tasks]);
+      this.chats.set([...snapshot.chats]);
+      this.punches.set([...snapshot.punches]);
     });
   }
 }

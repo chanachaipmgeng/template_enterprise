@@ -1,130 +1,62 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  type Type,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppearanceService } from '../../core/appearance';
+import { localeSignal, t } from '../../core/i18n';
 import { ThemeService } from '../../core/theme.service';
 import { SfButtonComponent } from '../../shared/sf/sf-button/sf-button';
 import { SfButtonGroupComponent, SfButtonGroupValue } from '../../shared/sf/sf-button-group/sf-button-group';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
-import { AsideNavItem } from '../../shared/ui/workspace-asidebar/workspace-asidebar';
-import { resolveShowcaseDemo, showcaseNavItems } from './demos';
-import './embeds';
 import {
-  ShowcaseAssistScreen,
-  ShowcaseBoardScreen,
-  ShowcaseCalendarBlocksScreen,
-  ShowcaseChartBlocksScreen,
-  ShowcaseGridBlocksScreen,
-  ShowcaseStatBlocksScreen,
-  ShowcaseNotificationBlocksScreen,
-  ShowcaseFilterBlocksScreen,
-  ShowcaseListBlocksScreen,
-  ShowcaseTileBlocksScreen,
-  ShowcaseCardBlocksScreen,
-  ShowcaseModalBlocksScreen,
-  ShowcaseEmailBlocksScreen,
-  ShowcaseInboxScreen,
-  ShowcaseMonthCalendarScreen,
-  ShowcaseTeamWorkspaceScreen,
-  ShowcaseIncidentScreen,
-  ShowcaseAiChatBlocksScreen,
-  ShowcaseAiDialogBlocksScreen,
-  ShowcaseAiPromptCardBlocksScreen,
-  ShowcaseFaqBlocksScreen,
-  ShowcaseSpotlightBlocksScreen,
-  ShowcaseBudgetBoardBlocksScreen,
-  ShowcaseDrawerScreen,
-  ShowcaseEditorsScreen,
-  ShowcaseFilesScreen,
-  ShowcaseFormsScreen,
-  ShowcaseGridScreen,
-  ShowcaseHeadersScreen,
-  ShowcaseInsightsScreen,
-  ShowcaseIntakeScreen,
-  ShowcaseKpiScreen,
-  ShowcaseOrgChartScreen,
-  ShowcasePaginationScreen,
-  ShowcasePlanScreen,
-  ShowcaseProfileScreen,
-  ShowcaseReviewsScreen,
-  ShowcaseScheduleScreen,
-  ShowcaseSearchScreen,
-  ShowcaseSurfaceScreen,
-  ShowcaseWorkspaceScreen,
-} from './screens';
+  firstShowcaseDemo,
+  isShowcaseGroup,
+  resolveShowcaseDemo,
+  showcaseDemoById,
+  showcaseNavItems,
+} from './demos';
+import './embeds';
+import { SHOWCASE_LOADERS } from './screens/loaders';
 
 @Component({
   selector: 'app-showcase-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    PageWorkspaceComponent,
-    PageHeadComponent,
-    SfButtonComponent,
-    SfButtonGroupComponent,
-    ShowcaseFormsScreen,
-    ShowcaseIntakeScreen,
-    ShowcaseGridScreen,
-    ShowcaseDrawerScreen,
-    ShowcaseBoardScreen,
-    ShowcaseScheduleScreen,
-    ShowcasePlanScreen,
-    ShowcaseOrgChartScreen,
-    ShowcaseKpiScreen,
-    ShowcaseInsightsScreen,
-    ShowcaseWorkspaceScreen,
-    ShowcaseFilesScreen,
-    ShowcaseEditorsScreen,
-    ShowcaseAssistScreen,
-    ShowcaseProfileScreen,
-    ShowcaseSurfaceScreen,
-    ShowcaseHeadersScreen,
-    ShowcaseSearchScreen,
-    ShowcasePaginationScreen,
-    ShowcaseReviewsScreen,
-    ShowcaseChartBlocksScreen,
-    ShowcaseCalendarBlocksScreen,
-    ShowcaseGridBlocksScreen,
-    ShowcaseStatBlocksScreen,
-    ShowcaseNotificationBlocksScreen,
-    ShowcaseFilterBlocksScreen,
-    ShowcaseListBlocksScreen,
-    ShowcaseTileBlocksScreen,
-    ShowcaseCardBlocksScreen,
-    ShowcaseModalBlocksScreen,
-    ShowcaseEmailBlocksScreen,
-    ShowcaseInboxScreen,
-    ShowcaseMonthCalendarScreen,
-    ShowcaseTeamWorkspaceScreen,
-    ShowcaseIncidentScreen,
-    ShowcaseAiChatBlocksScreen,
-    ShowcaseAiDialogBlocksScreen,
-    ShowcaseAiPromptCardBlocksScreen,
-    ShowcaseFaqBlocksScreen,
-    ShowcaseSpotlightBlocksScreen,
-    ShowcaseBudgetBoardBlocksScreen,
-  ],
+  imports: [NgComponentOutlet, PageWorkspaceComponent, PageHeadComponent, SfButtonComponent, SfButtonGroupComponent],
   template: `
     <app-page-workspace
       fit
       asideMode="left-nav"
-      asideTitle="จอตัวอย่าง"
-      asideSubtitle="หน้าจอที่ใช้จริง"
+      [asideTitle]="copy().title"
+      [asideSubtitle]="copy().lead"
       [asideWidth]="248"
-      [navItems]="demoNav"
+      [navItems]="demoNav()"
+      [navSearch]="true"
+      [navSearchPlaceholder]="copy().search"
+      [navSearchEmpty]="copy().searchEmpty"
       [activeNavId]="demo()"
       (activeNavChange)="openDemo($event)"
     >
       <div head>
-        <app-page-head title="จอตัวอย่าง" [description]="demoLabel()" breadcrumb="พื้นที่ทำงาน">
+        <app-page-head [title]="copy().title" [description]="demoLabel()" [breadcrumb]="copy().crumb">
           <app-sf-button-group
-            aria-label="โหมดสี"
-            [items]="themeItems"
+            [attr.aria-label]="copy().theme"
+            [items]="themeItems()"
             [value]="theme.theme()"
             (valueChange)="onTheme($event)"
           />
           <app-sf-button
-            [content]="appearance.inspectorOpen() ? 'ปิดแผงปรับแต่ง' : 'ปรับแต่งหน้าตา'"
+            [content]="appearance.inspectorOpen() ? copy().closeInspector : copy().openInspector"
             variant="outline"
             size="small"
             iconCss="e-icons e-settings"
@@ -135,133 +67,15 @@ import {
       </div>
       <div main>
         @for (frame of demoKey(); track frame.id) {
-        <div class="kit ui-pop">
-        @switch (demo()) {
-          @case ('forms') {
-            <app-showcase-forms-screen />
-          }
-          @case ('intake') {
-            <app-showcase-intake-screen />
-          }
-          @case ('grid') {
-            <app-showcase-grid-screen />
-          }
-          @case ('drawer') {
-            <app-showcase-drawer-screen />
-          }
-          @case ('board') {
-            <app-showcase-board-screen />
-          }
-          @case ('schedule') {
-            <app-showcase-schedule-screen />
-          }
-          @case ('plan') {
-            <app-showcase-plan-screen />
-          }
-          @case ('orgchart') {
-            <app-showcase-orgchart-screen />
-          }
-          @case ('kpi') {
-            <app-showcase-kpi-screen />
-          }
-          @case ('insights') {
-            <app-showcase-insights-screen />
-          }
-          @case ('workspace') {
-            <app-showcase-workspace-screen />
-          }
-          @case ('files') {
-            <app-showcase-files-screen />
-          }
-          @case ('editors') {
-            <app-showcase-editors-screen />
-          }
-          @case ('assist') {
-            <app-showcase-assist-screen />
-          }
-          @case ('profile') {
-            <app-showcase-profile-screen />
-          }
-          @case ('surface') {
-            <app-showcase-surface-screen />
-          }
-          @case ('headers') {
-            <app-showcase-headers-screen />
-          }
-          @case ('search') {
-            <app-showcase-search-screen />
-          }
-          @case ('pagination') {
-            <app-showcase-pagination-screen />
-          }
-          @case ('reviews') {
-            <app-showcase-reviews-screen />
-          }
-          @case ('chart-blocks') {
-            <app-showcase-chart-blocks-screen />
-          }
-          @case ('calendar-blocks') {
-            <app-showcase-calendar-blocks-screen />
-          }
-          @case ('grid-blocks') {
-            <app-showcase-grid-blocks-screen />
-          }
-          @case ('stat-blocks') {
-            <app-showcase-stat-blocks-screen />
-          }
-          @case ('notification-blocks') {
-            <app-showcase-notification-blocks-screen />
-          }
-          @case ('filter-blocks') {
-            <app-showcase-filter-blocks-screen />
-          }
-          @case ('list-blocks') {
-            <app-showcase-list-blocks-screen />
-          }
-          @case ('tile-blocks') {
-            <app-showcase-tile-blocks-screen />
-          }
-          @case ('card-blocks') {
-            <app-showcase-card-blocks-screen />
-          }
-          @case ('modal-blocks') {
-            <app-showcase-modal-blocks-screen />
-          }
-          @case ('email-blocks') {
-            <app-showcase-email-blocks-screen />
-          }
-          @case ('inbox') {
-            <app-showcase-inbox-screen />
-          }
-          @case ('month-calendar') {
-            <app-showcase-month-calendar-screen />
-          }
-          @case ('team') {
-            <app-showcase-team-workspace-screen />
-          }
-          @case ('incidents') {
-            <app-showcase-incident-screen />
-          }
-          @case ('ai-chat-blocks') {
-            <app-showcase-ai-chat-blocks-screen />
-          }
-          @case ('ai-dialog-blocks') {
-            <app-showcase-ai-dialog-blocks-screen />
-          }
-          @case ('ai-prompt-card-blocks') {
-            <app-showcase-ai-prompt-card-blocks-screen />
-          }
-          @case ('faq-blocks') {
-            <app-showcase-faq-blocks-screen />
-          }
-          @case ('spotlight-blocks') {
-            <app-showcase-spotlight-blocks-screen />
-          }
-          @case ('budget-board-blocks') {
-            <app-showcase-budget-board-blocks-screen />
-          }
-        }
-        </div>
+          <div class="kit ui-pop">
+            @if (screen(); as component) {
+              <ng-container [ngComponentOutlet]="component" />
+            } @else if (loadError()) {
+              <p class="ui-note">{{ loadError() }}</p>
+            } @else {
+              <p class="ui-note">{{ copy().loading }}</p>
+            }
+          </div>
         }
       </div>
     </app-page-workspace>
@@ -278,33 +92,70 @@ export class ShowcasePage {
   protected readonly appearance = inject(AppearanceService);
 
   protected readonly demo = signal(resolveShowcaseDemo(this.route.snapshot.paramMap.get('demo')));
+  protected readonly group = signal(this.route.snapshot.queryParamMap.get('group') ?? '');
   /** One-item list so the screen wrapper is re-created (and replays its entrance) when the demo changes. */
   protected readonly demoKey = computed(() => [{ id: this.demo() }]);
-  protected readonly demoNav: AsideNavItem[] = showcaseNavItems();
-  protected readonly themeItems = [
-    { value: 'light', text: 'สว่าง' },
-    { value: 'dark', text: 'มืด' },
-  ];
+  protected readonly demoNav = computed(() => showcaseNavItems(this.group()));
+  protected readonly screen = signal<Type<unknown> | null>(null);
+  protected readonly loadError = signal('');
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      title: t('showcaseTitle'),
+      lead: t('showcaseLead'),
+      crumb: t('navWorkspace'),
+      theme: t('showcaseTheme'),
+      light: t('showcaseLight'),
+      dark: t('showcaseDark'),
+      openInspector: t('showcaseOpenInspector'),
+      closeInspector: t('showcaseCloseInspector'),
+      loading: t('showcaseLoading'),
+      pick: t('showcasePick'),
+      search: t('showcaseSearch'),
+      searchEmpty: t('showcaseSearchEmpty'),
+    };
+  });
+  protected readonly themeItems = computed(() => [
+    { value: 'light', text: this.copy().light },
+    { value: 'dark', text: this.copy().dark },
+  ]);
+
+  private loadSeq = 0;
 
   constructor() {
-    // The main column scrolls on its own on desktop, so a new screen starts at the top instead of mid-way.
     effect(() => {
       this.demo();
       untracked(() => this.host.nativeElement.querySelector('.ws-aside__main')?.scrollTo({ top: 0 }));
+    });
+    effect(() => {
+      const id = this.demo();
+      untracked(() => void this.loadScreen(id));
     });
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const raw = params.get('demo');
       const id = resolveShowcaseDemo(raw);
       this.demo.set(id);
       if (raw && raw !== id) {
-        void this.router.navigate(['/showcase', id], { replaceUrl: true });
+        void this.router.navigate(['/showcase', id], { queryParamsHandling: 'preserve', replaceUrl: true });
+      }
+    });
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
+      const group = params.get('group') ?? '';
+      this.group.set(isShowcaseGroup(group) ? group : '');
+      const current = showcaseDemoById(this.demo());
+      if (isShowcaseGroup(group) && current && current.group !== group) {
+        const next = firstShowcaseDemo(group);
+        void this.router.navigate(['/showcase', next.id], { queryParams: { group }, replaceUrl: true });
       }
     });
   }
 
   protected openDemo(id: string): void {
     if (id === this.demo()) return;
-    void this.router.navigate(['/showcase', id]);
+    const demo = showcaseDemoById(id);
+    void this.router.navigate(['/showcase', id], {
+      queryParams: demo ? { group: demo.group } : {},
+    });
   }
 
   protected onTheme(value: SfButtonGroupValue): void {
@@ -312,6 +163,25 @@ export class ShowcasePage {
   }
 
   protected demoLabel(): string {
-    return this.demoNav.find((item) => item.id === this.demo())?.description ?? 'เลือกหน้าจากเมนูซ้าย';
+    return showcaseDemoById(this.demo())?.description ?? this.copy().pick;
+  }
+
+  private async loadScreen(id: string): Promise<void> {
+    const seq = ++this.loadSeq;
+    const loader = SHOWCASE_LOADERS[id];
+    this.screen.set(null);
+    this.loadError.set('');
+    if (!loader) {
+      this.loadError.set(t('showcaseLoadError'));
+      return;
+    }
+    try {
+      const component = await loader();
+      if (seq !== this.loadSeq) return;
+      this.screen.set(component);
+    } catch {
+      if (seq !== this.loadSeq) return;
+      this.loadError.set(t('showcaseLoadError'));
+    }
   }
 }

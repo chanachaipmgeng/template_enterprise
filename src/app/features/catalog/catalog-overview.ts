@@ -25,7 +25,7 @@ import { catalogCounts, catalogGroupSummaries } from './sf-catalog.registry';
 
     <div class="cat-cards">
       @for (group of groups; track group.id) {
-        <a class="ui-focus cat-card ui-panel ui-motion ui-lift ui-press" [routerLink]="['/catalog', group.firstId]">
+        <a class="ui-focus cat-card ui-panel ui-motion ui-lift ui-press" [routerLink]="['/catalog', group.firstId]" [queryParams]="{ group: group.id }">
           <h2>{{ group.label }}</h2>
           <p>{{ group.total }} รายการ</p>
           <p class="cat-card__stats">

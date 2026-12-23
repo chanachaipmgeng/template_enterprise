@@ -3,12 +3,13 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  booleanAttribute,
+  computed,
   effect,
   inject,
   input,
   model,
   output,
-  computed,
   signal,
   viewChild,
 } from '@angular/core';
@@ -30,6 +31,9 @@ export interface AsideNavItem {
   icon?: string;
   badge?: string | number | null;
   badgeTone?: AsideBadgeTone;
+  /** When any item has a group, the list draws a heading before each run of that group. */
+  group?: string;
+  groupLabel?: string;
 }
 
 export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
@@ -59,29 +63,48 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
               }
             </div>
           }
+          @if (navSearch()) {
+            <label class="ws-subnav__search">
+              <span class="ui-visually-hidden">{{ searchPlaceholder() }}</span>
+              <input
+                class="e-input"
+                type="search"
+                [value]="navQuery()"
+                [placeholder]="searchPlaceholder()"
+                (input)="onNavQuery($event)"
+              />
+            </label>
+          }
           <nav class="ws-subnav__list" appTabScroller role="tablist">
-            @for (item of navItems(); track item.id) {
-              <button
-                type="button"
-                role="tab"
-                class="ws-subnav__item"
-                [class.is-active]="activeNavId() === item.id"
-                [attr.aria-selected]="activeNavId() === item.id"
-                (click)="selectNav(item.id)"
-              >
-                @if (item.icon) {
-                  <span [class]="item.icon + ' ws-subnav__icon'" aria-hidden="true"></span>
-                }
-                <span class="ws-subnav__body">
-                  <span class="truncate ws-subnav__label">{{ itemLabel(item) }}</span>
-                  @if (item.description) {
-                    <span class="ws-subnav__desc">{{ item.description }}</span>
+            @for (row of visibleNav(); track row.kind === 'group' ? 'g:' + row.id : row.item.id) {
+              @if (row.kind === 'group') {
+                <p class="ws-subnav__group" role="presentation">{{ row.label }}</p>
+              } @else {
+                <button
+                  type="button"
+                  role="tab"
+                  class="ws-subnav__item"
+                  [class.is-active]="activeNavId() === row.item.id"
+                  [attr.aria-selected]="activeNavId() === row.item.id"
+                  (click)="selectNav(row.item.id)"
+                >
+                  @if (row.item.icon) {
+                    <span [class]="row.item.icon + ' ws-subnav__icon'" aria-hidden="true"></span>
                   }
-                </span>
-                @if (item.badge !== undefined && item.badge !== null && item.badge !== '') {
-                  <app-sf-badge [text]="'' + item.badge" [tone]="badgeTone(item)" motion="none" />
-                }
-              </button>
+                  <span class="ws-subnav__body">
+                    <span class="truncate ws-subnav__label">{{ itemLabel(row.item) }}</span>
+                    @if (row.item.description) {
+                      <span class="ws-subnav__desc">{{ row.item.description }}</span>
+                    }
+                  </span>
+                  @if (row.item.badge !== undefined && row.item.badge !== null && row.item.badge !== '') {
+                    <app-sf-badge [text]="'' + row.item.badge" [tone]="badgeTone(row.item)" motion="none" />
+                  }
+                </button>
+              }
+            }
+            @if (navSearch() && navItems().length > 0 && visibleCount() === 0) {
+              <p class="ui-note ws-subnav__empty">{{ searchEmpty() }}</p>
             }
           </nav>
           <div class="ws-subnav__extra">
@@ -213,7 +236,19 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       transition: background-color var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
     }
     .ws-aside__expand-tab:hover { border-color: var(--primary); box-shadow: var(--shadow-card-hover); }
+    .ws-subnav__search { display: block; padding: 0 var(--space-1); }
+    .ws-subnav__search input { width: 100%; }
     .ws-subnav__list { display: flex; flex-direction: column; gap: var(--space-1); }
+    .ws-subnav__group {
+      margin: var(--space-2) 0 0;
+      padding: 0 var(--space-3);
+      color: var(--muted);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+    }
+    .ws-subnav__group:first-child { margin-top: 0; }
+    .ws-subnav__empty { margin: var(--space-1) var(--space-3) 0; }
     .ws-subnav__item {
       position: relative; width: 100%; display: flex; align-items: center; gap: var(--space-2-5);
       padding: var(--space-2) var(--space-3); border-radius: var(--radius-nested); border: 1px solid transparent; background: transparent;
@@ -339,6 +374,7 @@ export type WorkspaceAsideMode = 'right' | 'left-nav' | 'split' | 'none';
       .ws-subnav__list { flex-direction: row; overflow-x: auto; }
       .ws-subnav__item { width: auto; flex: none; }
       .ws-subnav__desc { display: none; }
+      .ws-subnav__group { margin: 0; padding: 0 var(--space-2); white-space: nowrap; align-self: center; }
     }
   `,
 })
@@ -370,8 +406,38 @@ export class WorkspaceAsidebarComponent {
   readonly persistKey = input('');
   readonly navItems = input<readonly AsideNavItem[]>([]);
   readonly activeNavId = input('');
+  /** Show a name filter above the left nav. Off by default so existing callers stay unchanged. */
+  readonly navSearch = input(false, { transform: booleanAttribute });
+  readonly navSearchPlaceholder = input('');
+  readonly navSearchEmpty = input('');
   readonly asideCollapsed = model(false);
   readonly activeNavChange = output<string>();
+
+  protected readonly navQuery = signal('');
+  protected readonly searchPlaceholder = computed(() => this.navSearchPlaceholder() || t('asideNavSearch'));
+  protected readonly searchEmpty = computed(() => this.navSearchEmpty() || t('asideNavSearchEmpty'));
+  protected readonly visibleNav = computed(() => {
+    const query = this.navSearch() ? this.navQuery().trim().toLowerCase() : '';
+    const items = this.navItems().filter((item) => {
+      if (!query) return true;
+      const haystack = `${item.label ?? ''} ${item.text ?? ''} ${item.description ?? ''} ${item.groupLabel ?? ''} ${item.id}`.toLowerCase();
+      return haystack.includes(query);
+    });
+    const grouped = items.some((item) => !!item.group);
+    if (!grouped) return items.map((item) => ({ kind: 'item' as const, item }));
+    const rows: Array<{ kind: 'group'; id: string; label: string } | { kind: 'item'; item: AsideNavItem }> = [];
+    let last = '';
+    for (const item of items) {
+      const group = item.group ?? '';
+      if (group && group !== last) {
+        rows.push({ kind: 'group', id: group, label: item.groupLabel || group });
+        last = group;
+      }
+      rows.push({ kind: 'item', item });
+    }
+    return rows;
+  });
+  protected readonly visibleCount = computed(() => this.visibleNav().filter((row) => row.kind === 'item').length);
 
   /** Height of the scrolling main column in fit mode, exposed as `--ws-pane-h` so sticky side panels can size to it. */
   protected readonly paneHeight = signal(0);
@@ -451,6 +517,10 @@ export class WorkspaceAsidebarComponent {
 
   protected selectNav(id: string): void {
     this.activeNavChange.emit(id);
+  }
+
+  protected onNavQuery(event: Event): void {
+    this.navQuery.set((event.target as HTMLInputElement).value);
   }
 
   protected toggleAside(): void {

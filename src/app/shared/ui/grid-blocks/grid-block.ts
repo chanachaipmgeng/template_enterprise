@@ -12,30 +12,26 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="gb ui-panel ui-rise" [attr.aria-label]="title()">
-      <header class="gb-head">
-        <div class="gb-titles">
-          <h3 class="gb-title">{{ title() }}</h3>
+      <header class="gb-head ui-card-head">
+        <div class="gb-titles ui-card-head-copy">
+          <h3 class="gb-title ui-card-head-title">{{ title() }}</h3>
           @if (subtitle()) {
-            <p class="gb-sub">{{ subtitle() }}</p>
+            <p class="gb-sub ui-card-head-sub">{{ subtitle() }}</p>
           }
         </div>
         <div class="gb-actions"><ng-content select="[blockActions]" /></div>
       </header>
       <ng-content select="[blockSummary]" />
-      <div class="gb-toolbar"><ng-content select="[blockToolbar]" /></div>
+      <div class="gb-toolbar ui-toolbar"><ng-content select="[blockToolbar]" /></div>
       <div class="gb-body"><ng-content /></div>
     </section>
   `,
   styles: `
     :host { display: block; min-width: 0; }
     .gb { display: grid; gap: var(--space-4); }
-    .gb-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-    .gb-titles { display: grid; gap: var(--space-0-5); min-width: 0; }
-    .gb-title { margin: 0; color: var(--ink); font-size: var(--text-lg); font-weight: 700; }
-    .gb-sub { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .gb-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
     .gb-actions:empty, .gb-toolbar:empty { display: none; }
-    .gb-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+    .gb-toolbar { gap: var(--space-3); min-width: 0; }
     .gb-body { display: grid; gap: var(--space-3); min-width: 0; }
   `,
 })

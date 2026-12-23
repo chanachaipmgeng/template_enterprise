@@ -133,7 +133,7 @@ let nextTeam = 1;
         [actions]="actions()"
         (action)="onHeader($event)"
       />
-      <p class="tw-lead">{{ summary() }}</p>
+      <p class="ui-lead">{{ summary() }}</p>
 
       @for (pane of [tabId()]; track pane) {
         <div class="tw-pane ui-rise">
@@ -144,7 +144,7 @@ let nextTeam = 1;
               <app-stat-card [label]="copy().statInvites" [value]="inviteValue()" icon="e-icons e-comment-show" accent="amber" [index]="2" />
             </app-stat-grid>
 
-            <div class="tw-overview">
+            <div class="tw-overview ui-split">
               <article class="tw-org ui-panel ui-rise" [style.--i]="1">
                 <header class="tw-org-head">
                   <span class="tw-mark" aria-hidden="true">{{ orgMark() }}</span>
@@ -236,7 +236,7 @@ let nextTeam = 1;
 
           @if (pane === 'people') {
             <app-list [label]="copy().tabPeople" [empty]="visiblePeople().length === 0" [emptyLabel]="copy().peopleEmpty">
-              <div header class="tw-tools">
+              <div header class="tw-tools ui-toolbar">
                 <label class="tw-search">
                   <app-list-glyph name="search" />
                   <input
@@ -408,15 +408,13 @@ let nextTeam = 1;
     </app-modal>
   `,
   styles: `
-    :host { display: block; min-width: 0; }
+    :host { display: block; min-width: 0; container-type: inline-size; }
     .tw { display: grid; gap: var(--space-3); min-width: 0; }
-    .tw-lead, .tw-team-sum, .tw-locked { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+    .tw-team-sum, .tw-locked { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .tw-pane { display: grid; gap: var(--space-3); min-width: 0; }
     .tw-overview {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: var(--space-3);
-      min-width: 0;
+      --ui-split-start: minmax(0, 1.1fr);
+      --ui-split-end: minmax(0, 0.9fr);
     }
     .tw-org, .tw-heat { --panel-pad: var(--space-5); display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
     .tw-org-head { display: flex; gap: var(--space-3); align-items: flex-start; min-width: 0; }
@@ -453,7 +451,6 @@ let nextTeam = 1;
     .tw-heat-map { min-width: 0; overflow-x: auto; }
     .tw-chart-slot { height: 220px; }
     .tw-list-head { display: grid; gap: var(--space-1); }
-    .tw-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
     .tw-search { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 12rem; min-width: 0; color: var(--muted); }
     .tw-search input { width: 100%; }
     .tw-filter { width: 10rem; }
@@ -498,7 +495,6 @@ let nextTeam = 1;
       line-height: var(--leading-tight);
     }
     @media (max-width: 900px) {
-      .tw-overview { grid-template-columns: minmax(0, 1fr); }
       .tw-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tw-org-head { flex-wrap: wrap; }
     }

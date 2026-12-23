@@ -62,6 +62,7 @@ import {
                   <a
                     class="cat-item"
                     [routerLink]="['/catalog', item.id]"
+                    [queryParams]="{ group: groupFilter() || item.group }"
                     routerLinkActive="is-active"
                     [attr.data-status]="item.status"
                   >
@@ -202,6 +203,7 @@ export class CatalogPage {
   }
 
   protected openOverview(): void {
-    void this.router.navigate(['/catalog']);
+    const group = this.groupFilter();
+    void this.router.navigate(['/catalog'], { queryParams: group ? { group } : {} });
   }
 }

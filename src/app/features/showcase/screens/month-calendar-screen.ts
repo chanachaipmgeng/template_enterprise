@@ -108,17 +108,17 @@ let nextId = 1;
         [actions]="actions()"
         (action)="onHeader($event)"
       />
-      <p class="mc-lead">{{ summary() }}</p>
+      <p class="ui-lead">{{ summary() }}</p>
 
       @if (viewId() === 'month') {
-        <div class="mc-split">
+        <div class="mc-split ui-split">
           <div class="mc-board ui-panel ui-rise">
-            <header class="mc-board-head">
+            <header class="mc-board-head ui-card-head">
               <div>
                 <h3>{{ monthTitle() }}</h3>
                 <p class="ui-note">{{ monthCount() }}</p>
               </div>
-              <div class="mc-nav">
+              <div class="mc-nav ui-toolbar">
                 <button type="button" class="e-btn ui-press" (click)="moveMonth(-1)">{{ copy().prev }}</button>
                 <button type="button" class="e-btn ui-press" (click)="goToday()">{{ copy().today }}</button>
                 <button type="button" class="e-btn ui-press" (click)="moveMonth(1)">{{ copy().next }}</button>
@@ -250,12 +250,12 @@ let nextId = 1;
         </div>
       } @else {
         <div class="mc-agenda ui-panel ui-rise">
-          <header class="mc-board-head">
+          <header class="mc-board-head ui-card-head">
             <div>
               <h3>{{ copy().agendaTitle }}</h3>
               <p class="ui-note">{{ agendaLead() }}</p>
             </div>
-            <div class="mc-nav" role="group" [attr.aria-label]="copy().agendaWhen">
+            <div class="mc-nav ui-toolbar" role="group" [attr.aria-label]="copy().agendaWhen">
               <button
                 type="button"
                 class="e-btn ui-press"
@@ -366,28 +366,18 @@ let nextId = 1;
     </app-modal>
   `,
   styles: `
-    :host { display: block; min-width: 0; }
+    :host { display: block; min-width: 0; container-type: inline-size; }
     .mc { display: grid; gap: var(--space-4); min-width: 0; }
-    .mc-lead { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .mc-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-      gap: var(--space-4);
+      --ui-gap: var(--space-4);
+      --ui-split-start: minmax(0, 1fr);
+      --ui-split-end: minmax(18rem, 24rem);
       align-items: start;
-      min-width: 0;
     }
     .mc-board, .mc-side, .mc-agenda { min-width: 0; --panel-pad: var(--space-5); }
-    .mc-board-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-3);
-      align-items: start;
-      margin-bottom: var(--space-4);
-    }
+    .mc-board-head { margin-bottom: var(--space-4); }
     .mc-board-head h3, .mc-block h4 { margin: 0; font-size: var(--text-lg); }
     .mc-block h4 { font-size: var(--text-md); }
-    .mc-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .mc-weekdays, .mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1-5); }
     .mc-weekdays { margin-bottom: var(--space-2); color: var(--muted); font-size: var(--text-xs); text-align: center; }
     .mc-day {
@@ -495,7 +485,6 @@ let nextId = 1;
     .mc-empty { margin: var(--space-4) 0 0; color: var(--muted); }
     .mc-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
     @media (max-width: 900px) {
-      .mc-split { grid-template-columns: minmax(0, 1fr); }
       .mc-board, .mc-side, .mc-agenda { --panel-pad: var(--space-4); }
       .mc-day { min-height: 4.5rem; padding: var(--space-1-5); }
       .mc-today { font-size: var(--text-xs); }

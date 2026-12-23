@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { t } from '../../core/i18n';
+import { RequestState } from '../../core/request-state';
 import { HomeApi, HomeSnapshot } from './api';
 
 export interface HomeActivity {
@@ -41,8 +42,10 @@ export const HOME_SEED: HomeSnapshot = {
 @Injectable({ providedIn: 'root' })
 export class HomeStore {
   private readonly api = inject(HomeApi);
-  readonly loading = signal(false);
-  readonly error = signal('');
+  private readonly request = new RequestState();
+  readonly loading = this.request.loading;
+  readonly error = this.request.error;
+  readonly loaded = this.request.loaded;
   readonly snapshot = signal<HomeSnapshot | null>(null);
 
   readonly openCount = computed(() => this.snapshot()?.openCount ?? 0);
@@ -54,17 +57,6 @@ export class HomeStore {
   readonly today = computed(() => this.snapshot()?.today ?? []);
 
   load(): void {
-    this.loading.set(true);
-    this.error.set('');
-    this.api.load().subscribe({
-      next: (snapshot) => {
-        this.snapshot.set(snapshot);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.error.set(t('homeLoadError'));
-        this.loading.set(false);
-      },
-    });
+    this.request.run(this.api.load(), t('homeLoadError'), (snapshot) => this.snapshot.set(snapshot));
   }
 }

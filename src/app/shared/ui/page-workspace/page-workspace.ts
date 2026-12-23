@@ -26,6 +26,9 @@ import {
         [defaultCollapsed]="defaultCollapsed()"
         [persistKey]="persistKey()"
         [navItems]="navItems()"
+        [navSearch]="navSearch()"
+        [navSearchPlaceholder]="navSearchPlaceholder()"
+        [navSearchEmpty]="navSearchEmpty()"
         [activeNavId]="activeNavId()"
         [(asideCollapsed)]="asideCollapsed"
         (activeNavChange)="activeNavChange.emit($event)"
@@ -73,6 +76,9 @@ export class PageWorkspaceComponent {
   readonly defaultCollapsed = input(false);
   readonly persistKey = input('');
   readonly navItems = input<readonly AsideNavItem[]>([]);
+  readonly navSearch = input(false, { transform: booleanAttribute });
+  readonly navSearchPlaceholder = input('');
+  readonly navSearchEmpty = input('');
   readonly activeNavId = input('');
   readonly asideCollapsed = model(false);
   readonly activeNavChange = output<string>();

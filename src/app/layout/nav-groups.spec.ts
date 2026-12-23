@@ -1,5 +1,5 @@
 import { SF_CATALOG, SF_CATALOG_GROUPS } from '../features/catalog/sf-catalog.registry';
-import { SHOWCASE_DEMOS } from '../features/showcase/demos';
+import { SHOWCASE_GROUPS } from '../features/showcase/demos';
 import { activeNavIds, navGroupsForRole } from './nav-groups';
 
 describe('navGroupsForRole', () => {
@@ -15,10 +15,10 @@ describe('navGroupsForRole', () => {
     }
   });
 
-  it('lists every catalog group and every showcase demo', () => {
+  it('lists every catalog group and every showcase group', () => {
     const groups = navGroupsForRole('admin');
     expect(groups.find((group) => group.id === 'catalog')?.items.length).toBe(SF_CATALOG_GROUPS.length + 1);
-    expect(groups.find((group) => group.id === 'showcase')?.items.length).toBe(SHOWCASE_DEMOS.length);
+    expect(groups.find((group) => group.id === 'showcase')?.items.length).toBe(SHOWCASE_GROUPS.length + 1);
   });
 
   it('lists the budget dashboard in the workspace group for every role', () => {
@@ -46,9 +46,10 @@ describe('activeNavIds', () => {
     expect(activeNavIds('/settings', groups)).toEqual({ groupId: 'settings', itemId: 'hub-settings' });
   });
 
-  it('maps showcase demos', () => {
-    expect(activeNavIds('/showcase/headers', groups)).toEqual({ groupId: 'showcase', itemId: 'showcase:headers' });
-    expect(activeNavIds('/showcase', groups).itemId).toBe(`showcase:${SHOWCASE_DEMOS[0].id}`);
+  it('maps showcase demos to their group', () => {
+    expect(activeNavIds('/showcase/headers', groups)).toEqual({ groupId: 'showcase', itemId: 'showcase:blocks' });
+    expect(activeNavIds('/showcase?group=ai', groups).itemId).toBe('showcase:ai');
+    expect(activeNavIds('/showcase', groups).itemId).toBe('showcase:all');
   });
 
   it('maps catalog entries to their group', () => {

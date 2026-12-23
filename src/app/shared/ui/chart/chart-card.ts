@@ -16,11 +16,11 @@ import type { Delta } from './chart-model';
   imports: [SfButtonComponent, CountUpDirective],
   template: `
     <section class="cc ui-panel ui-rise" [attr.aria-label]="title()">
-      <header class="cc-head">
-        <div class="cc-titles">
-          <h3 class="cc-title">{{ title() }}</h3>
+      <header class="cc-head ui-card-head">
+        <div class="cc-titles ui-card-head-copy">
+          <h3 class="cc-title ui-card-head-title">{{ title() }}</h3>
           @if (subtitle()) {
-            <p class="cc-sub">{{ subtitle() }}</p>
+            <p class="cc-sub ui-card-head-sub">{{ subtitle() }}</p>
           }
         </div>
         <div class="cc-tools">
@@ -60,10 +60,6 @@ import type { Delta } from './chart-model';
   styles: `
     :host { display: block; min-width: 0; }
     .cc { display: grid; gap: var(--space-3); }
-    .cc-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-    .cc-titles { display: grid; gap: var(--space-0-5); min-width: 0; }
-    .cc-title { margin: 0; color: var(--ink); font-size: var(--text-lg); font-weight: 700; }
-    .cc-sub { margin: 0; color: var(--muted); font-size: var(--text-sm); }
     .cc-tools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
     .cc-kpi { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
     .cc-value {

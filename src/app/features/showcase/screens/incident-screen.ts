@@ -134,12 +134,12 @@ let nextCode = 560;
         [actions]="actions()"
         (action)="onHeader($event)"
       />
-      <p class="inc-lead">{{ summaryText() }}</p>
+      <p class="ui-lead">{{ summaryText() }}</p>
 
       @if (view() === 'board') {
-        <div class="inc-board">
+        <div class="inc-board ui-stack">
           <app-filter-chips [options]="severityChips()" [value]="filter()" (valueChange)="setFilter($event)" />
-          <div class="inc-kanban ui-panel">
+          <div class="inc-kanban ui-panel ui-pane">
             <app-sf-kanban
               [columns]="columns()"
               [cards]="cards()"
@@ -360,10 +360,7 @@ let nextCode = 560;
   styles: `
     :host { display: block; min-width: 0; }
     .inc { display: grid; gap: var(--space-3); min-width: 0; }
-    .inc-lead { margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .inc-board { display: grid; gap: var(--space-3); min-width: 0; }
     .inc-kanban {
-      min-width: 0;
       min-height: 28rem;
       height: min(36rem, calc(var(--ws-pane-h, 100dvh) - 14rem));
       overflow: auto;
