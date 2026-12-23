@@ -47,6 +47,7 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'inbox', label: 'กล่องข้อความ', description: 'กล่องข้อความสองคอลัมน์ ค้นหา กรองยังไม่อ่าน ติดดาว เก็บเข้าคลัง ตอบกลับ และเขียนข้อความใหม่', icon: 'e-icons e-comment-show' },
   { id: 'month-calendar', label: 'ปฏิทินเดือน', description: 'ตารางเดือนพร้อมชื่อนัดในช่องวัน มุมมองกำหนดการ คนที่ลา กำหนดส่ง และสร้างนัดใหม่', icon: 'e-icons e-day' },
   { id: 'team', label: 'ทีม', description: 'ภาพรวมหน่วยงาน รายชื่อคน และจัดกลุ่มทีม พร้อมเชิญคนและสร้างทีม', icon: 'e-icons e-people' },
+  { id: 'incidents', label: 'เหตุการณ์', description: 'กระดานลากสถานะและไทม์ไลน์เจ็ดวัน พร้อมรายละเอียดและสร้างเหตุใหม่', icon: 'e-icons e-clock' },
   { id: 'ai-dialog-blocks', label: 'บล็อกกล่องโต้ตอบ AI', description: 'กล่องโต้ตอบ AI 3 แบบ ตัวสร้างดีไซน์สองขั้นพร้อมรูปอ้างอิง ข้อเสนอแนะเพื่อปรับปรุง และสร้างลิงก์แชร์หน้าสาธารณะ', icon: 'e-icons e-chat' },
   { id: 'ai-prompt-card-blocks', label: 'บล็อกการ์ดพรอมต์ AI', description: 'การ์ดพรอมต์ AI 4 แบบ เลือกประเภทเนื้อหาที่ให้สร้าง พรอมต์ที่บันทึกไว้พร้อมค้นหา บทบาทแบบกะทัดรัด และการ์ดมีภาพปกพร้อมปุ่มใช้และคัดลอก', icon: 'e-icons e-chat' },
   { id: 'ai-chat-blocks', label: 'บล็อกแชต AI', description: 'แชต AI 4 แบบ ปุ่มจัดการคำตอบ แนบรูปพร้อมสร้างใหม่ ประวัติแชต และแผงผู้ช่วยมุมจอ พร้อมการพิมพ์คำตอบทีละตัวอักษร', icon: 'e-icons e-chat' },

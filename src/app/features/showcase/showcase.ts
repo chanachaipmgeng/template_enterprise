@@ -27,6 +27,7 @@ import {
   ShowcaseInboxScreen,
   ShowcaseMonthCalendarScreen,
   ShowcaseTeamWorkspaceScreen,
+  ShowcaseIncidentScreen,
   ShowcaseAiChatBlocksScreen,
   ShowcaseAiDialogBlocksScreen,
   ShowcaseAiPromptCardBlocksScreen,
@@ -95,6 +96,7 @@ import {
     ShowcaseInboxScreen,
     ShowcaseMonthCalendarScreen,
     ShowcaseTeamWorkspaceScreen,
+    ShowcaseIncidentScreen,
     ShowcaseAiChatBlocksScreen,
     ShowcaseAiDialogBlocksScreen,
     ShowcaseAiPromptCardBlocksScreen,
@@ -236,6 +238,9 @@ import {
           }
           @case ('team') {
             <app-showcase-team-workspace-screen />
+          }
+          @case ('incidents') {
+            <app-showcase-incident-screen />
           }
           @case ('ai-chat-blocks') {
             <app-showcase-ai-chat-blocks-screen />

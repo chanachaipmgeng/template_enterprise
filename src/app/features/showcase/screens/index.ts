@@ -33,6 +33,7 @@ export { ShowcaseEmailBlocksScreen } from './email-blocks-screen';
 export { ShowcaseInboxScreen } from './inbox-screen';
 export { ShowcaseMonthCalendarScreen } from './month-calendar-screen';
 export { ShowcaseTeamWorkspaceScreen } from './team-workspace-screen';
+export { ShowcaseIncidentScreen } from './incident-screen';
 export { ShowcaseAiChatBlocksScreen } from './ai-chat-blocks-screen';
 export { ShowcaseAiDialogBlocksScreen } from './ai-dialog-blocks-screen';
 export { ShowcaseAiPromptCardBlocksScreen } from './ai-prompt-card-blocks-screen';

@@ -100,15 +100,23 @@ export class SfKanbanComponent {
   readonly dragStop = output<DragEventArgs>();
 
   protected readonly resolvedColumns = computed(() => {
+    const template = this.columnTemplate();
     const columns = this.options().columns;
-    if (columns) return columns;
-    return this.columns().map((column) => ({
-      headerText: column.header,
-      keyField: column.key,
-      showItemCount: column.showItemCount ?? true,
-      allowToggle: column.allowToggle ?? false,
-      ...(column.minCount != null ? { minCount: column.minCount } : {}),
-      ...(column.maxCount != null ? { maxCount: column.maxCount } : {}),
+    const rows = columns
+      ? columns
+      : this.columns().map((column) => ({
+          headerText: column.header,
+          keyField: column.key,
+          showItemCount: column.showItemCount ?? true,
+          allowToggle: column.allowToggle ?? false,
+          ...(column.minCount != null ? { minCount: column.minCount } : {}),
+          ...(column.maxCount != null ? { maxCount: column.maxCount } : {}),
+        }));
+    // Kanban วาดหัวคอลัมน์จาก column.template เท่านั้น ไม่ได้อ่าน columnsTemplate ระดับกระดาน
+    if (!template) return rows;
+    return rows.map((column) => ({
+      ...column,
+      template: 'template' in column && column.template ? column.template : template,
     }));
   });
 
