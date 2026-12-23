@@ -110,7 +110,7 @@ import { RecordRow, RecordsStore } from './data';
       [open]="drawerOpen()"
       [title]="selected()?.title || copy().recordsDetailFallback"
       [subtitle]="drawerSubtitle()"
-      [width]="viewport.isMobile() ? '100%' : '560px'"
+      width="560px"
       (closed)="drawerOpen.set(false)"
     >
       @if (selected(); as row) {

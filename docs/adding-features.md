@@ -372,7 +372,7 @@
 | ลูกศรที่หมุนเมื่อพับหรือกาง | `ui-chevron` (ตามตัวปุ่มที่ `aria-expanded="true"` หรือพ่อที่มี `.is-open` ปรับมุมด้วย `--chevron-turn`) |
 | ส่วนที่พับเก็บความสูงเมื่อปิด | `ui-collapse` (ลูกตัวเดียวห่อเนื้อหา เปิดเมื่อตัวมันหรือพ่อตรงๆ มี `.is-open` ใส่ `[attr.inert]` ตอนปิด) |
 | ไอคอนที่เด้งครั้งเดียวเมื่อสลับเป็นเปิด | `ui-bounce` |
-| `<dialog>` แบบ `showModal()` (ลิ้นชัก พาเลต) ที่ต้องเลือนเข้า เลื่อน และมีฟิล์มมืด | `ui-dialog-motion` (ตั้งระยะเลื่อนด้วย `--dialog-x` `--dialog-y` และสเกลเริ่มด้วย `--dialog-s` เช่นลิ้นชัก `--dialog-x: 24px; --dialog-y: 0px; --dialog-s: 1` ความยาวด้วย `--dialog-dur` ความเข้มฟิล์มด้วย `--dialog-scrim`) |
+| `<dialog>` แบบ `showModal()` (ลิ้นชัก พาเลต) ที่ต้องเลือนเข้า เลื่อน และมีฟิล์มมืด | `ui-dialog-motion` (ตั้งระยะเลื่อนด้วย `--dialog-x` `--dialog-y` และสเกลเริ่มด้วย `--dialog-s` เช่นลิ้นชัก `--dialog-x: calc(100% + var(--space-4)); --dialog-y: 0px; --dialog-s: 1` ความยาวด้วย `--dialog-dur` ความเข้มฟิล์มด้วย `--dialog-scrim`) |
 | ยก/กดลึกกว่าปกติ | ตั้ง `--lift-y` หรือ `--press-scale` บนองค์ประกอบที่ใช้ `ui-lift` / `ui-press` |
 
 - ระยะเวลามาจาก `--ui-dur`, `--ui-dur-press`, `--ui-dur-layout` และ `--ui-ease` ใน `src/styles/tokens/_scale.scss` (ชุด `--dur-*` กับ `--ease-*` เป็นสเกลดิบสำหรับนิยามโทเคน) ใน `styles:` ของคอมโพเนนต์ให้ใช้ `transition: color var(--ui-dur) var(--ui-ease)` หรือ `calc(var(--ui-dur) * 1.5)` เมื่อต้องการช้ากว่า

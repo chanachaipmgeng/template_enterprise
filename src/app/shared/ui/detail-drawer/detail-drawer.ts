@@ -26,7 +26,7 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
     >
       <header class="detail-drawer__head">
         <div class="detail-drawer__titles">
-          <h1 id="detail-drawer-title">{{ resolvedTitle() }}</h1>
+          <h2 id="detail-drawer-title">{{ resolvedTitle() }}</h2>
           @if (subtitle()) {
             <p>{{ subtitle() }}</p>
           }
@@ -49,21 +49,21 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       <div class="detail-drawer__body">
         <ng-content />
       </div>
-      <footer class="detail-drawer__foot">
-        <ng-content select="[footer]" />
-      </footer>
+      <footer class="detail-drawer__foot"><ng-content select="[footer]" /></footer>
     </dialog>
   `,
   styles: `
     :host { display: contents; }
     .detail-drawer {
-      margin: 0 0 0 auto;
-      height: 100dvh;
-      max-height: 100dvh;
-      max-width: 100%;
+      --drawer-inset: var(--space-4);
+      margin: var(--drawer-inset) var(--drawer-inset) var(--drawer-inset) auto;
+      height: calc(100dvh - var(--drawer-inset) * 2);
+      max-height: calc(100dvh - var(--drawer-inset) * 2);
+      max-width: calc(100vw - var(--drawer-inset) * 2);
       padding: 0;
-      border: 0;
-      border-left: 1px solid var(--border-glass);
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-panel);
       background: var(--surface-glass-strong);
       -webkit-backdrop-filter: var(--blur-glass);
       backdrop-filter: var(--blur-glass);
@@ -72,36 +72,42 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       display: none;
       flex-direction: column;
       overscroll-behavior: contain;
-      --dialog-x: 24px;
+      --dialog-x: calc(100% + var(--drawer-inset));
       --dialog-y: 0px;
       --dialog-s: 1;
-      --dialog-dur: calc(var(--ui-dur) * 1.33);
-      --dialog-scrim: 60%;
+      --dialog-scrim: 55%;
     }
     .detail-drawer[open] { display: flex; }
     .detail-drawer::backdrop { backdrop-filter: blur(2px); }
     .detail-drawer__head,
     .detail-drawer__foot {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-3);
-      padding: var(--space-4) var(--space-6);
+      padding: var(--space-4) var(--space-5) var(--space-3);
       border-color: var(--line);
     }
     .detail-drawer__head { border-bottom: 1px solid var(--line); }
-    .detail-drawer__foot { border-top: 1px solid var(--line); justify-content: flex-end; }
-    .detail-drawer__titles { min-width: 0; flex: 1; }
-    .detail-drawer__titles h1 {
+    .detail-drawer__foot {
+      align-items: center;
+      justify-content: flex-end;
+      padding: var(--space-3) var(--space-5) var(--space-4);
+      border-top: 1px solid var(--line);
+    }
+    .detail-drawer__foot:empty { display: none; }
+    .detail-drawer__titles { display: grid; gap: var(--space-0-5); min-width: 0; flex: 1; }
+    .detail-drawer__titles h2 {
       margin: 0;
       font-size: var(--text-lg);
-      line-height: 1.3;
+      font-weight: 700;
+      line-height: var(--leading-tight);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .detail-drawer__titles p {
-      margin: var(--space-1) 0 0;
+      margin: 0;
       font-size: var(--text-sm);
       color: var(--muted);
       white-space: nowrap;
@@ -113,10 +119,17 @@ import { SfTooltipComponent } from '../../sf/sf-tooltip/sf-tooltip';
       flex: 1;
       min-height: 0;
       overflow: auto;
-      padding: var(--space-5) var(--space-6);
+      overscroll-behavior: contain;
+      padding: var(--space-4) var(--space-5);
       display: flex;
       flex-direction: column;
       gap: var(--space-2-5);
+    }
+    @media (max-width: 640px) {
+      .detail-drawer { --drawer-inset: var(--space-2); }
+      .detail-drawer__head { padding: var(--space-3-5) var(--space-4) var(--space-3); }
+      .detail-drawer__foot { padding: var(--space-3) var(--space-4); }
+      .detail-drawer__body { padding: var(--space-3-5) var(--space-4); }
     }
   `,
 })
