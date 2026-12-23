@@ -70,10 +70,6 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
           </div>
         </app-section-card>
 
-        <app-section-card class="settings-appearance" [title]="copy().appearance" [subtitle]="copy().appearanceLead" glowTone="primary">
-          <app-appearance-panel group="settings" [showHead]="false" />
-        </app-section-card>
-
         <app-section-card [title]="copy().density" [subtitle]="copy().densityLead" glowTone="primary">
           <div class="row">
             <app-sf-button
@@ -121,7 +117,7 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
           </div>
         </app-section-card>
 
-        <app-section-card [title]="copy().notices" [subtitle]="copy().noticesLead" glowTone="primary">
+        <app-section-card class="settings-wide" [title]="copy().notices" [subtitle]="copy().noticesLead" glowTone="primary">
           <div class="switch-row">
             <span id="settings-notices-label">{{ copy().showNotices }}</span>
             <app-sf-switch
@@ -130,6 +126,10 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
               (checkedChange)="prefs.setNoticesEnabled($event)"
             />
           </div>
+        </app-section-card>
+
+        <app-section-card class="settings-appearance" [title]="copy().appearance" [subtitle]="copy().appearanceLead" glowTone="primary">
+          <app-appearance-panel group="settings" [showHead]="false" />
         </app-section-card>
       </div>
     </app-page-workspace>
@@ -143,7 +143,8 @@ import { SectionCardComponent } from '../../shared/ui/section-card/section-card'
     .row { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
     .wrap { flex-wrap: wrap; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-    .settings-appearance { grid-column: 1 / -1; }
+    .settings-appearance,
+    .settings-wide { grid-column: 1 / -1; }
   `,
 })
 export class SettingsPage {

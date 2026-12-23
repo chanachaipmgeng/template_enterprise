@@ -1,0 +1,67 @@
+/*
+ * Touch targets. On a coarse pointer (a finger) every control keeps at least --tap-min (44px) of hit area.
+ * The look does not change: buttons, tabs and fields only grow in height, and icon-only buttons become square.
+ * The native rules use :where so a component can still set its own size; add `ui-tap-compact` to a control that
+ * must stay dense (it stays reachable some other way, for example a row that is itself a button).
+ */
+@media (pointer: coarse) {
+  :where(button, select, [role='button'], [role='tab'], [role='menuitem'], summary):not(.ui-tap-compact) {
+    min-height: var(--tap-min);
+  }
+
+  /* A button named only by aria-label is an icon button: make it as wide as it is tall. */
+  :where(button[aria-label]):not(.ui-tap-compact) {
+    min-width: var(--tap-min);
+  }
+
+  :where(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='hidden'], [type='file'], [type='color']),
+    textarea
+  ):not(.ui-tap-compact) {
+    min-height: var(--tap-min);
+  }
+
+  .e-btn.e-btn:not(.ui-tap-compact),
+  .e-toolbar .e-toolbar-items .e-toolbar-item .e-tbar-btn.e-btn.e-btn:not(.ui-tap-compact),
+  .e-rte-dropdown-btn.e-btn.e-btn:not(.ui-tap-compact),
+  .e-input-group:not(.ui-tap-compact),
+  .e-input-group.e-control-wrapper:not(.ui-tap-compact) {
+    min-height: var(--tap-min);
+  }
+
+  .e-btn.e-btn:is(.e-icon-btn, .e-round, .e-fab):not(.ui-tap-compact),
+  .e-toolbar .e-toolbar-item.e-toolbar-item:not(.e-separator) .e-tbar-btn:not(.ui-tap-compact) {
+    min-width: var(--tap-min);
+  }
+
+  /* Inputs inside a Syncfusion group follow the group's height instead of the bare-input rule. */
+  .e-input-group > input.e-input,
+  .e-input-group.e-control-wrapper > input.e-input {
+    min-height: calc(var(--tap-min) - 2px);
+  }
+
+  /* Calendar and scheduler header arrows, scroll chevrons and chip-style tabs. */
+  .e-calendar .e-header .e-prev,
+  .e-calendar .e-header .e-next,
+  .e-schedule .e-toolbar .e-prev,
+  .e-schedule .e-toolbar .e-next,
+  .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+
+  .e-breadcrumb a.e-breadcrumb-text {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+
+  .e-toast .e-toast-close-icon,
+  .e-message .e-msg-close-icon {
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

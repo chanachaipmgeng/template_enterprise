@@ -143,6 +143,7 @@
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
   max-width: 180px;
   margin-left: var(--space-2-5);
   opacity: 1;
@@ -287,7 +288,8 @@
     margin var(--ui-dur-layout) var(--ui-ease-layout) var(--ui-lag-2),
     opacity var(--ui-dur) var(--ui-ease-layout);
 }
-.shell-nav__foot .fine { opacity: 0.75; font-size: var(--text-xs); }
+.shell-nav__foot .fine { color: var(--nav-ink-muted); font-size: var(--text-xs); }
+.shell-nav__who > span:first-child { color: var(--nav-ink); font-weight: 600; }
 
 /* The panel wrapper is transparent to layout everywhere except the nested sidebar. */
 .shell-nav__panel { display: contents; }
@@ -764,12 +766,15 @@
 .shell-usermenu__item:hover { background: var(--surface-glass-hover); }
 .shell-page__root { display: none; }
 .shell-nav__foot ::ng-deep .shell-logout.e-btn {
+  width: 100%;
+  border-radius: var(--radius-sm);
   color: var(--nav-ink);
   border-color: color-mix(in srgb, var(--nav-ink) 55%, transparent);
   background: transparent;
 }
 /* Rail width has no room for the label, so the button shrinks to its icon. */
-.shell.is-collapsed .shell-nav__foot app-sf-button { display: block; }
+.shell-nav__foot app-sf-button { display: block; }
+.shell-nav__foot ::ng-deep app-sf-button app-motion-wrapper { display: flex; width: 100%; }
 .shell-nav__foot ::ng-deep .shell-logout.is-compact.e-btn {
   width: 100%;
   min-width: 0;
@@ -841,5 +846,12 @@
   }
   .shell-main { padding: var(--shell-main-pad-mobile); }
   .shell-search span:not(.e-icons) { display: none; }
-  .shell-search { min-width: 36px; justify-content: center; padding: 0 var(--space-2-5); }
+  .shell-search { min-width: var(--tap-min); justify-content: center; padding: 0 var(--space-2-5); }
+}
+@media (pointer: coarse) {
+  .shell-search { min-height: var(--tap-min); }
+  .shell-nav__item { min-height: var(--tap-min); }
+  .shell-foot-row,
+  .shell-usermenu__item,
+  .shell-usercard__btn { min-height: var(--tap-min); }
 }

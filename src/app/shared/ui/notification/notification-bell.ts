@@ -39,6 +39,9 @@ import { NotificationGlyphComponent } from './notification-glyph';
       font-size: var(--text-lg);
       cursor: pointer;
     }
+    @media (pointer: coarse) {
+      .nb { width: var(--tap-min); height: var(--tap-min); }
+    }
     .nb:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
     .nb:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 1px; }
     .nb[aria-expanded='true'] { background: color-mix(in srgb, var(--primary-bright) 16%, transparent); }

@@ -112,6 +112,8 @@
   --nest-panel: 232px;
   --nest-row: 48px;
   --nest-btn: 44px;
+  /* Smallest hit area for a finger. src/styles/sf/_touch.scss applies it on coarse pointers. */
+  --tap-min: 44px;
   --shell-main-pad: var(--space-4);
   --shell-main-pad-mobile: var(--space-3);
   /* App chrome outside the scrolling main pane (appbar + tabs). */

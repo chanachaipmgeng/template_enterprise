@@ -535,11 +535,13 @@ export class AppShell implements AfterViewInit {
 
   protected openAccount(): void {
     this.userMenuOpen.set(false);
+    this.mobileOpen.set(false);
     this.accountOpen.set(true);
   }
 
   protected openFeedback(): void {
     this.userMenuOpen.set(false);
+    this.mobileOpen.set(false);
     this.feedbackOpen.set(true);
   }
 

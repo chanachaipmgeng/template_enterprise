@@ -119,6 +119,8 @@ export class SfQueryBuilderComponent {
   readonly options = input<SfQueryBuilderOptions>({});
 
   readonly ruleChange = output<RuleModel>();
+  /** Fires once Syncfusion has rendered; reading SQL or Mongo output before this logs module warnings. */
+  readonly ready = output<void>();
   readonly changed = output<ChangeEventArgs>();
   /** Predicate for an SfGrid / DataManager filter. Null when the rule set is incomplete. */
   readonly predicateChange = output<Predicate | null>();
@@ -204,14 +206,23 @@ export class SfQueryBuilderComponent {
   getSqlFromRules(rule?: RuleModel, allowEscape?: boolean, sqlLocale?: boolean): string {
     const inst = this.builder();
     if (!inst) return '';
-    return inst.getSqlFromRules(rule, allowEscape, sqlLocale);
+    try {
+      return inst.getSqlFromRules(rule, allowEscape, sqlLocale);
+    } catch {
+      // Before the first render Syncfusion has no operator table yet.
+      return '';
+    }
   }
 
   /** Requires `SF_QUERY_BUILDER_LIBRARY_PROVIDERS` on the caller. Returns `''` without that provider. */
   getMongoQuery(rule?: RuleModel): string {
     const inst = this.builder();
     if (!inst) return '';
-    return inst.getMongoQuery(rule) ?? '';
+    try {
+      return inst.getMongoQuery(rule) ?? '';
+    } catch {
+      return '';
+    }
   }
 
   /** Predicate to filter an SfGrid through DataManager. Null when rules are incomplete. */
@@ -244,6 +255,7 @@ export class SfQueryBuilderComponent {
     this.alive.set(true);
     const handler = this.options().created;
     if (typeof handler === 'function') handler(event);
+    this.ready.emit();
   }
 
   protected onRuleChange(args: RuleChangeEventArgs): void {

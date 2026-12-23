@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import {
   ConnectorModel,
   DataSourceModel,
@@ -70,10 +70,10 @@ const BOUND = [
             [nodeDefaults]="nodeDefaults()"
             [connectorDefaults]="connectorDefaults()"
             [dataSourceSettings]="resolvedData()"
-            (created)="ready.emit()"
+            (created)="onCreated()"
             (scrollChange)="zoomChange.emit(diagramRef()?.scrollSettings?.currentZoom ?? 1)"
           />
-          @if (showOverview()) {
+          @if (showOverview() && created()) {
             <ejs-overview class="sf-diagram__overview" [sourceID]="diagramId" width="180px" height="120px" />
           }
         </div>
@@ -92,6 +92,8 @@ export class SfDiagramComponent {
   protected readonly theme = inject(ThemeService);
   protected readonly diagramRef = viewChild<DiagramComponent>('diagram');
   protected readonly diagramId = `sf-diagram-${nextDiagramId++}`;
+  /** The overview looks its diagram up by id, so it mounts only after the diagram has rendered. */
+  protected readonly created = signal(false);
 
   readonly nodes = input<readonly NodeModel[]>([]);
   readonly connectors = input<readonly ConnectorModel[]>([]);
@@ -167,6 +169,11 @@ export class SfDiagramComponent {
       if (!data || !diagram || diagram.isDestroyed) return;
       diagram.loadDiagram(data);
     });
+  }
+
+  protected onCreated(): void {
+    this.created.set(true);
+    this.ready.emit();
   }
 
   /** The live Syncfusion diagram, for callers that drive layout, zoom or icons directly. */

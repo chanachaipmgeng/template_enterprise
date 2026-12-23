@@ -16,7 +16,7 @@ export type LivePulseTone = 'success' | 'primary' | 'warning' | 'danger' | 'info
   `,
   styles: `
     :host { display: inline-flex; align-items: center; }
-    .live-pulse { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+    .live-pulse { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: inherit; }
     .live-pulse__dot { position: relative; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--pulse-color, var(--good)); }
     .live-pulse__dot::after {
       content: '';

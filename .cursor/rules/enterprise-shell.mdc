@@ -15,6 +15,7 @@ Angular 22 standalone + signals + OnPush, Syncfusion ห่อที่ `app-sf-
 - ทิศการพึ่งพา: `features`/`layout` → `shared` → `core` ห้ามย้อนกลับ (`npm run check:layers`)
 - หน้าฟีเจอร์ใช้ `app-sf-*` ไม่ผูก Syncfusion ตรง รายการฝั่งเซิร์ฟเวอร์ใช้ `ListQuery` / `ListPage`
 - สไตล์: ใช้คลาส `ui-*` จาก `src/styles/patterns.css` และ `truncate` / `tabular-nums` ของ Tailwind ก่อนเขียน CSS เอง ใช้โทเคน ห้ามสี hex ใหม่ ห้ามเลข `z-index` และความกว้าง `@media` นอกชุด (`npm run check:styles`)
+- จอสัมผัส: `sf/_touch.scss` ตั้งจุดสัมผัสขั้นต่ำ `--tap-min` (44px) ให้เองเมื่อ `pointer: coarse` ไม่ต้องเขียนเอง ข้อยกเว้นใช้ `ui-tap-compact`
 - การเคลื่อนไหว: ใช้ `ui-motion` `ui-lift` `ui-press` และโทเคน `--ui-*` โหมดลดการเคลื่อนไหวปรับให้เอง
 - ก่อนทำส่วนหัวหน้า ช่องค้นหา การแบ่งหน้า การ์ด รายการ ตาราง กราฟ กล่องโต้ตอบ หรือแจ้งเตือน ดูรายการบล็อกใน `AGENTS.md` และหน้า `/showcase` ว่ามีแบบพร้อมใช้แล้ว
 - ข้อความสองภาษาอยู่ที่ `src/app/core/i18n/` ต้องใส่คีย์ทั้ง `th` และ `en`

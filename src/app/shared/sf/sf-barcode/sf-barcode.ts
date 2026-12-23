@@ -89,7 +89,8 @@ export class SfBarcodeComponent {
   readonly foreColor = input('');
   readonly backgroundColor = input('');
   readonly errorCorrectionLevel = input(ErrorCorrectionLevel.Medium);
-  readonly version = input(QRCodeVersion.Auto);
+  /** Leave unset for automatic sizing: Syncfusion treats any defined value, even `QRCodeVersion.Auto` (0), as user-chosen and fails to encode. */
+  readonly version = input<QRCodeVersion | undefined>(undefined);
   /** The symbol is measured by its host, so the entrance motion stays off. */
   readonly motion = input<MotionInput>('none');
   readonly options = input<Partial<BarcodeGeneratorModel & QRCodeGeneratorModel & DataMatrixGeneratorModel>>({});

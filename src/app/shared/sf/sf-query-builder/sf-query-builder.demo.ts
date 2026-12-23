@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { DataManager, type Query } from '@syncfusion/ej2-data';
 import { type ColumnsModel, type RuleModel } from '@syncfusion/ej2-angular-querybuilder';
 import { CatalogDemoContext } from '../catalog-demo/catalog-demo.context';
@@ -71,6 +71,7 @@ const GRID_OPTIONS: SfGridOptions = { paging: false, sorting: true, height: 280,
             [dataSource]="rows"
             [options]="options()"
             (ruleChange)="onRules($event)"
+            (ready)="onReady()"
           />
           <p class="qb-demo__export">SQL: {{ sql() || '—' }}</p>
           <p class="qb-demo__export">Mongo: {{ mongo() || '—' }}</p>
@@ -114,8 +115,8 @@ export class SfQueryBuilderDemo {
   protected readonly mongo = signal('');
   protected readonly options = computed(() => (this.ctx?.options() ?? {}) as SfQueryBuilderOptions);
 
-  constructor() {
-    afterNextRender(() => this.refresh(this.builder()?.getRules() ?? INITIAL_RULE));
+  protected onReady(): void {
+    this.refresh(this.builder()?.getRules() ?? INITIAL_RULE);
   }
 
   protected onRules(rule: RuleModel): void {

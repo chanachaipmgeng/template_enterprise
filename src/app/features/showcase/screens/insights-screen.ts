@@ -306,8 +306,7 @@ export class ShowcaseInsightsScreen {
   protected readonly days = DAYS;
   protected readonly teams = TEAMS;
   protected readonly heatPalette = HEAT_PALETTE;
-  protected readonly loadSeries = LOAD_SERIES;
-  protected readonly stockSeries: SfStockSeries[] = [
+  protected readonly loadSeries = LOAD_SERIES;  protected readonly stockSeries: SfStockSeries[] = [
     {
       type: 'Line',
       dataSource: LOAD_SERIES,

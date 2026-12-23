@@ -101,9 +101,12 @@ export class SfAccordionComponent {
     const options = this.options();
     const indices = sfOption(options, 'expandedIndices', [...this.expandedIndices()]);
     const pinIndices = options.expandedIndices !== undefined || this.indicesTouched() || indices.length > 0;
+    // Never bind null: Syncfusion reads `expandedIndices.indexOf` when an item starts expanded and throws.
+    const source: readonly { expanded?: boolean }[] = options.items ?? this.items();
+    const flagged = source.flatMap((item, index) => (item.expanded ? [index] : []));
     return {
       expandMode: sfOption(options, 'expandMode', this.expandMode()),
-      expandedIndices: pinIndices ? [...indices] : undefined,
+      expandedIndices: pinIndices ? [...indices] : flagged,
       height: sfOption(options, 'height', this.height()),
       width: sfOption(options, 'width', this.width()),
       headerTemplate: this.templateString(sfOption(options, 'headerTemplate', this.headerTemplate() ?? undefined)),

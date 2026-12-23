@@ -126,7 +126,7 @@ import {
         </app-page-head>
       </div>
       <div main>
-        @for (id of demoKey(); track id) {
+        @for (frame of demoKey(); track frame.id) {
         <div class="kit ui-pop">
         @switch (demo()) {
           @case ('forms') {
@@ -259,7 +259,7 @@ export class ShowcasePage {
 
   protected readonly demo = signal(resolveShowcaseDemo(this.route.snapshot.paramMap.get('demo')));
   /** One-item list so the screen wrapper is re-created (and replays its entrance) when the demo changes. */
-  protected readonly demoKey = computed(() => [this.demo()]);
+  protected readonly demoKey = computed(() => [{ id: this.demo() }]);
   protected readonly demoNav: AsideNavItem[] = showcaseNavItems();
   protected readonly themeItems = [
     { value: 'light', text: 'สว่าง' },

@@ -214,12 +214,15 @@ function buildThaiCldr(): { main: { th: CalendarBag } } {
   gregorian.dayPeriods = { format: { wide: { am: 'ก่อนเที่ยง', pm: 'หลังเที่ยง' }, abbreviated: { am: 'AM', pm: 'PM' } } };
   gregorian.dateFormats = { full: 'EEEEที่ d MMMM y', long: 'd MMMM y', medium: 'd MMM y', short: 'd/M/yy' };
   gregorian.timeFormats = { full: 'HH:mm:ss', long: 'HH:mm:ss', medium: 'HH:mm:ss', short: 'HH:mm' };
+  // Keep the stock skeletons (Ed, Hm, MMMEd ...) that charts and the scheduler ask for; the Thai list below only overrides some.
+  const stockFormats = (gregorian.dateTimeFormats as { availableFormats?: Record<string, string> }).availableFormats ?? {};
   gregorian.dateTimeFormats = {
     full: '{1} {0}',
     long: '{1} {0}',
     medium: '{1} {0}',
     short: '{1} {0}',
     availableFormats: {
+      ...stockFormats,
       y: 'y',
       yM: 'M/y',
       yMd: 'd/M/y',

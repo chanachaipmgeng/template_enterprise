@@ -53,7 +53,8 @@ export const SF_LISTVIEW_VIRTUAL_PROVIDERS = [VirtualizationService];
       >
         @if (itemTemplate(); as tpl) {
           <ng-template #template let-data>
-            <ng-container *ngTemplateOutlet="tpl; context: { $implicit: data }" />
+            <!-- Syncfusion decorates the row's first element child when checkboxes are shown, so the template needs a real element root. -->
+            <div class="sf-lv-item"><ng-container *ngTemplateOutlet="tpl; context: { $implicit: data }" /></div>
           </ng-template>
         }
         @if (groupTemplate(); as tpl) {
@@ -71,6 +72,7 @@ export const SF_LISTVIEW_VIRTUAL_PROVIDERS = [VirtualizationService];
   `,
   styles: `
     :host { display: block; width: 100%; min-width: 0; }
+    .sf-lv-item { min-width: 0; }
   `,
 })
 export class SfListViewComponent {

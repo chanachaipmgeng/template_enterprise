@@ -103,6 +103,16 @@ export interface HeroBandMetric {
     .hero-band__metric { display: flex; flex-direction: column; min-width: 72px; }
     .hero-band__metric strong { font-size: var(--text-2xl); font-variant-numeric: tabular-nums; }
     .hero-band__actions { display: flex; gap: var(--space-2); align-items: center; }
+    /* Quiet buttons (outline, flat) sit on the gradient, so they borrow its on-primary ink instead of the page ink. */
+    :host-context(html:not([data-shell-layout='floating'])) .hero-band__actions ::ng-deep .e-btn:is(.e-outline, .e-flat):not(.e-primary):not(.e-success):not(.e-danger):not(.e-warning) {
+      border-color: color-mix(in srgb, var(--on-primary) 55%, transparent);
+      color: var(--on-primary);
+      background: transparent;
+    }
+    :host-context(html:not([data-shell-layout='floating'])) .hero-band__actions ::ng-deep .e-btn:is(.e-outline, .e-flat):not(.e-primary):not(.e-success):not(.e-danger):not(.e-warning):hover:not(:disabled) {
+      background: color-mix(in srgb, var(--on-primary) 16%, transparent);
+      color: var(--on-primary);
+    }
     /* Floating layout (Sylva overview): a greeting heading with the accent underline, not a banner. */
     :host-context(html[data-shell-layout='floating']) .hero-band {
       padding: var(--space-1) 0 var(--space-2);

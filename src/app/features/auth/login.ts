@@ -381,6 +381,7 @@ interface RoleView {
     @media (pointer: coarse) {
       .login-arrow { width: 44px; height: 44px; }
       .login-tab { min-height: 44px; }
+      .login-link { min-height: var(--tap-min); }
     }
 
     /* Narrow screens: a short artwork strip on top, and the card stacks right under it. */

@@ -3,6 +3,8 @@ import {
   Component,
   computed,
   effect,
+  inject,
+  InjectionToken,
   input,
   output,
   signal,
@@ -214,8 +216,10 @@ export class SfRichTextEditorComponent {
     return { enable: true, type: ToolbarType.Expand, items };
   });
   protected readonly pasteSettings = computed(() => this.options().pasteCleanupSettings ?? {});
+  /** The quick toolbar needs `SF_RTE_QUICK_TOOLBAR_PROVIDERS`; without them Syncfusion logs a missing-module warning, so it stays off. */
+  private readonly hasQuickToolbar = inject(QuickToolbarService.provide as InjectionToken<unknown>, { optional: true }) !== null;
   protected readonly quickSettings = computed(
-    () => this.options().quickToolbarSettings ?? { enable: true },
+    () => this.options().quickToolbarSettings ?? { enable: this.hasQuickToolbar },
   );
   protected readonly iframeSettings = computed(
     () => this.options().iframeSettings ?? { enable: this.iframe() },
