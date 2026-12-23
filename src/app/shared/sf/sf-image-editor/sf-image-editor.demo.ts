@@ -113,7 +113,7 @@ function drawMockImage(): string {
   context.fillStyle = '#ffe14a';
   context.fillRect(48, 48, 220, 140);
   context.fillStyle = '#ffffff';
-  context.font = '600 28px Sarabun, sans-serif';
+  context.font = '600 28px Montserrat, Sarabun, sans-serif';
   context.fillText('ตัวอย่างภาพ', 48, 250);
   return canvas.toDataURL('image/png');
 }

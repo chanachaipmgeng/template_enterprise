@@ -49,7 +49,7 @@ export const SF_SANKEY_GAP = {
       border: 1px dashed var(--line);
       border-radius: var(--radius-sm);
     }
-    .sf-sankey-gap p { margin: 0; font: 13px/1.4 Sarabun, Tahoma, sans-serif; }
+    .sf-sankey-gap p { margin: 0; font: 13px/1.4 Montserrat, Sarabun, Tahoma, sans-serif; }
   `,
 })
 export class SfSankeyComponent {

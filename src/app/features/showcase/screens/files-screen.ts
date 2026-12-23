@@ -127,9 +127,9 @@ function mockShot(title: string, fill: string): string {
   context.fillStyle = '#ffe14a';
   context.fillRect(36, 36, 180, 92);
   context.fillStyle = '#ffffff';
-  context.font = '600 32px Sarabun, Leelawadee UI, Tahoma, sans-serif';
+  context.font = '600 32px Montserrat, Sarabun, Leelawadee UI, Tahoma, sans-serif';
   context.fillText(title, 36, 200);
-  context.font = '400 18px Sarabun, Leelawadee UI, Tahoma, sans-serif';
+  context.font = '400 18px Montserrat, Sarabun, Leelawadee UI, Tahoma, sans-serif';
   context.fillText('คำขอ R-204 · รูปประกอบ', 36, 240);
   try {
     return canvas.toDataURL('image/png');

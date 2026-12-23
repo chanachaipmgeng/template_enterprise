@@ -27,6 +27,7 @@
     "@angular/forms": "22.3.2",
     "@angular/platform-browser": "22.3.2",
     "@angular/router": "22.3.2",
+    "@fontsource/montserrat": "5.3.0",
     "@fontsource/sarabun": "5.3.0",
     "@syncfusion/ej2-angular-barcode-generator": "32.2.3",
     "@syncfusion/ej2-angular-blockeditor": "32.2.9",
