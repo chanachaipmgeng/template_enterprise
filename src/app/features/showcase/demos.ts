@@ -44,6 +44,7 @@ export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
   { id: 'team', label: 'ทีม', description: 'ภาพรวมหน่วยงาน รายชื่อคน และจัดกลุ่มทีม พร้อมเชิญคนและสร้างทีม', icon: 'e-icons e-people', group: 'screens' },
   { id: 'incidents', label: 'เหตุการณ์', description: 'กระดานลากสถานะและไทม์ไลน์เจ็ดวัน พร้อมรายละเอียดและสร้างเหตุใหม่', icon: 'e-icons e-clock', group: 'screens' },
   { id: 'sign-in', label: 'เข้าสู่ระบบ', description: 'จอเข้าสู่ระบบสองฝั่ง การ์ดกระจก ตรวจช่องว่าง ดูรหัสผ่าน และขอรีเซ็ตในเครื่อง', icon: 'e-icons e-lock', group: 'screens' },
+  { id: 'company', label: 'ข้อมูลองค์กร', description: 'ประวัติบริษัทกับวิสัยทัศน์และพันธกิจบนเวทีแสงลอย การ์ดกระจก และแท็บสองข้อ', icon: 'e-icons e-home', group: 'screens' },
   { id: 'headers', label: 'ส่วนหัวหน้า', description: 'ส่วนหัว 13 แบบ แท็บ ตัวกรอง เส้นทาง และปุ่มลัด', icon: 'e-icons e-menu', group: 'blocks' },
   { id: 'search', label: 'ช่องค้นหา', description: 'ช่องค้นหา 5 แบบ แยกหมวด ประวัติ รายชื่อ และชิปตัวกรอง', icon: 'e-icons e-search', group: 'blocks' },
   { id: 'pagination', label: 'การแบ่งหน้า', description: 'แบ่งหน้าแบบเลือกหน้าด้วยวงกลม พร้อมจำนวนต่อหน้าและสรุป', icon: 'e-icons e-chevron-right', group: 'blocks' },

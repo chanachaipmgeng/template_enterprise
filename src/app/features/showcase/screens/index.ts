@@ -35,6 +35,7 @@ export { ShowcaseMonthCalendarScreen } from './month-calendar-screen';
 export { ShowcaseTeamWorkspaceScreen } from './team-workspace-screen';
 export { ShowcaseIncidentScreen } from './incident-screen';
 export { ShowcaseSignInScreen } from './sign-in-screen';
+export { ShowcaseCompanyScreen } from './company-screen';
 export { ShowcaseAiChatBlocksScreen } from './ai-chat-blocks-screen';
 export { ShowcaseAiDialogBlocksScreen } from './ai-dialog-blocks-screen';
 export { ShowcaseAiPromptCardBlocksScreen } from './ai-prompt-card-blocks-screen';
