@@ -26,6 +26,7 @@ import {
   ShowcaseEmailBlocksScreen,
   ShowcaseInboxScreen,
   ShowcaseMonthCalendarScreen,
+  ShowcaseTeamWorkspaceScreen,
   ShowcaseAiChatBlocksScreen,
   ShowcaseAiDialogBlocksScreen,
   ShowcaseAiPromptCardBlocksScreen,
@@ -93,6 +94,7 @@ import {
     ShowcaseEmailBlocksScreen,
     ShowcaseInboxScreen,
     ShowcaseMonthCalendarScreen,
+    ShowcaseTeamWorkspaceScreen,
     ShowcaseAiChatBlocksScreen,
     ShowcaseAiDialogBlocksScreen,
     ShowcaseAiPromptCardBlocksScreen,
@@ -231,6 +233,9 @@ import {
           }
           @case ('month-calendar') {
             <app-showcase-month-calendar-screen />
+          }
+          @case ('team') {
+            <app-showcase-team-workspace-screen />
           }
           @case ('ai-chat-blocks') {
             <app-showcase-ai-chat-blocks-screen />
