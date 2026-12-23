@@ -24,6 +24,7 @@ export const SHOWCASE_LOADERS: Readonly<Record<string, ShowcaseScreenLoader>> = 
   'month-calendar': () => import('./month-calendar-screen').then((m) => m.ShowcaseMonthCalendarScreen),
   team: () => import('./team-workspace-screen').then((m) => m.ShowcaseTeamWorkspaceScreen),
   incidents: () => import('./incident-screen').then((m) => m.ShowcaseIncidentScreen),
+  'sign-in': () => import('./sign-in-screen').then((m) => m.ShowcaseSignInScreen),
   headers: () => import('./headers-screen').then((m) => m.ShowcaseHeadersScreen),
   search: () => import('./search-screen').then((m) => m.ShowcaseSearchScreen),
   pagination: () => import('./pagination-screen').then((m) => m.ShowcasePaginationScreen),
