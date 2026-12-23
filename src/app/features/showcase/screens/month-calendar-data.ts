@@ -1,0 +1,152 @@
+import { startOfDay } from '../../../shared/ui/calendar/calendar-model';
+import { addDays, type MonthCalEvent } from './month-calendar-model';
+
+function on(today: Date, offset: number): Date {
+  return addDays(today, offset);
+}
+
+/** Sample desk calendar. Dates sit near today so the month always looks current. */
+export function sampleMonthCalendar(today: Date = startOfDay(new Date())): MonthCalEvent[] {
+  const day = startOfDay(today);
+  return [
+    {
+      id: 'e1',
+      title: 'ประชุมทีมประจำสัปดาห์',
+      date: on(day, 0),
+      start: '10:00',
+      hours: 1,
+      kind: 'meeting',
+      place: 'ห้องประชุม 3',
+    },
+    {
+      id: 'e2',
+      title: 'ทบทวนงบประมาณไตรมาส',
+      date: on(day, 0),
+      start: '14:00',
+      hours: 1.5,
+      kind: 'review',
+      place: 'ห้องประชุมใหญ่',
+    },
+    {
+      id: 'e3',
+      title: 'วิภา ศรีสุข ลาพักร้อน',
+      date: on(day, 0),
+      start: '09:00',
+      hours: 8,
+      kind: 'leave',
+      person: 'วิภา ศรีสุข',
+    },
+    {
+      id: 'e4',
+      title: 'สัมภาษณ์ผู้สมัครตำแหน่งนักพัฒนา',
+      date: on(day, 1),
+      start: '09:30',
+      hours: 1,
+      kind: 'meeting',
+      place: 'ออนไลน์',
+    },
+    {
+      id: 'e5',
+      title: 'ส่งรายงานค่าใช้จ่าย',
+      date: on(day, 2),
+      start: '17:00',
+      hours: 0.5,
+      kind: 'deadline',
+    },
+    {
+      id: 'e6',
+      title: 'อบรมความปลอดภัยข้อมูล',
+      date: on(day, 3),
+      start: '09:30',
+      hours: 2.5,
+      kind: 'training',
+      place: 'ห้องอบรมชั้น 2',
+    },
+    {
+      id: 'e7',
+      title: 'ปิดรอบเงินเดือน',
+      date: on(day, 4),
+      start: '12:00',
+      hours: 0.5,
+      kind: 'payroll',
+    },
+    {
+      id: 'e8',
+      title: 'ทบทวนแบบหน้าจอใหม่',
+      date: on(day, 4),
+      start: '15:00',
+      hours: 1,
+      kind: 'review',
+      place: 'ห้องประชุม 3',
+    },
+    {
+      id: 'e9',
+      title: 'ส่งมอบงานให้ลูกค้า',
+      date: on(day, 4),
+      start: '16:30',
+      hours: 1,
+      kind: 'meeting',
+      place: 'ออนไลน์',
+    },
+    {
+      id: 'e10',
+      title: 'สรุปงานรายเดือน',
+      date: on(day, 6),
+      start: '11:00',
+      hours: 1,
+      kind: 'review',
+      place: 'ห้องประชุมใหญ่',
+    },
+    {
+      id: 'e11',
+      title: 'ยืนยันรายชื่อผู้เข้าอบรม',
+      date: on(day, 9),
+      start: '10:00',
+      hours: 0.5,
+      kind: 'deadline',
+    },
+    {
+      id: 'e12',
+      title: 'นภา รุ่งเรือง ลากิจ',
+      date: on(day, 8),
+      start: '09:00',
+      hours: 8,
+      kind: 'leave',
+      person: 'นภา รุ่งเรือง',
+    },
+    {
+      id: 'e13',
+      title: 'ประชุมกับพาร์ทเนอร์',
+      date: on(day, 12),
+      start: '16:00',
+      hours: 1,
+      kind: 'meeting',
+      place: 'ออนไลน์',
+    },
+    {
+      id: 'e14',
+      title: 'ส่งเอกสารตรวจภายใน',
+      date: on(day, 18),
+      start: '15:00',
+      hours: 1,
+      kind: 'deadline',
+    },
+    {
+      id: 'e15',
+      title: 'วางแผนสปรินต์',
+      date: on(day, -3),
+      start: '11:00',
+      hours: 1.5,
+      kind: 'meeting',
+      place: 'ห้องประชุม 3',
+    },
+    {
+      id: 'e16',
+      title: 'ส่งใบเบิกค่าเดินทาง',
+      date: on(day, -8),
+      start: '17:00',
+      hours: 0.5,
+      kind: 'deadline',
+    },
+  ];
+}

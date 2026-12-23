@@ -31,6 +31,7 @@ export { ShowcaseModalBlocksScreen } from './modal-blocks-screen';
 export { ShowcaseFaqBlocksScreen } from './faq-blocks-screen';
 export { ShowcaseEmailBlocksScreen } from './email-blocks-screen';
 export { ShowcaseInboxScreen } from './inbox-screen';
+export { ShowcaseMonthCalendarScreen } from './month-calendar-screen';
 export { ShowcaseAiChatBlocksScreen } from './ai-chat-blocks-screen';
 export { ShowcaseAiDialogBlocksScreen } from './ai-dialog-blocks-screen';
 export { ShowcaseAiPromptCardBlocksScreen } from './ai-prompt-card-blocks-screen';
