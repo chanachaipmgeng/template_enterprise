@@ -99,7 +99,7 @@ let nextChatId = 1;
               <ul class="ch-chips">
                 @for (text of suggestions(); track text; let i = $index) {
                   <li class="ui-rise" [style.--i]="i">
-                    <button type="button" class="ui-focus ch-chip ui-motion ui-press" (click)="submit({ text: text, image: null })">{{ text }}</button>
+                    <button type="button" class="ui-chip ui-press ch-chip" (click)="submit({ text: text, image: null })">{{ text }}</button>
                   </li>
                 }
               </ul>
@@ -177,17 +177,7 @@ let nextChatId = 1;
     .ch-empty-title { margin: 0; font-size: var(--text-lg); }
     .ch-empty-lead { margin: 0; max-width: 28rem; color: var(--muted); }
     .ch-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
-    .ch-chip {
-      padding: var(--space-1-5) var(--space-3-5);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: var(--text-sm);
-      cursor: pointer;
-    }
-    .ch-chip:hover { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }    .ch-thinking { display: flex; align-items: center; gap: var(--space-2-5); color: var(--muted); }
+    .ch-thinking { display: flex; align-items: center; gap: var(--space-2-5); color: var(--muted); }
     .ch-badge {
       display: inline-grid;
       place-items: center;

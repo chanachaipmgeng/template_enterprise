@@ -13,7 +13,8 @@ import type { FaqTagCount } from './faq-model';
     <div class="ft" role="group" [attr.aria-label]="label() || copy().label">
       <button
         type="button"
-        class="ui-focus ft-chip ui-motion ui-press"
+        class="ui-chip ui-press ft-chip"
+        [class.is-active]="selected() === ''"
         [class.is-on]="selected() === ''"
         [attr.aria-pressed]="selected() === ''"
         (click)="selected.set('')"
@@ -23,7 +24,8 @@ import type { FaqTagCount } from './faq-model';
       @for (entry of tags(); track entry.tag) {
         <button
           type="button"
-          class="ui-focus ft-chip ui-motion ui-press"
+          class="ui-chip ui-press ft-chip"
+          [class.is-active]="selected() === entry.tag"
           [class.is-on]="selected() === entry.tag"
           [attr.aria-pressed]="selected() === entry.tag"
           (click)="pick(entry.tag)"
@@ -39,22 +41,8 @@ import type { FaqTagCount } from './faq-model';
   styles: `
     :host { display: block; min-width: 0; }
     .ft { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-    .ft-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-1-5);
-      padding: var(--space-1-5) var(--space-3);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: var(--text-sm);
-      cursor: pointer;
-    }
-    .ft-chip:hover { border-color: var(--primary-bright); }    .ft-chip.is-on { border-color: var(--primary-bright); background: color-mix(in srgb, var(--primary-bright) 24%, transparent); font-weight: 600; }
     .ft-count { color: var(--muted); font-size: var(--text-xs); }
-    .is-on .ft-count { color: inherit; }
+    .is-active .ft-count { color: inherit; }
   `,
 })
 export class FaqTagsComponent {

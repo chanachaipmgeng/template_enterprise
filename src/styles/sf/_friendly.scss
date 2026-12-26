@@ -125,11 +125,6 @@ body.e-light-mode {
   color: var(--violet);
 }
 
-.e-chip-list .e-chip.e-active {
-  background: color-mix(in srgb, var(--primary) 16%, transparent);
-  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
-}
-
 .e-card {
   border-radius: var(--radius-card);
 }

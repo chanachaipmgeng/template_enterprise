@@ -55,9 +55,9 @@ export interface SfChipsOptions extends Partial<ChipListModel> {
         [enabled]="options().enabled ?? true"
         [cssClass]="options().cssClass ?? cssClass()"
         [allowDragAndDrop]="options().allowDragAndDrop ?? false"
-        (click)="onChipClick()"
+        (click)="onChipClick($event)"
         (deleted)="onDeleted($event)"
-        (created)="scheduleSelection()"
+        (created)="onCreated()"
       />
     </app-motion-wrapper>
   `,
@@ -113,9 +113,15 @@ export class SfChipsComponent {
     });
   }
 
+  protected onCreated(): void {
+    this.guardNullSelect();
+    this.scheduleSelection();
+  }
+
   protected scheduleSelection(desired: readonly string[] = this.desiredKeys()): void {
     const list = this.list();
     if (!list) return;
+    this.guardNullSelect();
     const keys = [...desired];
     const apply = (attempt: number) => {
       if (!this.alive) return;
@@ -130,7 +136,9 @@ export class SfChipsComponent {
     requestAnimationFrame(() => apply(0));
   }
 
-  protected onChipClick(): void {
+  protected onChipClick(event: MouseEvent): void {
+    // Delete already updates the chip list. Reading selection here would clear the value Syncfusion drops while removing a chip.
+    if (event.target instanceof Element && event.target.closest('.e-chip-delete')) return;
     // In Angular the host click listener runs before ChipList applies the selection, so read it afterwards.
     setTimeout(() => {
       const list = this.list();
@@ -152,6 +160,31 @@ export class SfChipsComponent {
         this.value.set(this.value().filter((key) => key !== removed.value));
       }
     }
+    // ChipList clears selectedChips while deleting, then refresh calls select(null) and throws.
+    // Put the remaining value back before that refresh, and again after the list redraws.
+    this.restoreSelectedChips(removed?.value);
+    this.scheduleSelection();
+  }
+
+  /**
+   * Syncfusion calls select(selectedChips) while rendering. After a delete, selectedChips is null
+   * and select throws, which leaves the list without click handlers. Skip that null call.
+   */
+  private guardNullSelect(): void {
+    const list = this.list() as (ChipListComponent & { __sfNullSelectGuarded?: boolean }) | undefined;
+    if (!list || list.__sfNullSelectGuarded) return;
+    const select = list.select.bind(list);
+    list.select = ((fields: unknown, selectionType?: unknown) => {
+      if (fields == null) return;
+      select(fields as never, selectionType as never);
+    }) as ChipListComponent['select'];
+    list.__sfNullSelectGuarded = true;
+  }
+
+  private restoreSelectedChips(removedValue?: string): void {
+    const list = this.list();
+    if (!list || this.resolvedSelection() === 'None') return;
+    list.selectedChips = this.desiredKeys().filter((key) => key !== removedValue);
   }
 
   private applySelection(list: ChipListComponent, desired: readonly string[]): void {

@@ -67,11 +67,14 @@ import { parseRecipients } from './email-model';
       align-items: center;
       gap: var(--space-1-5);
       max-width: 100%;
-      padding: var(--space-0-5) var(--space-1) var(--space-0-5) var(--space-2-5);
-      border: 1px solid color-mix(in srgb, var(--primary-bright) 40%, transparent);
+      min-height: 40px;
+      padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+      border: 1px solid color-mix(in oklab, var(--primary) 55%, var(--border-glass));
       border-radius: var(--radius-pill);
-      background: color-mix(in srgb, var(--primary-bright) 14%, transparent);
+      background: color-mix(in oklab, var(--primary) 14%, transparent);
+      color: var(--ink);
       font-size: var(--text-sm);
+      font-weight: 600;
     }
     .er-chip.is-bad { border: 1px dashed var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
     .er-address { min-width: 0; overflow-wrap: anywhere; }

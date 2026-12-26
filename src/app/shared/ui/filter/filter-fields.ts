@@ -73,7 +73,8 @@ let nextUid = 0;
                 @for (opt of def.options; track opt.id) {
                   <button
                     type="button"
-                    class="ff-tag ui-motion ui-press"
+                    class="ui-chip ui-press ff-tag"
+                    [class.is-active]="list(def).includes(opt.id)"
                     [class.is-on]="list(def).includes(opt.id)"
                     [attr.aria-pressed]="list(def).includes(opt.id)"
                     (click)="toggle(def, opt)"
@@ -198,20 +199,8 @@ let nextUid = 0;
     .ff-search { position: relative; }
     .ff-search-ico { position: absolute; top: 50%; inset-inline-start: var(--space-2); width: 16px; height: 16px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
     .ff-search-input { padding-inline-start: var(--space-8, 32px); }
-    .ff-tags { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
-    .ff-tag {
-      padding: var(--space-1) var(--space-3);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: var(--text-sm);
-      cursor: pointer;
-    }
-    .ff-tag:hover { background: color-mix(in srgb, var(--primary-bright) 10%, transparent); }
-    .ff-tag.is-on { border-color: transparent; background: var(--primary); color: var(--on-primary); }
-    .ff-tag:focus-visible, .ff-switch:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
+    .ff-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .ff-switch:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
     .ff-list { display: grid; gap: var(--space-1); }
     .ff-choice { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-0-5) 0; color: var(--ink); font-size: var(--text-sm); cursor: pointer; }
     .ff-choice input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--primary-bright); }

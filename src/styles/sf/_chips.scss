@@ -1,0 +1,103 @@
+/*
+ * ChipList skin. Scoped to .e-chip-list so MultiSelect value chips (.e-chips) stay compact inside the field.
+ * Look matches ui-chip: pill, glass edge, 40px, tinted selection. Catalog options still pass through app-sf-chips.
+ */
+.e-chip-list.e-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.e-chip-list.e-chip-list .e-chip,
+.e-chip-list.e-chip-list .e-chip.e-chip-avatar-wrap,
+.e-chip-list.e-chip-list .e-chip.e-chip-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  box-sizing: border-box;
+  min-height: 40px;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--surface-glass) 88%, transparent);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  cursor: pointer;
+}
+
+.e-chip-list .e-chip .e-chip-text {
+  padding: 0;
+  line-height: var(--leading-tight);
+  color: inherit;
+}
+
+.e-chip-list .e-chip .e-chip-avatar,
+.e-chip-list .e-chip .e-chip-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+}
+
+.e-chip-list .e-chip .e-chip-delete {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.e-chip-list.e-chip-list .e-chip:hover:not(.e-disabled),
+.e-chip-list.e-chip-list .e-chip:focus-visible,
+.e-chip-list.e-chip-list .e-chip.e-active,
+.e-chip-list.e-selection .e-chip.e-active,
+.e-chip-list.e-chip-list .e-chip.e-active:hover {
+  border-color: color-mix(in oklab, var(--primary) 55%, var(--border-glass));
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--ink);
+}
+
+.e-chip-list.e-chip-list .e-chip.e-active .e-chip-text,
+.e-chip-list.e-chip-list .e-chip:hover .e-chip-text,
+.e-chip-list.e-selection .e-chip.e-active .e-chip-text {
+  color: inherit;
+}
+
+.e-chip-list .e-chip:focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 2px;
+}
+
+.e-chip-list .e-chip.e-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.e-chip-list .e-chip:active:not(.e-disabled) {
+  transform: scale(0.98);
+}
+
+/* Value chips inside a MultiSelect stay short enough for the field, but share the pill and tint. */
+.e-multi-select-wrapper .e-chips {
+  border-radius: var(--radius-pill);
+  border-color: var(--border-glass);
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .e-chip-list.e-chip-list .e-chip,
+  .e-chip-list.e-chip-list .e-chip.e-chip-avatar-wrap,
+  .e-chip-list.e-chip-list .e-chip.e-chip-icon-wrap {
+    min-height: 48px;
+  }
+}
