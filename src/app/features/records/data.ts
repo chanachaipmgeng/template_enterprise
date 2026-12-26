@@ -169,6 +169,11 @@ export class RecordsStore {
     this.load();
   }
 
+  setSearch(search: string): void {
+    this.query.update((current) => ({ ...current, search, page: 1 }));
+    this.load();
+  }
+
   setPage(page: number): void {
     this.query.update((current) => ({ ...current, page }));
     this.load();

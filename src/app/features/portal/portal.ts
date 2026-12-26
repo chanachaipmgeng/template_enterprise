@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
+import { SHOW_CATALOG } from '../../core/catalog-flag';
 import { localeSignal, t, type MessageKey } from '../../core/i18n';
 import { SessionService } from '../../core/session';
 import { ShellNotice } from '../../core/shell-notice';
@@ -497,6 +498,7 @@ export class PortalPage implements OnInit {
   protected readonly session = inject(SessionService);
   private readonly notice = inject(ShellNotice);
   private readonly router = inject(Router);
+  private readonly showCatalog = inject(SHOW_CATALOG);
 
   protected readonly panes = ['home', 'overview', 'leave', 'docs'] as const;
   protected readonly tab = signal<string>('home');
@@ -649,11 +651,12 @@ export class PortalPage implements OnInit {
 
   protected readonly homeMenu = computed(() => {
     localeSignal();
-    return [
+    const items = [
       { id: 'guide', label: t('portalMenuGuide'), route: '/showcase' },
       { id: 'wiki', label: t('portalMenuWiki'), route: '/catalog' },
       { id: 'forms', label: t('portalMenuForms'), route: '/records' },
     ];
+    return this.showCatalog ? items : items.filter((item) => item.route !== '/catalog');
   });
 
   protected onAction(event: HeaderActionEvent): void {

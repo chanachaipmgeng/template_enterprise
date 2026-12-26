@@ -1,4 +1,4 @@
-import { t } from './i18n';
+import { t, type MessageKey } from './i18n';
 import { AccessRole } from './session';
 
 export type SidebarSubItem = {
@@ -51,10 +51,10 @@ export type NavGroup = {
 
 export const COMING_SOON_ROUTE = '/coming-soon';
 
-const NAV_SECTIONS: readonly SidebarSection[] = [
+const NAV_SECTIONS: readonly (Omit<SidebarSection, 'label'> & { labelKey: MessageKey })[] = [
   {
     id: 'workspace',
-    label: 'พื้นที่ทำงาน',
+    labelKey: 'navWorkspace',
     items: [
       {
         id: 'hub-home',
@@ -84,6 +84,19 @@ const NAV_SECTIONS: readonly SidebarSection[] = [
         route: '/records',
       },
       {
+        id: 'hub-settings',
+        text: 'ตั้งค่า',
+        iconCss: 'e-icons e-settings',
+        route: '/settings',
+        roles: ['admin', 'lead'],
+      },
+    ],
+  },
+  {
+    id: 'library',
+    labelKey: 'navLibrary',
+    items: [
+      {
         id: 'hub-catalog',
         text: 'ชุดคอมโพเนนต์',
         iconCss: 'e-icons e-grid-view',
@@ -94,13 +107,6 @@ const NAV_SECTIONS: readonly SidebarSection[] = [
         text: 'จอตัวอย่าง',
         iconCss: 'e-icons e-description',
         route: '/showcase',
-      },
-      {
-        id: 'hub-settings',
-        text: 'ตั้งค่า',
-        iconCss: 'e-icons e-settings',
-        route: '/settings',
-        roles: ['admin', 'lead'],
       },
     ],
   },
@@ -116,12 +122,13 @@ const NAV_TEXT: Record<string, 'navHome' | 'navPortal' | 'navDashboard' | 'navRe
   'hub-settings': 'navSettings',
 };
 
-export function navForRole(role: AccessRole | null): SidebarSection[] {
+export function navForRole(role: AccessRole | null, showCatalog = true): SidebarSection[] {
   return NAV_SECTIONS.map((section) => ({
     ...section,
-    label: t('navWorkspace'),
+    label: t(section.labelKey),
     items: section.items
       .filter((item) => !item.roles || (role != null && item.roles.includes(role)))
+      .filter((item) => showCatalog || item.id !== 'hub-catalog')
       .map((item) => {
         const text = t(NAV_TEXT[item.id] ?? 'navHome');
         return item.comingSoon

@@ -103,7 +103,7 @@ export class ShowcasePage {
     return {
       title: t('showcaseTitle'),
       lead: t('showcaseLead'),
-      crumb: t('navWorkspace'),
+      crumb: t('navLibrary'),
       theme: t('showcaseTheme'),
       light: t('showcaseLight'),
       dark: t('showcaseDark'),

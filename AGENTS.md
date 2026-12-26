@@ -6,7 +6,7 @@
 
 เทมเพลต Angular 22 แบบ standalone + signals + OnPush สำหรับแอปองค์กร ใช้ Syncfusion ผ่านตัวห่อ `app-sf-*` ธีม Obsidian Royal และข้อความไทยเป็นค่าเริ่มต้น
 
-เซสชันเดโมเก็บใน `sessionStorage` คีย์ `es-session` ข้อมูลเริ่มต้นมาจาก mock API เมื่อ `environment.useMockApi` เป็น `true`
+เซสชันเดโมเก็บใน `sessionStorage` คีย์ `es-session` ข้อมูลเริ่มต้นมาจาก mock API เมื่อ `environment.useMockApi` เป็น `true` ชุดคอมโพเนนต์ที่ `/catalog` เปิดเมื่อ `environment.showCatalog` เป็น `true` (ค่าเริ่มต้นของเทมเพลต) ถ้าปิด จะไม่มีในเมนูแบน เมนูซ้อน และพาเลตคำสั่ง และเส้นทาง `/catalog` จะไม่เปิด
 
 ## โครงสร้างที่ต้องรักษา
 
@@ -22,6 +22,7 @@
 ## กติกาหลัก
 
 - หน้าฟีเจอร์ใช้ `app-sf-*` แทนการผูก Syncfusion ตรง ยกเว้นจอ showcase ที่ประเมินของใหม่
+- เมนูแยกพื้นที่ทำงาน (หน้าแรก โต๊ะทำงาน แดชบอร์ด รายการ ตั้งค่า) ออกจากคลังนักพัฒนา (ชุดคอมโพเนนต์ จอตัวอย่าง) จอตัวอย่างแบ่งเป็น `recipes` สูตรหน้าที่ประกอบจากบล็อก `shared/ui`, `kits` ทดลองตัวห่อ, `blocks` และ `ai` อย่าเพิ่มชั้น widgets และอย่าเขียนหน้าซ้ำกับบล็อกที่มีแล้ว เช่นกล่องจดหมายใช้ `app-email-inbox` ที่ `/showcase/inbox`
 - รายการฝั่งเซิร์ฟเวอร์ใช้ `ListQuery` / `ListPage` และ `app-sf-grid` โหมด `serverPaging`
 - ซ่อนปุ่มตามบทบาทด้วย `*appHasRole` คู่กับ `roleGuard`
 - คำขอดูข้อมูลที่หน้าโชว์ `PageStatus` เองให้ตั้ง `skipGlobalErrorToast()`
@@ -36,7 +37,7 @@
 - กราฟที่ต้องมีการ์ด ตัวเลขหลัก ตัวกรอง และคำอธิบายสี ใช้บล็อกใน `src/app/shared/ui/chart` (ดูที่ `/showcase/chart-blocks`) ซึ่งวาดด้วย `app-sf-chart` ซ่อนชุดข้อมูลด้วยการตัดออกจาก `series` ไม่ตั้ง `visible: false`
 - ปฏิทินที่ต้องมีรายการของวัน งานที่ต้องทำ หรือไทม์ไลน์ ใช้บล็อกใน `src/app/shared/ui/calendar` (ดูที่ `/showcase/calendar-blocks`) ซึ่งใช้ `app-sf-calendar` เป็นตารางเดือน
 - ตารางข้อมูลที่ต้องมีเลือกหลายแถว ตัวกรองสถานะ สรุปยอด แก้ไขและลบ จัดอันดับ หรือเมทริกซ์สิทธิ์ ใช้บล็อกใน `src/app/shared/ui/grid-blocks` (ดูที่ `/showcase/grid-blocks`) ซึ่งใช้ `app-sf-grid` ผิวและการไล่แถวเข้าอยู่ใน `src/styles/sf/_grid.scss` ส่วนบล็อกตั้ง `motion: 'none'` ให้ตัวห่อเอง
-- ตัวเลขสถิติที่ต้องมีป้ายเปลี่ยนแปลงเทียบช่วงก่อน ไอคอน เส้นแนวโน้ม หรือความคืบหน้าเป้าหมาย ใช้บล็อกใน `src/app/shared/ui/stat` (ดูที่ `/showcase/stat-blocks`) แทนการเขียนการ์ดตัวเลขเอง ส่วน `app-kpi-stat` ยังใช้ในหน้าแรก
+- ตัวเลขสถิติที่ต้องมีป้ายเปลี่ยนแปลงเทียบช่วงก่อน ไอคอน เส้นแนวโน้ม หรือความคืบหน้าเป้าหมาย ใช้บล็อกใน `src/app/shared/ui/stat` (ดูที่ `/showcase/stat-blocks`) แทนการเขียนการ์ดตัวเลขเอง หน้าแรก (`/home`) ใช้ `app-stat-grid` กับ `app-stat-spark` ส่วน `app-kpi-stat` ยังอยู่ในจอ showcase ของชุดทดลองและบล็อกตารางใบแจ้งหนี้
 - แผงแจ้งเตือน แถบข้างแจ้งเตือน และการ์ดแจ้งเตือนในหน้า (ยืนยัน โปรโมต ข้อผิดพลาด) ใช้บล็อกใน `src/app/shared/ui/notification` (ดูที่ `/showcase/notification-blocks`) กระดิ่งบนส่วนหัวเปิดแผง `app-notification-panel-tabs` จากประวัติใน `NotificationCenter` (`core/notification-center.ts`) และทุก `ShellNotice` ถูกเก็บเข้าประวัตินี้ด้วย ส่วนโทสต์ลอยของเชลล์ยังเป็น `ejs-toast` เดิม
 - แผงตัวกรองที่ต้องมีรายการเลือก ชิป ช่องติ๊ก สวิตช์ แถบเลื่อน เงื่อนไขขั้นสูง ค้นหา หรือส่วนพับเก็บ ใช้บล็อกใน `src/app/shared/ui/filter` (ดูที่ `/showcase/filter-blocks`) นิยามช่องด้วย `FilterFieldDef` ให้ `app-filter-fields` วาด แล้วรับค่าที่ `applied` อย่าเขียนแผงตัวกรองเอง ส่วน `app-filter-chips` เดิมเป็นชิปเลือกข้อเดียวบนส่วนหัวหน้า
 - รายการที่ต้องมีแถวพร้อมช่องติ๊ก ดาว อวาตาร์ ปุ่มตอบกลับ จำนวนที่ยังไม่อ่าน ตะกร้าสินค้า ค้นหาแล้วเลือก หรือจัดลำดับด้วยการลาก ใช้บล็อกใน `src/app/shared/ui/list` (ดูที่ `/showcase/list-blocks`) ประกอบจาก `app-list` กับ `app-list-row` อย่าเขียนแถวเอง ส่วน `app-sf-listview` ยังใช้กับรายการข้อมูลธรรมดา แถวเลือกมีแถบหน้าแถว ยังไม่อ่านเป็นตัวหนาพร้อมจุด และการจัดลำดับต้องมีทางคีย์บอร์ดกับปุ่มสำหรับจอสัมผัสคู่กับการลากเสมอ
@@ -66,7 +67,7 @@
 - แผงหรือบล็อกกระจกที่ไม่ใช่ Syncfusion ใช้คลาส `ui-panel` (ปรับ padding ด้วย `--panel-pad`) ป้ายเล็กอย่าง Preview ใช้ `ui-tag` ช่องกรอกแบบเนทีฟใช้ `class="e-input"` และปุ่ม `e-btn` แทนการเขียนสไตล์เอง ส่วน `e-card` ของ Syncfusion เป็นกระจกให้เองจาก `src/styles/sf/_components.scss`
 - ตัวช่วยเล็กใน `patterns.css`: `ui-fade` (เลือนเข้า) `ui-spin` (หมุนโหลด) `ui-visually-hidden` (ซ่อนจากสายตาแต่ให้โปรแกรมอ่านหน้าจออ่านได้) `ui-code` (กล่องโค้ดตัวอย่างในจอ showcase) `ui-note` (ข้อความช่วยสีจางใต้หัวข้อหรือช่อง เว้นบน `--space-2`) `ui-btn-reset` (ล้างหน้าตาปุ่มของเบราว์เซอร์ แล้วใส่ cursor กับสีในคอมโพเนนต์เอง) `ui-focus` (กรอบโฟกัสแป้นพิมพ์ของการ์ดหรือแถวที่เป็นปุ่มหรือลิงก์) และ `ui-grain` (เม็ดเกรนฟิล์มจากสัญญาณรบกวน SVG วางทับภาพไล่สี ใส่ `<span class="ui-grain" aria-hidden="true">` เป็นลูกคนสุดท้ายของกล่องที่เป็น `position: relative; overflow: hidden` ปรับความเข้มด้วย `--grain-opacity` ค่าเริ่มต้น 0.55 ใช้ที่ภาพประกอบหน้า login กับการ์ดสื่อของ spotlight ไม่ต้องเขียน `feTurbulence` เอง) ใช้แทนการเขียน `@keyframes` `.visually-hidden` กล่อง `pre` ข้อความช่วย กรอบโฟกัส หรือเม็ดเกรนเอง ฟิล์มมืดหลังลิ้นชักกับพาเลตใช้โทเคน `--scrim` ผ่าน `color-mix(in srgb, var(--scrim) 55%, transparent)` ห้ามเขียน `#000` `#fff` หรือ `rgba()` ตรงๆ
 - ป๊อปอัป Syncfusion (รายการเลือก ปฏิทินเลือกวัน เมนู ทูลทิป กล่องโต้ตอบ) เป็นกระจกให้เองจาก `src/styles/sf/_components.scss` โทสต์คงสีตามประเภทไว้และได้เฉพาะขอบ เงา และเบลอ ส่วนแผงที่ไม่ใช่ Syncfusion ใช้ `ui-panel`
-- พื้นกระจกมีสามแบบ งานต่างกัน: `ui-panel` (แผงเนื้อหาในหน้า เป็นค่าเริ่มต้น) `ui-glass-card` (การ์ดเดี่ยวกลางหน้าจอ เช่น login และหน้าสถานะ) และ `.bento-obsidian-panel` (การ์ดตัวเลขหน้าแรกที่มีแสงตามเมาส์ ใช้เฉพาะ `app-kpi-stat`) อย่าเพิ่มแบบที่สี่
+- พื้นกระจกมีสามแบบ งานต่างกัน: `ui-panel` (แผงเนื้อหาในหน้า เป็นค่าเริ่มต้น) `ui-glass-card` (การ์ดเดี่ยวกลางหน้าจอ เช่น login และหน้าสถานะ) และ `.bento-obsidian-panel` (การ์ดตัวเลขที่มีแสงตามเมาส์ ใช้เฉพาะ `app-kpi-stat`) อย่าเพิ่มแบบที่สี่ หน้าแรกใช้การ์ดสถิติ `app-stat-card` ซึ่งเป็น `ui-panel`
 - ทิศการพึ่งพา: `features` และ `layout` พึ่ง `shared` กับ `core` ได้ ส่วน `shared` ห้ามนำเข้า `features` หรือ `layout` และ `core` ห้ามนำเข้า `shared` `layout` `features` (`npm run check:layers` ตรวจให้) เมื่อชิ้นส่วนใน `shared` ต้องใช้ข้อมูลของฟีเจอร์ ให้รับผ่าน `InjectionToken` แล้วให้เชลล์จัดหา เช่น `COMMAND_SOURCES` ของพาเลตคำสั่งที่ `app-shell` เป็นผู้ให้
 - แคตตาล็อก: ชนิดข้อมูลกับบริบทของเดโมอยู่ที่ `src/app/shared/sf/catalog-demo/` (`catalog-model.ts` `catalog-demo.context.ts` `catalog-variants.ts`) รายการลงทะเบียนแยกไฟล์ตามกลุ่มที่ `src/app/features/catalog/registry/` (ตัวโหลดเดโมอยู่ที่ `loaders.ts`) และ `sf-catalog.registry.ts` ประกอบรวมพร้อมตรวจความครบ `npm run catalog-coverage` ตรวจทั้งทะเบียนและ barrel `shared/sf/index.ts` (ค่าคงที่ `SF_*_PROVIDERS` ที่ barrel ส่งออกอย่างเดียวเป็น API แบบ opt-in ไม่ต้องมีผู้เรียกในรีโป)
 - ตัวห่อ Syncfusion ใช้ตัวช่วยจาก `shared/sf/sf-options.ts` ไฟล์เดียว (`sfOption` `sfPickOption` `sfHas` `sfRest` `watchSfOptions` `applySfModel` และชุดเดียวกัน) ไม่สร้างไฟล์ตัวช่วยตัวเลือกใหม่

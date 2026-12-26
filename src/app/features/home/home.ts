@@ -6,17 +6,19 @@ import { CountUpDirective } from '../../shared/motion/count-up';
 import { BentoSpotlightDirective } from '../../shared/motion/bento-spotlight.directive';
 import { MotionWrapperComponent } from '../../shared/motion/motion-wrapper';
 import { LivePulseComponent } from '../../shared/motion/live-pulse';
-import { KpiStatCardComponent } from '../../shared/ui/kpi-stat/kpi-stat';
 import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageStatusComponent } from '../../shared/ui/page-status/page-status';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { SectionCardComponent } from '../../shared/ui/section-card/section-card';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge/status-badge';
+import { StatGridComponent } from '../../shared/ui/stat/stat-grid';
+import { StatSparkComponent } from '../../shared/ui/stat/variants/stat-spark';
 import { SfCardComponent } from '../../shared/sf/sf-card/sf-card';
 import { SfChartComponent, SfChartSeriesConfig } from '../../shared/sf/sf-chart/sf-chart';
 import { SfListViewComponent } from '../../shared/sf/sf-listview/sf-listview';
 import { statusToneMap } from '../../shared/ui/badge';
 import { HomeStore } from './data';
+import { homeChange, homeCountText } from './home-model';
 
 @Component({
   selector: 'app-home-page',
@@ -25,7 +27,8 @@ import { HomeStore } from './data';
     PageWorkspaceComponent,
     PageHeadComponent,
     PageStatusComponent,
-    KpiStatCardComponent,
+    StatGridComponent,
+    StatSparkComponent,
     SectionCardComponent,
     StatusBadgeComponent,
     SfCardComponent,
@@ -48,11 +51,63 @@ import { HomeStore } from './data';
           <app-live-pulse [label]="copy().homeReady" />
         </app-page-head>
       </div>
-      <div kpi class="pw-kpi-grid-4">
-        <app-kpi-stat [title]="copy().homeOpen" [value]="store.openCount()" [hint]="copy().homeOpenHint" accent="info" layout="icon-end" iconCss="e-icons e-edit" trendValue="+3" trendDirection="up" [trendLabel]="copy().homeVsLastWeek" [progress]="48" [sparklineData]="openSpark" [delay]="0" />
-        <app-kpi-stat [title]="copy().homeDone" [value]="store.doneCount()" [hint]="copy().homeDoneHint" accent="success" layout="icon-end" iconCss="e-icons e-check" [badge]="copy().homeTarget" badgeTone="success" trendValue="+6" trendDirection="up" [progress]="76" [sparklineData]="doneSpark" [delay]="45" />
-        <app-kpi-stat [title]="copy().homeReview" [value]="store.reviewCount()" [hint]="copy().homeReviewHint" accent="warning" layout="icon-start" iconCss="e-icons e-clock" trendValue="-1" trendDirection="down" [progress]="22" [sparklineData]="reviewSpark" sparklineType="Line" [delay]="90" />
-        <app-kpi-stat [title]="copy().homeTeam" [value]="store.teamCount()" [hint]="copy().homeTeamHint" accent="violet" layout="stack" iconCss="e-icons e-people" [trendValue]="copy().homeStable" trendDirection="flat" [sparklineData]="teamSpark" sparklineType="Column" [delay]="135" />
+      <div kpi>
+        <app-stat-grid>
+          <app-stat-spark
+            [label]="copy().homeOpen"
+            [value]="openText()"
+            [data]="openSpark"
+            [change]="openChange()"
+            [changeLabel]="copy().homeVsLastWeek"
+            [detail]="openProgress()"
+            [hint]="copy().homeOpenHint"
+            icon="e-icons e-edit"
+            iconPosition="end"
+            accent="primary"
+            [index]="0"
+          />
+          <app-stat-spark
+            [label]="copy().homeDone"
+            [value]="doneText()"
+            [data]="doneSpark"
+            [change]="doneChange()"
+            [changeLabel]="copy().homeVsLastWeek"
+            [detail]="doneProgress()"
+            [hint]="copy().homeDoneHint"
+            icon="e-icons e-check"
+            iconPosition="end"
+            accent="good"
+            [index]="1"
+          />
+          <app-stat-spark
+            [label]="copy().homeReview"
+            [value]="reviewText()"
+            [data]="reviewSpark"
+            type="Line"
+            [change]="reviewChange()"
+            [changeLabel]="copy().homeVsLastWeek"
+            [detail]="reviewProgress()"
+            [hint]="copy().homeReviewHint"
+            [invertTone]="true"
+            icon="e-icons e-clock"
+            iconPosition="start"
+            accent="amber"
+            [index]="2"
+          />
+          <app-stat-spark
+            [label]="copy().homeTeam"
+            [value]="teamText()"
+            [data]="teamSpark"
+            type="Column"
+            [change]="teamChange()"
+            [changeLabel]="copy().homeStable"
+            [hint]="copy().homeTeamHint"
+            icon="e-icons e-people"
+            iconPosition="start"
+            accent="violet"
+            [index]="3"
+          />
+        </app-stat-grid>
       </div>
       <div main>
         <app-page-status
@@ -127,7 +182,7 @@ import { HomeStore } from './data';
     .home-bars { display: grid; gap: var(--space-3-5); margin: 0; padding: 0; list-style: none; }
     .home-bars__head { display: flex; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-1-5); font-size: var(--text-sm); }
     .home-bars__track { height: 8px; border-radius: var(--radius-pill); background: var(--surface-track); overflow: hidden; }
-    .home-bars__fill { display: block; height: 100%; border-radius: inherit; transform-origin: left center; animation: drawX 700ms var(--ease-inout-soft) 200ms both; }
+    .home-bars__fill { display: block; height: 100%; border-radius: inherit; transform-origin: left center; animation: drawX calc(700ms * var(--ui-t)) var(--ease-inout-soft) calc(200ms * var(--ui-t)) both; }
     .home-bars__fill.tone-info { background: var(--primary-bright); }
     .home-bars__fill.tone-success { background: var(--good); }
     .home-bars__fill.tone-warning { background: var(--amber); }
@@ -247,6 +302,17 @@ export class HomePage implements OnInit {
   protected readonly doneSpark = [20, 24, 22, 30, 28, 36, 42];
   protected readonly reviewSpark = [9, 8, 11, 7, 8, 6, 6];
   protected readonly teamSpark = [8, 8, 9, 9, 9, 9, 9];
+  protected readonly openText = computed(() => homeCountText(this.store.openCount()));
+  protected readonly doneText = computed(() => homeCountText(this.store.doneCount()));
+  protected readonly reviewText = computed(() => homeCountText(this.store.reviewCount()));
+  protected readonly teamText = computed(() => homeCountText(this.store.teamCount()));
+  protected readonly openChange = computed(() => homeChange(this.store.openCount(), 3));
+  protected readonly doneChange = computed(() => homeChange(this.store.doneCount(), 6));
+  protected readonly reviewChange = computed(() => homeChange(this.store.reviewCount(), -1));
+  protected readonly teamChange = computed(() => homeChange(this.store.teamCount(), 0));
+  protected readonly openProgress = computed(() => '48%');
+  protected readonly doneProgress = computed(() => `${t('homeTarget')} · 76%`);
+  protected readonly reviewProgress = computed(() => '22%');
   protected readonly activityItems = computed(() =>
     this.store.activities().map((item) => ({ id: item.id, text: item.title, tooltip: item.when })),
   );

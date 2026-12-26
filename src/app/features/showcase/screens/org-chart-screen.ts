@@ -12,54 +12,52 @@ import {
   viewChild,
 } from '@angular/core';
 import { DiagramTools, type DiagramComponent, type DiagramModel } from '@syncfusion/ej2-angular-diagrams';
+import { environment } from '../../../../environments/environment';
+import { copyText } from '../../../core/clipboard';
+import { localeSignal, t } from '../../../core/i18n';
+import { isMotionReduced } from '../../../core/motion';
+import { ShellNotice } from '../../../core/shell-notice';
 import { ThemeService } from '../../../core/theme.service';
-import { LiquidIndicatorDirective } from '../../../shared/motion/liquid-indicator.directive';
 import { SfButtonComponent } from '../../../shared/sf/sf-button/sf-button';
 import { SfDiagramComponent } from '../../../shared/sf/sf-diagram/sf-diagram';
 import { SF_DIAGRAM_ORG_PROVIDERS } from '../../../shared/sf/sf-diagram/sf-diagram.providers';
-import { SfSliderComponent } from '../../../shared/sf/sf-slider/sf-slider';
-import { SfSwitchComponent } from '../../../shared/sf/sf-switch/sf-switch';
-import { SfTextboxComponent } from '../../../shared/sf/sf-textbox/sf-textbox';
-import { SectionCardComponent } from '../../../shared/ui/section-card/section-card';
+import { ModalActionsComponent, ModalComponent } from '../../../shared/ui';
 import {
   ORG_ALIGNMENTS,
   ORG_DENSITIES,
   ORG_DEPTS,
   ORG_ORIENTATIONS,
   ORG_PEOPLE,
+  ORG_UNITS,
   buildOrgConnectors,
   buildOrgNodes,
+  orgAffiliation,
+  orgDeptLabel,
   orgIcon,
   orgInitials,
   orgReports,
+  orgTitle,
   type OrgAlignment,
+  type OrgCardCopy,
   type OrgDensity,
   type OrgOrientation,
   type OrgPerson,
 } from '../org-chart.data';
-
-interface LayoutTree {
-  orientation?: 'Horizontal' | 'Vertical';
-  type?: 'Left' | 'Right' | 'Alternate' | 'Center';
-  children?: string[];
-  assistants?: string[];
-  hasSubTree?: boolean;
-  level?: number;
-}
-
-/** The diagram draws each expand/collapse icon as `<nodeId>_icon_content_rect`. */
-function iconNodeId(target: EventTarget | null): string | undefined {
-  const id = (target as Element | null)?.id ?? '';
-  return id.endsWith('_icon_content_rect') ? id.slice(0, -'_icon_content_rect'.length) : undefined;
-}
-
-const ASSISTANT_NAMES = [
-  'ธนภัทร ศิริพงษ์',
-  'ชุติมา วัฒนากุล',
-  'พีรพัฒน์ ไชยวงศ์',
-  'อัจฉรา พุ่มพวง',
-  'กฤษณะ ปาลวัฒน์',
-];
+import {
+  applyOrgLayout,
+  applyOrgSearch,
+  clampZoom,
+  iconNodeId,
+  nextAssistant,
+  orgUnitTree,
+  sliderNumber,
+  uniquePositions,
+  visibleFromFilters,
+} from '../org-chart.model';
+import { OrgChartHeroComponent } from './org-chart-hero';
+import { OrgChartPanelComponent } from './org-chart-panel';
+import { OrgChartToolsComponent } from './org-chart-tools';
+import { OrgChartZoomComponent } from './org-chart-zoom';
 
 @Component({
   selector: 'app-showcase-orgchart-screen',
@@ -67,40 +65,47 @@ const ASSISTANT_NAMES = [
   encapsulation: ViewEncapsulation.None,
   providers: [...SF_DIAGRAM_ORG_PROVIDERS],
   imports: [
-    SectionCardComponent,
+    ModalComponent,
+    ModalActionsComponent,
     SfDiagramComponent,
     SfButtonComponent,
-    SfTextboxComponent,
-    SfSliderComponent,
-    SfSwitchComponent,
-    LiquidIndicatorDirective,
+    OrgChartHeroComponent,
+    OrgChartToolsComponent,
+    OrgChartPanelComponent,
+    OrgChartZoomComponent,
   ],
   template: `
-    <app-section-card
-      title="ผังองค์กร"
-      subtitle="ค้นหา จัดทิศทาง และยุบขยายสายงานได้ในหน้าเดียว"
-      [badge]="people().length + ' คน'"
-      badgeTone="info"
-    >
+    <section class="oc-page ui-split-box" aria-labelledby="org-chart-title">
+      <app-org-chart-hero
+        [productMark]="productMark"
+        [productName]="productName"
+        [kicker]="copy().kicker"
+        [eyebrow]="copy().eyebrow"
+        [title]="copy().title"
+        [lead]="copy().lead"
+      />
+
+      <app-org-chart-tools
+        [copy]="toolsCopy()"
+        [draftQuery]="draftQuery()"
+        [position]="position()"
+        [positionData]="positionData()"
+        [unitTree]="unitTree()"
+        [unitValue]="unitValue()"
+        [status]="statusText()"
+        (draftQueryChange)="draftQuery.set($event)"
+        (submitted)="onSearchSubmit($event)"
+        (searched)="runSearch()"
+        (resetRequested)="resetSearch()"
+        (positionChange)="onPosition($event)"
+        (unitChange)="onUnit($event)"
+      />
+
       <div class="oc">
         <div class="oc-toolbar">
-          <div class="oc-search">
-            <app-sf-textbox
-              [value]="query()"
-              placeholder="ค้นหาชื่อ ตำแหน่ง หรือฝ่าย"
-              prependIcon="e-icons e-search"
-              [showClearButton]="true"
-              (valueChange)="query.set($event)"
-            />
-            @if (query().trim()) {
-              <span class="oc-count" [class.is-empty]="!matches().length">
-                {{ matches().length ? 'พบ ' + matches().length + ' คน' : 'ไม่พบ' }}
-              </span>
-            }
-          </div>
           <div class="oc-actions">
-            <app-sf-button content="จัดเรียงใหม่" iconCss="e-icons e-refresh" (clicked)="relayout(true)" />
-            <app-sf-button content="เพิ่มผู้ช่วย" iconCss="e-icons e-plus" variant="primary" (clicked)="addAssistant()" />
+            <app-sf-button [content]="copy().relayout" iconCss="e-icons e-refresh" (clicked)="relayout(true)" />
+            <app-sf-button [content]="copy().addAssistant" iconCss="e-icons e-plus" variant="primary" (clicked)="addAssistant()" />
           </div>
         </div>
 
@@ -118,393 +123,92 @@ const ASSISTANT_NAMES = [
                 (zoomChange)="onZoomChange($event)"
               />
             }
-            <div class="oc-zoom" role="group" aria-label="ซูม">
-              <button type="button" class="oc-zoom__step" aria-label="ซูมออก" (click)="stepZoom(-10)">−</button>
-              <app-sf-slider
-                class="oc-zoom__slider"
-                [value]="zoom()"
-                [min]="20"
-                [max]="200"
-                [step]="5"
-                (valueChange)="onZoomSlide($event)"
-              />
-              <button type="button" class="oc-zoom__step" aria-label="ซูมเข้า" (click)="stepZoom(10)">+</button>
-              <span class="oc-zoom__value">{{ zoom() }}%</span>
-              <button type="button" class="oc-zoom__fit" (click)="fit()">พอดีหน้าจอ</button>
-            </div>
+            <app-org-chart-zoom
+              [copy]="zoomCopy()"
+              [zoom]="zoom()"
+              (stepped)="stepZoom($event)"
+              (slid)="onZoomSlide($event)"
+              (fitted)="fit()"
+            />
           </div>
 
-          <aside class="oc-panel">
-            <section class="oc-pick">
-              <div class="oc-pick__row">
-                <span class="oc-pick__avatar" [style.--tone]="tone()">{{ initials() }}</span>
-                <div class="oc-pick__text">
-                  <strong>{{ selected().name }}</strong>
-                  <small>{{ selected().role }}</small>
-                </div>
-              </div>
-              <div class="oc-pick__meta">
-                <span class="oc-pick__chip" [style.--tone]="tone()">{{ deptLabel() }}</span>
-                <span>ทีมตรง {{ reports() }} คน</span>
-              </div>
-              <button type="button" class="oc-pick__go" (click)="focusSelected()">เลื่อนไปที่คนนี้</button>
-            </section>
-
-            <section class="oc-group">
-              <h4>ทิศทาง</h4>
-              <div class="oc-seg oc-seg--grid" role="radiogroup" aria-label="ทิศทางผัง" appLiquidIndicator=".is-active">
-                @for (item of orientations; track item.id) {
-                  <button
-                    type="button"
-                    role="radio"
-                    class="oc-seg__btn"
-                    [class.is-active]="orientation() === item.id"
-                    [attr.aria-checked]="orientation() === item.id"
-                    (click)="orientation.set(item.id)"
-                  >
-                    {{ item.label }}
-                  </button>
-                }
-              </div>
-            </section>
-
-            <section class="oc-group">
-              <h4>การวางทีมย่อย</h4>
-              <div class="oc-seg oc-seg--grid" role="radiogroup" aria-label="การวางทีมย่อย" appLiquidIndicator=".is-active">
-                @for (item of alignments; track item.id) {
-                  <button
-                    type="button"
-                    role="radio"
-                    class="oc-seg__btn"
-                    [class.is-active]="alignment() === item.id"
-                    [attr.aria-checked]="alignment() === item.id"
-                    (click)="alignment.set(item.id)"
-                  >
-                    {{ item.label }}
-                  </button>
-                }
-              </div>
-            </section>
-
-            <section class="oc-group">
-              <h4>รูปแบบการ์ด</h4>
-              <div class="oc-seg" role="radiogroup" aria-label="รูปแบบการ์ด" appLiquidIndicator=".is-active">
-                @for (item of densities; track item.id) {
-                  <button
-                    type="button"
-                    role="radio"
-                    class="oc-seg__btn"
-                    [class.is-active]="density() === item.id"
-                    [attr.aria-checked]="density() === item.id"
-                    (click)="density.set(item.id)"
-                  >
-                    {{ item.label }}
-                  </button>
-                }
-              </div>
-            </section>
-
-            <section class="oc-group">
-              <h4>ระยะห่าง</h4>
-              <div class="oc-range">
-                <span>แนวนอน</span>
-                <app-sf-slider [value]="hSpacing()" [min]="10" [max]="120" [step]="5" (valueChange)="onSpacing('h', $event)" />
-                <em>{{ hSpacing() }}</em>
-              </div>
-              <div class="oc-range">
-                <span>แนวตั้ง</span>
-                <app-sf-slider [value]="vSpacing()" [min]="20" [max]="140" [step]="5" (valueChange)="onSpacing('v', $event)" />
-                <em>{{ vSpacing() }}</em>
-              </div>
-            </section>
-
-            <section class="oc-group oc-group--row">
-              <span>ยุบ/ขยายสายงานได้</span>
-              <app-sf-switch [checked]="expandable()" ariaLabel="ยุบหรือขยายสายงาน" (checkedChange)="expandable.set($event)" />
-            </section>
-
-            <button type="button" class="oc-reset" (click)="reset()">คืนค่าผังตัวอย่าง</button>
-          </aside>
+          <app-org-chart-panel
+            [copy]="panelCopy()"
+            [name]="selected().name"
+            [title]="selectedTitle()"
+            [initials]="initials()"
+            [tone]="tone()"
+            [deptLabel]="deptLabel()"
+            [reportsText]="reportsText()"
+            [orientation]="orientation()"
+            [alignment]="alignment()"
+            [density]="density()"
+            [orientationItems]="orientationItems()"
+            [alignmentItems]="alignmentItems()"
+            [densityItems]="densityItems()"
+            [hSpacing]="hSpacing()"
+            [vSpacing]="vSpacing()"
+            [expandable]="expandable()"
+            (focused)="focusSelected()"
+            (detailOpened)="openDetail(selected().id)"
+            (orientationChange)="orientation.set($event)"
+            (alignmentChange)="alignment.set($event)"
+            (densityChange)="density.set($event)"
+            (hSpacingChange)="onSpacing('h', $event)"
+            (vSpacingChange)="onSpacing('v', $event)"
+            (expandableChange)="expandable.set($event)"
+            (restored)="reset()"
+          />
         </div>
       </div>
-    </app-section-card>
+    </section>
+
+    <app-modal #detailModal [title]="detailTitle()" [subtitle]="detailPerson()?.name ?? ''" [(open)]="detailOpen" size="md">
+      @if (detailModal.mounted() && detailPerson(); as person) {
+        @if (profileView()) {
+          <div class="oc-detail">
+            <p class="ui-note">{{ copy().profileLead }}</p>
+            <p><strong>{{ person.name }}</strong></p>
+            <p>{{ titleOf(person) }}</p>
+            <p>{{ affiliationOf(person) }}</p>
+            <p>{{ managerText(person) }}</p>
+          </div>
+        } @else {
+          <div class="oc-detail">
+            <div class="oc-detail__code">
+              <span class="ui-note">{{ copy().detailCode }}</span>
+              <strong class="tabular-nums">{{ person.code }}</strong>
+              <app-sf-button [content]="copy().copyCode" iconCss="e-icons e-copy" size="small" (clicked)="copyCode(person.code)" />
+            </div>
+            <p>{{ titleOf(person) }} · {{ deptOf(person) }}</p>
+            <p>
+              <span class="ui-note">{{ copy().affiliation }}</span>
+              {{ affiliationOf(person) }}
+            </p>
+            <p>{{ managerText(person) }}</p>
+          </div>
+        }
+      }
+      <app-modal-actions
+        footer
+        [cancelLabel]="copy().close"
+        [submitLabel]="profileView() ? copy().backDetail : copy().openProfile"
+        (cancelled)="detailOpen.set(false)"
+        (submitted)="onDetailSubmit()"
+      />
+    </app-modal>
   `,
-  styles: `
-    app-showcase-orgchart-screen { display: block; min-width: 0; }
-    .oc { container-type: inline-size; display: grid; gap: var(--space-3); min-width: 0; }
-    .oc-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2-5); }
-    .oc-search { display: flex; align-items: center; gap: var(--space-2-5); flex: 1 1 260px; max-width: 420px; }
-    .oc-search app-sf-textbox { flex: 1; min-width: 0; }
-    .oc-count { font-size: var(--text-sm); font-weight: 600; color: var(--primary-bright); white-space: nowrap; }
-    .oc-count.is-empty { color: var(--coral); }
-    .oc-actions { display: flex; gap: var(--space-2); }
-
-    .oc-stage { display: grid; grid-template-columns: minmax(0, 1fr) 268px; gap: var(--space-3); align-items: start; }
-    @container (max-width: 860px) {
-      .oc-stage { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .oc-canvas {
-      position: relative;
-      height: 640px;
-      min-width: 0;
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
-        radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 60%),
-        color-mix(in srgb, var(--surface) 70%, var(--paper));
-      cursor: grab;
-    }
-    .oc-canvas:active { cursor: grabbing; }
-    .oc-canvas .e-diagram,
-    .oc-canvas .e-diagram > svg,
-    .oc-canvas .e-diagram [id$='_backgroundLayerSvg'],
-    .oc-canvas .e-diagram [id$='_backgroundImageLayer'],
-    .oc-canvas .e-diagram [id$='_gridline_svg'] { background: transparent !important; }
-    .oc-canvas app-sf-diagram { animation: ocCanvasIn calc(var(--ui-dur) * 3.5) var(--ui-ease) both; }
-    @keyframes ocCanvasIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: none; }
-    }
-
-    .oc-zoom {
-      position: absolute;
-      white-space: nowrap;
-      width: max-content;
-      left: 14px;
-      bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: var(--space-1-5) var(--space-2) var(--space-1-5) var(--space-1-5);
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 82%, transparent);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--scrim) 55%, transparent);
-    }
-    .oc-zoom .oc-zoom__slider { display: block; flex: none; width: 120px; height: 28px; }
-    .oc-zoom .oc-zoom__slider .e-slider-container { height: 28px; min-height: 0; margin: 0; padding: 0; }
-    .oc-zoom__step {
-      width: 28px;
-      height: 28px;
-      border: 0;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--primary) 14%, transparent);
-      color: var(--ink);
-      font: inherit;
-      font-size: var(--text-lg);
-      line-height: 1;
-      cursor: pointer;
-    }
-    .oc-zoom__step:hover { background: color-mix(in srgb, var(--primary) 28%, transparent); }
-    .oc-zoom__value { min-width: 38px; font-size: var(--text-sm); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
-    .oc-zoom__fit {
-      flex: none;
-      white-space: nowrap;
-      min-height: 0;
-      height: 30px;
-      border: 0;
-      border-radius: var(--radius-pill);
-      padding: 0 var(--space-3-5);
-      background: var(--primary);
-      color: var(--on-primary);
-      font: inherit;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .oc-zoom__fit:hover { background: var(--primary-hover); }
-
-    .oc-panel { display: grid; gap: var(--space-3-5); min-width: 0; }
-    .oc-group { display: grid; gap: var(--space-2); }
-    .oc-group h4 { margin: 0; font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-label); opacity: 0.7; }
-    .oc-group--row { grid-auto-flow: column; justify-content: space-between; align-items: center; font-size: var(--text-sm); }
-
-    .oc-pick {
-      display: grid;
-      gap: var(--space-2-5);
-      padding: var(--space-3);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--primary) 7%, var(--surface));
-    }
-    .oc-pick__row { display: flex; align-items: center; gap: var(--space-2-5); min-width: 0; }
-    .oc-pick__avatar {
-      flex: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      color: var(--on-primary);
-      background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, var(--brand-glow)));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 22%, transparent);
-    }
-    .oc-pick__text { display: grid; min-width: 0; }
-    .oc-pick__text strong { font-size: var(--text-md); }
-    .oc-pick__text small { font-size: var(--text-sm); opacity: 0.7; }
-    .oc-pick__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); }
-    .oc-pick__chip {
-      padding: var(--space-0-5) var(--space-2-5);
-      border-radius: var(--radius-pill);
-      font-weight: 600;
-      color: var(--tone);
-      background: color-mix(in srgb, var(--tone) 16%, transparent);
-    }
-    .oc-pick__go {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: var(--space-2) var(--space-2-5);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: var(--text-sm);
-      cursor: pointer;
-    }
-    .oc-pick__go:hover { border-color: var(--primary-bright); }
-
-    .oc-seg {
-      position: relative;
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      gap: var(--space-1);
-      padding: var(--space-1);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--ink) 4%, transparent);
-    }
-    .oc-seg--grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-    .oc-seg__btn {
-      position: relative;
-      z-index: var(--z-base);
-      border: 0;
-      border-radius: var(--radius-sm);
-      padding: var(--space-2) var(--space-1-5);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: var(--text-sm);
-      cursor: pointer;
-      opacity: 0.75;
-      transition: opacity var(--ui-dur) var(--ui-ease);
-    }
-    .oc-seg__btn:hover { opacity: 1; }
-    .oc-seg__btn.is-active { opacity: 1; font-weight: 700; }
-
-    .oc-range { display: grid; grid-template-columns: 52px minmax(0, 1fr) 30px; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
-    .oc-range em { font-style: normal; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .oc-reset {
-      border: 0;
-      background: transparent;
-      color: var(--primary-bright);
-      font: inherit;
-      font-size: var(--text-sm);
-      text-align: left;
-      cursor: pointer;
-      padding: 0;
-    }
-    .oc-reset:hover { text-decoration: underline; }
-
-    /* Cards are HTML inside the diagram, so they take theme tokens from the page. */
-    .oc-card {
-      position: relative;
-      box-sizing: border-box;
-      display: flex;
-      align-items: center;
-      gap: var(--space-2-5);
-      width: 100%;
-      height: 100%;
-      padding: 0 var(--space-3) 0 var(--space-3-5);
-      overflow: hidden;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 92%, var(--ink) 5%);
-      color: var(--ink);
-      font-family: inherit;
-      box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--scrim) 55%, transparent);
-      transition: opacity var(--ui-dur) var(--ui-ease), filter var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease), border-color var(--ui-dur) var(--ui-ease);
-    }
-    .oc-card::before {
-      content: '';
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      background: var(--tone);
-    }
-    .oc-card:hover { border-color: color-mix(in srgb, var(--tone) 60%, var(--line)); box-shadow: 0 14px 30px -12px var(--tone); }
-    .oc-card.is-assistant { border-style: dashed; }
-    .oc-card__avatar {
-      flex: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: var(--text-md);
-      font-weight: 700;
-      color: var(--on-primary);
-      background: linear-gradient(135deg, var(--tone), color-mix(in srgb, var(--tone) 55%, var(--brand-glow)));
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 22%, transparent);
-    }
-    .oc-card__text { display: grid; gap: var(--space-0-5); min-width: 0; text-align: left; }
-    .oc-card__text strong,
-    .oc-card__text small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .oc-card__text strong { font-size: var(--text-sm); line-height: 1.25; font-weight: 700; }
-    .oc-card__text small { font-size: var(--text-xs); line-height: 1.2; opacity: 0.68; }
-    .oc-card__dept {
-      justify-self: start;
-      padding: 0 var(--space-2);
-      border-radius: var(--radius-pill);
-      font-size: var(--text-xs);
-      line-height: 16px;
-      font-weight: 600;
-      color: var(--tone);
-      background: color-mix(in srgb, var(--tone) 15%, transparent);
-    }
-    .oc-card__count {
-      flex: none;
-      margin-left: auto;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 var(--space-1-5);
-      box-sizing: border-box;
-      border-radius: var(--radius-pill);
-      display: grid;
-      place-items: center;
-      font-size: var(--text-xs);
-      font-weight: 700;
-      color: var(--tone);
-      background: color-mix(in srgb, var(--tone) 16%, transparent);
-    }
-    .oc-card--compact .oc-card__avatar { width: 32px; height: 32px; font-size: var(--text-sm); }
-    .oc-card--minimal { gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-3); border-radius: var(--radius-md); }
-    .oc-card--minimal .oc-card__avatar { width: 24px; height: 24px; font-size: var(--text-xs); box-shadow: none; }
-    .oc-card--minimal .oc-card__text strong { font-size: var(--text-sm); }
-    .oc-card.is-hit {
-      border-color: var(--tone);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 38%, transparent), 0 14px 30px -10px var(--tone);
-    }
-    .oc-card.is-dim { opacity: 0.25; filter: saturate(0.3); }
-    .oc-card.is-selected {
-      border-color: var(--primary-bright);
-      box-shadow: 0 0 0 2px var(--primary-bright), 0 14px 30px -10px var(--primary-bright);
-    }
-  `,
+  styleUrl: './org-chart-screen.css',
 })
 export class ShowcaseOrgChartScreen {
   private readonly theme = inject(ThemeService);
+  private readonly notice = inject(ShellNotice);
   private readonly destroyRef = inject(DestroyRef);
   private readonly canvas = viewChild<ElementRef<HTMLElement>>('canvas');
   private readonly chart = viewChild(SfDiagramComponent);
 
-  protected readonly orientations = ORG_ORIENTATIONS;
-  protected readonly alignments = ORG_ALIGNMENTS;
-  protected readonly densities = ORG_DENSITIES;
+  protected readonly productMark = environment.productMark;
+  protected readonly productName = environment.productName;
 
   protected readonly people = signal<readonly OrgPerson[]>(ORG_PEOPLE);
   protected readonly orientation = signal<OrgOrientation>('TopToBottom');
@@ -513,32 +217,185 @@ export class ShowcaseOrgChartScreen {
   protected readonly expandable = signal(true);
   protected readonly hSpacing = signal(40);
   protected readonly vSpacing = signal(56);
-  protected readonly query = signal('');
+  protected readonly draftQuery = signal('');
+  protected readonly appliedQuery = signal('');
+  protected readonly searchEmpty = signal(false);
+  protected readonly position = signal('');
+  protected readonly unitId = signal('');
   protected readonly selectedId = signal('p1');
   protected readonly zoom = signal(100);
+  protected readonly detailOpen = signal(false);
+  protected readonly detailId = signal('');
+  protected readonly profileView = signal(false);
+  /** Chart on screen when a search misses, so a failed lookup does not restore the full roster. */
+  protected readonly heldPeople = signal<readonly OrgPerson[] | null>(null);
 
-  protected readonly selected = computed(
-    () => this.people().find((person) => person.id === this.selectedId()) ?? this.people()[0]!,
-  );
-  protected readonly tone = computed(() => ORG_DEPTS[this.selected().dept].tone);
-  protected readonly deptLabel = computed(() => ORG_DEPTS[this.selected().dept].label);
-  protected readonly initials = computed(() => orgInitials(this.selected().name));
-  protected readonly reports = computed(() => orgReports(this.people(), this.selected().id));
-  protected readonly matches = computed(() => {
-    const text = this.query().trim().toLowerCase();
-    if (!text) return [];
-    return this.people().filter((person) =>
-      `${person.name} ${person.role} ${ORG_DEPTS[person.dept].label}`.toLowerCase().includes(text),
-    );
+  protected readonly copy = computed(() => {
+    localeSignal();
+    return {
+      kicker: t('orgChartKicker'),
+      eyebrow: t('orgChartEyebrow'),
+      title: t('orgChartTitle'),
+      lead: t('orgChartLead'),
+      searchLabel: t('orgChartSearchLabel'),
+      searchPlaceholder: t('orgChartSearchPlaceholder'),
+      search: t('orgChartSearch'),
+      reset: t('orgChartReset'),
+      searchEmpty: t('orgChartSearchEmpty'),
+      filterPosition: t('orgChartFilterPosition'),
+      filterUnit: t('orgChartFilterUnit'),
+      filterAll: t('orgChartFilterAll'),
+      direction: t('orgChartDirection'),
+      align: t('orgChartAlign'),
+      density: t('orgChartDensity'),
+      spacing: t('orgChartSpacing'),
+      spacingH: t('orgChartSpacingH'),
+      spacingV: t('orgChartSpacingV'),
+      expand: t('orgChartExpand'),
+      expandLabel: t('orgChartExpandLabel'),
+      relayout: t('orgChartRelayout'),
+      addAssistant: t('orgChartAddAssistant'),
+      restore: t('orgChartRestore'),
+      zoomOut: t('orgChartZoomOut'),
+      zoomIn: t('orgChartZoomIn'),
+      fit: t('orgChartFit'),
+      zoom: t('orgChartZoom'),
+      focus: t('orgChartFocus'),
+      detailCode: t('orgChartDetailCode'),
+      copyCode: t('orgChartCopyCode'),
+      affiliation: t('orgChartAffiliation'),
+      openProfile: t('orgChartOpenProfile'),
+      profileLead: t('orgChartProfileLead'),
+      backDetail: t('orgChartBackDetail'),
+      close: t('close'),
+      openDetail: t('orgChartOpenDetail'),
+    };
   });
 
-  /** Rebuilt only when the data, card style or theme changes. Orientation and spacing move the live diagram. */
+  protected readonly toolsCopy = computed(() => {
+    const copy = this.copy();
+    return {
+      searchLabel: copy.searchLabel,
+      searchPlaceholder: copy.searchPlaceholder,
+      search: copy.search,
+      reset: copy.reset,
+      filterPosition: copy.filterPosition,
+      filterUnit: copy.filterUnit,
+      filterAll: copy.filterAll,
+    };
+  });
+
+  protected readonly zoomCopy = computed(() => {
+    const copy = this.copy();
+    return { zoom: copy.zoom, zoomOut: copy.zoomOut, zoomIn: copy.zoomIn, fit: copy.fit };
+  });
+
+  protected readonly panelCopy = computed(() => {
+    const copy = this.copy();
+    return {
+      focus: copy.focus,
+      openDetail: copy.openDetail,
+      direction: copy.direction,
+      align: copy.align,
+      density: copy.density,
+      spacing: copy.spacing,
+      spacingH: copy.spacingH,
+      spacingV: copy.spacingV,
+      expand: copy.expand,
+      expandLabel: copy.expandLabel,
+      restore: copy.restore,
+    };
+  });
+
+  protected readonly orientationItems = computed(() => {
+    localeSignal();
+    const labels: Record<OrgOrientation, string> = {
+      TopToBottom: t('orgChartDirTB'),
+      LeftToRight: t('orgChartDirLR'),
+      BottomToTop: t('orgChartDirBT'),
+      RightToLeft: t('orgChartDirRL'),
+    };
+    return ORG_ORIENTATIONS.map((id) => ({ id, label: labels[id] }));
+  });
+  protected readonly alignmentItems = computed(() => {
+    localeSignal();
+    const labels: Record<OrgAlignment, string> = {
+      horizontal: t('orgChartAlignH'),
+      'vertical-left': t('orgChartAlignVL'),
+      'vertical-right': t('orgChartAlignVR'),
+      alternate: t('orgChartAlignAlt'),
+    };
+    return ORG_ALIGNMENTS.map((id) => ({ id, label: labels[id] }));
+  });
+  protected readonly densityItems = computed(() => {
+    localeSignal();
+    const labels: Record<OrgDensity, string> = {
+      full: t('orgChartDensityFull'),
+      compact: t('orgChartDensityCompact'),
+      minimal: t('orgChartDensityMinimal'),
+    };
+    return ORG_DENSITIES.map((id) => ({ id, label: labels[id] }));
+  });
+
+  protected readonly filteredPeople = computed(() =>
+    visibleFromFilters(this.people(), { position: this.position(), unitId: this.unitId() }, localeSignal()),
+  );
+  protected readonly visiblePeople = computed(() => {
+    const filtered = this.filteredPeople();
+    if (this.searchEmpty()) return this.heldPeople() ?? filtered;
+    const query = this.appliedQuery();
+    if (!query.trim()) return filtered;
+    return applyOrgSearch(this.people(), filtered, query, localeSignal()).people;
+  });
+  protected readonly selected = computed(
+    () => this.visiblePeople().find((person) => person.id === this.selectedId()) ?? this.visiblePeople()[0] ?? this.people()[0]!,
+  );
+  protected readonly tone = computed(() => ORG_DEPTS[this.selected().dept].tone);
+  protected readonly deptLabel = computed(() => orgDeptLabel(this.selected().dept, localeSignal()));
+  protected readonly selectedTitle = computed(() => orgTitle(this.selected(), localeSignal()));
+  protected readonly initials = computed(() => orgInitials(this.selected().name));
+  protected readonly reports = computed(() => orgReports(this.visiblePeople(), this.selected().id));
+  protected readonly reportsText = computed(() => t('orgChartReports').replace('{count}', String(this.reports())));
+  protected readonly peopleCount = computed(() => t('orgChartPeopleCount').replace('{count}', String(this.visiblePeople().length)));
+  protected readonly foundText = computed(() => {
+    const matches = applyOrgSearch(this.people(), this.filteredPeople(), this.appliedQuery(), localeSignal()).matches;
+    return t('orgChartSearchFound').replace('{count}', String(matches.length));
+  });
+  protected readonly statusText = computed(() => {
+    if (this.searchEmpty()) return this.copy().searchEmpty;
+    if (this.appliedQuery()) return this.foundText();
+    return this.peopleCount();
+  });
+  protected readonly positionData = computed(() => {
+    localeSignal();
+    return [
+      { id: '', text: t('orgChartFilterAll') },
+      ...uniquePositions(this.people(), 'th').map((role) => {
+        const person = this.people().find((item) => item.role === role);
+        return { id: role, text: person ? orgTitle(person, localeSignal()) : role };
+      }),
+    ];
+  });
+  protected readonly unitTree = computed(() => orgUnitTree(ORG_UNITS, localeSignal()));
+  protected readonly unitValue = computed(() => (this.unitId() ? [this.unitId()] : []));
+  protected readonly detailPerson = computed(() => this.people().find((person) => person.id === this.detailId()));
+  protected readonly detailTitle = computed(() => {
+    localeSignal();
+    return this.profileView() ? t('orgChartProfileTitle') : t('orgChartDetailTitle');
+  });
+
   protected readonly structure = computed(() => {
-    const people = this.people();
+    const people = this.visiblePeople();
     const density = this.density();
     const dark = this.theme.isDark();
+    const locale = localeSignal();
+    const copy: OrgCardCopy = {
+      titleOf: (person) => orgTitle(person, locale),
+      deptOf: (dept) => orgDeptLabel(dept, locale),
+      reportsTitle: t('orgChartReportsTitle'),
+    };
     return untracked(() => ({
-      nodes: buildOrgNodes(people, density, this.orientation(), this.expandable(), dark),
+      nodes: buildOrgNodes(people, density, this.orientation(), this.expandable(), dark, copy),
       connectors: buildOrgConnectors(people, dark),
     }));
   });
@@ -554,8 +411,9 @@ export class ShowcaseOrgChartScreen {
         horizontalSpacing: this.hSpacing(),
         verticalSpacing: this.vSpacing(),
         margin: { top: 24, left: 24, right: 24, bottom: 24 },
-        enableAnimation: true,
-        getLayoutInfo: (_node: unknown, tree: LayoutTree) => this.layoutInfo(tree),
+        enableAnimation: !isMotionReduced(),
+        getLayoutInfo: (_node: unknown, tree: Parameters<typeof applyOrgLayout>[0]) =>
+          applyOrgLayout(tree, this.visiblePeople(), this.alignment()),
       },
     }));
   });
@@ -579,7 +437,7 @@ export class ShowcaseOrgChartScreen {
       untracked(() => this.relayout(false));
     });
     effect(() => {
-      this.query();
+      this.appliedQuery();
       this.selectedId();
       this.structure();
       untracked(() => this.scheduleMarks());
@@ -594,19 +452,83 @@ export class ShowcaseOrgChartScreen {
         this.toggleIcon(event);
         this.selectCard(event);
       };
+      const keys = (event: KeyboardEvent) => this.onCardKey(event);
       host.addEventListener('mousedown', remember, true);
       host.addEventListener('click', toggle, true);
+      host.addEventListener('keydown', keys, true);
       this.destroyRef.onDestroy(() => {
         observer.disconnect();
         host.removeEventListener('mousedown', remember, true);
         host.removeEventListener('click', toggle, true);
+        host.removeEventListener('keydown', keys, true);
       });
     });
-    effect(() => {
-      const first = this.matches()[0];
-      if (first) untracked(() => this.focusPerson(first.id));
-    });
     this.destroyRef.onDestroy(() => cancelAnimationFrame(this.marksFrame));
+  }
+
+  protected titleOf(person: OrgPerson): string {
+    return orgTitle(person, localeSignal());
+  }
+
+  protected deptOf(person: OrgPerson): string {
+    return orgDeptLabel(person.dept, localeSignal());
+  }
+
+  protected affiliationOf(person: OrgPerson): string {
+    return orgAffiliation(person.unitId, localeSignal());
+  }
+
+  protected managerText(person: OrgPerson): string {
+    const manager = person.parentId ? this.people().find((item) => item.id === person.parentId) : undefined;
+    return manager ? `${t('orgChartManager')}: ${manager.name}` : t('orgChartNoManager');
+  }
+
+  protected onSearchSubmit(event: Event): void {
+    event.preventDefault();
+    this.runSearch();
+  }
+
+  protected runSearch(): void {
+    const query = this.draftQuery().trim();
+    if (!query) {
+      this.appliedQuery.set('');
+      this.searchEmpty.set(false);
+      this.heldPeople.set(null);
+      return;
+    }
+    const displayed = this.visiblePeople();
+    const outcome = applyOrgSearch(this.people(), this.filteredPeople(), query, localeSignal());
+    this.appliedQuery.set(query);
+    this.searchEmpty.set(outcome.empty);
+    this.heldPeople.set(outcome.empty ? displayed : null);
+    const first = outcome.matches[0];
+    if (first) {
+      this.selectedId.set(first.id);
+      queueMicrotask(() => this.focusPerson(first.id));
+    }
+  }
+
+  protected resetSearch(): void {
+    this.draftQuery.set('');
+    this.appliedQuery.set('');
+    this.searchEmpty.set(false);
+    this.heldPeople.set(null);
+    this.position.set('');
+    this.unitId.set('');
+  }
+
+  protected onPosition(value: string): void {
+    this.position.set(value);
+    this.searchEmpty.set(false);
+    this.heldPeople.set(null);
+    this.appliedQuery.set('');
+  }
+
+  protected onUnit(ids: string[]): void {
+    this.unitId.set(ids[0] ?? '');
+    this.searchEmpty.set(false);
+    this.heldPeople.set(null);
+    this.appliedQuery.set('');
   }
 
   protected onReady(): void {
@@ -629,7 +551,7 @@ export class ShowcaseOrgChartScreen {
   }
 
   protected onZoomSlide(value: number | number[]): void {
-    const target = Array.isArray(value) ? value[0] : value;
+    const target = sliderNumber(value);
     if (target !== undefined) this.setZoom(target);
   }
 
@@ -638,7 +560,7 @@ export class ShowcaseOrgChartScreen {
   }
 
   protected onSpacing(axis: 'h' | 'v', value: number | number[]): void {
-    const next = Array.isArray(value) ? value[0] : value;
+    const next = sliderNumber(value);
     if (next === undefined) return;
     (axis === 'h' ? this.hSpacing : this.vSpacing).set(next);
   }
@@ -646,7 +568,34 @@ export class ShowcaseOrgChartScreen {
   private selectCard(event: Event): void {
     const card = (event.target as HTMLElement | null)?.closest<HTMLElement>('.oc-card');
     const id = card?.dataset['id'];
-    if (id) this.selectedId.set(id);
+    if (!id) return;
+    this.selectedId.set(id);
+    this.openDetail(id);
+  }
+
+  private onCardKey(event: KeyboardEvent): void {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const card = (event.target as HTMLElement | null)?.closest<HTMLElement>('.oc-card');
+    const id = card?.dataset['id'];
+    if (!id) return;
+    event.preventDefault();
+    this.selectedId.set(id);
+    this.openDetail(id);
+  }
+
+  protected openDetail(id: string): void {
+    this.detailId.set(id);
+    this.profileView.set(false);
+    this.detailOpen.set(true);
+  }
+
+  protected onDetailSubmit(): void {
+    this.profileView.update((open) => !open);
+  }
+
+  protected async copyCode(code: string): Promise<void> {
+    if (await copyText(code)) this.notice.success(t('orgChartCopied').replace('{code}', code));
+    else this.notice.warning(t('orgChartCopyFail'));
   }
 
   /** Note whether the diagram already toggled the node on mouse-down, so a click never toggles twice. */
@@ -673,7 +622,6 @@ export class ShowcaseOrgChartScreen {
     if (!diagram) return;
     const bounds = this.contentBounds(diagram);
     if (!bounds) return;
-    // HTML nodes are missing from the diagram's own content bounds, so measure the cards directly.
     diagram.fitToPage({
       mode: 'Page',
       region: 'CustomBounds',
@@ -705,53 +653,18 @@ export class ShowcaseOrgChartScreen {
   }
 
   protected addAssistant(): void {
-    const boss = this.selected();
-    const name = ASSISTANT_NAMES[this.assistantCount % ASSISTANT_NAMES.length]!;
+    const person = nextAssistant(this.selected(), this.assistantCount);
     this.assistantCount += 1;
-    const person: OrgPerson = {
-      id: `a${this.assistantCount}`,
-      name,
-      role: `ผู้ช่วย${boss.role.split(' ')[0]}`,
-      dept: boss.dept,
-      parentId: boss.id,
-      assistant: true,
-    };
     this.people.update((list) => [...list, person]);
     this.selectedId.set(person.id);
   }
 
   protected reset(): void {
     this.assistantCount = 0;
-    this.query.set('');
+    this.resetSearch();
     this.selectedId.set('p1');
     this.people.set(ORG_PEOPLE);
-  }
-
-  private layoutInfo(tree: LayoutTree): void {
-    const people = this.people();
-    const kids = tree.children ?? [];
-    const helpers = kids.filter((id) => people.find((person) => person.id === id)?.assistant);
-    if (helpers.length) {
-      tree.assistants = helpers;
-      tree.children = kids.filter((id) => !helpers.includes(id));
-    }
-    if (tree.hasSubTree && (tree.level ?? 0) < 2) return;
-    switch (this.alignment()) {
-      case 'vertical-left':
-        tree.orientation = 'Vertical';
-        tree.type = 'Left';
-        break;
-      case 'vertical-right':
-        tree.orientation = 'Vertical';
-        tree.type = 'Right';
-        break;
-      case 'alternate':
-        tree.orientation = 'Vertical';
-        tree.type = 'Alternate';
-        break;
-      default:
-        break;
-    }
+    this.detailOpen.set(false);
   }
 
   private diagram(): DiagramComponent | undefined {
@@ -764,7 +677,9 @@ export class ShowcaseOrgChartScreen {
     let right = -Infinity;
     let bottom = -Infinity;
     for (const model of diagram.nodes) {
-      const node = diagram.getObject(model.id ?? '') as { visible?: boolean; wrapper?: { bounds: { x: number; y: number; width: number; height: number } } } | undefined;
+      const node = diagram.getObject(model.id ?? '') as
+        | { visible?: boolean; wrapper?: { bounds: { x: number; y: number; width: number; height: number } } }
+        | undefined;
       if (!node?.wrapper || node.visible === false) continue;
       const { x, y, width, height } = node.wrapper.bounds;
       left = Math.min(left, x);
@@ -779,7 +694,7 @@ export class ShowcaseOrgChartScreen {
   private setZoom(percent: number): void {
     const diagram = this.diagram();
     if (!diagram) return;
-    const target = Math.min(200, Math.max(20, percent)) / 100;
+    const target = clampZoom(percent) / 100;
     const current = diagram.scrollSettings.currentZoom ?? 1;
     if (Math.abs(target - current) < 0.001) return;
     diagram.zoom(target / current);
@@ -813,7 +728,7 @@ export class ShowcaseOrgChartScreen {
   private applyMarks(): void {
     const host = this.canvas()?.nativeElement;
     if (!host) return;
-    const text = this.query().trim().toLowerCase();
+    const text = this.searchEmpty() ? '' : this.appliedQuery().trim().toLowerCase();
     const selected = this.selectedId();
     host.querySelectorAll<HTMLElement>('.oc-card').forEach((card) => {
       const hit = !!text && (card.dataset['search'] ?? '').includes(text);

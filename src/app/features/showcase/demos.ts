@@ -2,7 +2,7 @@ import { AsideNavItem } from '../../shared/ui/workspace-asidebar/workspace-aside
 import { localeSignal, t, type MessageKey } from '../../core/i18n';
 import { catalogEntryById } from '../catalog/sf-catalog.registry';
 
-export type ShowcaseGroupId = 'screens' | 'blocks' | 'ai';
+export type ShowcaseGroupId = 'recipes' | 'kits' | 'blocks' | 'ai';
 
 export interface ShowcaseDemo {
   id: string;
@@ -13,38 +13,39 @@ export interface ShowcaseDemo {
 }
 
 export const SHOWCASE_GROUPS: readonly { id: ShowcaseGroupId; labelKey: MessageKey; icon: string }[] = [
-  { id: 'screens', labelKey: 'showcaseGroupScreens', icon: 'e-icons e-description' },
-  { id: 'blocks', labelKey: 'showcaseGroupBlocks', icon: 'e-icons e-grid-view' },
+  { id: 'recipes', labelKey: 'showcaseGroupRecipes', icon: 'e-icons e-description' },
+  { id: 'kits', labelKey: 'showcaseGroupKits', icon: 'e-icons e-grid-view' },
+  { id: 'blocks', labelKey: 'showcaseGroupBlocks', icon: 'e-icons e-copy' },
   { id: 'ai', labelKey: 'showcaseGroupAi', icon: 'e-icons e-chat' },
 ];
 
 /**
- * Composed screens and UI-block galleries. Component galleries live under /catalog/:id.
+ * Page recipes, wrapper kits, and UI-block galleries. Component galleries live under /catalog/:id.
  * Ids must never collide with SF_CATALOG entry ids (assert below).
  */
 export const SHOWCASE_DEMOS: readonly ShowcaseDemo[] = [
-  { id: 'forms', label: 'ฟอร์ม', description: 'แบบคำขอหนึ่งใบ', icon: 'e-icons e-edit', group: 'screens' },
-  { id: 'intake', label: 'ตัวช่วยกรอก', description: 'รายการซ้ายและขั้นตอนยืนยัน', icon: 'e-icons e-circle-check', group: 'screens' },
-  { id: 'grid', label: 'ตาราง', description: 'หน้ารายการคำขอ', icon: 'e-icons e-table', group: 'screens' },
-  { id: 'drawer', label: 'ลิ้นชัก', description: 'รายละเอียดรายการและหน้าต่างสรุป', icon: 'e-icons e-description', group: 'screens' },
-  { id: 'board', label: 'กระดานงาน', description: 'ลากการ์ดตามสถานะ', icon: 'e-icons e-copy', group: 'screens' },
-  { id: 'schedule', label: 'ปฏิทิน', description: 'ปฏิทินและนัดหมาย', icon: 'e-icons e-clock', group: 'screens' },
-  { id: 'plan', label: 'แผนงาน', description: 'แกนต์ ต้นไม้งาน และผังส่งต่อ', icon: 'e-icons e-day', group: 'screens' },
-  { id: 'orgchart', label: 'ผังองค์กร', description: 'ผังสายงานค้นหาและจัดทิศทางได้', icon: 'e-icons e-people', group: 'screens' },
-  { id: 'kpi', label: 'ตัวชี้วัด', description: 'แดชบอร์ดตัวเลขปฏิบัติการ', icon: 'e-icons e-chart', group: 'screens' },
-  { id: 'insights', label: 'วิเคราะห์', description: 'รายงานเจาะภาระงาน', icon: 'e-icons e-chart', group: 'screens' },
-  { id: 'workspace', label: 'พื้นที่ทำงาน', description: 'มินิแอปในคอลัมน์หลัก', icon: 'e-icons e-grid-view', group: 'screens' },
-  { id: 'files', label: 'แฟ้ม', description: 'แฟ้มและรูปของคำขอ', icon: 'e-icons e-folder-open', group: 'screens' },
-  { id: 'editors', label: 'บันทึก', description: 'บันทึกประชุมและคำสั่งเอกสาร', icon: 'e-icons e-file', group: 'screens' },
-  { id: 'assist', label: 'ผู้ช่วย', description: 'แชททีมและผู้ช่วย', icon: 'e-icons e-comment-show', group: 'screens' },
-  { id: 'profile', label: 'โปรไฟล์', description: 'คนในทีม', icon: 'e-icons e-people', group: 'screens' },
-  { id: 'surface', label: 'ป้ายและข้อความ', description: 'สถานะ ชิป ข้อความ', icon: 'e-icons e-home', group: 'screens' },
-  { id: 'inbox', label: 'กล่องข้อความ', description: 'กล่องข้อความสองคอลัมน์ ค้นหา กรองยังไม่อ่าน ติดดาว เก็บเข้าคลัง ตอบกลับ และเขียนข้อความใหม่', icon: 'e-icons e-comment-show', group: 'screens' },
-  { id: 'month-calendar', label: 'ปฏิทินเดือน', description: 'ตารางเดือนพร้อมชื่อนัดในช่องวัน มุมมองกำหนดการ คนที่ลา กำหนดส่ง และสร้างนัดใหม่', icon: 'e-icons e-day', group: 'screens' },
-  { id: 'team', label: 'ทีม', description: 'ภาพรวมหน่วยงาน รายชื่อคน และจัดกลุ่มทีม พร้อมเชิญคนและสร้างทีม', icon: 'e-icons e-people', group: 'screens' },
-  { id: 'incidents', label: 'เหตุการณ์', description: 'กระดานลากสถานะและไทม์ไลน์เจ็ดวัน พร้อมรายละเอียดและสร้างเหตุใหม่', icon: 'e-icons e-clock', group: 'screens' },
-  { id: 'sign-in', label: 'เข้าสู่ระบบ', description: 'จอเข้าสู่ระบบสองฝั่ง การ์ดกระจก ตรวจช่องว่าง ดูรหัสผ่าน และขอรีเซ็ตในเครื่อง', icon: 'e-icons e-lock', group: 'screens' },
-  { id: 'company', label: 'ข้อมูลองค์กร', description: 'ประวัติบริษัทกับวิสัยทัศน์และพันธกิจบนเวทีแสงลอย การ์ดกระจก และแท็บสองข้อ', icon: 'e-icons e-home', group: 'screens' },
+  { id: 'team', label: 'ทีม', description: 'สูตรหน้า: ส่วนหัวแท็บ การ์ดสถิติ กราฟ ไทล์ รายชื่อ และกล่องเชิญคน', icon: 'e-icons e-people', group: 'recipes' },
+  { id: 'inbox', label: 'กล่องข้อความ', description: 'สูตรหน้า: กล่องจดหมาย app-email-inbox พร้อมหน้าต่างเขียนข้อความ', icon: 'e-icons e-comment-show', group: 'recipes' },
+  { id: 'month-calendar', label: 'ปฏิทินเดือน', description: 'สูตรหน้า: ส่วนหัวแท็บ ตารางเดือน รายการของวัน และกล่องสร้างนัด', icon: 'e-icons e-day', group: 'recipes' },
+  { id: 'incidents', label: 'เหตุการณ์', description: 'สูตรหน้า: ส่วนหัวแท็บ ชิปกรอง กระดานสถานะ ลิ้นชักรายละเอียด และกล่องสร้างเหตุ', icon: 'e-icons e-clock', group: 'recipes' },
+  { id: 'orgchart', label: 'ผังองค์กร', description: 'สูตรหน้า: ผังสายงาน ค้นหา กรองหน่วยงาน และกล่องรายละเอียดคน', icon: 'e-icons e-people', group: 'recipes' },
+  { id: 'sign-in', label: 'เข้าสู่ระบบ', description: 'สูตรหน้า: ฟอร์มเข้าสู่ระบบสองฝั่ง การ์ดกระจก ตรวจช่องว่าง และขอรีเซ็ตในเครื่อง', icon: 'e-icons e-lock', group: 'recipes' },
+  { id: 'company', label: 'ข้อมูลองค์กร', description: 'สูตรหน้า: แท็บประวัติกับวิสัยทัศน์บนเวทีแสงลอยและการ์ดกระจก', icon: 'e-icons e-home', group: 'recipes' },
+  { id: 'forms', label: 'ฟอร์ม', description: 'แบบคำขอหนึ่งใบ', icon: 'e-icons e-edit', group: 'kits' },
+  { id: 'intake', label: 'ตัวช่วยกรอก', description: 'รายการซ้ายและขั้นตอนยืนยัน', icon: 'e-icons e-circle-check', group: 'kits' },
+  { id: 'grid', label: 'ตาราง', description: 'หน้ารายการคำขอ', icon: 'e-icons e-table', group: 'kits' },
+  { id: 'drawer', label: 'ลิ้นชัก', description: 'รายละเอียดรายการและหน้าต่างสรุป', icon: 'e-icons e-description', group: 'kits' },
+  { id: 'board', label: 'กระดานงาน', description: 'ลากการ์ดตามสถานะ', icon: 'e-icons e-copy', group: 'kits' },
+  { id: 'schedule', label: 'ปฏิทิน', description: 'ปฏิทินและนัดหมาย', icon: 'e-icons e-clock', group: 'kits' },
+  { id: 'plan', label: 'แผนงาน', description: 'แกนต์ ต้นไม้งาน และผังส่งต่อ', icon: 'e-icons e-day', group: 'kits' },
+  { id: 'kpi', label: 'ตัวชี้วัด', description: 'แดชบอร์ดตัวเลขปฏิบัติการ', icon: 'e-icons e-chart', group: 'kits' },
+  { id: 'insights', label: 'วิเคราะห์', description: 'รายงานเจาะภาระงาน', icon: 'e-icons e-chart', group: 'kits' },
+  { id: 'workspace', label: 'พื้นที่ทำงาน', description: 'มินิแอปในคอลัมน์หลัก', icon: 'e-icons e-grid-view', group: 'kits' },
+  { id: 'files', label: 'แฟ้ม', description: 'แฟ้มและรูปของคำขอ', icon: 'e-icons e-folder-open', group: 'kits' },
+  { id: 'editors', label: 'บันทึก', description: 'บันทึกประชุมและคำสั่งเอกสาร', icon: 'e-icons e-file', group: 'kits' },
+  { id: 'assist', label: 'ผู้ช่วย', description: 'แชททีมและผู้ช่วย', icon: 'e-icons e-comment-show', group: 'kits' },
+  { id: 'profile', label: 'โปรไฟล์', description: 'คนในทีม', icon: 'e-icons e-people', group: 'kits' },
+  { id: 'surface', label: 'ป้ายและข้อความ', description: 'สถานะ ชิป ข้อความ', icon: 'e-icons e-home', group: 'kits' },
   { id: 'headers', label: 'ส่วนหัวหน้า', description: 'ส่วนหัว 13 แบบ แท็บ ตัวกรอง เส้นทาง และปุ่มลัด', icon: 'e-icons e-menu', group: 'blocks' },
   { id: 'search', label: 'ช่องค้นหา', description: 'ช่องค้นหา 5 แบบ แยกหมวด ประวัติ รายชื่อ และชิปตัวกรอง', icon: 'e-icons e-search', group: 'blocks' },
   { id: 'pagination', label: 'การแบ่งหน้า', description: 'แบ่งหน้าแบบเลือกหน้าด้วยวงกลม พร้อมจำนวนต่อหน้าและสรุป', icon: 'e-icons e-chevron-right', group: 'blocks' },

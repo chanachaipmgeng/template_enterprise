@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { type CanActivateFn, Router, type Routes, RedirectCommand } from '@angular/router';
+import { SHOW_CATALOG } from '../../core/catalog-flag';
 import { catalogEntryById } from '../catalog/sf-catalog.registry';
 import {
   firstShowcaseDemo,
@@ -15,10 +16,10 @@ import {
 const showcaseDemoGuard: CanActivateFn = (route) => {
   const raw = route.paramMap.get('demo') ?? '';
   if (isComposedShowcaseDemo(raw)) return true;
-  if (catalogEntryById(raw)) {
+  if (catalogEntryById(raw) && inject(SHOW_CATALOG)) {
     return new RedirectCommand(inject(Router).parseUrl(`/catalog/${raw}`));
   }
-  // e.g. old /showcase/schedule stays; unknown ids fall back to the first composed screen
+  // e.g. old /showcase/schedule stays; unknown ids fall back to the first recipe
   const fallback = resolveShowcaseDemo(raw);
   const group = route.queryParamMap.get('group');
   const query = isShowcaseGroup(group) ? `?group=${encodeURIComponent(group)}` : '';

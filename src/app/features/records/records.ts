@@ -13,25 +13,34 @@ import { statusToneMap } from '../../shared/ui/badge';
 import { DateThaiPipe } from '../../shared/ui/date-format';
 import { RelativeTimePipe } from '../../shared/ui/relative-time';
 import { DetailDrawerComponent } from '../../shared/ui/detail-drawer/detail-drawer';
-import { FilterChipOption, FilterChipsComponent } from '../../shared/ui/filter-chips/filter-chips';
+import { FilterFieldsComponent, type FilterFieldChange } from '../../shared/ui/filter/filter-fields';
 import { FormFieldComponent } from '../../shared/ui/form-field/form-field';
+import { HeaderCrumbActionsComponent } from '../../shared/ui/page-header/variants/header-crumb-actions';
+import type { HeaderAction, HeaderActionEvent } from '../../shared/ui/page-header/header-model';
 import { ModalActionsComponent } from '../../shared/ui/modal/modal-actions';
 import { ModalFormComponent } from '../../shared/ui/modal/modal-form';
 import { ModalComponent } from '../../shared/ui/modal/modal';
-import { PageHeadComponent } from '../../shared/ui/page-head/page-head';
 import { PageStatusComponent } from '../../shared/ui/page-status/page-status';
 import { PageWorkspaceComponent } from '../../shared/ui/page-workspace/page-workspace';
 import { StatusBadgeComponent } from '../../shared/ui/status-badge/status-badge';
 import { RecordRow, RecordsStore } from './data';
+import {
+  RECORD_FILTER_IDS,
+  recordsFilterFields,
+  recordsFilterValues,
+  recordsSearchOf,
+  recordsStatusOf,
+  recordsStatusOptions,
+} from './records-model';
 
 @Component({
   selector: 'app-records-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     PageWorkspaceComponent,
-    PageHeadComponent,
+    HeaderCrumbActionsComponent,
     PageStatusComponent,
-    FilterChipsComponent,
+    FilterFieldsComponent,
     SfGridComponent,
     ModalComponent,
     ModalActionsComponent,
@@ -48,18 +57,18 @@ import { RecordRow, RecordsStore } from './data';
   template: `
     <app-page-workspace asideMode="none">
       <div head>
-        <app-page-head
-          [title]="copy().recordsTitle"
-          [description]="copy().recordsLead"
+        <app-header-crumb-actions
           [crumbs]="[{ label: copy().workspace, route: '/home' }, { label: copy().recordsTitle }]"
-        >
-          <ng-container *appHasRole="editorRoles">
-            <app-sf-button [content]="copy().recordsCreate" variant="success" [stateMotion]="true" (clicked)="openCreate()" />
-          </ng-container>
-        </app-page-head>
+          [title]="copy().recordsTitle"
+          [titleActions]="headerActions()"
+          (action)="onHeader($event)"
+        />
+        <p class="ui-lead records-lead">{{ copy().recordsLead }}</p>
       </div>
       <div tabs>
-        <app-filter-chips [options]="chips()" [value]="store.query().status ?? 'ทั้งหมด'" (valueChange)="store.setStatus($event)" />
+        <div class="records-filters ui-panel">
+          <app-filter-fields [fields]="filterFields()" [values]="filterValues()" (fieldChange)="onFilter($event)" />
+        </div>
       </div>
       <div main>
         <app-page-status
@@ -168,6 +177,8 @@ import { RecordRow, RecordsStore } from './data';
     </app-modal>
   `,
   styles: `
+    .records-lead { margin: var(--space-2) 0 0; }
+    .records-filters { --panel-pad: var(--space-4); min-width: 0; }
     .detail-grid { margin: var(--space-2) 0 0; }
     .detail-grid dt { font-size: var(--text-sm); color: var(--muted); }
     .detail-grid dd { margin: var(--space-0-5) 0 0; }
@@ -184,7 +195,8 @@ import { RecordRow, RecordsStore } from './data';
       cursor: pointer;
     }
     .record-card:hover,
-    .record-card:focus-visible { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }    .record-card__code { font-size: var(--text-sm); color: var(--muted); }
+    .record-card:focus-visible { border-color: color-mix(in srgb, var(--primary) 45%, var(--border-glass)); }
+    .record-card__code { font-size: var(--text-sm); color: var(--muted); }
     .record-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-3); }
   `,
 })
@@ -226,6 +238,7 @@ export class RecordsPage implements OnInit {
       recordsCancel: t('recordsCancel'),
       recordsTitleLabel: t('recordsTitleLabel'),
       recordsTitleHint: t('recordsTitleHint'),
+      recordsSearch: t('recordsSearch'),
     };
   });
   protected readonly draftTitle = signal('');
@@ -256,7 +269,7 @@ export class RecordsPage implements OnInit {
   protected readonly gridOptions = listGridOptions({
     id: 'records-grid',
     pageSize: 8,
-    search: true,
+    search: false,
     autoFreezeDesktop: 1,
     excelExport: true,
     csvExport: true,
@@ -267,7 +280,12 @@ export class RecordsPage implements OnInit {
     persistKey: 'records',
   });
 
-  protected readonly chips = computed<FilterChipOption[]>(() => {
+  protected readonly headerActions = computed<HeaderAction[]>(() => {
+    if (!this.canEdit()) return [];
+    return [{ id: 'create', label: t('recordsCreate'), variant: 'success' }];
+  });
+
+  protected readonly statusRows = computed(() => {
     const counts = this.store.statusCounts();
     return [
       { id: 'ทั้งหมด', label: t('recordsStatusAll'), count: counts['ทั้งหมด'] ?? this.store.total() },
@@ -278,6 +296,12 @@ export class RecordsPage implements OnInit {
       { id: 'ระงับ', label: t('recordsStatusHold'), count: counts['ระงับ'] ?? 0 },
     ];
   });
+
+  protected readonly filterFields = computed(() =>
+    recordsFilterFields(t('recordsSearch'), t('recordsColStatus'), recordsStatusOptions(this.statusRows())),
+  );
+
+  protected readonly filterValues = computed(() => recordsFilterValues(this.store.query().search, this.store.query().status));
 
   protected readonly selected = computed(() => {
     const id = this.selectedId();
@@ -291,6 +315,24 @@ export class RecordsPage implements OnInit {
 
   ngOnInit(): void {
     this.store.load();
+  }
+
+  protected onHeader(event: HeaderActionEvent): void {
+    if (event.id === 'create') this.openCreate();
+  }
+
+  protected onFilter(change: FilterFieldChange): void {
+    if (change.id === RECORD_FILTER_IDS.search) {
+      const search = recordsSearchOf(change.value);
+      if ((this.store.query().search ?? '') === search) return;
+      this.store.setSearch(search);
+      return;
+    }
+    if (change.id === RECORD_FILTER_IDS.status) {
+      const status = recordsStatusOf(change.value);
+      if ((this.store.query().status ?? 'ทั้งหมด') === status) return;
+      this.store.setStatus(status);
+    }
   }
 
   protected openCreate(): void {

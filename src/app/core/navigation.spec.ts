@@ -1,3 +1,4 @@
+import { setLocale } from './i18n';
 import { navForRole } from './navigation';
 
 describe('navForRole', () => {
@@ -9,6 +10,21 @@ describe('navForRole', () => {
   it('shows settings to admin and lead', () => {
     expect(navForRole('admin').flatMap((section) => section.items).some((item) => item.route === '/settings')).toBe(true);
     expect(navForRole('lead').flatMap((section) => section.items).some((item) => item.route === '/settings')).toBe(true);
+  });
+
+  it('keeps starter app pages in workspace and library links in a second section', () => {
+    setLocale('th');
+    const sections = navForRole('admin');
+    expect(sections.map((section) => section.id)).toEqual(['workspace', 'library']);
+    expect(sections[0]?.items.map((item) => item.route)).toEqual(['/home', '/portal', '/dashboard', '/records', '/settings']);
+    expect(sections[1]?.items.map((item) => item.route)).toEqual(['/catalog', '/showcase']);
+    expect(sections[1]?.label).toBe('คลังนักพัฒนา');
+  });
+
+  it('omits the catalogue from the library when the flag is off', () => {
+    const sections = navForRole('admin', false);
+    expect(sections[1]?.items.map((item) => item.route)).toEqual(['/showcase']);
+    expect(navForRole('admin', true)[1]?.items.map((item) => item.route)).toEqual(['/catalog', '/showcase']);
   });
 });
 

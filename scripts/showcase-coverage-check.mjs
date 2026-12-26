@@ -23,7 +23,7 @@ const demoIds = [...demoBlock.matchAll(/\{\s*id:\s*'([^']+)'[\s\S]*?group:\s*'([
   id: match[1],
   group: match[2],
 }));
-const groups = new Set(['screens', 'blocks', 'ai']);
+const groups = new Set(['recipes', 'kits', 'blocks', 'ai']);
 const loaderIds = [...loaders.matchAll(/^\s*(?:'([^']+)'|([A-Za-z0-9-]+))\s*:/gm)].map((match) => match[1] || match[2]);
 const exportNames = [...barrel.matchAll(/export \{ (Showcase\w+) \}/g)].map((match) => match[1]);
 const catalogIds = new Set([...catalog.matchAll(/id:\s*'([^']+)'/g)].map((match) => match[1]));

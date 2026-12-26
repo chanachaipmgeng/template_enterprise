@@ -21,6 +21,7 @@ import { environment } from '../../environments/environment';
 import { AppearanceService } from '../core/appearance';
 import { t } from '../core/i18n';
 import { isMotionReduced } from '../core/motion';
+import { SHOW_CATALOG } from '../core/catalog-flag';
 import { COMING_SOON_ROUTE, navForRole } from '../core/navigation';
 import { SHOWCASE_DEMOS } from '../features/showcase/demos';
 import { activeNavIds, navGroupsForRole } from './nav-groups';
@@ -118,7 +119,8 @@ export class AppShell implements AfterViewInit {
   );
   /** Two-layer sidebar (icon rail + link panel); phones fall back to the flat drawer. */
   protected readonly nestedMode = computed(() => !this.viewport.isMobile() && this.appearance.layout() === 'nested');
-  protected readonly nestedGroups = computed(() => navGroupsForRole(this.session.role()));
+  private readonly showCatalog = inject(SHOW_CATALOG);
+  protected readonly nestedGroups = computed(() => navGroupsForRole(this.session.role(), this.showCatalog));
   protected readonly activeNav = computed(() => activeNavIds(this.url(), this.nestedGroups()));
   /** Group opened by an icon click; cleared on navigation so layer 2 follows the page again. */
   private readonly browsedOverride = signal<string | null>(null);
@@ -157,7 +159,7 @@ export class AppShell implements AfterViewInit {
   private resizeObserver?: ResizeObserver;
   protected readonly mobileOpen = signal(false);
   protected readonly toastPosition = { X: 'Right', Y: 'Bottom' };
-  protected readonly sections = computed(() => navForRole(this.session.role()));
+  protected readonly sections = computed(() => navForRole(this.session.role(), this.showCatalog));
   protected readonly flatItems = computed(() => this.sections().flatMap((section) => section.items));
   /** Row order drives the staggered fade when the inset sidebar folds into the dock. */
   protected readonly navOrder = computed(() => new Map(this.flatItems().map((item, index) => [item.id, index])));

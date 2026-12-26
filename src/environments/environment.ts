@@ -5,4 +5,6 @@ export const environment = {
   productName: 'องค์กรเชลล์',
   productMark: 'อช',
   demoAuth: true,
+  /** Developer catalogue at `/catalog`. Keep true in this template. */
+  showCatalog: true,
 };

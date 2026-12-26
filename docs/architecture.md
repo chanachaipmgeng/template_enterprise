@@ -13,7 +13,7 @@ app-shell (auth)
   ├─ portal
   ├─ dashboard
   ├─ records
-  ├─ catalog
+  ├─ catalog (เมื่อ `environment.showCatalog` เป็นจริง)
   ├─ showcase
   ├─ coming-soon
   ├─ forbidden (403)
@@ -35,6 +35,7 @@ app-shell (auth)
 `nested` คือแถบข้าง 2 ชั้นตามตัวอย่าง Nested Sidebar ของ Syncfusion UI Kit
 
 - ชั้น 1 `layout/nested-nav/nested-rail.ts` เป็นรางไอคอนกว้าง `--nest-rail` ไอคอนละกลุ่ม (พื้นที่ทำงาน, ชุดคอมโพเนนต์, จอตัวอย่าง, ตั้งค่าที่ปักไว้ล่าง) พร้อมปุ่มล็อก ออกจากระบบ และพับเมนู
+- เมนูแบบแบนใน `core/navigation.ts` แยกสองส่วน: พื้นที่ทำงาน (หน้าแรก โต๊ะทำงาน แดชบอร์ด รายการ ตั้งค่า) กับคลังนักพัฒนา (ชุดคอมโพเนนต์ จอตัวอย่าง) ชุดคอมโพเนนต์อยู่ในเมนูเมื่อ `environment.showCatalog` เป็นจริง ค่าเริ่มต้นของเทมเพลตคือเปิด จอตัวอย่างไม่ถูกสวิตช์นี้ปิด
 - ชั้น 2 เป็นรายการลิงก์จริงของกลุ่มที่เปิดอยู่ ใช้ `.shell-nav__list` เดิม ตัวเลื่อน (pill) จึงใช้ตัววัดเดิม
 - ข้อมูลกลุ่มมาจาก `layout/nav-groups.ts` (`navGroupsForRole`, `activeNavIds`) กลุ่มชุดคอมโพเนนต์ใช้ `/catalog?group=<id>` และหน้า catalog กรองรายการข้างตามพารามิเตอร์นี้ กลุ่มจอตัวอย่างใช้ `/showcase?group=<id>` จาก `SHOWCASE_GROUPS` ใน `features/showcase/demos.ts`
 - คลิกไอคอนแล้วชั้น 2 เปลี่ยนกลุ่ม ถ้าพับอยู่จะกางออก (กลุ่มที่มีลิงก์เดียวจะไปหน้านั้นทันที) เมื่อเปลี่ยนหน้า ชั้น 2 กลับไปตามหน้าปัจจุบัน
@@ -76,7 +77,7 @@ app-shell (auth)
 - บล็อกกราฟ: `src/app/shared/ui/chart` มีการ์ด คำอธิบายสีที่กดซ่อนชุดข้อมูล สวิตช์ช่วงเวลา และบล็อกกราฟแท่ง เส้น พื้นที่ไล่สี จุดกระจาย วาดด้วย `app-sf-chart` ดูที่ `/showcase/chart-blocks`
 - บล็อกปฏิทิน: `src/app/shared/ui/calendar` มีการ์ด ตารางเดือนพร้อมจุดบอกวันที่มีรายการ รายการของวัน และบล็อกดูด่วน รายการประชุม งานที่ต้องทำ ไทม์ไลน์การลา ใช้ `app-sf-calendar` ดูที่ `/showcase/calendar-blocks`
 - บล็อกตาราง: `src/app/shared/ui/grid-blocks` มีโครงการ์ด เซลล์คน ปุ่มท้ายแถว ปุ่มสิทธิ์ แถบเลือกหลายแถว และบล็อกลูกค้าเป้าหมาย งานแจ้งซ่อม ใบแจ้งหนี้ ทรัพย์สิน ผลงานทีมขาย สิทธิ์การใช้งาน ใช้ `app-sf-grid` ผิวกลางอยู่ที่ `src/styles/sf/_grid.scss` ดูที่ `/showcase/grid-blocks`
-- บล็อกสถิติ: `src/app/shared/ui/stat` มีการ์ดตัวเลข `app-stat-card` ป้ายเปลี่ยนแปลง `app-stat-change` แถวการ์ด `app-stat-grid` และบล็อกเส้นแนวโน้ม `app-stat-spark` กับความคืบหน้าเป้าหมาย `app-stat-goal` ตัวช่วยคำนวณอยู่ที่ `stat-model.ts` ดูที่ `/showcase/stat-blocks`
+- บล็อกสถิติ: `src/app/shared/ui/stat` มีการ์ดตัวเลข `app-stat-card` ป้ายเปลี่ยนแปลง `app-stat-change` แถวการ์ด `app-stat-grid` และบล็อกเส้นแนวโน้ม `app-stat-spark` กับความคืบหน้าเป้าหมาย `app-stat-goal` ตัวช่วยคำนวณอยู่ที่ `stat-model.ts` ดูที่ `/showcase/stat-blocks` หน้า `/home` ใช้ `app-stat-grid` กับ `app-stat-spark` แทน `app-kpi-stat`
 - บล็อกแจ้งเตือน: `src/app/shared/ui/notification` มีโครงแผง `app-notification-panel` แถวแจ้งเตือน แท็บ กระดิ่ง และการ์ดแจ้งเตือนในหน้า ตัวช่วยคำนวณอยู่ที่ `notification-model.ts` ประวัติของกระดิ่งอยู่ที่ `core/notification-center.ts` เก็บใน `sessionStorage` คีย์ `es-notices` และ `ShellNotice` เพิ่มทุกข้อความเข้าไปด้วย ดูที่ `/showcase/notification-blocks`
 - บล็อกตัวกรอง: `src/app/shared/ui/filter` มีช่องกรอง `app-filter-fields` (8 ชนิดจาก `FilterFieldDef`) กรอบ `app-filter-frame` ส่วนพับเก็บ `app-filter-accordion` และบล็อกใน `variants/` ตัวช่วยล้วนอยู่ที่ `filter-model.ts` และค่าร่างของบล็อกอยู่ที่ `filter-state.ts` ดูที่ `/showcase/filter-blocks`
 - บล็อกรายการ: `src/app/shared/ui/list` มีกรอบ `app-list` แถว `app-list-row` (ช่อง lead, afterTitle, trail) ชิ้นส่วน `app-list-check` `app-list-action` `app-list-menu` `app-list-lead` `app-list-glyph` และบล็อกใน `variants/` ตัวช่วยล้วนอยู่ที่ `list-model.ts` (`moveItem`, `toggleId`, `searchItems`, `cartTotals`) ข้อมูลที่แก้ได้ใช้ `model()` เขียนกลับที่ `items` ดูที่ `/showcase/list-blocks`
@@ -105,7 +106,7 @@ app-shell (auth)
 
 - ชิ้นส่วนใน `shared` ที่ต้องใช้ข้อมูลของฟีเจอร์รับผ่าน `InjectionToken` ตัวอย่างคือ `COMMAND_SOURCES` (`shared/ui/command-palette/command-sources.ts`) ที่พาเลตคำสั่งถามหา และ `app-shell` เป็นผู้จัดหา (รายการ showcase กับ catalog)
 - ชนิดข้อมูลและบริบทของแคตตาล็อก (`catalog-model.ts` `catalog-demo.context.ts` `catalog-variants.ts`) อยู่ที่ `shared/sf/catalog-demo/` เพราะเดโมที่วางข้างตัวห่อใช้ร่วมกัน ส่วนรายการลงทะเบียนอยู่ที่ `features/catalog/registry/` แยกไฟล์ต่อกลุ่ม
-- จอตัวอย่างลงทะเบียนที่ `features/showcase/demos.ts` (`SHOWCASE_DEMOS` มี `group`) และโหลดหน้าจาก `features/showcase/screens/loaders.ts` หน้า `showcase.ts` เรนเดอร์จากทะเบียนนี้ `npm run showcase-coverage` ตรวจว่าทุก id มีกลุ่ม ตัวโหลด และ export
+- จอตัวอย่างลงทะเบียนที่ `features/showcase/demos.ts` (`SHOWCASE_DEMOS` มี `group` เป็น `recipes` `kits` `blocks` หรือ `ai`) และโหลดหน้าจาก `features/showcase/screens/loaders.ts` หน้า `showcase.ts` เรนเดอร์จากทะเบียนนี้ ค่าเริ่มต้นของ `/showcase` คือสูตรหน้าแรก `npm run showcase-coverage` ตรวจว่าทุก id มีกลุ่ม ตัวโหลด และ export สูตรหน้าโชว์วิธีประกอบบล็อกกลาง เช่น `/showcase/inbox` ใช้ `app-email-inbox` กับ `app-email-compose-modal` ไม่เขียนรายการจดหมายเอง และไม่เพิ่มชั้น widgets
 - รายการฝั่งเซิร์ฟเวอร์ใช้ `ListStore` ใน `core/list-store.ts` หน้า snapshot ของ home, dashboard และ portal ใช้ `RequestState` ใน `core/request-state.ts` สำหรับ `loading` `error` และ `loaded` ข้อมูลยังอยู่ใน store ของแต่ละฟีเจอร์ ทางแจ้งเตือนของแอปยังเป็น `ShellNotice`
 - ตัวช่วยหน้า `date-model.ts` `format.ts` และ `tone.ts` ส่งออกจาก `shared/ui/index.ts` ด้วย
 - โมเดลการแจ้งเตือน (`notification-model.ts`) อยู่ที่ `core/` เพราะ `NotificationCenter` ใน `core` ใช้ ส่วนบล็อกใน `shared/ui/notification` นำเข้ามาใช้
@@ -127,7 +128,7 @@ app-shell (auth)
   - ขนาดตัวอักษร มุมโค้ง และระยะใช้ชื่อเดียวกับโทเคน utility จึงได้ค่าชุดเดียวกัน (`text-sm`, `rounded-lg`, `leading-tight`)
   - สีของธีมใช้ได้เป็น `text-ink`, `bg-primary`, `border-line` และ `dark:` ตามคลาส `.e-dark-mode`
   - breakpoint ตรงกับ `--bp-*` (`sm` 640, `md` 900, `lg` 1100, `xl` 1280)
-- `src/styles/patterns.css` คลาสกลาง `ui-glass-card` (การ์ดเดี่ยวกลางหน้าจอ), `ui-panel` (แผงเนื้อหา ค่าเริ่มต้น; `.bento-obsidian-panel` ใน `styles/app/_fx.scss` เป็นของ `app-kpi-stat` เท่านั้น), `ui-tag`, `ui-chip`, `ui-pill`, `ui-brand-mark`, `ui-eyebrow`, `ui-heading-1/2`, `ui-lead`, `ui-gradient-text`, `ui-stack`, `ui-toolbar`, `ui-split`, `ui-card-head`, `ui-pane`, `ui-grid-2/3`, `ui-note`, `ui-btn-reset`, `ui-focus`, `ui-grain` (เม็ดเกรนฟิล์มจากสัญญาณรบกวน SVG ทับภาพไล่สี ใช้ที่ภาพประกอบ login กับการ์ดสื่อของ spotlight), `ui-header-*` (บาร์ แถว กลุ่ม ชื่อ และช่องของส่วนหัวหน้า) อยู่ใน layer `utilities` จึงใช้ร่วมกับตัวปรับ `md:` `dark:` ได้ และ CSS ในคอมโพเนนต์ยังทับได้
+- `src/styles/patterns.css` คลาสกลาง `ui-glass-card` (การ์ดเดี่ยวกลางหน้าจอ), `ui-panel` (แผงเนื้อหา ค่าเริ่มต้น; `.bento-obsidian-panel` ใน `styles/app/_fx.scss` เป็นของ `app-kpi-stat` เท่านั้น; หน้าแรกใช้ `app-stat-spark`), `ui-tag`, `ui-chip`, `ui-pill`, `ui-brand-mark`, `ui-eyebrow`, `ui-heading-1/2`, `ui-lead`, `ui-gradient-text`, `ui-stack`, `ui-toolbar`, `ui-split`, `ui-card-head`, `ui-pane`, `ui-grid-2/3`, `ui-note`, `ui-btn-reset`, `ui-focus`, `ui-grain` (เม็ดเกรนฟิล์มจากสัญญาณรบกวน SVG ทับภาพไล่สี ใช้ที่ภาพประกอบ login กับการ์ดสื่อของ spotlight), `ui-header-*` (บาร์ แถว กลุ่ม ชื่อ และช่องของส่วนหัวหน้า) อยู่ใน layer `utilities` จึงใช้ร่วมกับตัวปรับ `md:` `dark:` ได้ และ CSS ในคอมโพเนนต์ยังทับได้
 - ตัวช่วยเล็ก `ui-fade` `ui-spin` `ui-visually-hidden` `ui-code` `ui-chevron` `ui-collapse` `ui-bounce` `ui-dialog-motion` (ใส่กับ `<dialog>` ปรับด้วย `--dialog-x` `--dialog-y` `--dialog-s` `--dialog-dur` `--dialog-scrim`) (กับตัวแปร `--lift-y` `--press-scale` `--chevron-turn`) และโทเคน `--scrim` (ฟิล์มมืดหลังลิ้นชัก) อยู่ที่ไฟล์เดียวกันกับ `src/styles/tokens/_scale.scss` ป๊อปอัป Syncfusion เป็นกระจกจาก `src/styles/sf/_components.scss` และการเคลื่อนไหวของเชลล์ใช้ `--ui-dur-layout` กับ `--ui-ease-layout`
 - CSS ในคอมโพเนนต์เก็บเฉพาะส่วนที่ซับซ้อนหรือเฉพาะหน้า ค่าตัวเลขให้ใช้ `var(--text-*)`, `var(--space-*)`, `var(--radius-*)`
 - `npm run check:styles` กันสี hex, `rgb()`, `rgba()`, `hsl()` ใหม่ (รวม `#000` `#fff`) ใน `styles:` และไฟล์ `.scss` `.css` ของคอมโพเนนต์ (ฐานเดิมอยู่ใน `scripts/style-baseline.json`) กับตรวจตัวเลขใน `z-index` และความกว้างใน `@media` ที่ไม่อยู่ในชุดที่กำหนด (ไม่มีฐาน ต้องเป็นศูนย์) และ `scripts/tokenize-styles.ps1` ใช้ปรับค่าตัวเลขเดิมเป็นโทเคนเป็นชุด

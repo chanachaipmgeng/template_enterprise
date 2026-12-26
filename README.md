@@ -54,9 +54,12 @@ npm run catalog-coverage
 - `src/app/shared/motion` — motion-wrapper, count-up, spotlight
 - `src/app/shared/sf` — ห่อ Syncfusion กติกาอยู่ใน `src/app/shared/sf/README.md`
 - `src/app/features` — หน้า lazy: auth (login, signed-out, locked), home, portal, dashboard, records, showcase, catalog, settings, coming-soon, errors
+- เมนูพื้นที่ทำงานคือหน้าแอปตั้งต้น ส่วนชุดคอมโพเนนต์กับจอตัวอย่างอยู่ในคลังนักพัฒนา จอตัวอย่างมีสูตรหน้า ชุดทดลองตัวห่อ บล็อกหน้า และบล็อก AI หน้าประกอบจากบล็อกใน `shared/ui` ไม่มีชั้น widgets แยก
 - `.cursor/rules` และ `.cursor/skills` — กติกาและขั้นตอนสำหรับเอเจนต์
 
 หน้าแรกและรายการใช้ชั้น API ในโฟลเดอร์ฟีเจอร์ เมื่อ `useMockApi` เป็น `true` จะใช้ข้อมูลในเครื่อง เมื่อเป็น `false` จะเรียก `apiUrl`
+
+`environment.showCatalog` ค่าเริ่มต้นเป็น `true` จึงเปิด `/catalog` ให้ผู้พัฒนา ตั้งเป็น `false` แล้วชุดคอมโพเนนต์จะหายจากเมนู พาเลตคำสั่ง และเส้นทาง จอตัวอย่างยังเปิดได้
 
 ## กติกาภาพ
 

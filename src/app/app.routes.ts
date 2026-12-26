@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
+import { catalogEnabledGuard } from './core/catalog-flag';
 import { guestGuard } from './core/guest.guard';
 import { lockedGuard } from './core/locked.guard';
 
@@ -30,7 +31,11 @@ export const routes: Routes = [
       { path: 'dashboard', loadChildren: () => import('./features/dashboard/routes').then((m) => m.DASHBOARD_ROUTES) },
       { path: 'records', loadChildren: () => import('./features/records/routes').then((m) => m.RECORDS_ROUTES) },
       { path: 'showcase', loadChildren: () => import('./features/showcase/routes').then((m) => m.SHOWCASE_ROUTES) },
-      { path: 'catalog', loadChildren: () => import('./features/catalog/routes').then((m) => m.CATALOG_ROUTES) },
+      {
+        path: 'catalog',
+        canMatch: [catalogEnabledGuard],
+        loadChildren: () => import('./features/catalog/routes').then((m) => m.CATALOG_ROUTES),
+      },
       { path: 'settings', loadChildren: () => import('./features/settings/routes').then((m) => m.SETTINGS_ROUTES) },
       { path: 'coming-soon', loadComponent: () => import('./features/coming-soon/coming-soon').then((m) => m.ComingSoonPage) },
       { path: 'forbidden', loadComponent: () => import('./features/errors/forbidden').then((m) => m.ForbiddenPage) },

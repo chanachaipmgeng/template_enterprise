@@ -9,7 +9,7 @@ description: Add a lazy feature page to the enterprise-shell Angular template, i
 
 1. สร้าง `src/app/features/<name>/` มีหน้า standalone + OnPush, `routes.ts`, และ `api.ts` ถ้ามีข้อมูล
 2. ลงทะเบียนใน `src/app/app.routes.ts` ด้วย `loadChildren` ใต้เชลล์ที่ผ่าน `authGuard`
-3. เพิ่มเมนูใน `src/app/core/navigation.ts` เมื่อผู้ใช้ต้องเปิดจากแถบข้าง
+3. เพิ่มเมนูในส่วนพื้นที่ทำงานของ `src/app/core/navigation.ts` เมื่อผู้ใช้ต้องเปิดจากแถบข้าง ชุดคอมโพเนนต์กับจอตัวอย่างอยู่ในส่วนคลังนักพัฒนา
 4. ถ้าจำกัดบทบาท ใส่ `canActivate: [roleGuard([...])]` และ `roles` ในเมนู คู่กับ `*appHasRole` ที่ปุ่มในหน้า
 5. ใช้ `PageWorkspace`, `PageHead`, `PageStatus` ผูกโหลด ว่าง และผิดพลาด
 6. ถ้าต้องมีแท็บ ตัวกรอง เส้นทาง หรือปุ่มลัดเหนือเนื้อหา เลือกส่วนหัวจาก `src/app/shared/ui/page-header` (ดูที่ `/showcase/headers` และหัวข้อ "ส่วนหัวหน้า" ใน `docs/adding-features.md`) แทนการเขียนแถบเอง

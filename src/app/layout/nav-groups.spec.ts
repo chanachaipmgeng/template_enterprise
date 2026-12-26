@@ -21,6 +21,13 @@ describe('navGroupsForRole', () => {
     expect(groups.find((group) => group.id === 'showcase')?.items.length).toBe(SHOWCASE_GROUPS.length + 1);
   });
 
+  it('omits the catalog group when the flag is off and keeps showcase', () => {
+    const hidden = navGroupsForRole('admin', false);
+    expect(hidden.some((group) => group.id === 'catalog')).toBe(false);
+    expect(hidden.some((group) => group.id === 'showcase')).toBe(true);
+    expect(navGroupsForRole('admin', true).some((group) => group.id === 'catalog')).toBe(true);
+  });
+
   it('lists the budget dashboard in the workspace group for every role', () => {
     for (const role of ['admin', 'lead', 'member'] as const) {
       const workspace = navGroupsForRole(role).find((group) => group.id === 'workspace');
@@ -48,7 +55,10 @@ describe('activeNavIds', () => {
 
   it('maps showcase demos to their group', () => {
     expect(activeNavIds('/showcase/headers', groups)).toEqual({ groupId: 'showcase', itemId: 'showcase:blocks' });
+    expect(activeNavIds('/showcase/team', groups)).toEqual({ groupId: 'showcase', itemId: 'showcase:recipes' });
+    expect(activeNavIds('/showcase/forms', groups)).toEqual({ groupId: 'showcase', itemId: 'showcase:kits' });
     expect(activeNavIds('/showcase?group=ai', groups).itemId).toBe('showcase:ai');
+    expect(activeNavIds('/showcase?group=recipes', groups).itemId).toBe('showcase:recipes');
     expect(activeNavIds('/showcase', groups).itemId).toBe('showcase:all');
   });
 

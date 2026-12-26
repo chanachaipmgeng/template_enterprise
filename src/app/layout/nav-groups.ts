@@ -5,7 +5,7 @@ import { SF_CATALOG_GROUPS, catalogEntryById } from '../features/catalog/sf-cata
 import { SHOWCASE_GROUPS, isShowcaseGroup, showcaseDemoById } from '../features/showcase/demos';
 
 /** Layer-1 / layer-2 data for the nested sidebar. Other layouts keep using `navForRole`. */
-export function navGroupsForRole(role: AccessRole | null): NavGroup[] {
+export function navGroupsForRole(role: AccessRole | null, showCatalog = true): NavGroup[] {
   const groups: NavGroup[] = [
     {
       id: 'workspace',
@@ -56,7 +56,10 @@ export function navGroupsForRole(role: AccessRole | null): NavGroup[] {
       items: [{ id: 'hub-settings', text: t('navSettings'), route: '/settings', iconCss: 'e-icons e-settings' }],
     },
   ];
-  return groups.filter((group) => !group.roles || (role != null && group.roles.includes(role)));
+  return groups.filter(
+    (group) =>
+      (showCatalog || group.id !== 'catalog') && (!group.roles || (role != null && group.roles.includes(role))),
+  );
 }
 
 export interface ActiveNav {

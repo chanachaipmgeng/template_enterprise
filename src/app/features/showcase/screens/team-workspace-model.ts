@@ -221,3 +221,17 @@ export function heatPeak(heat: readonly (readonly number[])[]): number {
   }
   return peak;
 }
+
+/** First letter of a name, or a Thai fallback when the name is blank. */
+export function nameMark(name: string): string {
+  return name.trim().slice(0, 1) || 'ท';
+}
+
+/** Syncfusion draws the first heatmap row at the bottom, so reverse to put Monday on top. */
+export function reverseHeat(heat: readonly (readonly number[])[]): number[][] {
+  return [...heat].reverse().map((row) => [...row]);
+}
+
+export function parseStatusFilter(value: string): TeamStatusFilter | null {
+  return value === 'all' || value === 'active' || value === 'invited' ? value : null;
+}

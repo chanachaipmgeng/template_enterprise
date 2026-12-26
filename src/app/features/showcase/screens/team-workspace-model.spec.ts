@@ -7,7 +7,10 @@ import {
   inviteIssues,
   invitedCount,
   onlineCount,
+  nameMark,
   orgIssues,
+  parseStatusFilter,
+  reverseHeat,
   seatPercent,
   seatsFree,
   teamIssues,
@@ -79,5 +82,13 @@ describe('team-workspace-model', () => {
     expect(canChangeRole(people[0]!)).toBe(false);
     expect(canRemove(people[0]!)).toBe(false);
     expect(canRemove(people[1]!)).toBe(true);
+  });
+
+  it('marks a name, reverses heatmap rows, and parses the status filter', () => {
+    expect(nameMark(' กานต์ ')).toBe('ก');
+    expect(nameMark('  ')).toBe('ท');
+    expect(reverseHeat([[1, 2], [3, 4]])).toEqual([[3, 4], [1, 2]]);
+    expect(parseStatusFilter('invited')).toBe('invited');
+    expect(parseStatusFilter('nope')).toBeNull();
   });
 });

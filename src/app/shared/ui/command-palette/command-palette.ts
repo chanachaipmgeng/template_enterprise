@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { SHOW_CATALOG } from '../../../core/catalog-flag';
 import { t } from '../../../core/i18n';
 import { navForRole } from '../../../core/navigation';
 import { SessionService } from '../../../core/session';
@@ -122,6 +123,7 @@ export class CommandPaletteComponent {
   private readonly router = inject(Router);
   private readonly session = inject(SessionService);
   private readonly sources = inject(COMMAND_SOURCES);
+  private readonly showCatalog = inject(SHOW_CATALOG);
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dlg');
   private readonly queryInput = viewChild<ElementRef<HTMLInputElement>>('query');
 
@@ -137,7 +139,7 @@ export class CommandPaletteComponent {
   });
 
   protected readonly items = computed<CommandItem[]>(() => {
-    const nav = navForRole(this.session.role()).flatMap((section) =>
+    const nav = navForRole(this.session.role(), this.showCatalog).flatMap((section) =>
       section.items.map((item) => ({
         id: `nav-${item.id}`,
         label: item.text,
@@ -207,7 +209,7 @@ export class CommandPaletteComponent {
   }
 
   private async loadCatalog(): Promise<void> {
-    if (this.catalogItems().length) return;
+    if (!this.showCatalog || this.catalogItems().length) return;
     const entries = await this.sources.catalog();
     this.catalogItems.set(
       entries.map((entry) => ({

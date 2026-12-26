@@ -4,31 +4,15 @@ import { localeSignal, t } from '../../../core/i18n';
 import { ShellNotice } from '../../../core/shell-notice';
 import { ThemeService } from '../../../core/theme.service';
 import { chartPalette } from '../../../shared/sf/chart-template';
-import { SfChartComponent, type SfChartSeriesConfig } from '../../../shared/sf/sf-chart/sf-chart';
+import { type SfChartSeriesConfig } from '../../../shared/sf/sf-chart/sf-chart';
 import { SF_CHART_STACK_PROVIDERS } from '../../../shared/sf/sf-chart/sf-chart.providers';
 import { SfDropdownComponent } from '../../../shared/sf/sf-dropdown/sf-dropdown';
-import { SfHeatMapComponent } from '../../../shared/sf/sf-heatmap/sf-heatmap';
-import { SfProgressBarComponent } from '../../../shared/sf/sf-progress-bar/sf-progress-bar';
 import {
-  CardAvatarsComponent,
-  ChartCardComponent,
-  ChartLegendComponent,
   FormFieldComponent,
   HeaderTabsNavComponent,
-  ListFrameComponent,
-  ListGlyphComponent,
-  ListMenuComponent,
-  ListRowComponent,
   ModalActionsComponent,
   ModalComponent,
   ModalFormComponent,
-  PersonAvatarComponent,
-  StatCardComponent,
-  StatGridComponent,
-  StatusBadgeComponent,
-  TileComponent,
-  TileGridComponent,
-  TileMetaComponent,
   formatRelativeTime,
   toneVar,
   type ChartLegendItem,
@@ -39,6 +23,9 @@ import {
   type TileFact,
 } from '../../../shared/ui';
 import { sampleTeamWorkspace } from './team-workspace-data';
+import { TeamWorkspaceGroupsComponent, type TeamGroupCard } from './team-workspace-groups';
+import { TeamWorkspaceOverviewComponent, type TeamChangeRow } from './team-workspace-overview';
+import { TeamWorkspacePeopleComponent, type TeamPersonRow } from './team-workspace-people';
 import {
   HEAT_HOURS,
   TEAM_ASSIGNABLE_ROLES,
@@ -51,11 +38,14 @@ import {
   inviteIssues,
   invitedCount,
   membersOf,
+  nameMark,
   nextTone,
   onlineCount,
   openWorkTotal,
   orgIssues,
+  parseStatusFilter,
   personById,
+  reverseHeat,
   seatPercent,
   seatsFree,
   teamById,
@@ -100,29 +90,15 @@ let nextTeam = 1;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [SF_CHART_STACK_PROVIDERS],
   imports: [
-    CardAvatarsComponent,
-    ChartCardComponent,
-    ChartLegendComponent,
     FormFieldComponent,
     HeaderTabsNavComponent,
-    ListFrameComponent,
-    ListGlyphComponent,
-    ListMenuComponent,
-    ListRowComponent,
     ModalActionsComponent,
     ModalComponent,
     ModalFormComponent,
-    PersonAvatarComponent,
-    SfChartComponent,
     SfDropdownComponent,
-    SfHeatMapComponent,
-    SfProgressBarComponent,
-    StatCardComponent,
-    StatGridComponent,
-    StatusBadgeComponent,
-    TileComponent,
-    TileGridComponent,
-    TileMetaComponent,
+    TeamWorkspaceOverviewComponent,
+    TeamWorkspacePeopleComponent,
+    TeamWorkspaceGroupsComponent,
   ],
   template: `
     <section class="tw">
@@ -138,197 +114,59 @@ let nextTeam = 1;
       @for (pane of [tabId()]; track pane) {
         <div class="tw-pane ui-rise">
           @if (pane === 'overview') {
-            <app-stat-grid>
-              <app-stat-card [label]="copy().statPeople" [value]="peopleValue()" icon="e-icons e-people" accent="primary" [index]="0" />
-              <app-stat-card [label]="copy().statOnline" [value]="onlineValue()" icon="e-icons e-clock" accent="teal" [index]="1" />
-              <app-stat-card [label]="copy().statInvites" [value]="inviteValue()" icon="e-icons e-comment-show" accent="amber" [index]="2" />
-            </app-stat-grid>
-
-            <div class="tw-overview ui-split">
-              <article class="tw-org ui-panel ui-rise" [style.--i]="1">
-                <header class="tw-org-head">
-                  <span class="tw-mark" aria-hidden="true">{{ orgMark() }}</span>
-                  <div class="tw-org-copy">
-                    <h3>{{ org().name }}</h3>
-                    <p class="ui-note">{{ org().summary }}</p>
-                  </div>
-                  <button type="button" class="e-btn ui-press" (click)="openOrg()">{{ copy().edit }}</button>
-                </header>
-                <dl class="tw-facts">
-                  <div>
-                    <dt>{{ copy().plan }}</dt>
-                    <dd>{{ org().plan }}</dd>
-                  </div>
-                  <div>
-                    <dt>{{ copy().seats }}</dt>
-                    <dd class="tabular-nums">{{ seatLine() }}</dd>
-                  </div>
-                  <div>
-                    <dt>{{ copy().teams }}</dt>
-                    <dd class="tabular-nums">{{ teams().length }}</dd>
-                  </div>
-                  <div>
-                    <dt>{{ copy().openWork }}</dt>
-                    <dd class="tabular-nums">{{ openWork() }}</dd>
-                  </div>
-                </dl>
-                <app-sf-progress-bar [value]="seatFill()" tone="Info" [attr.aria-label]="copy().seatMeter" />
-                <p class="ui-note">{{ seatNote() }}</p>
-              </article>
-
-              <app-chart-card [title]="copy().workTitle" [subtitle]="copy().workSub" [value]="workTotal()" [showAction]="false">
-                @defer (on viewport) {
-                  <app-sf-chart
-                    [series]="workSeries()"
-                    [primaryXAxis]="categoryAxis"
-                    [primaryYAxis]="valueAxis"
-                    [options]="chartOptions"
-                    height="220px"
-                    motion="none"
-                  />
-                } @placeholder {
-                  <div class="tw-chart-slot"></div>
-                }
-                <app-chart-legend cardFooter position="bottom" [items]="workLegend()" [(hidden)]="hiddenTeams" />
-              </app-chart-card>
-
-              <article class="tw-heat ui-panel ui-rise" [style.--i]="2">
-                <header>
-                  <h3>{{ copy().heatTitle }}</h3>
-                  <p class="ui-note">{{ copy().heatSub }}</p>
-                </header>
-                <div class="tw-heat-map">
-                  <app-sf-heatmap
-                    [data]="heatRows()"
-                    [xLabels]="hourLabels()"
-                    [yLabels]="dayLabels()"
-                    [palette]="heatPalette()"
-                    paletteType="Gradient"
-                    [showLabels]="false"
-                    [tooltip]="true"
-                    [selection]="false"
-                    height="280px"
-                    motion="none"
-                  />
-                </div>
-              </article>
-
-              <app-list [label]="copy().changesTitle" [empty]="changes().length === 0" [emptyLabel]="copy().changesEmpty">
-                <div header class="tw-list-head">
-                  <h3>{{ copy().changesTitle }}</h3>
-                  <p class="ui-note">{{ copy().changesSub }}</p>
-                </div>
-                @for (item of changes(); track item.id; let i = $index) {
-                  <app-list-row
-                    [index]="i"
-                    [title]="changeTitle(item.personId)"
-                    [subtitle]="item.text"
-                    [meta]="when(item.at)"
-                    [interactive]="true"
-                    (activated)="showPerson(item.personId)"
-                  >
-                    <app-person-avatar lead [personId]="item.personId" [name]="personName(item.personId)" size="sm" />
-                  </app-list-row>
-                }
-              </app-list>
-            </div>
+            <app-team-workspace-overview
+              [copy]="overviewCopy()"
+              [peopleValue]="peopleValue()"
+              [onlineValue]="onlineValue()"
+              [inviteValue]="inviteValue()"
+              [org]="org()"
+              [orgMark]="orgMark()"
+              [seatLine]="seatLine()"
+              [teamCount]="teams().length"
+              [openWork]="openWork()"
+              [seatFill]="seatFill()"
+              [seatNote]="seatNote()"
+              [workTotal]="workTotal()"
+              [workSeries]="workSeries()"
+              [workLegend]="workLegend()"
+              [(hiddenTeams)]="hiddenTeams"
+              [heatRows]="heatRows()"
+              [hourLabels]="hourLabels()"
+              [dayLabels]="dayLabels()"
+              [heatPalette]="heatPalette()"
+              [changes]="changeRows()"
+              (editOrg)="openOrg()"
+              (personPicked)="showPerson($event)"
+            />
           }
 
           @if (pane === 'people') {
-            <app-list [label]="copy().tabPeople" [empty]="visiblePeople().length === 0" [emptyLabel]="copy().peopleEmpty">
-              <div header class="tw-tools ui-toolbar">
-                <label class="tw-search">
-                  <app-list-glyph name="search" />
-                  <input
-                    class="e-input"
-                    type="search"
-                    [value]="query()"
-                    [placeholder]="copy().search"
-                    [attr.aria-label]="copy().search"
-                    (input)="query.set(read($event))"
-                  />
-                </label>
-                <app-sf-dropdown
-                  class="tw-filter"
-                  [data]="teamFilterData()"
-                  [value]="teamFilter()"
-                  [attr.aria-label]="copy().filterTeam"
-                  (valueChange)="teamFilter.set($event)"
-                />
-                <app-sf-dropdown
-                  class="tw-filter"
-                  [data]="statusFilterData()"
-                  [value]="statusFilter()"
-                  [attr.aria-label]="copy().filterStatus"
-                  (valueChange)="setStatusFilter($event)"
-                />
-              </div>
-              @for (person of visiblePeople(); track person.id; let i = $index) {
-                <div [id]="'team-person-' + person.id" tabindex="-1" class="tw-person">
-                  <app-list-row
-                    [index]="i"
-                    [title]="personTitle(person)"
-                    [subtitle]="person.email"
-                    [description]="personLine(person)"
-                    [meta]="seen(person)"
-                    [selected]="focusId() === person.id"
-                  >
-                    <app-person-avatar lead [personId]="person.id" [name]="person.name" size="md" />
-                    <div trail class="tw-trail">
-                      <app-status-badge
-                        [label]="person.status === 'invited' ? copy().invited : copy().active"
-                        [tone]="person.status === 'invited' ? 'warning' : 'success'"
-                      />
-                      @if (canChangeRole(person)) {
-                        <app-sf-dropdown
-                          class="tw-role"
-                          width="128px"
-                          [data]="roleData()"
-                          [value]="person.role"
-                          [attr.aria-label]="roleLabel(person)"
-                          (valueChange)="setRole(person, $event)"
-                        />
-                      } @else {
-                        <span class="tw-locked">{{ copy().roleLocked }}</span>
-                      }
-                      @if (canRemove(person)) {
-                        <app-list-menu [items]="removeItems()" [label]="copy().remove" (picked)="removePerson(person)" />
-                      }
-                    </div>
-                  </app-list-row>
-                </div>
-              }
-            </app-list>
+            <app-team-workspace-people
+              [copy]="peopleCopy()"
+              [rows]="personRows()"
+              [query]="query()"
+              [teamFilter]="teamFilter()"
+              [statusFilter]="statusFilter()"
+              [teamFilterData]="teamFilterData()"
+              [statusFilterData]="statusFilterData()"
+              [roleData]="roleData()"
+              [removeItems]="removeItems()"
+              [focusId]="focusId()"
+              (queryChange)="query.set($event)"
+              (teamFilterChange)="teamFilter.set($event)"
+              (statusFilterChange)="setStatusFilter($event)"
+              (roleChange)="setRole($event.person, $event.role)"
+              (removed)="removePerson($event)"
+            />
           }
 
           @if (pane === 'groups') {
-            <app-tile-grid layout="grid" min="260px" [label]="copy().tabGroups">
-              @for (team of teams(); track team.id; let i = $index) {
-                <app-tile [index]="i">
-                  <span lead class="tw-mark" [style.--tone]="tone(team.tone)" aria-hidden="true">{{ teamMark(team) }}</span>
-                  <button head type="button" class="tw-team-name ui-btn-reset ui-focus" (click)="openTeamPeople(team.id)">
-                    {{ team.name }}
-                  </button>
-                  <app-card-avatars trail [names]="memberNames(team.id)" [max]="3" />
-                  <app-tile-meta meta [facts]="teamFacts(team)" />
-                  <p class="tw-team-sum">{{ team.summary }}</p>
-                  <ul class="tw-tasks">
-                    @for (task of team.tasks; track task) {
-                      <li>{{ task }}</li>
-                    }
-                  </ul>
-                  <div foot class="tw-team-foot">
-                    <span>{{ leadLine(team) }}</span>
-                    <button type="button" class="e-btn ui-press" (click)="openTeamPeople(team.id)">{{ copy().viewPeople }}</button>
-                  </div>
-                </app-tile>
-              }
-            </app-tile-grid>
-            <button type="button" class="tw-new ui-panel ui-motion ui-lift ui-press" (click)="openTeam()">
-              <span class="tw-new-icon" aria-hidden="true"><app-list-glyph name="plus" /></span>
-              <strong>{{ copy().newTeam }}</strong>
-              <span class="ui-note">{{ copy().newTeamHint }}</span>
-            </button>
+            <app-team-workspace-groups
+              [copy]="groupsCopy()"
+              [cards]="groupCards()"
+              (teamOpened)="openTeamPeople($event)"
+              (createRequested)="openTeam()"
+            />
           }
         </div>
       }
@@ -407,104 +245,7 @@ let nextTeam = 1;
       />
     </app-modal>
   `,
-  styles: `
-    :host { display: block; min-width: 0; container-type: inline-size; }
-    .tw { display: grid; gap: var(--space-3); min-width: 0; }
-    .tw-team-sum, .tw-locked { margin: 0; color: var(--muted); font-size: var(--text-sm); }
-    .tw-pane { display: grid; gap: var(--space-3); min-width: 0; }
-    .tw-overview {
-      --ui-split-start: minmax(0, 1.1fr);
-      --ui-split-end: minmax(0, 0.9fr);
-    }
-    .tw-org, .tw-heat { --panel-pad: var(--space-5); display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
-    .tw-org-head { display: flex; gap: var(--space-3); align-items: flex-start; min-width: 0; }
-    .tw-org-copy { display: grid; gap: var(--space-1); min-width: 0; flex: 1 1 auto; }
-    .tw-org-copy h3, .tw-heat h3, .tw-list-head h3 { margin: 0; font-size: var(--text-lg); }
-    .tw-mark {
-      --tone: var(--primary-bright);
-      display: inline-grid;
-      flex: none;
-      place-items: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: var(--radius-nested);
-      background: color-mix(in srgb, var(--tone) 18%, transparent);
-      color: var(--tone);
-      font-size: var(--text-sm);
-      font-weight: 700;
-    }
-    .tw-facts {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--space-2);
-      margin: 0;
-    }
-    .tw-facts div {
-      display: grid;
-      gap: var(--space-1);
-      padding: var(--space-2) var(--space-3);
-      border-radius: var(--radius-nested);
-      background: color-mix(in srgb, var(--ink) 4%, transparent);
-    }
-    .tw-facts dt { color: var(--muted); font-size: var(--text-xs); }
-    .tw-facts dd { margin: 0; font-weight: 700; }
-    .tw-heat-map { min-width: 0; overflow-x: auto; }
-    .tw-chart-slot { height: 220px; }
-    .tw-list-head { display: grid; gap: var(--space-1); }
-    .tw-search { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 12rem; min-width: 0; color: var(--muted); }
-    .tw-search input { width: 100%; }
-    .tw-filter { width: 10rem; }
-    .tw-person:focus { outline: none; }
-    .tw-person:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; border-radius: var(--radius-nested); }
-    .tw-trail { display: flex; align-items: center; gap: var(--space-2); }
-    .tw-role { width: 128px; }
-    .tw-team-name {
-      padding: 0;
-      color: inherit;
-      font: inherit;
-      font-weight: 700;
-      text-align: start;
-      cursor: pointer;
-    }
-    .tw-tasks { margin: 0; padding-inline-start: var(--space-4); color: var(--muted); font-size: var(--text-sm); }
-    .tw-team-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); align-items: center; width: 100%; color: var(--muted); font-size: var(--text-sm); }
-    .tw-new {
-      display: grid;
-      justify-items: center;
-      gap: var(--space-2);
-      width: 100%;
-      margin-top: var(--space-3);
-      padding: var(--space-5);
-      color: inherit;
-      text-align: center;
-      cursor: pointer;
-    }
-    .tw-new-icon {
-      display: inline-grid;
-      place-items: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: var(--radius-pill);
-      background: color-mix(in srgb, var(--primary-bright) 16%, transparent);
-      color: var(--primary-bright);
-    }
-    .tw-form-error { margin: 0; color: var(--bad); font-size: var(--text-sm); }
-    :host ::ng-deep app-status-badge .e-badge {
-      padding: var(--space-1) var(--space-2);
-      font-size: var(--text-xs);
-      line-height: var(--leading-tight);
-    }
-    @media (max-width: 900px) {
-      .tw-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tw-org-head { flex-wrap: wrap; }
-    }
-    @media (max-width: 640px) {
-      .tw-filter { width: 100%; }
-      .tw-role { width: 7.5rem; }
-      :host ::ng-deep .tw-person .lr { flex-wrap: wrap; }
-      :host ::ng-deep .tw-person .lr-trail { flex: 1 1 100%; justify-content: flex-start; padding-inline-start: calc(2.75rem + var(--space-3)); }
-    }
-  `,
+  styleUrl: './team-workspace-screen.css',
 })
 export class ShowcaseTeamWorkspaceScreen {
   private readonly notice = inject(ShellNotice);
@@ -544,10 +285,6 @@ export class ShowcaseTeamWorkspaceScreen {
   protected readonly orgName = signal('');
   protected readonly orgSummary = signal('');
   protected readonly orgTried = signal(false);
-
-  protected readonly categoryAxis = { valueType: 'Category' as const };
-  protected readonly valueAxis = { minimum: 0 };
-  protected readonly chartOptions = { legend: { visible: false } };
 
   protected readonly copy = computed(() => (localeSignal(), {
     title: t('teamTitle'),
@@ -602,6 +339,53 @@ export class ShowcaseTeamWorkspaceScreen {
     cancel: t('teamCancel'),
   }));
 
+  protected readonly overviewCopy = computed(() => {
+    const copy = this.copy();
+    return {
+      statPeople: copy.statPeople,
+      statOnline: copy.statOnline,
+      statInvites: copy.statInvites,
+      edit: copy.edit,
+      plan: copy.plan,
+      seats: copy.seats,
+      teams: copy.teams,
+      openWork: copy.openWork,
+      seatMeter: copy.seatMeter,
+      workTitle: copy.workTitle,
+      workSub: copy.workSub,
+      heatTitle: copy.heatTitle,
+      heatSub: copy.heatSub,
+      changesTitle: copy.changesTitle,
+      changesSub: copy.changesSub,
+      changesEmpty: copy.changesEmpty,
+    };
+  });
+
+  protected readonly peopleCopy = computed(() => {
+    const copy = this.copy();
+    return {
+      tabPeople: copy.tabPeople,
+      peopleEmpty: copy.peopleEmpty,
+      search: copy.search,
+      filterTeam: copy.filterTeam,
+      filterStatus: copy.filterStatus,
+      invited: copy.invited,
+      active: copy.active,
+      roleLocked: copy.roleLocked,
+      remove: copy.remove,
+    };
+  });
+
+  protected readonly groupsCopy = computed(() => {
+    const copy = this.copy();
+    return {
+      tabGroups: copy.tabGroups,
+      viewPeople: copy.viewPeople,
+      newTeam: copy.newTeam,
+      newTeamHint: copy.newTeamHint,
+    };
+  });
+
   protected readonly tabId = computed<TeamTab>(() => {
     const value = this.tab();
     return TEAM_TABS.includes(value as TeamTab) ? (value as TeamTab) : 'overview';
@@ -619,6 +403,39 @@ export class ShowcaseTeamWorkspaceScreen {
 
   protected readonly visiblePeople = computed(() =>
     filterPeople(this.people(), this.query(), this.teamFilter(), this.statusFilter()),
+  );
+
+  protected readonly personRows = computed<TeamPersonRow[]>(() =>
+    this.visiblePeople().map((person) => ({
+      person,
+      title: this.personTitle(person),
+      line: this.personLine(person),
+      seen: this.seen(person),
+      canChangeRole: canChangeRole(person),
+      canRemove: canRemove(person),
+      roleLabel: this.roleLabel(person),
+    })),
+  );
+
+  protected readonly changeRows = computed<TeamChangeRow[]>(() =>
+    this.changes().map((item) => ({
+      id: item.id,
+      personId: item.personId,
+      title: this.personName(item.personId),
+      text: item.text,
+      when: this.when(item.at),
+    })),
+  );
+
+  protected readonly groupCards = computed<TeamGroupCard[]>(() =>
+    this.teams().map((team) => ({
+      team,
+      mark: nameMark(team.name),
+      tone: toneVar(team.tone),
+      memberNames: this.memberNames(team.id),
+      facts: this.teamFacts(team),
+      leadLine: this.leadLine(team),
+    })),
   );
 
   protected readonly workLegend = computed<ChartLegendItem[]>(() => {
@@ -682,7 +499,7 @@ export class ShowcaseTeamWorkspaceScreen {
   }
 
   protected orgMark(): string {
-    return this.org().name.trim().slice(0, 1) || 'ท';
+    return nameMark(this.org().name);
   }
 
   protected seatLine(): string {
@@ -713,9 +530,8 @@ export class ShowcaseTeamWorkspaceScreen {
     return [...HEAT_HOURS];
   }
 
-  /** Syncfusion draws the first heatmap row at the bottom, so reverse to put Monday on top. */
   protected heatRows(): number[][] {
-    return [...this.heat()].reverse();
+    return reverseHeat(this.heat());
   }
 
   protected dayLabels(): string[] {
@@ -781,10 +597,6 @@ export class ShowcaseTeamWorkspaceScreen {
     return personById(this.people(), id)?.name ?? id;
   }
 
-  protected changeTitle(personId: string): string {
-    return this.personName(personId);
-  }
-
   protected roleLabel(person: TeamPerson): string {
     localeSignal();
     return `${person.name} · ${t(ROLE_KEY[person.role])}`;
@@ -792,14 +604,6 @@ export class ShowcaseTeamWorkspaceScreen {
 
   protected memberNames(teamId: string): string[] {
     return membersOf(this.people(), teamId).map((person) => person.name);
-  }
-
-  protected teamMark(team: TeamGroup): string {
-    return team.name.trim().slice(0, 1) || 'ท';
-  }
-
-  protected tone(tone: TeamGroup['tone']): string {
-    return toneVar(tone);
   }
 
   protected teamFacts(team: TeamGroup): TileFact[] {
@@ -818,15 +622,13 @@ export class ShowcaseTeamWorkspaceScreen {
     return t('teamLead').replace('{name}', lead.name);
   }
 
-  protected canChangeRole = canChangeRole;
-  protected canRemove = canRemove;
-
   protected read(event: Event): string {
     return (event.target as HTMLInputElement).value;
   }
 
   protected setStatusFilter(value: string): void {
-    if (value === 'active' || value === 'invited' || value === 'all') this.statusFilter.set(value);
+    const next = parseStatusFilter(value);
+    if (next) this.statusFilter.set(next);
   }
 
   protected onHeader(event: HeaderActionEvent): void {
